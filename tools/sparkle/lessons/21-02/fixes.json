@@ -1,0 +1,72 @@
+[
+ {
+  "find": "      <!-- Section 2 -->\n      <div class=\"card theme-sky\" style=\"margin-bottom:18px;\">\n        <div class=\"card-head\">\n          <div class=\"card-head-icon\">📓</div>\n          <div>\n            <div class=\"card-head-label\">Section 2</div>\n            <div class=\"card-head-title\">Reading Population Data</div>\n          </div>\n        </div>\n        <div class=\"card-body\">\n          <p>A <span class=\"vtip\">population<span class=\"vtip-box\"><span class=\"vtip-word\">population</span>All the members of one species living in one place.</span></span> is all the members of one species in one place. Scientists track a population by counting it again and again.</p>\n          <p>When you compare a population before and after a change, look at two things: how many survived in all, and which traits the survivors had.</p>\n          <div class=\"socratic-q\">\n            <span class=\"sq-icon\">🧪</span>\n            <div>\n              <div class=\"label\">Stop and Reason</div>\n              <div class=\"question\">\"About 1,200 finches lived on the island before the drought and about 180 after. Did most birds survive or die?\"</div>\n            </div>\n          </div>\n        </div>\n      </div>\n\n",
+  "replace": "",
+  "why": "Part 1 must host the Bumpus notebook page, so the Reading Population Data card moves above the drought card (next fix). Wording unchanged."
+ },
+ {
+  "find": "      <!-- Section 1 -->",
+  "replace": "      <!-- Part 1 (was Section 2) -->\n      <div class=\"card theme-sky\" style=\"margin-bottom:18px;\">\n        <div class=\"card-head\">\n          <div class=\"card-head-icon\">📓</div>\n          <div>\n            <div class=\"card-head-label\">Part 1</div>\n            <div class=\"card-head-title\">A Scientist Who Counted in Percents</div>\n          </div>\n        </div>\n        <div class=\"card-body\">\n          <p>A <span class=\"vtip\">population<span class=\"vtip-box\"><span class=\"vtip-word\">population</span>All the members of one species living in one place.</span></span> is all the members of one species in one place. Scientists track a population by counting it again and again.</p>\n          <p>When you compare a population before and after a change, look at two things: how many survived in all, and which traits the survivors had.</p>\n          <div class=\"socratic-q\">\n            <span class=\"sq-icon\">🧪</span>\n            <div>\n              <div class=\"label\">Stop and Reason</div>\n              <div class=\"question\">\"About 1,200 finches lived on the island before the drought and about 180 after. Did most birds survive or die?\"</div>\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <!-- Section 1 -->",
+  "why": "The Reading Population Data card goes first as Part 1 (Bumpus counted in percents); the drought card becomes Part 2."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts (lean shape); the drought card is Part 2."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"act-title\">📖 Before You Investigate</div>",
+  "replace": "<div class=\"act-title\">📖 The Story Behind the Data</div>",
+  "why": "The Investigate tab is merged into Part 4, so this header no longer leads to it."
+ },
+ {
+  "find": "SC.5.L.15.1, SC.5.N.1.1 · TEKS 5.13(B)",
+  "replace": "SC.5.L.15.1, SC.5.N.1.1",
+  "why": "Standards labels follow the plan: CPALMS first; TEKS removed (standing approval, Nov 2026). Footer already matches."
+ },
+ {
+  "find": "<div class=\"info-detail\">Survival Adaptations</div>",
+  "replace": "<div class=\"info-detail\">NGSS: Science and Engineering Practices</div>",
+  "why": "NGSS on the detail line, from plan row 21.02."
+ },
+ {
+  "find": "Small, soft seeds ran out. Only big, hard seeds were left, and only birds with large, strong beaks could crack them open.",
+  "replace": "Most small, soft seeds ran out. Mostly big, hard seeds were left, and only birds with large, strong beaks could crack them open.",
+  "why": "Ticked by Bethany (26 Nov): the Grants found small seeds became rare, not zero (Grant & Grant 1980, Oecologia 46)."
+ },
+ {
+  "find": "And the data is real (this happened on the Galápagos).",
+  "replace": "And the data is based on what really happened on the Galápagos.",
+  "why": "Ticked by Bethany: the page's counts are simplified, so 'the data is real' overstated it. Same answer key."
+ },
+ {
+  "find": "Use the data to correct this misconception. No starter.",
+  "replace": "Use the data to correct this misconception.",
+  "why": "'No starter.' is a builder's note, not a student direction."
+ },
+ {
+  "find": "Cite at least two specific percentages. No starter.",
+  "replace": "Cite at least two specific percentages.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "Use the word &quot;variation.&quot; No starter.",
+  "replace": "Use the word &quot;variation.&quot;",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "copy your gathered answers into Canvas — and add a photo of your data table and double bar graph.",
+  "replace": "copy your gathered answers into Canvas. Your grid, table and graph are done right on the page.",
+  "why": "The paper graph (Part A) is hidden; the percent table and double bar graph are built on the page in Part 4."
+ },
+ {
+  "find": "Use the finch survival data from the Investigate tab. Open your notebook to a clean page.",
+  "replace": "Use the finch survival data from Part 4 of The Lesson.",
+  "why": "No Investigate tab and no paper notebook (Part A is hidden at runtime too)."
+ }
+]

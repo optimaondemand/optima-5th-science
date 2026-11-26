@@ -4513,6 +4513,7 @@
       '<div class="nc-bet-seal nc-tr-seal" hidden></div>' +
       '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(W.reasonPrompt) + '</label>';
     before(host, g);
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
     pred.placeholder = W.placeholder || '';
     var range = g.querySelector('.nc-tr-slider'), read = g.querySelector('.nc-tr-read'), saveB = g.querySelector('.nc-tr-save'), editB = g.querySelector('.nc-tr-edit'), seal = g.querySelector('.nc-tr-seal');
     function fName(k) { var f = W.facts.filter(function (x) { return x.k === k; })[0]; return f ? f.label : '(not picked)'; }
@@ -4822,6 +4823,386 @@
   }
 
 
+  /* ───────────── 21.02 Warm-Up: slice the pie (drag two handles on a pie to predict a mix) ───────────── */
+  function beakSVG(k, cls) {
+    // shaded model of a finch head with a small, medium or large seed-cracking beak (labeled as a model on the page)
+    var sc = k === 's' ? 0.72 : k === 'm' ? 1 : 1.3;
+    return '<svg class="' + (cls || 'nc-pi-beak') + '" viewBox="0 0 60 44" aria-hidden="true"><defs><radialGradient id="nc-bk-h' + k + '" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7a6248"/><stop offset="1" stop-color="#3b2c1e"/></radialGradient><linearGradient id="nc-bk-b' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c27a"/><stop offset="1" stop-color="#c9853a"/></linearGradient></defs>' +
+      '<circle cx="20" cy="22" r="15" fill="url(#nc-bk-h' + k + ')"/><circle cx="24" cy="18" r="2.4" fill="#111"/><circle cx="24.7" cy="17.3" r="0.8" fill="#fff"/>' +
+      '<g transform="translate(32 22) scale(' + sc + ')"><path d="M0 -7 Q9 -7 16 0 Q9 7 0 7 Z" fill="url(#nc-bk-b' + k + ')" stroke="#8a5a24" stroke-width="0.8"/><path d="M0 0 L15 0" stroke="#8a5a24" stroke-width="0.8"/></g></svg>';
+  }
+  function pieArc(cx, cy, r, a0, a1) { // percents 0..100, clockwise from the top
+    if (a1 - a0 <= 0) return '';
+    if (a1 - a0 >= 100) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
+    var t0 = (a0 * 3.6 - 90) * Math.PI / 180, t1 = (a1 * 3.6 - 90) * Math.PI / 180;
+    var x0 = cx + r * Math.cos(t0), y0 = cy + r * Math.sin(t0), x1 = cx + r * Math.cos(t1), y1 = cy + r * Math.sin(t1);
+    return '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 50 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z"/>';
+  }
+  function pieSVG(vals, G, cls, r, handles) {
+    var c = r + 14, s = '', acc = 0;
+    vals.forEach(function (v, i) { var p = pieArc(c, c, r, acc, acc + v); if (p) s += p.replace(/^<(path|circle)/, '<$1 fill="' + G[i].color + '" stroke="#fff" stroke-width="2"'); acc += v; });
+    acc = 0;
+    vals.forEach(function (v, i) { if (v >= 7) { var m = ((acc + v / 2) * 3.6 - 90) * Math.PI / 180; s += '<text x="' + (c + r * 0.62 * Math.cos(m)).toFixed(1) + '" y="' + (c + r * 0.62 * Math.sin(m) + 5).toFixed(1) + '" text-anchor="middle" font-size="' + (r > 80 ? 16 : 12) + '" font-weight="900" fill="' + (i === 0 ? '#2B1D12' : '#fff') + '">' + v + '%</text>'; } acc += v; });
+    if (handles) handles.forEach(function (p, i) { var t = (p * 3.6 - 90) * Math.PI / 180; s += '<line x1="' + c + '" y1="' + c + '" x2="' + (c + r * Math.cos(t)).toFixed(1) + '" y2="' + (c + r * Math.sin(t)).toFixed(1) + '" stroke="#fff" stroke-width="3"/><circle class="nc-pi-h" data-h="' + i + '" cx="' + (c + r * Math.cos(t)).toFixed(1) + '" cy="' + (c + r * Math.sin(t)).toFixed(1) + '" r="13"/>'; });
+    return '<svg class="' + cls + '" viewBox="0 0 ' + (2 * c) + ' ' + (2 * c) + '">' + s + '</svg>';
+  }
+  function buildPie() {
+    var P = D.pie; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var host = pred.closest('.response-q') || pred.parentNode;
+    var card = host.closest('.activity-card') || host.parentNode;
+    $$('.callout, .socratic-q', card).forEach(hide);
+    store.pi = store.pi || {}; var S = store.pi;
+    if (S.s == null) { S.s = 60; S.m = 30; }
+    var G = P.groups;
+    var g = mk('div', 'nc-g nc-pi');
+    g.innerHTML = '<div class="nc-g-k">Warm-Up game</div><h4 class="nc-g-t">' + esc(P.title) + '</h4><p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<figure class="nc-tr-fig"><img src="' + esc(P.photo) + '" alt="' + esc(P.photoAlt) + '" loading="lazy"><figcaption class="nc-credit">' + esc(P.photoCap) + '</figcaption></figure>' +
+      '<div class="nc-pi-key">' + G.map(function (q) { return '<span><i style="background:' + q.color + '"></i>' + beakSVG(q.k) + esc(q.name) + '</span>'; }).join('') + '</div>' +
+      '<div class="nc-pi-stage"><div class="nc-pi-before"><b>' + esc(P.beforeLabel) + '</b><div class="nc-pi-bsvg"></div></div>' +
+        '<div class="nc-pi-guess"><b>' + esc(P.guessLabel) + '</b><div class="nc-pi-gsvg"></div></div></div>' +
+      '<div class="nc-pi-sl"><label>' + esc(G[0].name) + ': <b class="nc-pi-vs"></b><input type="range" class="nc-pi-rs" min="0" max="100" step="5"></label>' +
+        '<label>' + esc(G[1].name) + ': <b class="nc-pi-vm"></b><input type="range" class="nc-pi-rm" min="0" max="100" step="5"></label>' +
+        '<div class="nc-pi-vl">' + esc(G[2].name) + ': <b class="nc-pi-l"></b> (the rest)</div></div>' +
+      '<p class="nc-credit">' + esc(P.model) + '</p>' +
+      '<div class="nc-rw-ctl"><button type="button" class="nc-btn nc-pi-save">' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-pi-edit" hidden>' + esc(P.editLabel) + '</button></div>' +
+      '<div class="nc-fb nc-pi-fb" aria-live="polite"></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    before(host, g);
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    pred.placeholder = P.placeholder || '';
+    g.querySelector('.nc-pi-bsvg').innerHTML = pieSVG(P.before, G, 'nc-pi-small', 60);
+    var gs = g.querySelector('.nc-pi-gsvg'), rs = g.querySelector('.nc-pi-rs'), rm = g.querySelector('.nc-pi-rm'), fb = g.querySelector('.nc-pi-fb');
+    var saveB = g.querySelector('.nc-pi-save'), editB = g.querySelector('.nc-pi-edit');
+    function L() { return 100 - S.s - S.m; }
+    PRED_LINE = function () {
+      if (!S.saved) return ['--- WARM-UP: MY PREDICTION ---', 'My guess: (not saved yet)'];
+      return ['--- WARM-UP: MY PREDICTION ---', 'My guess for after the drought: small beaks ' + S.s + '%, medium ' + S.m + '%, large ' + L() + '%'];
+    };
+    var drag = -1;
+    function draw() {
+      var saved = !!S.saved, locked = !!S.revealed;
+      gs.innerHTML = pieSVG([S.s, S.m, L()], G, 'nc-pi-big' + (saved ? ' saved' : ''), 120, saved ? null : [S.s, S.s + S.m]);
+      rs.value = S.s; rm.max = 100 - S.s; rm.value = S.m;
+      g.querySelector('.nc-pi-vs').textContent = S.s + '%'; g.querySelector('.nc-pi-vm').textContent = S.m + '%'; g.querySelector('.nc-pi-l').textContent = L() + '%';
+      rs.disabled = rm.disabled = saved;
+      saveB.hidden = saved; saveB.disabled = !S.touched; saveB.title = S.touched ? '' : P.notYet;
+      editB.hidden = !saved || locked;
+      fb.innerHTML = saved ? '✅ ' + esc(P.saved.replace('{s}', S.s).replace('{m}', S.m).replace('{l}', L())) + (locked ? '<br>🔒 ' + esc(P.locked) : '') : '';
+      g.classList.toggle('nc-done', saved);
+      bindHandles(); refresh();
+    }
+    function pctAt(e) {
+      var svg = gs.querySelector('svg'), r = svg.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+      var x = t.clientX - (r.left + r.width / 2), y = t.clientY - (r.top + r.height / 2);
+      var a = Math.atan2(y, x) * 180 / Math.PI + 90; if (a < 0) a += 360;
+      return Math.round(a / 3.6 / 5) * 5;
+    }
+    function move(e) {
+      if (drag < 0 || S.saved) return; e.preventDefault();
+      var p = pctAt(e);
+      if (drag === 0) { var b = S.s + S.m; p = clamp(p === 100 && S.s < 50 ? 0 : p, 0, b); S.m = b - p; S.s = p; }
+      else { if (p === 0 && S.s + S.m > 50) p = 100; p = clamp(p, S.s, 100); S.m = p - S.s; }
+      S.touched = 1; save(); draw();
+    }
+    function bindHandles() {
+      $$('.nc-pi-h', gs).forEach(function (h) {
+        h.addEventListener('pointerdown', function (e) { drag = +h.dataset.h; try { gs.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+      });
+    }
+    gs.addEventListener('pointermove', move);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { gs.addEventListener(ev, function () { drag = -1; }); });
+    rs.addEventListener('input', function () { S.s = +rs.value; if (S.s + S.m > 100) S.m = 100 - S.s; S.touched = 1; save(); draw(); });
+    rm.addEventListener('input', function () { S.m = Math.min(+rm.value, 100 - S.s); S.touched = 1; save(); draw(); });
+    saveB.addEventListener('click', function () { S.saved = 1; save(); ping(); bind({ pieGuess: { small: S.s, medium: S.m, large: L() } }); draw(); });
+    editB.addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:pi', draw);
+    draw();
+  }
+
+  /* ───────────── 21.02 Part 2: turn the year (a month dial with gated stops) ───────────── */
+  function buildDial() {
+    var Y = D.dial; if (!Y) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.dl = store.dl || {}; var S = store.dl; S.ok = S.ok || {}; if (S.i == null) S.i = 0;
+    var R = 104, C = 130, ticks = '';
+    Y.short.forEach(function (m, i) {
+      var t = (i * 30 - 90) * Math.PI / 180;
+      ticks += '<line x1="' + (C + (R - 8) * Math.cos(t)).toFixed(1) + '" y1="' + (C + (R - 8) * Math.sin(t)).toFixed(1) + '" x2="' + (C + (R + 6) * Math.cos(t)).toFixed(1) + '" y2="' + (C + (R + 6) * Math.sin(t)).toFixed(1) + '" stroke="#b8a68f" stroke-width="2"/>' +
+        '<text class="nc-dl-m" data-i="' + i + '" x="' + (C + (R - 34) * Math.cos(t)).toFixed(1) + '" y="' + (C + (R - 34) * Math.sin(t) + 4).toFixed(1) + '" text-anchor="middle">' + m + '</text>';
+    });
+    Y.stops.forEach(function (s) { var t = (s.at * 30 - 90) * Math.PI / 180; ticks += '<circle class="nc-dl-stop" data-at="' + s.at + '" cx="' + (C + (R + 14) * Math.cos(t)).toFixed(1) + '" cy="' + (C + (R + 14) * Math.sin(t)).toFixed(1) + '" r="5"/>'; });
+    var g = mk('div', 'nc-g nc-dl');
+    g.innerHTML = gameHead(Y.kicker, Y.title) + '<p class="nc-p">' + esc(Y.intro) + '</p>' + job(Y.job) +
+      '<div class="nc-dl-wrap"><div class="nc-dl-dialbox"><svg class="nc-dl-dial" viewBox="0 0 260 260" role="img" aria-label="A dial with the twelve months of 1977"><circle cx="' + C + '" cy="' + C + '" r="' + (R + 14) + '" fill="#f6f1e8" stroke="#E8DDD2" stroke-width="2"/><path class="nc-dl-arc" fill="none" stroke="#e8b04a" stroke-width="10" stroke-linecap="round"/>' + ticks +
+        '<line class="nc-dl-hand" x1="' + C + '" y1="' + C + '" stroke="#0E1C42" stroke-width="4" stroke-linecap="round"/><circle cx="' + C + '" cy="' + C + '" r="7" fill="#0E1C42"/><circle class="nc-dl-knob" r="15"/>' +
+        '<text class="nc-dl-yr" x="' + C + '" y="' + (C + 34) + '" text-anchor="middle">' + Y.year + '</text></svg>' +
+        '<div class="nc-dl-steps"><button type="button" class="nc-cup-edit nc-dl-prev" aria-label="Back one month">◀</button><input type="range" class="nc-dl-range" min="0" max="11" step="1" aria-label="Month of 1977"><button type="button" class="nc-cup-edit nc-dl-next" aria-label="Forward one month">▶</button></div></div>' +
+        '<div class="nc-dl-panel"><div class="nc-dl-mon" aria-live="polite"></div>' +
+          '<div class="nc-dl-row"><span>🌧️ ' + esc(Y.rainLabel) + ': <b class="nc-dl-rain"></b></span><div class="nc-dl-bar nc-dl-rbar"><i></i><em title="' + esc(Y.needLabel) + '"></em></div><small>│ = ' + esc(Y.needLabel) + '</small></div>' +
+          '<div class="nc-dl-seeds">' +
+            '<div class="nc-dl-seed"><img src="' + esc(Y.softImg) + '" alt="' + esc(Y.softAlt) + '" loading="lazy"><span>' + esc(Y.softName) + '</span><div class="nc-dl-bar nc-dl-sbar"><i></i></div><b class="nc-dl-sv"></b></div>' +
+            '<div class="nc-dl-seed"><img src="' + esc(Y.hardImg) + '" alt="' + esc(Y.hardAlt) + '" loading="lazy"><span>' + esc(Y.hardName) + '</span><div class="nc-dl-bar nc-dl-hbar"><i></i></div><b class="nc-dl-hv"></b></div>' +
+          '</div>' +
+          '<div class="nc-dl-row"><span>🐦 ' + esc(Y.birdsLabel) + ': <b class="nc-dl-birds"></b></span><div class="nc-dl-bar nc-dl-bbar"><i></i></div></div>' +
+        '</div></div>' +
+      '<div class="nc-dl-q" hidden><div class="nc-q"></div><div class="nc-opts"></div><div class="nc-fb" aria-live="polite"></div></div>' +
+      '<div class="nc-fb nc-dl-done" hidden>✅ ' + esc(Y.done) + '</div>' +
+      '<p class="nc-credit">' + esc(Y.model) + '</p>' +
+      '<button type="button" class="nc-cup-edit nc-dl-reset">' + esc(Y.resetLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Y.credit) + '</p>';
+    body.appendChild(g);
+    var svg = g.querySelector('.nc-dl-dial'), range = g.querySelector('.nc-dl-range'), qBox = g.querySelector('.nc-dl-q');
+    function gate() { for (var k = 0; k < Y.stops.length; k++) if (!S.ok[k]) return Y.stops[k].at; return 11; }
+    function stopAt(i) { for (var k = 0; k < Y.stops.length; k++) if (Y.stops[k].at === i) return k; return -1; }
+    function allOk() { return Y.stops.every(function (s, k) { return S.ok[k]; }); }
+    function go(i) { i = clamp(i, 0, 11); if (i > gate()) { i = gate(); ping(true); } if (i !== S.i) { S.i = i; save(); } draw(); }
+    function draw() {
+      var i = S.i, t = (i * 30 - 90) * Math.PI / 180, kx = C + R * Math.cos(t), ky = C + R * Math.sin(t);
+      var hand = svg.querySelector('.nc-dl-hand'); hand.setAttribute('x2', (C + (R - 50) * Math.cos(t)).toFixed(1)); hand.setAttribute('y2', (C + (R - 50) * Math.sin(t)).toFixed(1));
+      var kn = svg.querySelector('.nc-dl-knob'); kn.setAttribute('cx', kx.toFixed(1)); kn.setAttribute('cy', ky.toFixed(1));
+      var a1 = (i * 30 - 90) * Math.PI / 180, top = -Math.PI / 2;
+      svg.querySelector('.nc-dl-arc').setAttribute('d', i ? 'M' + C + ' ' + (C - R) + ' A' + R + ' ' + R + ' 0 ' + (i * 30 > 180 ? 1 : 0) + ' 1 ' + (C + R * Math.cos(a1)).toFixed(1) + ' ' + (C + R * Math.sin(a1)).toFixed(1) : '');
+      $$('.nc-dl-m', svg).forEach(function (m) { m.classList.toggle('on', +m.dataset.i === i); m.classList.toggle('past', +m.dataset.i < i); });
+      $$('.nc-dl-stop', svg).forEach(function (s, k) { s.classList.toggle('ok', !!S.ok[k]); });
+      range.value = i;
+      g.querySelector('.nc-dl-mon').textContent = Y.months[i] + ' ' + Y.year;
+      g.querySelector('.nc-dl-rain').textContent = Y.rain[i] + ' mm';
+      g.querySelector('.nc-dl-rbar i').style.width = (Y.rain[i] / 40 * 100) + '%'; g.querySelector('.nc-dl-rbar em').style.left = (Y.need / 40 * 100) + '%';
+      g.querySelector('.nc-dl-sbar i').style.width = Y.soft[i] + '%'; g.querySelector('.nc-dl-sv').textContent = Y.soft[i] + '% left';
+      g.querySelector('.nc-dl-hbar i').style.width = Y.hard[i] + '%'; g.querySelector('.nc-dl-hv').textContent = Y.hard[i] + '% left';
+      g.querySelector('.nc-dl-birds').textContent = Y.birds[i].toLocaleString('en-US');
+      g.querySelector('.nc-dl-bbar i').style.width = (Y.birds[i] / Y.birds[0] * 100) + '%';
+      g.querySelector('.nc-dl-prev').disabled = i === 0;
+      var nx = g.querySelector('.nc-dl-next'); nx.disabled = i === 11; nx.title = i >= gate() && i < 11 ? 'Answer the question first' : '';
+      var k = stopAt(i);
+      if (k > -1) {
+        var st = Y.stops[k]; qBox.hidden = false;
+        qBox.querySelector('.nc-q').textContent = st.q;
+        var oBox = qBox.querySelector('.nc-opts');
+        if (oBox.dataset.k !== String(k)) {
+          oBox.dataset.k = k; qBox.querySelector('.nc-fb').innerHTML = '';
+          oBox.innerHTML = st.opts.map(function (o, j) { return '<button type="button" class="nc-opt nc-dl-o" data-j="' + j + '">' + esc(o.t) + '</button>'; }).join('');
+          $$('.nc-dl-o', oBox).forEach(function (b) {
+            b.addEventListener('click', function () {
+              var o = st.opts[+b.dataset.j];
+              if (o.ok) { S.ok[k] = 1; save(); ping(); if (allOk()) { bind({ drought: 1 }); note('🗓️ Part 2 done: you lived through 1977.'); } draw(); }
+              else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); qBox.querySelector('.nc-fb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+            });
+          });
+        }
+        if (S.ok[k]) { $$('.nc-dl-o', qBox).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!st.opts[+b.dataset.j].ok); }); qBox.querySelector('.nc-fb').innerHTML = '✅ ' + esc(st.win) + (k < Y.stops.length - 1 ? ' Turn the dial on.' : ''); }
+      } else qBox.hidden = true;
+      g.querySelector('.nc-dl-done').hidden = !allOk();
+      g.classList.toggle('nc-done', allOk());
+      refresh();
+    }
+    var dragging = false;
+    function monthAt(e) {
+      var r = svg.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+      var x = (t.clientX - r.left) * 260 / r.width - C, y = (t.clientY - r.top) * 260 / r.height - C;
+      var a = Math.atan2(y, x) * 180 / Math.PI + 90; if (a < 0) a += 360;
+      var m = Math.round(a / 30) % 12;
+      if (S.i >= 9 && m <= 2) m = 11; // don't wrap from December back to January by accident
+      return m;
+    }
+    svg.addEventListener('pointerdown', function (e) { dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} go(monthAt(e)); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (dragging) { e.preventDefault(); go(monthAt(e)); } });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { svg.addEventListener(ev, function () { dragging = false; }); });
+    range.addEventListener('input', function () { go(+range.value); });
+    g.querySelector('.nc-dl-prev').addEventListener('click', function () { go(S.i - 1); });
+    g.querySelector('.nc-dl-next').addEventListener('click', function () { go(S.i + 1); });
+    g.querySelector('.nc-dl-reset').addEventListener('click', function () { S.i = 0; save(); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 2: TURN THE YEAR ---', allOk() ? 'I turned the dial through 1977: about 24 mm of rain, no nesting, the soft seeds gone first, and about 1,200 finches down to about 180.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* ───────────── 21.02 Part 3: follow one banded bird (measure the same individual over time) ───────────── */
+  function buildOneBird() {
+    var O = D.onebird; if (!O) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.ob = store.ob || {}; var S = store.ob; if (S.n == null) S.n = 0;
+    var LO = 8, HI = 11.5;
+    function band(b) { return '<svg class="nc-ob-band" viewBox="0 0 40 24" aria-hidden="true"><rect x="16" y="0" width="8" height="24" fill="#c9853a"/><rect x="12" y="4" width="16" height="7" rx="2" fill="' + b.c1 + '" stroke="#333" stroke-width="0.7"/><rect x="12" y="13" width="16" height="7" rx="2" fill="' + b.c2 + '" stroke="#333" stroke-width="0.7"/></svg>'; }
+    var g = mk('div', 'nc-g nc-ob');
+    g.innerHTML = gameHead(O.kicker, O.title) + '<p class="nc-p">' + esc(O.intro) + '</p>' + job(O.job) +
+      '<figure class="nc-tr-fig"><img src="' + esc(O.photo) + '" alt="' + esc(O.photoAlt) + '" loading="lazy"' + (O.photoPos ? ' style="object-position:' + esc(O.photoPos) + '"' : '') + '><figcaption class="nc-credit">' + esc(O.photoCap) + '</figcaption></figure>' +
+      '<div class="nc-q">' + esc(O.pickLabel) + '</div><div class="nc-ob-picks">' + O.birds.map(function (b, i) { return '<button type="button" class="nc-opt nc-ob-p" data-i="' + i + '">' + band(b) + '<span>' + esc(b.band) + ' band</span></button>'; }).join('') + '</div>' +
+      '<div class="nc-rw-ctl"><button type="button" class="nc-btn nc-ob-meas"></button></div>' +
+      '<table class="nc-dn-tab nc-ob-tab"><thead><tr><th>' + esc(O.colDate) + '</th><th>' + esc(O.colBird) + '</th><th>' + esc(O.colAvg) + '</th></tr></thead><tbody></tbody></table>' +
+      '<svg class="nc-ob-line" viewBox="0 0 600 92" role="img" aria-label="' + esc(O.lineLabel) + '"></svg>' +
+      '<div class="nc-ob-ask" hidden><div class="nc-q">' + esc(O.ask) + '</div><div class="nc-opts">' + O.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-ob-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-ob-afb" aria-live="polite"></div>' +
+        '<button type="button" class="nc-cup-edit nc-ob-again">' + esc(O.againLabel) + '</button></div>' +
+      '<div class="nc-ob-mis" hidden><h5 class="nc-dn-h">' + esc(O.misT) + '</h5><button type="button" class="nc-btn nc-ob-rain">' + esc(O.rainLabel) + '</button>' +
+        '<div class="nc-ob-rt" hidden><p class="nc-p">' + esc(O.rainText) + '</p><div class="nc-q">' + esc(O.ask2) + '</div><div class="nc-opts">' + O.opts2.map(function (o, i) { return '<button type="button" class="nc-opt nc-ob-o2" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-ob-afb2" aria-live="polite"></div></div></div>' +
+      '<p class="nc-credit">' + esc(O.model) + '</p>';
+    body.appendChild(g);
+    var measB = g.querySelector('.nc-ob-meas'), tb = g.querySelector('.nc-ob-tab tbody'), line = g.querySelector('.nc-ob-line');
+    function X(v) { return 30 + (v - LO) / (HI - LO) * 540; }
+    function alive(k) { var b = O.birds[S.b]; return k <= b.last; }
+    function draw() {
+      var has = S.b != null;
+      $$('.nc-ob-p', g).forEach(function (b) { b.classList.toggle('sel', +b.dataset.i === S.b); b.disabled = has && S.n > 0 && S.n < 4; });
+      measB.disabled = !has || S.n >= 4;
+      measB.textContent = !has ? O.pickFirst : S.n >= 4 ? '📏 All four measured' : O.measureLabel.replace('{d}', O.dates[S.n]);
+      var rows = '';
+      for (var k = 0; k < S.n; k++) rows += '<tr><th>' + esc(O.dates[k]) + '</th><td>' + (alive(k) ? O.birds[S.b].mm.toFixed(1) + ' mm' : '<i>' + esc(O.gone) + '</i>') + '</td><td>' + O.avg[k].toFixed(1) + ' mm</td></tr>';
+      tb.innerHTML = rows || '<tr><td colspan="3">…</td></tr>';
+      var s = '<line x1="30" y1="52" x2="570" y2="52" stroke="#b8a68f" stroke-width="2"/>';
+      for (var v = 8; v <= 11.5; v += 0.5) s += '<line x1="' + X(v) + '" y1="47" x2="' + X(v) + '" y2="57" stroke="#b8a68f"/>' + (v % 1 === 0 ? '<text x="' + X(v) + '" y="74" text-anchor="middle" font-size="12" fill="#7a6a58">' + v + ' mm</text>' : '');
+      for (var j = 0; j < S.n; j++) s += '<circle cx="' + X(O.avg[j]).toFixed(1) + '" cy="52" r="' + (j === S.n - 1 ? 8 : 4) + '" fill="#e8b04a" opacity="' + (j === S.n - 1 ? 1 : 0.45) + '"/>';
+      if (S.n) s += '<text x="' + X(O.avg[S.n - 1]).toFixed(1) + '" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#9c6a1a">' + esc(O.avgDot) + '</text>';
+      if (has && (S.n === 0 || alive(S.n - 1))) s += '<circle cx="' + X(O.birds[S.b].mm).toFixed(1) + '" cy="52" r="9" fill="' + O.birds[S.b].c1 + '" stroke="#0E1C42" stroke-width="2"/><text x="' + X(O.birds[S.b].mm).toFixed(1) + '" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#0E1C42">' + esc(O.meDot) + '</text>';
+      s += '<text x="30" y="14" font-size="11" fill="#7a6a58">' + esc(O.lineLabel) + '</text>';
+      line.innerHTML = s;
+      g.querySelector('.nc-ob-ask').hidden = S.n < 4 && !S.answered;
+      if (S.answered) { $$('.nc-ob-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!O.opts[+b.dataset.i].ok); }); g.querySelector('.nc-ob-afb').innerHTML = '✅ ' + esc(O.win); }
+      g.querySelector('.nc-ob-again').hidden = !S.answered;
+      g.querySelector('.nc-ob-mis').hidden = !S.answered;
+      var rb = g.querySelector('.nc-ob-rain'); rb.disabled = !!S.rain; rb.textContent = S.rain ? '🌧️ 1983: the rains came back' : O.rainLabel;
+      g.querySelector('.nc-ob-rt').hidden = !S.rain;
+      if (S.answered2) { $$('.nc-ob-o2', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!O.opts2[+b.dataset.i].ok); }); g.querySelector('.nc-ob-afb2').innerHTML = '✅ ' + esc(O.win2); }
+      g.classList.toggle('nc-done', !!S.answered2);
+      refresh();
+    }
+    $$('.nc-ob-p', g).forEach(function (b) { b.addEventListener('click', function () { S.b = +b.dataset.i; S.n = 0; save(); draw(); }); });
+    measB.addEventListener('click', function () { if (S.b == null || S.n >= 4) return; S.n++; S.seen = S.seen || {}; S.seen[S.b] = 1; save(); ping(); draw(); });
+    g.querySelector('.nc-ob-again').addEventListener('click', function () { S.b = null; S.n = 0; save(); draw(); });
+    function ans(cls, opts, key, fbSel, after) {
+      $$(cls, g).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var o = opts[+b.dataset.i];
+          if (o.ok) { S[key] = 1; save(); ping(); if (after) after(); draw(); }
+          else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector(fbSel).innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        });
+      });
+    }
+    ans('.nc-ob-o', O.opts, 'answered', '.nc-ob-afb');
+    ans('.nc-ob-o2', O.opts2, 'answered2', '.nc-ob-afb2', function () { bind({ oneBird: 1 }); note('🐦 Part 3 done: no single bird changed.'); });
+    g.querySelector('.nc-ob-rain').addEventListener('click', function () { S.rain = 1; save(); ping(); draw(); });
+    EXTRA_LINES.push(function () {
+      if (!S.answered) return ['--- PART 3: ONE BIRD, ALL YEAR ---', '(not finished yet)'];
+      var b = S.b != null ? O.birds[S.b] : null;
+      return ['--- PART 3: ONE BIRD, ALL YEAR ---', (b ? 'I followed the ' + b.band.toLowerCase() + ' banded finch: beak ' + b.mm.toFixed(1) + ' mm every time' + (b.last < 3 ? ', until it was not found (it did not survive).' : ', and it survived.') + ' ' : '') + 'No single bird\'s beak changed; the flock\'s average moved.'];
+    });
+    draw();
+  }
+
+  /* ───────────── 21.02 Part 4: paint a 100-square grid, then counts vs. percents ───────────── */
+  function buildGrid() {
+    var Q = D.grid; if (!Q) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.gd = store.gd || {}; var S = store.gd; if (!S.c || S.c.length !== 100) S.c = new Array(101).join('.').split(''); if (!S.brush) S.brush = 's'; if (!S.mode) S.mode = 'n';
+    var G = (D.pie && D.pie.groups) || [{ k: 's', name: 'Small beaks', color: '#E8B04A' }, { k: 'm', name: 'Medium beaks', color: '#9C7650' }, { k: 'l', name: 'Large beaks', color: '#0E1C42' }];
+    var COL = {}; G.forEach(function (q) { COL[q.k] = q.color; });
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(Q.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(Q.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(Q.cardIntro) + '</p><div class="nc-g nc-gd"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-gd'), R = Q.rows, cells = '';
+    for (var i = 0; i < 100; i++) cells += '<button type="button" class="nc-gd-c" data-i="' + i + '" aria-label="Square ' + (i + 1) + '"></button>';
+    g.innerHTML = gameHead(Q.kicker, Q.title) +
+      '<figure class="nc-tr-fig"><img src="' + esc(Q.figure) + '" alt="' + esc(Q.figAlt) + '" loading="lazy"><figcaption class="nc-credit">' + esc(Q.figCap) + '</figcaption></figure>' +
+      '<p class="nc-p">' + esc(Q.intro) + '</p>' +
+      '<table class="nc-dn-tab nc-gd-tab"><thead><tr>' + Q.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        R.map(function (r) { return '<tr data-k="' + r.k + '"><th><i class="nc-gd-sw" style="background:' + COL[r.k] + '"></i>' + esc(r.name) + '</th><td>' + r.before.toLocaleString('en-US') + '</td><td>' + r.bp + '%</td><td>' + r.after + '</td><td class="nc-gd-ap">?</td></tr>'; }).join('') +
+        '<tr class="nc-gd-tot"><th>Total</th><td>' + R.reduce(function (a, r) { return a + r.before; }, 0).toLocaleString('en-US') + '</td><td>100%</td><td>' + R.reduce(function (a, r) { return a + r.after; }, 0) + '</td><td class="nc-gd-apt">?</td></tr></tbody></table>' +
+      '<p class="nc-credit nc-gd-note">⚠️ ' + esc(Q.note) + '</p>' + job(Q.job) +
+      '<div class="nc-gd-brush" role="group" aria-label="Paint with">' + G.map(function (q) { return '<button type="button" class="nc-opt nc-gd-b" data-k="' + q.k + '"><i style="background:' + q.color + '"></i>' + esc(q.name) + '</button>'; }).join('') + '<button type="button" class="nc-opt nc-gd-b" data-k=".">🧽 ' + esc(Q.eraser) + '</button></div>' +
+      '<div class="nc-gd-wrap"><div class="nc-gd-grid" role="group" aria-label="100 squares, one for every 1 out of 100 birds">' + cells + '</div>' +
+        '<div class="nc-gd-side"><div class="nc-gd-cnt" aria-live="polite"></div><p class="nc-p nc-gd-hint">💡 ' + esc(Q.hint) + '</p><details class="nc-gd-how"><summary>🧮 Show me how</summary><p class="nc-p">' + esc(Q.how) + '</p></details></div></div>' +
+      '<div class="nc-rw-ctl"><button type="button" class="nc-btn nc-gd-check">' + esc(Q.checkLabel) + '</button><button type="button" class="nc-cup-edit nc-gd-clear">' + esc(Q.clearLabel) + '</button></div>' +
+      '<div class="nc-fb nc-gd-fb" aria-live="polite"></div>' +
+      '<div class="nc-gd-after" hidden><h5 class="nc-dn-h">📊 ' + esc(Q.graphTitle) + '</h5>' +
+        '<div class="nc-gd-mode" role="group" aria-label="Show"><button type="button" class="nc-opt nc-gd-md" data-m="n">' + esc(Q.countsLabel) + '</button><button type="button" class="nc-opt nc-gd-md" data-m="p">' + esc(Q.pctLabel) + '</button></div>' +
+        '<div class="nc-dt-key"><span><i style="background:#b9ad9e"></i>' + esc(Q.before) + '</span><span><i style="background:#d4772c"></i>' + esc(Q.after) + '</span></div>' +
+        '<svg class="nc-gd-svg" viewBox="0 0 600 250" role="img" aria-label="Double bar graph of finches by beak size, before and after the drought"></svg>' +
+        '<div class="nc-q">' + esc(Q.ask) + '</div><div class="nc-opts">' + Q.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-gd-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-gd-afb" aria-live="polite"></div>' +
+        '<div class="nc-wow nc-gd-wow" hidden><div class="nc-wow-k">' + esc(Q.wow.head) + '</div><p class="nc-wow-nums">' + esc(Q.wow.line) + '</p><p class="nc-wow-chain">' + esc(Q.wow.chain) + '</p></div>' +
+        '<div class="nc-reveal nc-gd-cmp" hidden><h5>' + esc(Q.reveal.title) + '</h5><div class="nc-mt-rows nc-gd-rows"></div></div>' +
+        '<div class="nc-wow nc-gd-twist" hidden><div class="nc-wow-k">The twist</div><blockquote class="nc-wow-q">' + esc(Q.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(Q.twist.line) + '</p><p class="nc-wow-chain">' + esc(Q.twist.chain) + '</p></div>' +
+      '</div>' +
+      '<p class="nc-credit">' + esc(Q.credit) + '</p>';
+    var grid = g.querySelector('.nc-gd-grid'), fb = g.querySelector('.nc-gd-fb');
+    function count() { var n = { s: 0, m: 0, l: 0, '.': 0 }; S.c.forEach(function (c) { n[c]++; }); return n; }
+    function rowName(k) { return R.filter(function (r) { return r.k === k; })[0].name; }
+    function paintCell(el) {
+      if (!el || !el.classList || !el.classList.contains('nc-gd-c') || S.done) return;
+      var i = +el.dataset.i; if (S.c[i] === S.brush) return;
+      S.c[i] = S.brush; el.style.background = S.brush === '.' ? '' : COL[S.brush]; el.classList.toggle('on', S.brush !== '.');
+      S.tries = S.tries || 0; save(); drawCount();
+    }
+    function drawCount() { var n = count(); g.querySelector('.nc-gd-cnt').textContent = Q.painted.replace('{s}', n.s).replace('{m}', n.m).replace('{l}', n.l).replace('{e}', n['.']); }
+    function graph() {
+      var W = 600, H = 250, Lm = 50, B = 34, T = 16, pct = S.mode === 'p', top = pct ? 100 : 800, st = pct ? 20 : 200, slot = (W - Lm - 10) / R.length, bw = slot * 0.3, s = '';
+      for (var v = 0; v <= top; v += st) { var y = H - B - v / top * (H - B - T); s += '<line x1="' + Lm + '" y1="' + y.toFixed(1) + '" x2="' + (W - 10) + '" y2="' + y.toFixed(1) + '" stroke="#f0e8dc"/><text x="' + (Lm - 6) + '" y="' + (y + 3).toFixed(1) + '" font-size="10" fill="#7a6a58" text-anchor="end">' + v + (pct ? '%' : '') + '</text>'; }
+      R.forEach(function (r, i) {
+        [[pct ? r.bp : r.before, '#b9ad9e'], [pct ? r.ap : r.after, '#d4772c']].forEach(function (p, k) {
+          var x = Lm + i * slot + slot * 0.18 + k * (bw + 4), h = Math.max(1.5, p[0] / top * (H - B - T));
+          s += '<rect x="' + x.toFixed(1) + '" y="' + (H - B - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + p[1] + '"/><text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - B - h - 4).toFixed(1) + '" font-size="11" font-weight="800" fill="#2B1D12" text-anchor="middle">' + p[0] + (pct ? '%' : '') + '</text>';
+        });
+        s += '<text x="' + (Lm + i * slot + slot / 2).toFixed(1) + '" y="' + (H - B + 18) + '" font-size="12" font-weight="800" fill="#2B1D12" text-anchor="middle">' + esc(r.name) + ' beaks</text>';
+      });
+      s += '<text x="' + Lm + '" y="10" font-size="10" fill="#7a6a58">' + (pct ? 'Percent of the flock' : 'Number of finches') + '</text>';
+      g.querySelector('.nc-gd-svg').innerHTML = s;
+    }
+    function draw() {
+      $$('.nc-gd-c', grid).forEach(function (el, i) { var c = S.c[i]; el.style.background = c === '.' ? '' : COL[c]; el.classList.toggle('on', c !== '.'); el.disabled = !!S.done; });
+      $$('.nc-gd-b', g).forEach(function (b) { b.classList.toggle('sel', b.dataset.k === S.brush); b.disabled = !!S.done; });
+      g.querySelector('.nc-gd-check').disabled = !!S.done; g.querySelector('.nc-gd-check').textContent = S.done ? '✅ Grid checked' : Q.checkLabel;
+      g.querySelector('.nc-gd-clear').hidden = !!S.done;
+      drawCount();
+      R.forEach(function (r) { g.querySelector('tr[data-k="' + r.k + '"] .nc-gd-ap').textContent = S.done ? r.ap + '%' : '?'; });
+      g.querySelector('.nc-gd-apt').textContent = S.done ? '100%' : '?';
+      if (S.done) fb.innerHTML = '✅ ' + esc(Q.win);
+      g.querySelector('.nc-gd-after').hidden = !S.done;
+      $$('.nc-gd-md', g).forEach(function (b) { b.classList.toggle('sel', b.dataset.m === S.mode); });
+      if (S.done) graph();
+      if (S.answered) { $$('.nc-gd-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!Q.opts[+b.dataset.i].ok); }); g.querySelector('.nc-gd-afb').innerHTML = '✅ ' + esc(Q.opts.filter(function (o) { return o.ok; })[0].t); }
+      g.querySelector('.nc-gd-wow').hidden = !S.answered;
+      var cmp = g.querySelector('.nc-gd-cmp'); cmp.hidden = !S.answered;
+      if (S.answered) {
+        var pi = store.pi || {}, RV = Q.reveal, gl = [pi.s, pi.m, pi.s != null ? 100 - pi.s - pi.m : null];
+        g.querySelector('.nc-gd-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(RV.colPred) + '</span><span>' + esc(RV.colData) + '</span></div>' +
+          R.map(function (r, i) { return '<div class="nc-mt-r"><b>' + esc(r.name) + ' beaks</b><span>' + (pi.saved ? gl[i] + '%' : esc(RV.notSaved)) + '</span><span class="nc-mt-ev">' + r.ap + '%</span></div>'; }).join('');
+        if (!pi.revealed) { pi.revealed = 1; store.pi = pi; save(); document.dispatchEvent(new Event('nc:pi')); }
+      }
+      g.querySelector('.nc-gd-twist').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    var painting = false;
+    grid.addEventListener('pointerdown', function (e) { if (S.done) return; painting = true; try { grid.releasePointerCapture(e.pointerId); } catch (x) {} paintCell(e.target); e.preventDefault(); });
+    grid.addEventListener('pointermove', function (e) { if (!painting) return; e.preventDefault(); paintCell(document.elementFromPoint(e.clientX, e.clientY)); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { grid.addEventListener(ev, function () { painting = false; }); });
+    document.addEventListener('pointerup', function () { painting = false; });
+    grid.addEventListener('click', function (e) { if (e.detail === 0) paintCell(e.target); }); // keyboard Enter/Space
+    $$('.nc-gd-b', g).forEach(function (b) { b.addEventListener('click', function () { S.brush = b.dataset.k; save(); draw(); }); });
+    g.querySelector('.nc-gd-clear').addEventListener('click', function () { S.c = new Array(101).join('.').split(''); save(); fb.innerHTML = ''; draw(); });
+    g.querySelector('.nc-gd-check').addEventListener('click', function () {
+      var n = count();
+      if (n['.'] > 0) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(Q.fill) + '</span>'; return; }
+      var bad = R.filter(function (r) { return n[r.k] !== r.ap; })[0];
+      if (bad) { ping(true); S.tries = (S.tries || 0) + 1; save(); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc((n[bad.k] > bad.ap ? Q.tooMany : Q.tooFew).replace('{name}', bad.name + ' beaks').replace('{n}', n[bad.k]).replace('{c}', bad.after)) + '</span>'; return; }
+      S.done = 1; save(); ping(); bind({ percentCard: R.map(function (r) { return r.ap; }) }); draw();
+    });
+    $$('.nc-gd-md', g).forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.m; save(); draw(); }); });
+    $$('.nc-gd-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = Q.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); note('📊 Part 4 done: 50% of the flock, but 30 fewer birds.'); draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-gd-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    EXTRA_LINES.push(function () {
+      if (!S.done) return ['--- PART 4: MY PERCENT GRID ---', '(grid not checked yet)'];
+      return ['--- PART 4: MY PERCENT GRID ---', 'After the drought: small beaks 15%, medium 35%, large 50%.' + (S.answered ? ' Large-beaked finches went from 120 to 90 birds, but from 10% to 50% of the flock.' : '')];
+    });
+    draw();
+  }
+
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -4873,6 +5254,10 @@
     guard('winter', buildWinter);
     guard('band', buildBand);
     guard('drain', buildDrain);
+    guard('pie', buildPie);
+    guard('dial', buildDial);
+    guard('onebird', buildOneBird);
+    guard('grid', buildGrid);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

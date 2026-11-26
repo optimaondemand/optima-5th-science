@@ -1,0 +1,26 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "In nineteen seventy-seven, less than one inch of rain fell on a tiny island called Daphne Major. Drag the handles on the pie to guess which finches were left after the drought. Then save your guess, and write why below.",
+   "dur": 15.8
+  },
+  "k-part1": {
+   "text": "This is the next page of Bumpus's report on the sparrow storm. He turned his counts into percents, just like you will today. Tap each yellow line to read it in plain English, then find the two hunt lines.",
+   "dur": 14.21
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.0
+  },
+  "k-assign": {
+   "text": "Now write your half of page twenty-one. Answer the two Part B questions. In Part C, fill in your percent card. Then tap evidence cards in the planner, and build your C-E-R to fix the idea that the beaks grew.",
+   "dur": 15.57
+  },
+  "k-words": {
+   "text": "Population. Trait. Variation. Drought. Survive. Percent.",
+   "dur": 6.92
+  }
+ }
+}
