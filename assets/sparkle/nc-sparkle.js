@@ -695,6 +695,8 @@
           '<div class="nc-src-asks"></div>' +
         '</div>' +
       '</div>' +
+      (S.plate ? '<figure class="nc-src-plate"><img src="' + esc(S.plate.img) + '" alt="' + esc(S.plate.alt) + '" loading="lazy"><figcaption>' + esc(S.plate.cap) + '</figcaption></figure>' : '') +
+      (S.wow ? '<div class="nc-wow"><div class="nc-wow-k">' + esc(S.wow.k || 'Wait, really?') + '</div><blockquote class="nc-wow-q">' + esc(S.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(S.wow.line) + '</p></div>' : '') +
       '<p class="nc-credit">' + esc(S.credit) + '</p>';
     body.appendChild(card);
     putKeeper('k-part1', card.querySelector('.nc-src-grid'), 'before');
@@ -1741,8 +1743,8 @@
           var i = Math.max(0, Math.min(n - 1, Math.round((x - L) / ((W - L - Rr) / (n - 1)))));
           cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('opacity', '1');
           SER.forEach(function (q, k) { dots[k].setAttribute('cx', X(i)); dots[k].setAttribute('cy', Yof(q.values[i], q.axis)); dots[k].setAttribute('opacity', '1'); });
-          var when = YR ? String(R.start[0] + i) : MON[(R.start[1] - 1 + i) % 12] + ' ' + (R.start[0] + Math.floor((R.start[1] - 1 + i) / 12));
-          rd.innerHTML = '<b>' + when + ':</b> ' + SER.map(function (q) { return (q.name ? esc(q.name) + ' ' : '') + (YR ? Math.round(q.values[i]).toLocaleString('en-US') : q.values[i].toFixed(1) + ' ppm'); }).join(' · ');
+          var when = YR ? (R.season ? 'Winter ' + (R.start[0] + i) + '–' + String((R.start[0] + i + 1) % 100).padStart(2, '0') : String(R.start[0] + i)) : MON[(R.start[1] - 1 + i) % 12] + ' ' + (R.start[0] + Math.floor((R.start[1] - 1 + i) / 12));
+          rd.innerHTML = '<b>' + when + ':</b> ' + SER.map(function (q) { return (q.name ? esc(q.name) + ' ' : '') + (YR ? (q.values[i] % 1 ? q.values[i].toFixed(2) : Math.round(q.values[i]).toLocaleString('en-US')) + (R.unitShort ? ' ' + esc(R.unitShort) : '') : q.values[i].toFixed(1) + ' ppm'); }).join(' · ');
         }
         var hit = b2.querySelector('.nc-dt-hit');
         ['mousemove', 'touchmove', 'touchstart', 'click'].forEach(function (ev) { hit.addEventListener(ev, function (e) { if (ev.indexOf('touch') === 0) e.preventDefault(); at(e); }, { passive: false }); });
@@ -5203,6 +5205,290 @@
   }
 
 
+  /* ───────────── 22.01 Warm-Up: find the hidden animal, then guess how it got its look ───────────── */
+  function buildFind() {
+    var F = D.find; if (!F) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var host = pred.closest('.response-q') || pred.parentNode;
+    var card = host.closest('.activity-card') || host.parentNode;
+    $$('.callout, .socratic-q', card).forEach(hide);
+    store.fi = store.fi || {}; var S = store.fi;
+    var g = mk('div', 'nc-g nc-fi');
+    g.innerHTML = '<div class="nc-g-k">Warm-Up game</div><h4 class="nc-g-t">' + esc(F.title) + '</h4><p class="nc-p">' + esc(F.intro) + '</p>' + job(F.job) +
+      '<div class="nc-fi-bar"><button type="button" class="nc-btn nc-fi-go">' + esc(F.startLabel) + '</button><span class="nc-fi-clock" aria-live="polite">0.0 s</span><button type="button" class="nc-cup-edit nc-fi-hint" hidden>' + esc(F.hintLabel) + '</button><button type="button" class="nc-cup-edit nc-fi-give" hidden>' + esc(F.giveLabel) + '</button></div>' +
+      '<div class="nc-fi-stage"><img class="nc-fi-img" src="' + esc(F.photo) + '" alt="' + esc(F.photoAlt) + '" draggable="false"><div class="nc-fi-cover">' + esc(F.coverLabel) + '</div><div class="nc-fi-ring" hidden></div><div class="nc-fi-marks"></div></div>' +
+      '<p class="nc-credit">' + esc(F.photoCap) + '</p>' +
+      '<div class="nc-fb nc-fi-fb" aria-live="polite"></div>' +
+      (F.open ? '<figure class="nc-fi-open" hidden><img src="' + esc(F.open.img) + '" alt="' + esc(F.open.alt) + '" loading="lazy"><figcaption>' + esc(F.open.cap) + '</figcaption></figure>' : '') +
+      '<div class="nc-fi-q" hidden><div class="nc-q">' + esc(F.q) + '</div><div class="nc-opts">' + F.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-fi-o" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+        '<div class="nc-rw-ctl"><button type="button" class="nc-btn nc-fi-save" disabled>' + esc(F.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-fi-edit" hidden>' + esc(F.editLabel) + '</button></div>' +
+        '<div class="nc-fb nc-fi-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(F.reasonPrompt) + '</label>';
+    before(host, g);
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    pred.placeholder = F.placeholder || '';
+    var stage = g.querySelector('.nc-fi-stage'), img = g.querySelector('.nc-fi-img'), clock = g.querySelector('.nc-fi-clock'), fb = g.querySelector('.nc-fi-fb'), ring = g.querySelector('.nc-fi-ring'), marks = g.querySelector('.nc-fi-marks');
+    var T = F.target, t0 = 0, timer = null;
+    ring.style.left = T.x + '%'; ring.style.top = T.y + '%'; ring.style.width = T.w + '%'; ring.style.height = T.h + '%';
+    PRED_LINE = function () {
+      var found = S.found ? (S.gave ? 'I needed to be shown where it was.' : 'I found it in ' + S.secs.toFixed(1) + ' seconds.') : '(not found yet)';
+      return ['--- WARM-UP: MY PREDICTION ---', found + ' How it got its leaf look: ' + (S.saved ? F.opts[S.pick] : '(not saved yet)')];
+    };
+    function stopT() { if (timer) { clearInterval(timer); timer = null; } }
+    function draw() {
+      var hunting = !!S.hunting && !S.found;
+      g.querySelector('.nc-fi-cover').hidden = hunting || !!S.found;
+      g.querySelector('.nc-fi-go').hidden = hunting || !!S.found;
+      g.querySelector('.nc-fi-hint').hidden = !hunting || (S.miss || 0) < 2;
+      g.querySelector('.nc-fi-give').hidden = !hunting || (S.miss || 0) < 4;
+      ring.hidden = !S.found && !S.hinted;
+      ring.classList.toggle('nc-fi-ok', !!S.found);
+      if (S.found) { clock.textContent = S.gave ? F.shownLabel : S.secs.toFixed(1) + ' s'; fb.innerHTML = '✅ ' + esc(S.gave ? F.shown : F.found.replace('{s}', S.secs.toFixed(1))); }
+      g.querySelector('.nc-fi-q').hidden = !S.found;
+      if (F.open) g.querySelector('.nc-fi-open').hidden = !S.found;
+      var saved = !!S.saved, locked = !!S.revealed;
+      $$('.nc-fi-o', g).forEach(function (b) { b.classList.toggle('sel', +b.dataset.i === S.pick); b.disabled = saved; });
+      var sv = g.querySelector('.nc-fi-save'); sv.hidden = saved; sv.disabled = S.pick == null;
+      g.querySelector('.nc-fi-edit').hidden = !saved || locked;
+      g.querySelector('.nc-fi-sfb').innerHTML = saved ? '✅ ' + esc(F.saved) + (locked ? '<br>🔒 ' + esc(F.locked) : '') : '';
+      g.classList.toggle('nc-done', saved);
+      refresh();
+    }
+    g.querySelector('.nc-fi-go').addEventListener('click', function () {
+      S.hunting = 1; S.miss = 0; save(); t0 = Date.now(); marks.innerHTML = '';
+      stopT(); timer = setInterval(function () { clock.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s'; }, 100);
+      draw();
+    });
+    stage.addEventListener('click', function (e) {
+      if (!S.hunting || S.found) return;
+      var r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+      var pad = 3, hit = x >= T.x - pad && x <= T.x + T.w + pad && y >= T.y - pad && y <= T.y + T.h + pad;
+      if (hit) { stopT(); S.found = 1; S.secs = t0 ? (Date.now() - t0) / 1000 : 0; save(); ping(); draw(); return; }
+      S.miss = (S.miss || 0) + 1; save(); ping(true);
+      var m = mk('span', 'nc-fi-x', '✕'); m.style.left = x + '%'; m.style.top = y + '%'; marks.appendChild(m);
+      fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(S.miss >= 2 ? F.missHint : F.miss) + '</span>';
+      draw();
+    });
+    g.querySelector('.nc-fi-hint').addEventListener('click', function () { S.hinted = 1; save(); ring.hidden = false; ring.classList.add('nc-fi-pulse'); setTimeout(function () { ring.classList.remove('nc-fi-pulse'); if (!S.found) ring.hidden = true; }, 1600); });
+    g.querySelector('.nc-fi-give').addEventListener('click', function () { stopT(); S.found = 1; S.gave = 1; S.secs = t0 ? (Date.now() - t0) / 1000 : 0; save(); draw(); });
+    $$('.nc-fi-o', g).forEach(function (b) { b.addEventListener('click', function () { S.pick = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-fi-save').addEventListener('click', function () { S.saved = 1; save(); ping(); bind({ hiddenAnimal: { secs: S.gave ? null : +S.secs.toFixed(1), pick: S.pick } }); draw(); });
+    g.querySelector('.nc-fi-edit').addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:fi', draw);
+    if (S.hunting && !S.found) { S.hunting = 0; save(); }  // a reload restarts the search with a fresh timer
+    draw();
+  }
+
+  /* ───────────── 22.01 Part 2: change the season behind a real hare, with an early-melt switch ───────────── */
+  function buildSeason() {
+    var Z = D.season; if (!Z) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.se = store.se || {}; var S = store.se; if (S.m == null) S.m = 0; S.seen = S.seen || {};
+    var g = mk('div', 'nc-g nc-se');
+    g.innerHTML = gameHead(Z.kicker, Z.title) + '<p class="nc-p">' + esc(Z.intro) + '</p>' + job(Z.job) +
+      '<div class="nc-se-stage">' + Z.photos.map(function (p, i) { return '<img class="nc-se-ph" data-i="' + i + '" src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">'; }).join('') +
+        '<div class="nc-se-tag"></div></div>' +
+      '<label class="nc-se-l">' + esc(Z.monthLabel) + ': <b class="nc-se-mon"></b><input type="range" class="nc-se-range" min="0" max="11" step="1"></label>' +
+      '<div class="nc-se-meter"><span>🦅 ' + esc(Z.meterLabel) + '</span><div class="nc-dl-bar"><i></i></div><b class="nc-se-mv"></b></div>' +
+      '<div class="nc-se-melt" hidden><button type="button" class="nc-btn nc-se-mb">' + esc(Z.meltLabel) + '</button><p class="nc-p nc-se-mt" hidden>' + esc(Z.meltText) + '</p></div>' +
+      '<div class="nc-se-ask" hidden><div class="nc-q">' + esc(Z.ask) + '</div><div class="nc-opts">' + Z.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-se-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-se-afb" aria-live="polite"></div></div>' +
+      '<p class="nc-credit">' + esc(Z.model) + '</p><p class="nc-credit">' + esc(Z.credit) + '</p>';
+    body.appendChild(g);
+    var range = g.querySelector('.nc-se-range');
+    function state() { // which photo and how easy to spot, for this month (with or without the early melt)
+      var M = Z.months[S.m], ph = M.p, spot = M.spot, tag = M.tag;
+      if (S.melt && M.melt) { ph = M.melt.p; spot = M.melt.spot; tag = M.melt.tag; }
+      return { ph: ph, spot: spot, tag: tag };
+    }
+    function draw() {
+      var st = state();
+      $$('.nc-se-ph', g).forEach(function (im) { im.classList.toggle('on', +im.dataset.i === st.ph); });
+      g.querySelector('.nc-se-tag').textContent = st.tag;
+      g.querySelector('.nc-se-mon').textContent = Z.monthNames[S.m];
+      range.value = S.m;
+      g.querySelector('.nc-se-meter i').style.width = st.spot + '%';
+      g.querySelector('.nc-se-meter i').style.background = st.spot > 60 ? '#d33c3c' : st.spot > 35 ? '#e2a23a' : '#34B76F';
+      g.querySelector('.nc-se-mv').textContent = st.spot > 60 ? Z.easy : st.spot > 35 ? Z.medium : Z.hard;
+      var seenAll = Z.need.every(function (k) { return S.seen[k]; });
+      g.querySelector('.nc-se-melt').hidden = !seenAll;
+      var mb = g.querySelector('.nc-se-mb'); mb.textContent = S.melt ? Z.meltOff : Z.meltLabel;
+      g.querySelector('.nc-se-mt').hidden = !S.melt;
+      g.querySelector('.nc-se-ask').hidden = !S.meltSeen;
+      if (S.answered) { $$('.nc-se-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!Z.opts[+b.dataset.i].ok); }); g.querySelector('.nc-se-afb').innerHTML = '✅ ' + esc(Z.win); }
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function mark() { var M = Z.months[S.m]; if (M.key) S.seen[M.key] = 1; if (S.melt && M.melt) S.meltSeen = 1; save(); }
+    range.addEventListener('input', function () { S.m = +range.value; mark(); draw(); });
+    g.querySelector('.nc-se-mb').addEventListener('click', function () { S.melt = S.melt ? 0 : 1; if (S.melt && !Z.months[S.m].melt) S.m = Z.meltMonth; mark(); ping(); draw(); });
+    $$('.nc-se-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = Z.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ hare: 1 }); note('🐇 Part 2 done: the hare can’t change its coat on purpose.'); draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-se-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 2: CHANGE THE SEASON ---', S.answered ? 'The hare\'s coat changes with day length, not because it wants to. When the snow melted early, the white hare was easy for a hawk to spot.' : '(not finished yet)']; });
+    mark(); draw();
+  }
+
+  /* ───────────── 22.01 Part 3: hatchling night run (beach lights off/on, release, count) ───────────── */
+  function buildHatch() {
+    var H = D.hatch; if (!H) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.ht = store.ht || {}; var S = store.ht; S.runs = S.runs || {};
+    var N = H.count || 20, W = 600, Hh = 300, NEST = { x: 300, y: 205 };
+    var g = mk('div', 'nc-g nc-ht');
+    g.innerHTML = gameHead(H.kicker, H.title) + '<p class="nc-p">' + esc(H.intro) + '</p>' + job(H.job) +
+      '<div class="nc-ht-stage"><img class="nc-ht-bg" src="' + esc(H.photo) + '" alt="' + esc(H.photoAlt) + '"><div class="nc-ht-glow"></div>' +
+        '<svg class="nc-ht-svg" viewBox="0 0 ' + W + ' ' + Hh + '" aria-hidden="true"><g class="nc-ht-lamps"></g><g class="nc-ht-turtles"></g></svg>' +
+        '<div class="nc-ht-lbl nc-ht-sea">' + esc(H.seaLabel) + '</div><div class="nc-ht-lbl nc-ht-land">' + esc(H.landLabel) + '</div></div>' +
+      '<p class="nc-credit">' + esc(H.photoCap) + '</p>' +
+      '<div class="nc-rw-ctl"><button type="button" class="nc-opt nc-ht-light" aria-pressed="false"></button><button type="button" class="nc-btn nc-ht-go">' + esc(H.goLabel) + '</button></div>' +
+      '<table class="nc-dn-tab nc-ht-tab"><thead><tr><th>' + esc(H.colLights) + '</th><th>' + esc(H.colSea) + '</th><th>' + esc(H.colLost) + '</th></tr></thead><tbody></tbody></table>' +
+      '<div class="nc-fb nc-ht-fb" aria-live="polite"></div>' +
+      '<div class="nc-ht-ask" hidden><div class="nc-q">' + esc(H.ask) + '</div><div class="nc-opts">' + H.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-ht-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-ht-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-ht-wow" hidden><div class="nc-wow-k">' + esc(H.law.head) + '</div><p class="nc-wow-nums">' + esc(H.law.line) + '</p></div>' +
+      '<p class="nc-credit">' + esc(H.model) + '</p>';
+    body.appendChild(g);
+    var svg = g.querySelector('.nc-ht-svg'), tg = svg.querySelector('.nc-ht-turtles'), lamps = svg.querySelector('.nc-ht-lamps'), goB = g.querySelector('.nc-ht-go'), lightB = g.querySelector('.nc-ht-light');
+    var running = false;
+    function turtle(x, y, a) { return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + a.toFixed(0) + ')"><ellipse rx="5.5" ry="4.2" fill="#3b2f22" stroke="#d8c9a8" stroke-width="0.8"/><circle cx="6" cy="0" r="2" fill="#3b2f22"/><path d="M-1 -4 l-3 -3 M-1 4 l-3 3 M3 -3.5 l3 -3 M3 3.5 l3 3" stroke="#3b2f22" stroke-width="1.6"/></g>'; }
+    function draw() {
+      lightB.textContent = S.lights ? H.lightsOn : H.lightsOff; lightB.setAttribute('aria-pressed', String(!!S.lights)); lightB.classList.toggle('sel', !!S.lights);
+      g.querySelector('.nc-ht-stage').classList.toggle('lit', !!S.lights);
+      lamps.innerHTML = S.lights ? [120, 260, 400, 520].map(function (x) { return '<circle cx="' + x + '" cy="288" r="7" fill="#ffe39a"/><circle cx="' + x + '" cy="288" r="22" fill="#ffd36a" opacity=".35"/>'; }).join('') : '';
+      lightB.disabled = goB.disabled = running;
+      var rows = ['off', 'on'].filter(function (k) { return S.runs[k]; }).map(function (k) { var r = S.runs[k]; return '<tr><th>' + esc(k === 'on' ? H.rowOn : H.rowOff) + '</th><td>' + r.sea + ' of ' + N + '</td><td>' + r.lost + '</td></tr>'; });
+      g.querySelector('.nc-ht-tab tbody').innerHTML = rows.join('') || '<tr><td colspan="3">…</td></tr>';
+      var both = S.runs.off && S.runs.on;
+      g.querySelector('.nc-ht-fb').textContent = both ? '' : (S.runs.off || S.runs.on ? H.tryOther : H.first);
+      g.querySelector('.nc-ht-ask').hidden = !both;
+      if (S.answered) { $$('.nc-ht-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!H.opts[+b.dataset.i].ok); }); g.querySelector('.nc-ht-afb').innerHTML = '✅ ' + esc(H.win); }
+      g.querySelector('.nc-ht-wow').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function run() {
+      if (running) return; running = true; draw();
+      var lit = !!S.lights, T = [], i;
+      for (i = 0; i < N; i++) {
+        // each hatchling crawls toward the brightest horizon: the sea glow when it's dark; most head to the lamps when they're on
+        var toLand = lit && (i % 20) < (H.lostWhenLit || 15);
+        var tx = toLand ? 100 + (i * 53) % 420 : 60 + (i * 97) % 480, ty = toLand ? 292 : 20;
+        T.push({ x: NEST.x + ((i * 37) % 30 - 15), y: NEST.y + ((i * 17) % 16 - 8), tx: tx, ty: ty, land: toLand, sp: 0.8 + ((i * 29) % 10) / 20, wob: (i * 13) % 7 });
+      }
+      var steps = 0, max = RM ? 1 : 160;
+      function frame() {
+        steps++;
+        tg.innerHTML = T.map(function (t) {
+          var k = RM ? 1 : Math.min(1, steps * t.sp / max);
+          var x = t.x + (t.tx - t.x) * k + Math.sin(steps / 6 + t.wob) * 3 * (1 - k), y = t.y + (t.ty - t.y) * k;
+          var a = Math.atan2(t.ty - t.y, t.tx - t.x) * 180 / Math.PI;
+          return turtle(x, y, a);
+        }).join('');
+        if (steps < max && !T.every(function (t) { return steps * t.sp >= max; })) requestAnimationFrame(frame);
+        else {
+          var lost = T.filter(function (t) { return t.land; }).length;
+          S.runs[lit ? 'on' : 'off'] = { sea: N - lost, lost: lost }; save(); running = false; ping(lost > N / 2);
+          draw();
+        }
+      }
+      if (RM) frame(); else requestAnimationFrame(frame);
+    }
+    lightB.addEventListener('click', function () { if (running) return; S.lights = S.lights ? 0 : 1; save(); tg.innerHTML = ''; draw(); });
+    goB.addEventListener('click', run);
+    $$('.nc-ht-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = H.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ hatchlings: S.runs }); note('🐢 Part 3 done: born knowing the way.'); draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-ht-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    EXTRA_LINES.push(function () {
+      var o = S.runs.off, n = S.runs.on;
+      return ['--- PART 3: HATCHLING NIGHT RUN ---', (o ? 'Lights off: ' + o.sea + ' of ' + N + ' reached the sea. ' : '') + (n ? 'Lights on: ' + n.sea + ' of ' + N + ' reached the sea.' : '') + (S.answered ? ' Nobody taught them the way: it is a behavior they are born with.' : '') || '(not finished yet)'];
+    });
+    draw();
+  }
+
+  /* ───────────── 22.01 Part 4: three lenses on one animal, then sort with the lenses ───────────── */
+  function buildLens() {
+    var L = D.lens; if (!L) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.ln = store.ln || {}; var S = store.ln; S.found = S.found || {}; S.sorted = S.sorted || {}; if (!S.lens) S.lens = L.lenses[0].k;
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(L.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(L.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(L.cardIntro) + '</p><div class="nc-g nc-ln"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-ln');
+    function lensName(k) { return L.lenses.filter(function (x) { return x.k === k; })[0].name; }
+    g.innerHTML = gameHead(L.kicker, L.title) + '<p class="nc-p">' + esc(L.intro) + '</p>' + job(L.job) +
+      '<div class="nc-ln-lenses" role="group" aria-label="Pick a lens">' + L.lenses.map(function (x) { return '<button type="button" class="nc-opt nc-ln-l" data-k="' + x.k + '">' + x.icon + ' ' + esc(x.name) + '</button>'; }).join('') + '</div>' +
+      '<p class="nc-p nc-ln-ask" aria-live="polite"></p>' +
+      '<div class="nc-ln-panels">' + L.panels.map(function (p, i) {
+        return '<figure class="nc-ln-panel" data-i="' + i + '"><div class="nc-ln-ph"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" loading="lazy">' +
+          p.spots.map(function (s, j) { return '<button type="button" class="nc-ln-s" data-i="' + i + '" data-j="' + j + '" style="left:' + s.x + '%;top:' + s.y + '%" aria-label="' + esc(s.name) + '">' + (j + 1) + '</button>'; }).join('') +
+          '</div><figcaption>' + esc(p.cap) + '</figcaption></figure>';
+      }).join('') + '</div>' +
+      '<div class="nc-fb nc-ln-fb" aria-live="polite"></div>' +
+      '<div class="nc-ln-three" hidden><h5 class="nc-dn-h">' + esc(L.threeTitle) + '</h5><div class="nc-mt-rows nc-ln-rows"></div></div>' +
+      '<div class="nc-ln-sort" hidden><h5 class="nc-dn-h">' + esc(L.sortTitle) + '</h5><p class="nc-p">' + esc(L.sortIntro) + '</p><div class="nc-ln-orgs">' + L.orgs.map(function (o, i) { return '<button type="button" class="nc-opt nc-ln-o" data-i="' + i + '"><b>' + esc(o.name) + '</b><span>' + esc(o.clue) + '</span><em class="nc-ln-tag"></em></button>'; }).join('') + '</div><div class="nc-fb nc-ln-sfb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-ln-cmp" hidden><h5>' + esc(L.reveal.title) + '</h5><div class="nc-mt-rows nc-ln-crows"></div></div>' +
+      '<div class="nc-wow nc-ln-twist" hidden><div class="nc-wow-k">The twist</div><blockquote class="nc-wow-q">' + esc(L.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(L.twist.line) + '</p><p class="nc-wow-chain">' + esc(L.twist.chain) + '</p></div>' +
+      '<p class="nc-credit">' + esc(L.credit) + '</p>';
+    var fb = g.querySelector('.nc-ln-fb');
+    function allFound() { return L.lenses.every(function (x) { return S.found[x.k]; }); }
+    function allSorted() { return L.orgs.every(function (o, i) { return S.sorted[i]; }); }
+    function draw() {
+      var lz = L.lenses.filter(function (x) { return x.k === S.lens; })[0];
+      $$('.nc-ln-l', g).forEach(function (b) { b.classList.toggle('sel', b.dataset.k === S.lens); b.classList.toggle('ok', !!S.found[b.dataset.k]); });
+      g.querySelector('.nc-ln-ask').innerHTML = '<b>' + lz.icon + ' ' + esc(lz.name) + ':</b> ' + esc(allFound() && !allSorted() ? lz.sortAsk : lz.ask);
+      g.classList.remove('lens-body', 'lens-action', 'lens-timing'); g.classList.add('lens-' + S.lens);
+      $$('.nc-ln-s', g).forEach(function (b) { var s = L.panels[+b.dataset.i].spots[+b.dataset.j]; b.classList.toggle('ok', S.found[s.k] === b.dataset.i + '-' + b.dataset.j); });
+      var three = g.querySelector('.nc-ln-three'); three.hidden = !allFound();
+      if (allFound()) g.querySelector('.nc-ln-rows').innerHTML = L.lenses.map(function (x) { var ij = S.found[x.k].split('-'), s = L.panels[+ij[0]].spots[+ij[1]]; return '<div class="nc-mt-r"><b>' + x.icon + ' ' + esc(x.name) + '</b><span>' + esc(s.name) + '</span><span class="nc-mt-ev">' + esc(s.why) + '</span></div>'; }).join('');
+      g.querySelector('.nc-ln-sort').hidden = !allFound();
+      $$('.nc-ln-o', g).forEach(function (b) { var i = +b.dataset.i, k = S.sorted[i]; b.classList.toggle('ok', !!k); b.disabled = !!k; b.querySelector('.nc-ln-tag').textContent = k ? lensName(k) : ''; });
+      var done = allFound() && allSorted();
+      if (done) g.querySelector('.nc-ln-sfb').innerHTML = '✅ ' + esc(L.sortWin);
+      var cmp = g.querySelector('.nc-ln-cmp'); cmp.hidden = !done;
+      if (done) {
+        var fi = store.fi || {}, R = L.reveal, F = D.find || { opts: [] };
+        g.querySelector('.nc-ln-crows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+          '<div class="nc-mt-r"><b>' + esc(R.rowQ) + '</b><span>' + esc(fi.saved ? F.opts[fi.pick] : R.notSaved) + '</span><span class="nc-mt-ev">' + esc(R.real) + '</span></div>';
+        if (!fi.revealed) { fi.revealed = 1; store.fi = fi; save(); document.dispatchEvent(new Event('nc:fi')); }
+      }
+      g.querySelector('.nc-ln-twist').hidden = !done;
+      g.classList.toggle('nc-done', done);
+      refresh();
+    }
+    $$('.nc-ln-l', g).forEach(function (b) { b.addEventListener('click', function () { S.lens = b.dataset.k; save(); fb.innerHTML = ''; draw(); }); });
+    $$('.nc-ln-s', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = L.panels[+b.dataset.i].spots[+b.dataset.j];
+        if (s.k === S.lens) { S.found[s.k] = b.dataset.i + '-' + b.dataset.j; save(); ping(); fb.innerHTML = '✅ ' + esc(s.name) + ': ' + esc(s.why); if (allFound()) note('🔍 One monarch, three kinds of adaptation.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(s.name) + ' ' + esc(L.wrongLens.replace('{lens}', lensName(s.k))) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-ln-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i, o = L.orgs[i], sfb = g.querySelector('.nc-ln-sfb');
+        if (o.k === S.lens) { S.sorted[i] = o.k; save(); ping(); sfb.innerHTML = '✅ ' + esc(o.why); if (allSorted()) { bind({ threeLens: S.found }); note('📋 Part 4 done: all six sorted.'); } }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); sfb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    EXTRA_LINES.push(function () {
+      if (!allFound()) return ['--- PART 4: THREE LENSES ---', '(not finished yet)'];
+      return ['--- PART 4: THREE LENSES ---', 'One monarch: ' + L.lenses.map(function (x) { var ij = S.found[x.k].split('-'); return x.name + ' = ' + L.panels[+ij[0]].spots[+ij[1]].name; }).join(' · ') + (allSorted() ? '. Sorted: ' + L.orgs.map(function (o) { return o.name + ' (' + lensName(o.k) + ')'; }).join(', ') + '.' : '')];
+    });
+    draw();
+  }
+
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -5258,6 +5544,10 @@
     guard('dial', buildDial);
     guard('onebird', buildOneBird);
     guard('grid', buildGrid);
+    guard('find', buildFind);
+    guard('season', buildSeason);
+    guard('hatch', buildHatch);
+    guard('lens', buildLens);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

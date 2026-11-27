@@ -1,0 +1,62 @@
+[
+ {
+  "find": "      <!-- Section 3 -->\n      <div class=\"card theme-earth\" style=\"margin-bottom:18px;\">\n        <div class=\"card-head\">\n          <div class=\"card-head-icon\">❓</div>\n          <div>\n            <div class=\"card-head-label\">Section 3</div>\n            <div class=\"card-head-title\">Life-Cycle Adaptations</div>\n          </div>\n        </div>\n        <div class=\"card-body\">\n          <p>Some adaptations are about timing. A <span class=\"vtip\">life-cycle adaptation<span class=\"vtip-box\"><span class=\"vtip-word\">life-cycle adaptation</span>A special stage or schedule in an organism&#39;s life that helps it survive.</span></span> is a special stage or schedule in an organism&#39;s life. Frogs start as tadpoles in water, then grow legs and move onto land. Many seeds wait all winter and sprout only when spring warms the soil.</p>\n          <p><strong>Real-World Connection:</strong> Adaptations are why we have such an amazing variety of life on Earth. From bacteria living in volcanic vents to penguins thriving in Antarctica to camels surviving Saharan deserts — each species is finely tuned to its environment through millions of years of variation and survival pressure.</p>\n        </div>\n      </div>\n\n",
+  "replace": "",
+  "why": "Part 1 hosts Merian's 1705 page (life cycles), so the Life-Cycle card moves to the top (next fix). Wording unchanged. Ticked by Bethany 26 Nov."
+ },
+ {
+  "find": "      <!-- Section 1 -->",
+  "replace": "      <!-- Part 1 (was Section 3) -->\n      <div class=\"card theme-earth\" style=\"margin-bottom:18px;\">\n        <div class=\"card-head\">\n          <div class=\"card-head-icon\">❓</div>\n          <div>\n            <div class=\"card-head-label\">Part 1</div>\n            <div class=\"card-head-title\">Life-Cycle Adaptations: A Painter Who Watched</div>\n          </div>\n        </div>\n        <div class=\"card-body\">\n          <p>Some adaptations are about timing. A <span class=\"vtip\">life-cycle adaptation<span class=\"vtip-box\"><span class=\"vtip-word\">life-cycle adaptation</span>A special stage or schedule in an organism&#39;s life that helps it survive.</span></span> is a special stage or schedule in an organism&#39;s life. Frogs start as tadpoles in water, then grow legs and move onto land. Many seeds wait all winter and sprout only when spring warms the soil.</p>\n          <p><strong>Real-World Connection:</strong> Adaptations are why we have such an amazing variety of life on Earth. From bacteria living in volcanic vents to penguins thriving in Antarctica to camels surviving Saharan deserts — each species is finely tuned to its environment through millions of years of variation and survival pressure.</p>\n        </div>\n      </div>\n\n      <!-- Section 1 -->",
+  "why": "Life-Cycle card goes first as Part 1; Physical becomes Part 2, Behavioral Part 3."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts (lean shape)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "SC.5.L.17.1 · TEKS 5.13(A), 5.13(B)",
+  "replace": "SC.5.L.17.1",
+  "why": "Standards labels follow the plan: CPALMS first; TEKS removed (standing approval). Footer already matches."
+ },
+ {
+  "find": "<div class=\"info-detail\">Structural &amp; Behavioral Adaptations</div>",
+  "replace": "<div class=\"info-detail\">NGSS 5-LS2-1 support</div>",
+  "why": "NGSS on the detail line, from plan row 22.01; matches the footer."
+ },
+ {
+  "find": "A camel can drink 30 gallons of water in 10 minutes",
+  "replace": "A thirsty camel can drink about 30 gallons of water in about 13 minutes",
+  "why": "Ticked by Bethany: the figure most sources give (National Geographic: 30 gallons in 13 minutes)."
+ },
+ {
+  "find": "Hummingbirds beat their wings 80 times per second.",
+  "replace": "Some hummingbirds beat their wings up to about 80 times per second.",
+  "why": "Ticked by Bethany: 80 is the top of the range for small species; the ruby-throated hummingbird beats about 50 times."
+ },
+ {
+  "find": "Use evidence from the lesson to correct this misconception. No starter.",
+  "replace": "Use evidence from the lesson to correct this misconception.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "List at least two examples from the lesson that prove the claim wrong. No starter.",
+  "replace": "List at least two examples from the lesson that prove the claim wrong.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "Explain why your examples disprove the claim. No starter.",
+  "replace": "Explain why your examples disprove the claim.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "When you've finished all three parts, copy your gathered answers above into Canvas — or take a photo of your notebook.",
+  "replace": "When you've finished, copy your gathered answers above into Canvas.",
+  "why": "Part A is hidden; everything is answered on the page (no paper notebook)."
+ }
+]

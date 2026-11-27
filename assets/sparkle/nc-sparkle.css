@@ -1519,3 +1519,66 @@ details.nc-why { margin: 10px 0 0; } details.nc-why summary { cursor: pointer; f
 .nc-gd-after .nc-dt-key i { height: 12px; width: 14px; border-radius: 3px; }
 .nc-gd-tab { width: 100%; }
 @media (max-width: 480px) { .nc-gd-tab th, .nc-gd-tab td { padding: 5px 3px; font-size: 11px; } .nc-gd-sw { display: block; margin-bottom: 2px; } .nc-ob-line text { font-size: 15px; } }
+
+/* ───── 22.01 Warm-Up: find it, then guess how ───── */
+.nc-fi-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.nc-fi-bar .nc-cup-edit { margin-top: 0; }
+.nc-fi-clock { font: 900 18px 'Nunito', sans-serif; color: #0E1C42; min-width: 70px; }
+.nc-fi-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1.5px solid #D9CDBE; cursor: crosshair; user-select: none; }
+.nc-fi-img { width: 100%; display: block; }
+.nc-fi-cover { position: absolute; inset: 0; background: #0E1C42; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font: 800 17px 'Nunito', sans-serif; }
+.nc-fi-cover[hidden] { display: none; }
+.nc-fi-ring { position: absolute; border: 3px solid #e2a23a; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.7); pointer-events: none; }
+.nc-fi-ring.nc-fi-ok { border-color: #34B76F; }
+.nc-fi-ring.nc-fi-pulse { animation: nc-fi-p 0.8s ease-in-out 2; }
+@keyframes nc-fi-p { 50% { transform: scale(1.25); opacity: .5; } }
+.nc-fi-x { position: absolute; transform: translate(-50%, -50%); color: #fff; background: rgba(211,60,60,.85); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font: 900 12px sans-serif; pointer-events: none; }
+.nc-fi-q { margin-top: 10px; }
+
+/* ───── 22.01 Part 2: change the season ───── */
+.nc-se-stage { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; border: 1.5px solid #D9CDBE; background: #ddd; margin: 10px 0; }
+.nc-se-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.nc-se-ph.on { opacity: 1; }
+.nc-se-tag { position: absolute; left: 10px; bottom: 10px; background: rgba(14,28,66,.82); color: #fff; font: 800 13px 'Nunito', sans-serif; padding: 5px 10px; border-radius: 8px; }
+.nc-se-l { display: block; font: 800 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-se-l input { width: 100%; accent-color: #0E1C42; height: 28px; display: block; }
+.nc-se-meter { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font: 800 14px 'Nunito', sans-serif; color: #2B1D12; margin: 8px 0; }
+.nc-se-meter i { transition: width .5s, background .5s; }
+.nc-se-melt { margin-top: 10px; background: #FFF7EE; border: 2px solid #F0DCC4; border-radius: 12px; padding: 12px 14px; }
+@media (max-width: 480px) { .nc-se-meter { grid-template-columns: 1fr; } }
+
+/* ───── 22.01 Part 3: hatchling night run ───── */
+.nc-ht-stage { position: relative; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; border: 1.5px solid #D9CDBE; background: #0b1730; margin: 10px 0; }
+.nc-ht-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(.8); }
+.nc-ht-glow { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgba(255,205,110,.0), rgba(255,205,110,0)); transition: background .6s; pointer-events: none; }
+.nc-ht-stage.lit .nc-ht-glow { background: linear-gradient(to top, rgba(255,205,110,.55), rgba(255,205,110,0)); }
+.nc-ht-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nc-ht-lbl { position: absolute; left: 10px; font: 800 12px 'Nunito', sans-serif; color: #fff; background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 6px; }
+.nc-ht-sea { top: 8px; } .nc-ht-land { bottom: 8px; }
+.nc-ht-light.sel { background: #fff4d6; border-color: #e2a23a; }
+
+/* ───── 22.01 Part 4: three lenses ───── */
+.nc-ln-lenses { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.nc-ln-lenses .nc-opt { flex: 1 1 140px; text-align: center; }
+.nc-ln-lenses .nc-opt.ok::after { content: ' ✓'; color: #1a6b35; }
+.nc-ln-panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 8px 0; }
+.nc-ln-panel { margin: 0; background: #fff; border: 1.5px solid #D9CDBE; border-radius: 12px; padding: 8px; }
+.nc-ln-ph { position: relative; }
+.nc-ln-ph img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; display: block; }
+.nc-ln-panel figcaption { font: 700 13px 'Nunito', sans-serif; color: #5A4D3E; margin-top: 6px; }
+.nc-ln-s { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #fff; background: rgba(14,28,66,.85); color: #fff; font: 900 13px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.nc-ln.lens-body .nc-ln-s { background: rgba(232,99,107,.92); }
+.nc-ln.lens-action .nc-ln-s { background: rgba(52,152,219,.92); }
+.nc-ln.lens-timing .nc-ln-s { background: rgba(155,89,182,.92); }
+.nc-ln-s.ok { background: #34B76F !important; }
+.nc-ln-s.no { animation: nc-shake .5s; }
+.nc-ln-orgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.nc-ln-o { display: flex; flex-direction: column; gap: 3px; }
+.nc-ln-o span { font-weight: 600; font-size: 13.5px; color: #5A4D3E; }
+.nc-ln-tag { font-style: normal; font-weight: 900; color: #1a6b35; font-size: 13px; }
+
+/* 22.01: source plate + find reveal */
+.nc-src-plate, .nc-fi-open { margin: 14px 0 0; text-align: center; }
+.nc-src-plate img { width: 100%; max-width: 440px; height: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.nc-fi-open img { width: 100%; max-width: 520px; height: auto; border-radius: 10px; }
+.nc-src-plate figcaption, .nc-fi-open figcaption { font: 600 13px/1.45 'Nunito', sans-serif; color: #5a4a38; margin-top: 6px; text-align: left; }
