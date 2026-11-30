@@ -1,0 +1,52 @@
+[
+ {
+  "find": "<p>How do scientists tell the difference between what they <em>see</em> and what they <em>think it means</em>?</p>",
+  "replace": "<p>An oak tree drops 100,000 leaves every fall. Where does all that matter go?</p>",
+  "why": "Off-topic Big Question (scientific-method leftover) -> the matter-cycle question (also the opener end card)."
+ },
+ {
+  "find": "<p>Scientists don't ask just any question — they ask <span class=\"vtip\">testable questions<span class=\"vtip-box\"><span class=\"vtip-word\">testable question</span>A question you can answer by observing, measuring, or testing.</span></span>. \"Why are clouds beautiful?\" isn't testable. But \"Do clouds form more often in the morning or the afternoon?\" — that's something you could actually find out by watching the sky for a week.</p>",
+  "replace": "<p>Decomposers are the cleanup crew of every ecosystem. Fungi, like mushrooms, and bacteria feed on dead leaves, wood, and dead animals. As they feed, they break that dead matter into tiny pieces and release the nutrients back into the soil. Those nutrients are what the next plant will use to grow. Without decomposers, dead matter would just pile up, and the soil would run out of what plants need.</p>",
+  "why": "Section 3 body was copied from a testable-questions lesson; replaced with real decomposer content."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Sections become Parts (lean shape)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"info-value\">SC.5.L.17.1 · TEKS 5.12(B)</div>",
+  "replace": "<div class=\"info-value\">SC.5.L.17.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Footer already shows SC.5.L.17.1."
+ },
+ {
+  "find": "<div class=\"info-value\">Scientific Thinking</div>",
+  "replace": "<div class=\"info-value\">Matter Cycling</div>",
+  "why": "Science Focus leftover 'Scientific Thinking' -> this lesson's focus."
+ },
+ {
+  "find": "correct this misconception. No starter.",
+  "replace": "correct this misconception.",
+  "why": "'No starter.' is a builder's note, not a direction (CER claim)."
+ },
+ {
+  "find": "matter is recycled, not lost. No starter.",
+  "replace": "matter is recycled, not lost.",
+  "why": "'No starter.' is a builder's note (CER evidence)."
+ },
+ {
+  "find": "proves the claim is wrong. No starter.",
+  "replace": "proves the claim is wrong.",
+  "why": "'No starter.' is a builder's note (CER reasoning)."
+ }
+]

@@ -5822,6 +5822,279 @@
     draw();
   }
 
+  /* ═══════════════ 23.01 Notebook Chain modules (matter cycle) ═══════════════ */
+
+  /* Warm-Up: weigh the log (a prediction on a balance) — compared in Part 4 */
+  function buildBalance() {
+    var B = D.balance; if (!B) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.bal = store.bal || {}; var S = store.bal;
+    var g = mk('div', 'nc-g nc-weigh');
+    g.innerHTML = '<div class="nc-g-k">Warm-Up game</div><h4 class="nc-g-t">' + esc(B.title) + '</h4><p class="nc-p">' + esc(B.intro) + '</p>' + job(B.job) +
+      '<div class="nc-weigh-stage">' +
+        '<svg class="nc-weigh-svg" viewBox="0 0 440 250" role="img" aria-label="A balance scale. The left pan holds the whole log as it is today. The right pan stands for everything the log turns into after ten years.">' +
+          '<line x1="214" y1="40" x2="214" y2="214" stroke="#6d5740" stroke-width="9"/>' +
+          '<polygon points="190,214 238,214 214,176" fill="#6d5740"/>' +
+          '<rect x="150" y="214" width="138" height="12" rx="4" fill="#6d5740"/>' +
+          '<g class="nc-weigh-beam">' +
+            '<line x1="64" y1="40" x2="364" y2="40" stroke="#7d6646" stroke-width="8" stroke-linecap="round"/>' +
+            '<circle cx="214" cy="40" r="7" fill="#7d6646"/>' +
+            '<line x1="84" y1="40" x2="84" y2="92" stroke="#9c8666" stroke-width="2.5"/>' +
+            '<line x1="344" y1="40" x2="344" y2="92" stroke="#9c8666" stroke-width="2.5"/>' +
+            '<g class="nc-weigh-lp"><rect x="40" y="92" width="88" height="62" rx="8" fill="#efe6d5" stroke="#b8a886" stroke-width="2"/>' +
+              '<clipPath id="ncBalClip"><rect x="42" y="94" width="84" height="58" rx="7"/></clipPath>' +
+              '<image href="' + esc(B.logImg) + '" x="36" y="86" width="96" height="74" clip-path="url(#ncBalClip)" preserveAspectRatio="xMidYMid slice"/>' +
+              '<text x="84" y="170" font-size="10" fill="#6a5a44" text-anchor="middle">' + esc(B.leftLabel) + '</text></g>' +
+            '<g class="nc-weigh-rp"><rect x="300" y="92" width="88" height="62" rx="8" fill="#f3efe6" stroke="#b8a886" stroke-width="2" stroke-dasharray="5 4"/>' +
+              '<text class="nc-weigh-rq" x="344" y="130" font-size="34" fill="#c0a97e" text-anchor="middle">?</text>' +
+              '<text x="344" y="170" font-size="10" fill="#6a5a44" text-anchor="middle">' + esc(B.rightLabel) + '</text></g>' +
+          '</g>' +
+        '</svg>' +
+        '<div class="nc-weigh-side">' +
+          '<div class="nc-q" style="margin-top:0">' + esc(B.q) + '</div>' +
+          '<div class="nc-opts nc-weigh-opts">' + B.options.map(function (o, i) { return '<button type="button" class="nc-opt nc-weigh-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="nc-credit">' + esc(B.credit) + '</p>' +
+      '<div class="nc-weigh-save"><button type="button" class="nc-btn nc-weigh-savebtn" disabled>' + esc(B.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-weigh-edit" hidden>' + esc(B.editLabel) + '</button><div class="nc-fb nc-weigh-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(B.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = B.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var beam = g.querySelector('.nc-weigh-beam');
+    function optLabel(i) { return i == null ? '(no pick)' : B.options[i].t; }
+    PRED_LINE = function () { return ['--- WARM-UP: WEIGH THE LOG ---', (S.saved ? 'My prediction for the log’s matter after 10 years: ' + optLabel(S.pick) + '.' : '(not saved yet)')]; };
+    function draw() {
+      var tilt = S.pick == null ? 0 : (S.pick === 0 ? 11 : (S.pick === 1 ? 0 : -11)); // gone: after-pan up; same: level; more: after-pan down
+      beam.setAttribute('transform', 'rotate(' + tilt + ' 214 40)'); beam.style.transition = 'transform .4s ease';
+      $$('.nc-weigh-o', g).forEach(function (b) { b.classList.toggle('sel', S.pick === +b.dataset.i); b.disabled = !!S.saved; });
+      var sv = g.querySelector('.nc-weigh-savebtn'); sv.hidden = !!S.saved; sv.disabled = S.pick == null;
+      g.querySelector('.nc-weigh-edit').hidden = !S.saved || !!S.revealed;
+      g.querySelector('.nc-weigh-sfb').innerHTML = S.saved ? '✅ ' + esc(B.saved) + (S.revealed ? '<br>🔒 ' + esc(B.locked) : '') : '';
+      g.classList.toggle('nc-done', !!S.saved);
+      refresh();
+    }
+    $$('.nc-weigh-o', g).forEach(function (b) { b.addEventListener('click', function () { if (S.saved) return; S.pick = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-weigh-savebtn').addEventListener('click', function () { if (S.pick == null) return; S.saved = 1; save(); ping(); bind({ balance: { pick: S.pick } }); note('⚖️ Saved. In Part 4 you’ll weigh your prediction against the evidence.'); draw(); });
+    g.querySelector('.nc-weigh-edit').addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:bal', draw);
+    draw();
+  }
+
+  /* Part 2: two tracks — matter loops back, energy flows through and escapes as heat */
+  function buildTracks() {
+    var T = D.tracks; if (!T) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.trk = store.trk || {}; var S = store.trk;
+    var NODES = T.nodes; // [{k,label,icon}] producer, consumer, decomposer, soil (clockwise from top)
+    var cx = 150, cy = 150, r = 96;
+    function pos(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / NODES.length; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    var ringNodes = NODES.map(function (n, i) { var p = pos(i); return '<g transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')"><circle r="26" fill="#fbf7ef" stroke="#8a7a5c" stroke-width="2"/><text y="-2" font-size="18" text-anchor="middle">' + n.icon + '</text><text y="14" font-size="8.5" text-anchor="middle" fill="#5a4a34">' + esc(n.label) + '</text></g>'; }).join('');
+    var arcs = NODES.map(function (n, i) { var a0 = -Math.PI / 2 + i * 2 * Math.PI / NODES.length, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / NODES.length; var m0 = a0 + 0.34, m1 = a1 - 0.34; var x0 = cx + r * Math.cos(m0), y0 = cy + r * Math.sin(m0), x1 = cx + r * Math.cos(m1), y1 = cy + r * Math.sin(m1); return '<path d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" fill="none" stroke="#2f8f5b" stroke-width="2.4" marker-end="url(#ncTrkArrow)"/>'; }).join('');
+    var g = mk('div', 'nc-g nc-trk');
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-trk-stage">' +
+        '<div class="nc-trk-panel"><div class="nc-trk-h nc-trk-h-m">' + esc(T.matterHead) + '</div>' +
+          '<svg class="nc-trk-ring" viewBox="0 0 300 300" role="img" aria-label="' + esc(T.ringAlt) + '">' +
+            '<defs><marker id="ncTrkArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#2f8f5b"/></marker></defs>' +
+            arcs + ringNodes +
+            '<circle class="nc-trk-matter" cx="' + cx + '" cy="' + (cy - r) + '" r="8" fill="#e0b341" stroke="#7a5a10" stroke-width="1.5" opacity="0"/>' +
+          '</svg>' +
+          '<div class="nc-trk-read nc-trk-mread">' + esc(T.matterRest) + '</div></div>' +
+        '<div class="nc-trk-panel"><div class="nc-trk-h nc-trk-h-e">' + esc(T.energyHead) + '</div>' +
+          '<svg class="nc-trk-col" viewBox="0 0 160 300" role="img" aria-label="' + esc(T.colAlt) + '">' +
+            '<text x="26" y="24" font-size="20" text-anchor="middle">☀️</text><text x="26" y="40" font-size="8" text-anchor="middle" fill="#8a6a1a">' + esc(T.sunLabel) + '</text>' +
+            T.chain.map(function (c, i) { var y = 70 + i * 64; return '<rect x="42" y="' + y + '" width="76" height="40" rx="7" fill="#fbf7ef" stroke="#8a7a5c" stroke-width="1.6"/><text x="80" y="' + (y + 18) + '" font-size="15" text-anchor="middle">' + c.icon + '</text><text x="80" y="' + (y + 33) + '" font-size="8" text-anchor="middle" fill="#5a4a34">' + esc(c.label) + '</text>' + '<path class="nc-trk-heat" data-i="' + i + '" d="M122 ' + (y + 14) + ' q22 -4 22 -22" fill="none" stroke="#d33c3c" stroke-width="2" marker-end="url(#ncHeatArrow)" opacity="0"/><text class="nc-trk-heatt" data-i="' + i + '" x="150" y="' + (y - 12) + '" font-size="8" fill="#d33c3c" text-anchor="end" opacity="0">' + esc(T.heatLabel) + '</text>'; }).join('') +
+            '<defs><marker id="ncHeatArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#d33c3c"/></marker></defs>' +
+            '<path class="nc-trk-epath" d="M26 44 L80 70" fill="none" stroke="#e0b341" stroke-width="2.4" marker-end="url(#ncTrkArrow)"/>' +
+            '<circle class="nc-trk-energy" cx="26" cy="44" r="7" fill="#f2d35a" stroke="#8a6a1a" stroke-width="1.5" opacity="0"/>' +
+          '</svg>' +
+          '<div class="nc-trk-meter"><span class="nc-trk-ml">' + esc(T.energyLabel) + '</span><span class="nc-trk-mbar"><i></i></span></div>' +
+          '<div class="nc-trk-read nc-trk-eread">' + esc(T.energyRest) + '</div></div>' +
+      '</div>' +
+      '<div class="nc-trk-ctl"><button type="button" class="nc-btn nc-trk-run">' + esc(T.runLabel) + '</button></div>' +
+      '<div class="nc-trk-ask" hidden><div class="nc-q">' + esc(T.ask) + '</div><div class="nc-opts">' + T.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-trk-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-trk-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-trk-wow" hidden><div class="nc-wow-k">' + esc(T.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(T.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(T.wow.line) + '</p></div>';
+    body.appendChild(g);
+    var mdot = g.querySelector('.nc-trk-matter'), edot = g.querySelector('.nc-trk-energy'), bar = g.querySelector('.nc-trk-mbar i');
+    var mread = g.querySelector('.nc-trk-mread'), eread = g.querySelector('.nc-trk-eread'), runB = g.querySelector('.nc-trk-run');
+    var heats = $$('.nc-trk-heat', g), heatts = $$('.nc-trk-heatt', g);
+    var raf = null;
+    function setMatter(frac) { var a = -Math.PI / 2 + frac * 2 * Math.PI; mdot.setAttribute('cx', (cx + r * Math.cos(a)).toFixed(1)); mdot.setAttribute('cy', (cy + r * Math.sin(a)).toFixed(1)); }
+    function showResult() {
+      mdot.setAttribute('opacity', '1'); setMatter(0); mread.innerHTML = '✅ ' + esc(T.matterDone);
+      bar.style.width = '0%'; eread.innerHTML = '✅ ' + esc(T.energyDone);
+      heats.forEach(function (h) { h.setAttribute('opacity', '1'); }); heatts.forEach(function (h) { h.setAttribute('opacity', '1'); });
+      g.querySelector('.nc-trk-ask').hidden = false;
+    }
+    function run() {
+      if (raf) return;
+      if (RM) { showResult(); return; }
+      runB.disabled = true; mdot.setAttribute('opacity', '1'); edot.setAttribute('opacity', '1');
+      heats.forEach(function (h) { h.setAttribute('opacity', '0'); }); heatts.forEach(function (h) { h.setAttribute('opacity', '0'); });
+      var t0 = performance.now(), DUR = 3600;
+      function frame(now) {
+        var t = clamp((now - t0) / DUR, 0, 1);
+        setMatter(t); // one full loop, returns to start
+        bar.style.width = (100 * (1 - t)).toFixed(0) + '%';
+        // energy dot slides down into the chain then fades; heat arrows light in turn
+        edot.setAttribute('opacity', t < 0.85 ? '1' : String(Math.max(0, (1 - t) / 0.15)));
+        var seg = clamp(t * 1.3, 0, 1); var ey = 44 + seg * (70 + (T.chain.length - 1) * 64 - 44);
+        edot.setAttribute('cy', ey.toFixed(1)); edot.setAttribute('cx', (26 + seg * 54).toFixed(1));
+        heats.forEach(function (h, i) { var on = t > 0.25 + i * 0.18; h.setAttribute('opacity', on ? '1' : '0'); heatts[i].setAttribute('opacity', on ? '1' : '0'); });
+        if (t < 1) { raf = requestAnimationFrame(frame); }
+        else { raf = null; edot.setAttribute('opacity', '0'); showResult(); if (Snd.isOn && Snd.isOn()) Snd.chime(); S.ran = 1; save(); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    runB.addEventListener('click', run);
+    $$('.nc-trk-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = T.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); $$('.nc-trk-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!T.opts[+x.dataset.i].ok); }); g.querySelector('.nc-trk-afb').innerHTML = '✅ ' + esc(T.win); g.querySelector('.nc-trk-wow').hidden = false; bind({ tracks: 1 }); note('♻️ Part 2 done: matter loops, energy escapes.'); g.classList.add('nc-done'); refresh(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-trk-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 2: MATTER VS ENERGY ---', S.answered ? 'Matter loops around the ecosystem and comes back, so no new matter is needed. Energy flows through once and leaves as heat, so new sunlight is needed every day.' : '(not finished yet)']; });
+    if (S.answered) { showResult(); $$('.nc-trk-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!T.opts[+x.dataset.i].ok); }); g.querySelector('.nc-trk-afb').innerHTML = '✅ ' + esc(T.win); g.querySelector('.nc-trk-wow').hidden = false; g.classList.add('nc-done'); }
+    else if (S.ran) { showResult(); }
+  }
+
+  /* Part 3: close the loop — drop each role into the ring; the cycle only runs when it is complete */
+  function buildLoop() {
+    var Lp = D.loop; if (!Lp) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.lp = store.lp || {}; var S = store.lp; S.placed = S.placed || {};
+    var SLOTS = Lp.slots; // [{k, correct, label}] at ring positions, clockwise from top
+    var cx = 160, cy = 160, r = 104;
+    function pos(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / SLOTS.length; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    var arcs = SLOTS.map(function (n, i) { var a0 = -Math.PI / 2 + i * 2 * Math.PI / SLOTS.length, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / SLOTS.length; var m0 = a0 + 0.38, m1 = a1 - 0.38; var x0 = cx + r * Math.cos(m0), y0 = cy + r * Math.sin(m0), x1 = cx + r * Math.cos(m1), y1 = cy + r * Math.sin(m1); return '<path class="nc-lp-arc" data-i="' + i + '" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" fill="none" stroke="#c9bda4" stroke-width="3" marker-end="url(#ncLpArrow)"/>'; }).join('');
+    var slotG = SLOTS.map(function (n, i) { var p = pos(i); return '<g class="nc-lp-slot" data-i="' + i + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')" tabindex="0" role="button" aria-label="' + esc(n.label) + '"><circle r="30" fill="#f6efe1" stroke="#b8a886" stroke-width="2" stroke-dasharray="5 4"/><text class="nc-lp-slot-t" y="4" font-size="10" text-anchor="middle" fill="#9a8a6a">' + esc(n.hint) + '</text></g>'; }).join('');
+    var g = mk('div', 'nc-g nc-lp');
+    g.innerHTML = gameHead(Lp.kicker, Lp.title) + '<p class="nc-p">' + esc(Lp.intro) + '</p>' + job(Lp.job) +
+      '<div class="nc-lp-stage">' +
+        '<svg class="nc-lp-ring" viewBox="0 0 320 320" role="img" aria-label="' + esc(Lp.alt) + '">' +
+          '<defs><marker id="ncLpArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#b89a5a"/></marker></defs>' +
+          arcs + slotG +
+          '<circle class="nc-lp-dot" r="7" fill="#2f8f5b" opacity="0"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="nc-lp-chips" role="group" aria-label="Role cards">' + Lp.chips.map(function (c, i) { return '<button type="button" class="nc-opt nc-lp-chip" data-k="' + c.k + '"><span class="nc-lp-ic">' + c.icon + '</span>' + esc(c.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="nc-fb nc-lp-fb" aria-live="polite"></div>' +
+      '<div class="nc-lp-ctl"><button type="button" class="nc-btn nc-lp-run" disabled>' + esc(Lp.runLabel) + '</button><button type="button" class="nc-cup-edit nc-lp-reset" hidden>' + esc(Lp.resetLabel) + '</button></div>';
+    body.appendChild(g);
+    var fb = g.querySelector('.nc-lp-fb'), dot = g.querySelector('.nc-lp-dot'), runB = g.querySelector('.nc-lp-run');
+    var sel = null, raf = null;
+    function chipByK(k) { return Lp.chips.filter(function (c) { return c.k === k; })[0]; }
+    function allPlaced() { return SLOTS.every(function (sl, i) { return S.placed[i]; }); }
+    function draw() {
+      $$('.nc-lp-chip', g).forEach(function (b) { var used = SLOTS.some(function (sl, i) { return S.placed[i] === b.dataset.k; }); b.classList.toggle('used', used); b.classList.toggle('sel', sel === b.dataset.k && !used); b.disabled = used && !S.ran ? false : false; });
+      $$('.nc-lp-slot', g).forEach(function (sg) {
+        var i = +sg.dataset.i, k = S.placed[i];
+        var t = sg.querySelector('.nc-lp-slot-t'); var c = sg.querySelector('circle');
+        if (k) { var ch = chipByK(k); t.textContent = ''; sg.querySelectorAll('.nc-lp-fill').forEach(function (e) { e.remove(); }); var ic = document.createElementNS('http://www.w3.org/2000/svg', 'text'); ic.setAttribute('class', 'nc-lp-fill'); ic.setAttribute('y', '-2'); ic.setAttribute('font-size', '19'); ic.setAttribute('text-anchor', 'middle'); ic.textContent = ch.icon; var lb = document.createElementNS('http://www.w3.org/2000/svg', 'text'); lb.setAttribute('class', 'nc-lp-fill'); lb.setAttribute('y', '15'); lb.setAttribute('font-size', '8.5'); lb.setAttribute('text-anchor', 'middle'); lb.setAttribute('fill', '#3a5a3a'); lb.textContent = ch.label; sg.appendChild(ic); sg.appendChild(lb); c.setAttribute('fill', '#e5f3e9'); c.setAttribute('stroke', '#2f8f5b'); c.setAttribute('stroke-dasharray', ''); }
+        else { sg.querySelectorAll('.nc-lp-fill').forEach(function (e) { e.remove(); }); t.textContent = SLOTS[i].hint; c.setAttribute('fill', '#f6efe1'); c.setAttribute('stroke', sel ? '#d4772c' : '#b8a886'); c.setAttribute('stroke-dasharray', '5 4'); }
+      });
+      runB.disabled = !allPlaced() || !!S.ran;
+      g.querySelector('.nc-lp-reset').hidden = !(allPlaced() || S.ran);
+      if (S.ran) { runB.textContent = Lp.ranLabel; fb.innerHTML = '✅ ' + esc(Lp.win); }
+      g.classList.toggle('nc-done', !!S.ran);
+      refresh();
+    }
+    function place(i) {
+      if (sel == null || S.ran) { fb.textContent = Lp.pickFirst; return; }
+      if (SLOTS[i].correct === sel) { S.placed[i] = sel; sel = null; save(); ping(); fb.innerHTML = '✅ ' + esc(SLOTS[i].yes); draw(); if (allPlaced()) fb.innerHTML = '✔️ ' + esc(Lp.ready); }
+      else { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(SLOTS[i].no) + '</span>'; var el = $('.nc-lp-slot[data-i="' + i + '"] circle', g); if (el && !RM) { el.classList.remove('no'); void el.getBBox(); el.classList.add('no'); } }
+    }
+    $$('.nc-lp-chip', g).forEach(function (b) { b.addEventListener('click', function () { if (S.ran) return; var used = SLOTS.some(function (sl, i) { return S.placed[i] === b.dataset.k; }); if (used) return; sel = sel === b.dataset.k ? null : b.dataset.k; draw(); if (sel) fb.textContent = Lp.tapSlot; }); });
+    $$('.nc-lp-slot', g).forEach(function (sg) { function go() { place(+sg.dataset.i); } sg.addEventListener('click', go); sg.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') go(); }); });
+    function runCycle() {
+      if (raf || !allPlaced()) return;
+      if (RM) { S.ran = 1; save(); bind({ loop: 1 }); note('♻️ Part 3 done: the loop is complete.'); draw(); return; }
+      runB.disabled = true; dot.setAttribute('opacity', '1');
+      var t0 = performance.now(), DUR = 2600;
+      function frame(now) {
+        var t = clamp((now - t0) / DUR, 0, 1), a = -Math.PI / 2 + t * 2 * Math.PI;
+        dot.setAttribute('cx', (cx + r * Math.cos(a)).toFixed(1)); dot.setAttribute('cy', (cy + r * Math.sin(a)).toFixed(1));
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; dot.setAttribute('opacity', '0'); S.ran = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ loop: 1 }); note('♻️ Part 3 done: the loop is complete, and the decomposer closes it.'); draw(); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    runB.addEventListener('click', runCycle);
+    g.querySelector('.nc-lp-reset').addEventListener('click', function () { S.placed = {}; S.ran = 0; sel = null; save(); fb.innerHTML = ''; draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 3: CLOSE THE LOOP ---', S.ran ? 'I built the matter cycle: producer, consumer, decomposer, soil, and back to the producer. Without the decomposer the loop cannot close and the nutrients never return to the soil.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: trace one carbon atom around the cycle, then prediction vs evidence and the twist */
+  function buildAtom() {
+    var A = D.atom; if (!A) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.atom = store.atom || {}; var S = store.atom; if (S.step == null) S.step = 0;
+    var ST = A.steps; var cx = 170, cy = 170, r = 120;
+    function pos(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / ST.length; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    var nodeG = ST.map(function (s, i) { var p = pos(i); return '<g class="nc-at-node" data-i="' + i + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')" tabindex="0" role="button" aria-label="' + esc((i + 1) + '. ' + s.label) + '"><circle r="30" fill="#fbf7ef" stroke="#8a7a5c" stroke-width="2"/><text y="-4" font-size="17" text-anchor="middle">' + s.icon + '</text><text y="12" font-size="8" text-anchor="middle" fill="#5a4a34">' + esc(s.short) + '</text><text class="nc-at-num" y="-20" font-size="9" font-weight="700" text-anchor="middle" fill="#b89a5a">' + (i + 1) + '</text></g>'; }).join('');
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(A.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(A.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(A.cardIntro) + '</p><div class="nc-g nc-at"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-at');
+    g.innerHTML = gameHead(A.kicker, A.title) + '<p class="nc-p">' + esc(A.intro) + '</p>' + job(A.job) +
+      '<div class="nc-at-stage">' +
+        '<svg class="nc-at-ring" viewBox="0 0 340 340" role="img" aria-label="' + esc(A.alt) + '">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#efe6d5" stroke-width="2"/>' +
+          '<path class="nc-at-trail" fill="none" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round" d=""/>' +
+          nodeG +
+          '<circle class="nc-at-atom" r="11" fill="#e0b341" stroke="#6a4a08" stroke-width="2"/><text class="nc-at-atomt" font-size="11" font-weight="700" fill="#4a3404" text-anchor="middle">C</text>' +
+        '</svg>' +
+        '<div class="nc-at-side"><div class="nc-at-badge"><span class="nc-at-badge-k">' + esc(A.badgeLabel) + '</span><b class="nc-at-count">0</b></div><div class="nc-at-same">' + esc(A.sameLabel) + '</div><div class="nc-at-now" aria-live="polite"></div></div>' +
+      '</div>' +
+      '<div class="nc-fb nc-at-fb" aria-live="polite"></div>' +
+      '<div class="nc-at-reveal" hidden><h5 class="nc-dn-h">' + esc(A.reveal.title) + '</h5><div class="nc-mt-rows nc-at-rows"></div></div>' +
+      '<div class="nc-wow nc-at-twist" hidden><div class="nc-wow-k">' + esc(A.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(A.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(A.twist.line) + '</p></div>';
+    var atom = g.querySelector('.nc-at-atom'), atomt = g.querySelector('.nc-at-atomt'), trail = g.querySelector('.nc-at-trail');
+    var countEl = g.querySelector('.nc-at-count'), nowEl = g.querySelector('.nc-at-now'), fb = g.querySelector('.nc-at-fb');
+    function placeAtom(i) { var p = pos(i % ST.length); atom.setAttribute('cx', p[0].toFixed(1)); atom.setAttribute('cy', p[1].toFixed(1)); atomt.setAttribute('x', p[0].toFixed(1)); atomt.setAttribute('y', (p[1] + 4).toFixed(1)); }
+    function trailPath(upTo) { var d = ''; for (var i = 0; i <= upTo; i++) { var p = pos(i % ST.length); d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); } return d; }
+    function draw() {
+      $$('.nc-at-node', g).forEach(function (n) { var i = +n.dataset.i; n.classList.toggle('done', i < S.step || S.done); n.classList.toggle('next', !S.done && i === S.step % ST.length && S.step > 0); });
+      placeAtom(S.step); trail.setAttribute('d', trailPath(Math.min(S.step, ST.length)));
+      countEl.textContent = S.step;
+      nowEl.innerHTML = S.step > 0 ? '<b>' + esc((((S.step - 1) % ST.length) + 1) + '. ' + ST[(S.step - 1) % ST.length].label) + '</b> ' + esc(ST[(S.step - 1) % ST.length].note) : esc(A.startNote);
+      var firstTarget = S.step === 0 ? 0 : (S.step % ST.length);
+      $$('.nc-at-node', g).forEach(function (n) { n.classList.toggle('next', !S.done && +n.dataset.i === firstTarget); });
+      if (S.done) { g.querySelector('.nc-at-reveal').hidden = false; g.querySelector('.nc-at-twist').hidden = false; buildReveal(); }
+      g.classList.toggle('nc-done', !!S.done);
+      refresh();
+    }
+    function buildReveal() {
+      var bal = store.bal || {}, R = A.reveal, pick = (bal.saved && bal.pick != null) ? (D.balance.options[bal.pick].t) : R.notSaved;
+      g.querySelector('.nc-at-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+        '<div class="nc-mt-r"><b>' + esc(R.rowLabel) + '</b><span>' + esc(pick) + '</span><span class="nc-mt-ev">' + esc(R.real) + '</span></div>';
+    }
+    function advance(i) {
+      if (S.done) return;
+      var target = S.step % ST.length;
+      if (i !== target) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(A.wrong.replace('{n}', target + 1)) + '</span>'; var el = $('.nc-at-node[data-i="' + i + '"] circle', g); if (el && !RM) { el.classList.remove('no'); void el.getBBox(); el.classList.add('no'); } return; }
+      S.step++; save(); ping(); fb.innerHTML = '';
+      if (S.step >= ST.length) { // the ring closes: the atom is back at the start
+        S.done = 1; save(); bind({ atom: 1 }); if (Snd.isOn && Snd.isOn()) Snd.chime(); note('⚛️ Part 4 done: you followed one atom all the way around.');
+      }
+      draw();
+    }
+    $$('.nc-at-node', g).forEach(function (n) { function go() { advance(+n.dataset.i); } n.addEventListener('click', go); n.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') go(); }); });
+    document.addEventListener('nc:bal', function () { if (S.done) buildReveal(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: TRACE ONE ATOM ---', S.done ? 'I followed one carbon atom through the whole cycle: ' + ST.map(function (s) { return s.short; }).join(' → ') + ', and back to the start. The same atom was never destroyed.' : '(not finished yet)']; });
+    draw();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -5885,6 +6158,10 @@
     guard('kit', buildKit);
     guard('glove', buildGlove);
     guard('matrix', buildMatrix);
+    guard('balance', buildBalance);
+    guard('tracks', buildTracks);
+    guard('loop', buildLoop);
+    guard('atom', buildAtom);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

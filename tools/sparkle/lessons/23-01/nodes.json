@@ -1,0 +1,13 @@
+{
+ "flow_id": "Nx3DC8Pwhy6BH9n5XI74",
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "nodes": {
+  "k-warmup": "WWHFOM54arPKZxdP5M9y",
+  "k-part1": "gIQ51sOutEfNXp8LnLac",
+  "k-quiz": "no1jNseVuosPXmQ4PTkJ",
+  "k-assign": "Nz9GkSYtiRuoD4kt4ahz",
+  "k-words": "XlD12Qh1ne86hr1Bp6ep"
+ },
+ "credits_used": 957
+}
