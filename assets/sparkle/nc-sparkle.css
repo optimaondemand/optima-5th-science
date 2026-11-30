@@ -1582,3 +1582,78 @@ details.nc-why { margin: 10px 0 0; } details.nc-why summary { cursor: pointer; f
 .nc-src-plate img { width: 100%; max-width: 440px; height: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .nc-fi-open img { width: 100%; max-width: 520px; height: auto; border-radius: 10px; }
 .nc-src-plate figcaption, .nc-fi-open figcaption { font: 600 13px/1.45 'Nunito', sans-serif; color: #5a4a38; margin-top: 6px; text-align: left; }
+
+
+/* ───────── 22.02 Warm-Up: swap the foxes (nc-sp) ───────── */
+.nc-sp-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.nc-sp-home { border-radius: 12px; padding: 10px; min-height: 180px; border: 1px solid #E8DDD2; }
+.nc-sp-desert { background: linear-gradient(170deg, #f6e4c4, #ecc88c); }
+.nc-sp-arctic { background: linear-gradient(170deg, #e4eef6, #c3d8ea); }
+.nc-sp-tag { font: 900 11px 'Nunito', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: #5a4a30; margin-bottom: 8px; }
+.nc-sp-arctic .nc-sp-tag { color: #2c4660; }
+.nc-sp-fox { margin: 0; text-align: center; }
+.nc-sp-fox img { width: 100%; max-height: 150px; object-fit: cover; border-radius: 9px; display: block; }
+.nc-sp-fox figcaption { font: 800 13px 'Nunito', sans-serif; color: #2B1D12; margin-top: 6px; }
+.nc-sp-fox.nc-sp-wrong img { outline: 3px solid #d33c3c; }
+.nc-sp-flag { display: inline-block; background: #d33c3c; color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 900; }
+.nc-sp-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nc-sp-preds { display: grid; gap: 12px; margin: 12px 0; }
+.nc-sp-pred .nc-opts { display: grid; gap: 6px; margin-top: 6px; }
+.nc-sp-save { margin-top: 8px; }
+
+/* ───────── Part 2: build a fox (nc-kit) ───────── */
+.nc-kit-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; align-items: start; }
+.nc-kit-foxbox { position: relative; background: #fbf5ea; border: 1px solid #E8DDD2; border-radius: 12px; padding: 6px; }
+.nc-kit-fox { width: 100%; height: auto; display: block; }
+.nc-kit-model { position: absolute; bottom: 8px; right: 10px; font: 900 10px 'Nunito', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #8a7a62; background: #fff; border: 1px solid #E8DDD2; border-radius: 999px; padding: 1px 8px; }
+.nc-kit-traits { margin-top: 10px; display: grid; gap: 8px; }
+.nc-kit-tl { font: 800 12.5px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-kit-opts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.nc-kit-opts .nc-opt { padding: 7px 10px; font-size: 13.5px; }
+.nc-kit-envrow { display: flex; align-items: baseline; gap: 8px; }
+.nc-kit-envk { font: 900 11px 'Nunito', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: #7a6a58; }
+.nc-kit-env { font: 900 15px 'Nunito', sans-serif; }
+.nc-kit-env-desert { color: #b4701f; } .nc-kit-env-arctic { color: #2c6fae; }
+.nc-kit-chart { width: 100%; height: auto; background: #fffdf7; border: 1px solid #E8DDD2; border-radius: 10px; margin: 8px 0; }
+.nc-kit-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.nc-kit-ask { margin-top: 12px; }
+@media (max-width: 640px) { .nc-kit-wrap { grid-template-columns: 1fr; } }
+
+/* ───────── Part 3: blubber glove lab (nc-glove) ───────── */
+.nc-glove-how { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; margin: 8px 0; }
+.nc-glove-how img { width: 100%; border-radius: 10px; display: block; }
+.nc-glove-safe { color: #1a6b35; font-weight: 700; }
+.nc-glove-steps { margin: 6px 0 12px 1.1em; padding: 0; }
+.nc-glove-steps li { margin: 3px 0; font-size: 14.5px; }
+.nc-glove-grid { display: grid; gap: 8px; }
+.nc-glove-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fffaf0; border: 1px solid #E8DDD2; border-radius: 10px; padding: 8px 10px; }
+.nc-glove-rl { font: 800 14px 'Nunito', sans-serif; flex: 1 1 130px; }
+.nc-glove-cell { font: 700 12px 'Nunito', sans-serif; color: #5a4a30; display: inline-flex; flex-direction: column; gap: 2px; }
+.nc-glove-in { width: 70px; padding: 6px 8px; border: 1.5px solid #D9CDBE; border-radius: 8px; font: 700 15px 'Nunito', sans-serif; }
+.nc-glove-avg { font: 900 13px 'Nunito', sans-serif; color: #8a7a62; min-width: 64px; }
+.nc-glove-avg.ok { color: #1a6b35; }
+.nc-glove-ctl { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.nc-glove-bar { width: 100%; max-width: 360px; height: auto; display: block; background: #fffdf7; border: 1px solid #E8DDD2; border-radius: 10px; }
+@media (max-width: 480px) { .nc-glove-how { grid-template-columns: 1fr; } }
+
+/* ───────── Part 4: desert vs Arctic grid (nc-mx) ───────── */
+.nc-mx-grid { display: grid; gap: 6px; margin: 10px 0; }
+.nc-mx-cell { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; font: 800 13px 'Nunito', sans-serif; }
+.nc-mx-eh { justify-content: center; background: #0E1C42; color: #fff; text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+.nc-mx-ph { background: #f4ece0; color: #2B1D12; }
+.nc-mx-pi { font-size: 18px; }
+.nc-mx-corner { background: transparent; }
+.nc-mx-slot { border: 2px dashed #b9c4d6; border-radius: 10px; min-height: 92px; background: #f7f9fc; cursor: pointer; display: flex; padding: 4px; }
+.nc-mx-slot.over, .nc-mx-slot:focus-visible { border-color: #34B76F; background: #eef9f2; outline: none; }
+.nc-mx-slot.filled { border-style: solid; border-color: #9fd9b5; background: #fff; cursor: default; }
+.nc-mx-pile { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.nc-mx-c { width: 110px; padding: 5px; background: #fffaf0; border: 1.5px solid #e2cfa8; border-radius: 10px; cursor: grab; touch-action: none; display: flex; flex-direction: column; gap: 4px; font: 800 12px 'Nunito', sans-serif; color: #2B1D12; text-align: center; }
+.nc-mx-slot .nc-mx-c { width: 100%; border-color: #9fd9b5; cursor: default; }
+.nc-mx-c img { width: 100%; height: 62px; object-fit: cover; border-radius: 6px; display: block; }
+.nc-mx-c.sel { border-color: #0E1C42; box-shadow: 0 0 0 3px rgba(14,28,66,.15); }
+.nc-mx-c.no { animation: nc-shake .5s; border-color: #e2a23a; }
+.nc-mx-c:disabled { opacity: 1; }
+.nc-mx-ghost { position: fixed; z-index: 9999; pointer-events: none; opacity: .92; width: 110px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.nc-mx-empty { font: 700 14px 'Nunito', sans-serif; color: #1a6b35; }
+.nc-mx-reveal { margin-top: 12px; }
+@media (max-width: 480px) { .nc-mx-c { width: calc(50% - 4px); } }

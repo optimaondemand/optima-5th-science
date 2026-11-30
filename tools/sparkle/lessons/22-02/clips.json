@@ -1,0 +1,26 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Here is a desert fox and an Arctic fox, each one at home. Tap Swap to trade their homes. Then predict what happens to each fox, save it, and write why below.",
+   "dur": 12.59
+  },
+  "k-part1": {
+   "text": "Turn to plate eighteen of Merian's book. She drew spiders, ants and hummingbirds all on one branch. Tap each yellow line to read it in plain English, then find the two hunt lines.",
+   "dur": 14.11
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.0
+  },
+  "k-assign": {
+   "text": "Now write your half of page twenty-two. Answer the two Part B questions. In Part C, fill in your two-home card. Then tap evidence cards in the planner, and build your C-E-R: would one adaptation work in both places?",
+   "dur": 17.08
+  },
+  "k-words": {
+   "text": "Blubber. Insulation. Desert. Arctic. Camouflage. Trial.",
+   "dur": 6.77
+  }
+ }
+}

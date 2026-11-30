@@ -5489,6 +5489,339 @@
   }
 
 
+
+  /* ───────────── 22.02 Warm-Up: swap two foxes between two homes, then predict ───────────── */
+  function buildSwap() {
+    var W = D.swap; if (!W) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var host = pred.closest('.response-q') || pred.parentNode;
+    var card = host.closest('.activity-card') || host.parentNode;
+    $$('.callout, .socratic-q', card).forEach(hide);
+    store.sp = store.sp || {}; var S = store.sp; S.pick = S.pick || {};
+    var g = mk('div', 'nc-g nc-sp');
+    g.innerHTML = '<div class="nc-g-k">Warm-Up game</div><h4 class="nc-g-t">' + esc(W.title) + '</h4><p class="nc-p">' + esc(W.intro) + '</p>' + job(W.job) +
+      '<div class="nc-sp-stage">' +
+        '<div class="nc-sp-home nc-sp-desert"><div class="nc-sp-tag">' + esc(W.homes[0].label) + '</div><div class="nc-sp-slot" data-home="0"></div></div>' +
+        '<div class="nc-sp-home nc-sp-arctic"><div class="nc-sp-tag">' + esc(W.homes[1].label) + '</div><div class="nc-sp-slot" data-home="1"></div></div>' +
+      '</div>' +
+      '<div class="nc-sp-ctl"><button type="button" class="nc-btn nc-sp-swap">' + esc(W.swapLabel) + '</button><button type="button" class="nc-cup-edit nc-sp-reset" hidden>' + esc(W.resetLabel) + '</button></div>' +
+      '<p class="nc-credit">' + esc(W.credit) + '</p>' +
+      '<div class="nc-sp-preds" hidden>' + W.foxes.map(function (f, i) {
+        return '<div class="nc-sp-pred" data-k="' + f.k + '"><div class="nc-q">' + esc(f.q) + '</div><div class="nc-opts">' +
+          f.opts.map(function (o, j) { return '<button type="button" class="nc-opt nc-sp-o" data-k="' + f.k + '" data-i="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="nc-sp-save" hidden><button type="button" class="nc-btn nc-sp-savebtn" disabled>' + esc(W.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-sp-edit" hidden>' + esc(W.editLabel) + '</button><div class="nc-fb nc-sp-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(W.reasonPrompt) + '</label>';
+    before(host, g);
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    pred.placeholder = W.placeholder || '';
+    var slot0 = g.querySelector('.nc-sp-slot[data-home="0"]'), slot1 = g.querySelector('.nc-sp-slot[data-home="1"]');
+    function foxCard(f, swapped) {
+      return '<figure class="nc-sp-fox' + (swapped ? ' nc-sp-wrong' : '') + '"><img src="' + esc(f.img) + '" alt="' + esc(f.alt) + '" loading="lazy"><figcaption>' + esc(f.name) + (swapped ? ' <span class="nc-sp-flag">' + esc(W.wrongFlag) + '</span>' : '') + '</figcaption></figure>';
+    }
+    PRED_LINE = function () {
+      function nm(k) { var f = W.foxes.filter(function (x) { return x.k === k; })[0]; return f.name; }
+      function ch(k) { var f = W.foxes.filter(function (x) { return x.k === k; })[0]; return S.pick[k] != null ? f.opts[S.pick[k]] : '(no pick)'; }
+      return ['--- WARM-UP: SWAP THE FOXES ---', (S.saved ? 'I swapped the foxes. ' + nm(W.foxes[0].k) + ' in the Arctic: ' + ch(W.foxes[0].k) + '. ' + nm(W.foxes[1].k) + ' in the desert: ' + ch(W.foxes[1].k) + '.' : '(not saved yet)')];
+    };
+    function bothPicked() { return W.foxes.every(function (f) { return S.pick[f.k] != null; }); }
+    function draw() {
+      var sw = !!S.swapped;
+      // fox 0 (desert fox) lives in home 0 normally; swapped → home 1
+      slot0.innerHTML = foxCard(sw ? W.foxes[1] : W.foxes[0], sw);
+      slot1.innerHTML = foxCard(sw ? W.foxes[0] : W.foxes[1], sw);
+      g.querySelector('.nc-sp-swap').textContent = sw ? W.unswapLabel : W.swapLabel;
+      g.querySelector('.nc-sp-reset').hidden = !sw;
+      g.querySelector('.nc-sp-preds').hidden = !sw;
+      g.querySelector('.nc-sp-save').hidden = !sw;
+      var locked = !!S.revealed;
+      $$('.nc-sp-o', g).forEach(function (b) { b.classList.toggle('sel', S.pick[b.dataset.k] === +b.dataset.i); b.disabled = !!S.saved; });
+      var sv = g.querySelector('.nc-sp-savebtn'); sv.hidden = !!S.saved; sv.disabled = !bothPicked();
+      g.querySelector('.nc-sp-edit').hidden = !S.saved || locked;
+      g.querySelector('.nc-sp-sfb').innerHTML = S.saved ? '✅ ' + esc(W.saved) + (locked ? '<br>🔒 ' + esc(W.locked) : '') : '';
+      g.classList.toggle('nc-done', !!S.saved);
+      refresh();
+    }
+    g.querySelector('.nc-sp-swap').addEventListener('click', function () { S.swapped = S.swapped ? 0 : 1; if (!S.swapped) { S.saved = 0; } save(); ping(); draw(); });
+    g.querySelector('.nc-sp-reset').addEventListener('click', function () { S.swapped = 0; S.saved = 0; save(); draw(); });
+    $$('.nc-sp-o', g).forEach(function (b) { b.addEventListener('click', function () { if (S.saved) return; S.pick[b.dataset.k] = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-sp-savebtn').addEventListener('click', function () { S.saved = 1; save(); ping(); bind({ swap: { pick: S.pick } }); note('🦊 Saved. Part 4 checks your prediction against the evidence.'); draw(); });
+    g.querySelector('.nc-sp-edit').addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:sp', draw);
+    draw();
+  }
+
+  /* ───────────── 22.02 Part 2: build a fox from parts, run it in two homes, read the body-temperature trace ───────────── */
+  function buildKit() {
+    var K = D.kit; if (!K) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.kt = store.kt || {}; var S = store.kt;
+    if (!S.build) S.build = { ears: 'big', coat: 'thin', feet: 'wide', color: 'sandy' };
+    if (!S.env) S.env = 'desert'; S.ran = S.ran || {};
+    var g = mk('div', 'nc-g nc-kit');
+    g.innerHTML = gameHead(K.kicker, K.title) + '<p class="nc-p">' + esc(K.intro) + '</p>' + job(K.job) +
+      '<div class="nc-kit-wrap">' +
+        '<div class="nc-kit-build"><div class="nc-kit-foxbox"><svg class="nc-kit-fox" viewBox="0 0 220 200" role="img" aria-label="A simple drawing of a fox, built from the parts you pick. It is a model, not a photo."></svg><div class="nc-kit-model">model</div></div>' +
+          '<div class="nc-kit-traits">' + K.traits.map(function (tr) {
+            return '<div class="nc-kit-trait"><span class="nc-kit-tl">' + esc(tr.label) + '</span><div class="nc-kit-opts">' +
+              tr.opts.map(function (o) { return '<button type="button" class="nc-opt nc-kit-o" data-t="' + tr.k + '" data-v="' + o.v + '">' + esc(o.t) + '</button>'; }).join('') + '</div></div>';
+          }).join('') + '</div></div>' +
+        '<div class="nc-kit-run">' +
+          '<div class="nc-kit-envrow"><span class="nc-kit-envk">' + esc(K.envLabel) + '</span><b class="nc-kit-env"></b></div>' +
+          '<svg class="nc-kit-chart" viewBox="0 0 320 180" role="img" aria-label="' + esc(K.chartAlt) + '"></svg>' +
+          '<div class="nc-kit-ctl"><button type="button" class="nc-btn nc-kit-go"></button><button type="button" class="nc-opt nc-kit-move" hidden>' + esc(K.moveLabel) + '</button></div>' +
+          '<div class="nc-fb nc-kit-fb" aria-live="polite"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="nc-kit-ask" hidden><div class="nc-q">' + esc(K.ask) + '</div><div class="nc-opts">' + K.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-kit-anso" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-kit-afb" aria-live="polite"></div></div>' +
+      '<p class="nc-credit">' + esc(K.model) + '</p>';
+    body.appendChild(g);
+    var chart = g.querySelector('.nc-kit-chart'), fb = g.querySelector('.nc-kit-fb');
+    var LO = K.band[0], HI = K.band[1], AX0 = K.axis[0], AX1 = K.axis[1];
+    function num(v, a, b) { return v === a ? 1 : 0; }
+    // body-temperature trace across one day and night; big ears shed heat, a thick coat holds it in
+    function trace(env, b) {
+      var earShed = b.ears === 'big' ? 1 : 0, insul = b.coat === 'thick' ? 1 : 0;
+      var shed = earShed * 0.55 + (1 - insul) * 0.25;      // how fast this fox dumps heat
+      var hold = insul * 0.55 + (1 - earShed) * 0.25;      // how well it keeps heat in
+      var pts = [];
+      for (var h = 0; h <= 24; h++) {
+        var day = Math.sin((h - 6) / 24 * 2 * Math.PI);    // warmest near noon
+        var O = env === 'desert' ? (3.2 * day + 1.8) : (1.5 * day - 6.0);
+        var dev = O > 0 ? O * (1 - shed) : O * (1 - hold);
+        pts.push(37 + dev);
+      }
+      return pts;
+    }
+    function ok(pts) { return pts.every(function (v) { return v >= LO && v <= HI; }); }
+    function fox(b) {
+      var ear = b.ears === 'big', thick = b.coat === 'thick', wide = b.feet === 'wide', white = b.color === 'white';
+      var body = white ? '#eef2f6' : '#e3b57a', bodyD = white ? '#cdd6de' : '#c9924f', fur = thick ? 14 : 5;
+      var ears = ear
+        ? '<path d="M70 70 L52 8 Q78 24 92 66 Z" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/><path d="M150 70 L168 8 Q142 24 128 66 Z" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/><path d="M70 66 L60 24 Q76 38 86 64 Z" fill="#b98a6a" opacity=".6"/><path d="M150 66 L160 24 Q144 38 134 64 Z" fill="#b98a6a" opacity=".6"/>'
+        : '<path d="M78 70 Q74 40 96 56 Z" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/><path d="M142 70 Q146 40 124 56 Z" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/>';
+      var coat = thick ? '<ellipse cx="110" cy="128" rx="62" ry="50" fill="' + (white ? '#f6f9fb' : '#efd2a6') + '" opacity=".7"/>' : '';
+      var feet = wide
+        ? '<ellipse cx="86" cy="186" rx="15" ry="8" fill="' + bodyD + '"/><ellipse cx="134" cy="186" rx="15" ry="8" fill="' + bodyD + '"/>'
+        : '<ellipse cx="90" cy="186" rx="7" ry="7" fill="' + bodyD + '"/><ellipse cx="130" cy="186" rx="7" ry="7" fill="' + bodyD + '"/>';
+      return '<ellipse cx="110" cy="128" rx="' + (54 + fur) + '" ry="' + (44 + fur) + '" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/>' + coat + ears + feet +
+        '<circle cx="110" cy="120" r="40" fill="' + body + '" stroke="' + bodyD + '" stroke-width="3"/>' +
+        '<circle cx="96" cy="114" r="5" fill="#2b2b2b"/><circle cx="124" cy="114" r="5" fill="#2b2b2b"/>' +
+        '<path d="M103 132 h14 l-7 8 Z" fill="#2b2b2b"/><path d="M110 140 v8" stroke="#2b2b2b" stroke-width="2"/>';
+    }
+    function drawChart(pts, passed) {
+      var W = 320, H = 180, L = 30, R = 8, T = 12, B = 24, n = pts.length;
+      function X(i) { return L + i * (W - L - R) / (n - 1); }
+      function Y(v) { return T + (AX1 - v) / (AX1 - AX0) * (H - T - B); }
+      var band = '<rect x="' + L + '" y="' + Y(HI).toFixed(1) + '" width="' + (W - L - R) + '" height="' + (Y(LO) - Y(HI)).toFixed(1) + '" fill="#34B76F" opacity="0.16"/>' +
+        '<line x1="' + L + '" y1="' + Y(HI).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(HI).toFixed(1) + '" stroke="#34B76F" stroke-dasharray="4 3"/>' +
+        '<line x1="' + L + '" y1="' + Y(LO).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(LO).toFixed(1) + '" stroke="#34B76F" stroke-dasharray="4 3"/>' +
+        '<text x="' + (L - 4) + '" y="' + (Y(HI) + 3).toFixed(1) + '" font-size="9" fill="#2f8f5b" text-anchor="end">' + HI + '°</text>' +
+        '<text x="' + (L - 4) + '" y="' + (Y(LO) + 3).toFixed(1) + '" font-size="9" fill="#2f8f5b" text-anchor="end">' + LO + '°</text>';
+      var path = pts.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(clamp(v, AX0, AX1)).toFixed(1); }).join(' ');
+      var bad = pts.map(function (v, i) { return (v < LO || v > HI) ? '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(clamp(v, AX0, AX1)).toFixed(1) + '" r="3.3" fill="#d33c3c"/>' : ''; }).join('');
+      var col = passed ? '#2f8f5b' : '#d33c3c';
+      chart.innerHTML = band +
+        '<text x="' + L + '" y="' + (H - 8) + '" font-size="9" fill="#7a6a58">' + esc(K.dawn) + '</text>' +
+        '<text x="' + (W / 2) + '" y="' + (H - 8) + '" font-size="9" fill="#7a6a58" text-anchor="middle">' + esc(K.noon) + '</text>' +
+        '<text x="' + (W - R) + '" y="' + (H - 8) + '" font-size="9" fill="#7a6a58" text-anchor="end">' + esc(K.night) + '</text>' +
+        '<path d="' + path + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linejoin="round"/>' + bad;
+    }
+    function draw() {
+      g.querySelector('.nc-kit-fox').innerHTML = fox(S.build);
+      $$('.nc-kit-o', g).forEach(function (b) { b.classList.toggle('sel', S.build[b.dataset.t] === b.dataset.v); });
+      g.querySelector('.nc-kit-env').textContent = S.env === 'desert' ? K.desert : K.arctic;
+      g.querySelector('.nc-kit-env').className = 'nc-kit-env nc-kit-env-' + S.env;
+      var goB = g.querySelector('.nc-kit-go');
+      goB.textContent = K.runLabel.replace('{env}', S.env === 'desert' ? K.desert : K.arctic);
+      var r = S.ran[S.env];
+      if (r) { drawChart(r.pts, r.ok); fb.innerHTML = r.ok ? '✅ ' + esc(S.env === 'desert' ? K.passDesert : K.passArctic) : '<span class="nc-ask-no">🤔 ' + esc(r.pts[12] > HI ? K.overheat : K.freeze) + '</span>'; }
+      else { drawChart(trace(S.env, S.build).map(function () { return 37; }), true); chart.querySelectorAll('path')[chart.querySelectorAll('path').length - 1]; fb.innerHTML = ''; }
+      // once the desert fox survives, offer to move the SAME fox to the Arctic
+      var wonDesert = S.ran.desert && S.ran.desert.ok;
+      var mv = g.querySelector('.nc-kit-move');
+      mv.hidden = !(wonDesert && S.env === 'desert');
+      g.querySelector('.nc-kit-ask').hidden = !(S.ran.arctic && !S.ran.arctic.ok && S.deserBuild);
+      if (S.answered) { $$('.nc-kit-anso', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!K.opts[+b.dataset.i].ok); }); g.querySelector('.nc-kit-afb').innerHTML = '✅ ' + esc(K.win); }
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    $$('.nc-kit-o', g).forEach(function (b) {
+      b.addEventListener('click', function () { S.build[b.dataset.t] = b.dataset.v; S.ran = {}; S.env = 'desert'; S.deserBuild = null; S.answered = 0; save(); draw(); });
+    });
+    g.querySelector('.nc-kit-go').addEventListener('click', function () {
+      var pts = trace(S.env, S.build), passed = ok(pts);
+      S.ran[S.env] = { pts: pts, ok: passed }; save(); ping(!passed); draw();
+    });
+    g.querySelector('.nc-kit-move').addEventListener('click', function () {
+      S.deserBuild = JSON.stringify(S.build); S.env = 'arctic';
+      var pts = trace('arctic', S.build); S.ran.arctic = { pts: pts, ok: ok(pts) }; save(); ping(!S.ran.arctic.ok); draw();
+    });
+    $$('.nc-kit-anso', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = K.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ kit: 1 }); note('🦊 Part 2 done: one fox can’t win both homes.'); draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-kit-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    EXTRA_LINES.push(function () {
+      return ['--- PART 2: BUILD A FOX ---', S.answered ? 'A fox with big ears and a thin coat survived the desert but not the Arctic. The same trait that dumps heat in the desert loses too much heat in the cold.' : '(not finished yet)'];
+    });
+    draw();
+  }
+
+  /* ───────────── 22.02 Part 3: the blubber glove lab (real hands-on; type your seconds, or run a model) ───────────── */
+  function buildGlove() {
+    var G = D.glove; if (!G) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.gl = store.gl || {}; var S = store.gl;
+    var g = mk('div', 'nc-g nc-glove');
+    g.innerHTML = gameHead(G.kicker, G.title) +
+      '<div class="nc-glove-how"><img src="' + esc(G.img) + '" alt="' + esc(G.alt) + '" loading="lazy"><div><p class="nc-p">' + esc(G.how) + '</p><p class="nc-p nc-glove-safe">🌱 ' + esc(G.safe) + '</p><p class="nc-credit">' + esc(G.credit) + '</p></div></div>' +
+      '<ol class="nc-glove-steps">' + G.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<div class="nc-glove-grid">' + [['plain', G.plainLabel], ['blub', G.blubLabel]].map(function (row) {
+        return '<div class="nc-glove-row"><span class="nc-glove-rl">' + esc(row[1]) + '</span>' +
+          ['0', '1'].map(function (t) { return '<label class="nc-glove-cell">' + esc(G.trialLabel) + ' ' + (+t + 1) + '<input type="number" inputmode="numeric" min="0" max="60" class="nc-glove-in" data-k="' + row[0] + t + '"></label>'; }).join('') +
+          '<span class="nc-glove-avg" data-k="' + row[0] + '">avg –</span></div>';
+      }).join('') + '</div>' +
+      '<div class="nc-glove-ctl"><button type="button" class="nc-opt nc-glove-model">' + esc(G.modelLabel) + '</button><button type="button" class="nc-cup-edit nc-glove-reset">' + esc(G.resetLabel) + '</button></div>' +
+      '<svg class="nc-glove-bar" viewBox="0 0 320 150" role="img" aria-label="' + esc(G.barAlt) + '"></svg>' +
+      '<div class="nc-fb nc-glove-fb" aria-live="polite"></div>';
+    body.appendChild(g);
+    var barEl = g.querySelector('.nc-glove-bar'), fb = g.querySelector('.nc-glove-fb');
+    function val(k) { return S[k] == null || S[k] === '' ? null : +S[k]; }
+    function avg(r) { var a = val(r + '0'), b = val(r + '1'); if (a == null && b == null) return null; if (a == null) return b; if (b == null) return a; return Math.round((a + b) / 2 * 10) / 10; }
+    function done() { return avg('plain') != null && avg('blub') != null; }
+    function drawBar() {
+      var pa = avg('plain'), ba = avg('blub'), mx = Math.max(10, pa || 0, ba || 0), top = Math.ceil(mx / 10) * 10;
+      var W = 320, H = 150, L = 34, B = 26, T = 10;
+      function Y(v) { return T + (1 - v / top) * (H - T - B); }
+      var ticks = '';
+      for (var tv = 0; tv <= top; tv += (top > 40 ? 20 : 10)) ticks += '<line x1="' + L + '" y1="' + Y(tv).toFixed(1) + '" x2="' + (W - 8) + '" y2="' + Y(tv).toFixed(1) + '" stroke="#f0e8dc"/><text x="' + (L - 5) + '" y="' + (Y(tv) + 3).toFixed(1) + '" font-size="9" fill="#7a6a58" text-anchor="end">' + tv + '</text>';
+      function bar(v, x, col, lab) {
+        if (v == null) return '<text x="' + (x + 40) + '" y="' + (H - B + 16) + '" font-size="10" font-weight="700" fill="#2B1D12" text-anchor="middle">' + lab + '</text>';
+        var h = Math.max(1.5, (1 - Y(v) / (H - B) ) * 0 + (H - B - Y(v)));
+        return '<rect x="' + x + '" y="' + Y(v).toFixed(1) + '" width="80" height="' + (H - B - Y(v)).toFixed(1) + '" rx="4" fill="' + col + '"/>' +
+          '<text x="' + (x + 40) + '" y="' + (Y(v) - 4).toFixed(1) + '" font-size="11" font-weight="700" fill="' + col + '" text-anchor="middle">' + v + ' s</text>' +
+          '<text x="' + (x + 40) + '" y="' + (H - B + 16) + '" font-size="10" font-weight="700" fill="#2B1D12" text-anchor="middle">' + lab + '</text>';
+      }
+      barEl.innerHTML = ticks + bar(pa, 70, '#9aa7b2', G.plainShort) + bar(ba, 180, '#C8612C', G.blubShort);
+    }
+    function draw() {
+      $$('.nc-glove-in', g).forEach(function (inp) { var k = inp.dataset.k; if (document.activeElement !== inp) inp.value = val(k) == null ? '' : val(k); });
+      $$('.nc-glove-avg', g).forEach(function (a) { var v = avg(a.dataset.k); a.textContent = v == null ? 'avg –' : 'avg ' + v + ' s'; a.classList.toggle('ok', v != null); });
+      drawBar();
+      if (done()) {
+        var pa = avg('plain'), ba = avg('blub'), d = Math.round((ba - pa) * 10) / 10;
+        if (ba > pa) fb.innerHTML = '✅ ' + esc(G.win.replace('{d}', d));
+        else fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(G.noRise) + '</span>';
+        if (!S.bound) { S.bound = 1; save(); bind({ glove: { plain: pa, blub: ba } }); note('🧊 Your blubber data is saved.'); }
+      } else fb.innerHTML = '';
+      g.classList.toggle('nc-done', done());
+      refresh();
+    }
+    $$('.nc-glove-in', g).forEach(function (inp) {
+      inp.addEventListener('input', function () { var v = inp.value === '' ? null : clamp(Math.round(+inp.value), 0, 60); S[inp.dataset.k] = v; S.bound = 0; save(); draw(); });
+    });
+    g.querySelector('.nc-glove-model').addEventListener('click', function () {
+      var m = G.modelData; S.plain0 = m[0]; S.plain1 = m[1]; S.blub0 = m[2]; S.blub1 = m[3]; S.bound = 0; save(); ping(); draw();
+    });
+    g.querySelector('.nc-glove-reset').addEventListener('click', function () { ['plain0', 'plain1', 'blub0', 'blub1', 'bound'].forEach(function (k) { delete S[k]; }); save(); draw(); });
+    EXTRA_LINES.push(function () {
+      return ['--- PART 3: BLUBBER GLOVE ---', done() ? 'Plain glove average: ' + avg('plain') + ' s. Blubber glove average: ' + avg('blub') + ' s. The blubber glove held longer, because the layer of fat is insulation.' : '(not measured yet)'];
+    });
+    draw();
+  }
+
+  /* ───────────── 22.02 Part 4: fill the desert vs Arctic grid, then prediction vs evidence and the twist ───────────── */
+  function buildMatrix() {
+    var M = D.matrix; if (!M) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.mx = store.mx || {}; var S = store.mx; S.placed = S.placed || {};
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(M.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(M.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(M.cardIntro) + '</p><div class="nc-g nc-mx"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-mx');
+    var P = M.problems, E = M.envs;
+    var head = '<div class="nc-mx-cell nc-mx-corner"></div>' + E.map(function (e) { return '<div class="nc-mx-cell nc-mx-eh">' + esc(e.label) + '</div>'; }).join('');
+    var rows = P.map(function (p, pi) {
+      return '<div class="nc-mx-cell nc-mx-ph"><span class="nc-mx-pi">' + esc(p.icon) + '</span>' + esc(p.label) + '</div>' +
+        E.map(function (e, ei) { return '<div class="nc-mx-slot" data-p="' + pi + '" data-e="' + ei + '" role="button" tabindex="0" aria-label="' + esc(p.label + ', ' + e.label) + '"></div>'; }).join('');
+    }).join('');
+    g.innerHTML = gameHead(M.kicker, M.title) + '<p class="nc-p">' + esc(M.intro) + '</p>' + job(M.job) +
+      '<div class="nc-mx-grid" style="grid-template-columns:1.3fr 1fr 1fr">' + head + rows + '</div>' +
+      '<div class="nc-mx-pile" aria-label="Animal cards to place"></div>' +
+      '<div class="nc-fb nc-mx-fb" aria-live="polite"></div>' +
+      '<div class="nc-mx-reveal" hidden><h5 class="nc-dn-h">' + esc(M.reveal.title) + '</h5><div class="nc-mt-rows nc-mx-rows"></div></div>' +
+      '<div class="nc-wow nc-mx-twist" hidden><div class="nc-wow-k">The twist</div><blockquote class="nc-wow-q">' + esc(M.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(M.twist.line) + '</p><p class="nc-wow-chain">' + esc(M.twist.chain) + '</p></div>' +
+      '<p class="nc-credit">' + esc(M.credit) + '</p>';
+    var pile = g.querySelector('.nc-mx-pile'), fb = g.querySelector('.nc-mx-fb');
+    var sel = null;
+    function cardEl(i) {
+      var c = M.cards[i];
+      var e = mk('button', 'nc-mx-c', '<img src="' + esc(c.img) + '" alt="' + esc(c.alt) + '"><span>' + esc(c.name) + '</span>');
+      e.type = 'button'; e.dataset.i = i; return e;
+    }
+    function allPlaced() { return M.cards.every(function (c, i) { return S.placed[i]; }); }
+    function draw() {
+      pile.innerHTML = ''; $$('.nc-mx-slot', g).forEach(function (s) { s.innerHTML = ''; s.classList.remove('filled'); });
+      M.cards.forEach(function (c, i) {
+        var e = cardEl(i);
+        if (S.placed[i]) { e.classList.add('nc-mx-placed'); e.disabled = true; var sl = g.querySelector('.nc-mx-slot[data-p="' + c.p + '"][data-e="' + c.e + '"]'); sl.appendChild(e); sl.classList.add('filled'); }
+        else { if (sel === i) e.classList.add('sel'); pile.appendChild(e); wire(e); }
+      });
+      if (allPlaced()) { pile.innerHTML = '<div class="nc-mx-empty">' + esc(M.filledNote) + '</div>'; }
+      var done = allPlaced();
+      g.querySelector('.nc-mx-reveal').hidden = !done;
+      g.querySelector('.nc-mx-twist').hidden = !done;
+      if (done) {
+        var sp = store.sp || {}, R = M.reveal, SW = D.swap || { foxes: [] };
+        function pick(k) { var f = SW.foxes.filter(function (x) { return x.k === k; })[0]; return (sp.saved && sp.pick && sp.pick[k] != null) ? f.opts[sp.pick[k]] : R.notSaved; }
+        g.querySelector('.nc-mx-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+          R.rows.map(function (rw) { return '<div class="nc-mt-r"><b>' + esc(rw.q) + '</b><span>' + esc(pick(rw.k)) + '</span><span class="nc-mt-ev">' + esc(rw.real) + '</span></div>'; }).join('');
+        if (!sp.revealed && sp.saved) { sp.revealed = 1; store.sp = sp; save(); document.dispatchEvent(new Event('nc:sp')); }
+        if (!S.doneNote) { S.doneNote = 1; save(); bind({ matrix: 1 }); note('📋 Part 4 done: the grid is full, and every adaptation matches its home.'); }
+      }
+      g.classList.toggle('nc-done', done);
+      refresh();
+    }
+    function drop(i, pi, ei) {
+      var c = M.cards[i];
+      if (c.p === pi && c.e === ei) { S.placed[i] = 1; save(); ping(); fb.innerHTML = '✅ ' + esc(c.yes); sel = null; draw(); }
+      else {
+        ping(true); var wrongP = c.p !== pi, msg = wrongP ? M.wrongProblem : M.wrongEnv;
+        fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(msg.replace('{name}', c.name)) + '</span>';
+        var e = $('.nc-mx-c[data-i="' + i + '"]', pile); if (e && !RM) { e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }
+      }
+    }
+    function wire(e) {
+      var i = +e.dataset.i, sx = 0, sy = 0, ghost = null, moved = false;
+      e.addEventListener('click', function () { if (moved) { moved = false; return; } sel = sel === i ? null : i; draw(); if (sel != null) fb.textContent = M.tapHint; });
+      e.addEventListener('pointerdown', function (ev) { if (ev.button) return; sx = ev.clientX; sy = ev.clientY; moved = false; e.setPointerCapture(ev.pointerId); });
+      e.addEventListener('pointermove', function (ev) {
+        if (!e.hasPointerCapture(ev.pointerId)) return;
+        if (!ghost && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 8) { ghost = e.cloneNode(true); ghost.className = 'nc-mx-c nc-mx-ghost'; ghost.style.width = e.offsetWidth + 'px'; document.body.appendChild(ghost); moved = true; }
+        if (ghost) { ghost.style.left = (ev.clientX - 30) + 'px'; ghost.style.top = (ev.clientY - 24) + 'px'; $$('.nc-mx-slot', g).forEach(function (b) { var r = b.getBoundingClientRect(); b.classList.toggle('over', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); }); }
+      });
+      e.addEventListener('pointerup', function (ev) {
+        if (!ghost) return; ghost.remove(); ghost = null;
+        var over = $$('.nc-mx-slot', g).filter(function (b) { return b.classList.contains('over'); })[0];
+        $$('.nc-mx-slot', g).forEach(function (b) { b.classList.remove('over'); });
+        if (over) drop(i, +over.dataset.p, +over.dataset.e);
+      });
+    }
+    $$('.nc-mx-slot', g).forEach(function (sl) {
+      function go() { if (sel == null) { fb.textContent = M.pickFirst; return; } drop(sel, +sl.dataset.p, +sl.dataset.e); }
+      sl.addEventListener('click', go); sl.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') go(); });
+    });
+    EXTRA_LINES.push(function () {
+      return ['--- PART 4: DESERT VS ARCTIC GRID ---', allPlaced() ? 'The grid is full: every survival problem has a desert answer and an Arctic answer, and they are different. An adaptation is a match between a trait and a place.' : '(not finished yet)'];
+    });
+    draw();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -5548,6 +5881,10 @@
     guard('season', buildSeason);
     guard('hatch', buildHatch);
     guard('lens', buildLens);
+    guard('swap', buildSwap);
+    guard('kit', buildKit);
+    guard('glove', buildGlove);
+    guard('matrix', buildMatrix);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

@@ -1,0 +1,57 @@
+[
+ {
+  "find": "SC.5.L.17.1, SC.5.N.1.1 · TEKS 5.13(A), 5.13(B)",
+  "replace": "SC.5.L.17.1, SC.5.N.1.1",
+  "why": "Standards labels: CPALMS only, TEKS removed (standing approval / label row). Footer already matches."
+ },
+ {
+  "find": "<div class=\"info-detail\">Adaptations</div>",
+  "replace": "<div class=\"info-detail\">NGSS: Science &amp; Engineering Practices</div>",
+  "why": "NGSS note on the Standards detail line (plan: SEP, no PE code for this investigation lesson)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Sections become Parts (lean shape); Part 1 hosts Merian's plate 18."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts; Part 2 hosts Build-a-fox."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts; Part 3 hosts the blubber glove lab."
+ },
+ {
+  "find": "<div class=\"act-title\">📖 Before You Investigate</div>",
+  "replace": "<div class=\"act-title\">📖 The Lesson</div>",
+  "why": "The Investigate tab is hidden; header no longer points to it."
+ },
+ {
+  "find": "Continue to 🔬 Investigate →",
+  "replace": "Continue to 🧠 Self-Check →",
+  "why": "Investigate tab hidden; the Lesson goes straight to Self-Check (buildLean also sets this at runtime)."
+ },
+ {
+  "find": "Use comparisons from this investigation to correct this misconception. No starter.",
+  "replace": "Use comparisons from this investigation to correct this misconception.",
+  "why": "'No starter.' is a builder's note, not a direction."
+ },
+ {
+  "find": "Use at least two specific adaptations from this lesson as evidence. No starter.",
+  "replace": "Use at least two specific adaptations from this lesson as evidence.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "Explain why adaptations are specifically matched to environments. No starter.",
+  "replace": "Explain why adaptations are specifically matched to environments.",
+  "why": "'No starter.' is a builder's note."
+ },
+ {
+  "find": "When you've finished, copy your gathered answers into Canvas — and add a photo of your bar graph and comparison table. Use this checklist before you submit.",
+  "replace": "When you've finished, copy your Gathered Answers into Canvas. Use this checklist before you submit.",
+  "why": "Part A (make your own bar graph) is hidden; the page draws the glove bar and holds the comparison grid, so nothing to photograph."
+ }
+]
