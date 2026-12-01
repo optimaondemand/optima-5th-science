@@ -1,0 +1,12 @@
+{
+ "flow": "9KE1XJpno4p9oHDcumtN",
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "nodes": {
+  "k-warmup": "JfyGJ0vqF1VRFLoEIdUa",
+  "k-part1": "Uc5GHtjrNxm9VVQiqZim",
+  "k-assign": "x6w4Xo8Qc9x92kpCxK5E",
+  "k-words": "dSBRnItHg0AZphHd57Ta",
+  "k-quiz": "reused: g5sci-23-1-k-quiz.mp3 (exact match, 0 credits)"
+ }
+}

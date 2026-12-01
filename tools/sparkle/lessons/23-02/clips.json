@@ -1,0 +1,26 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page is Charles Darwin's again, from his book about worms. But first, a jar. Tap the things you would seal inside it. Then predict: with the lid shut, how long will it stay alive? Save your guess, and write why.",
+   "dur": 17.32
+  },
+  "k-part1": {
+   "text": "These are two real pages from Darwin's worm book. Tap a yellow line to read it in plain words. Some lines have an arrow mark. Read one, then tap the arrow it proves. Find all three arrows.",
+   "dur": 14.45
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.24
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, explain why your jar stays alive, and what a tree is really made of. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 15.49
+  },
+  "k-words": {
+   "text": "Here are today's six words. Model. Producer. Consumer. Decomposer. Arrow. Limit.",
+   "dur": 8.99
+  }
+ }
+}

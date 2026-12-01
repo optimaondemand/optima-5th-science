@@ -6095,6 +6095,443 @@
     draw();
   }
 
+
+  /* ═════════ 23.02 · Model the matter cycle: seal a jar, Darwin's arrows, split a leaf, grow a tree, build-run-break a model ═════════ */
+  // drag with a ghost; taps are handled by each module's own click listeners
+  function ncDrag(src, targetSel, onDrop) {
+    src.addEventListener('dragstart', function (e) { e.preventDefault(); });   // stop the browser's own image drag (it cancels the pointer)
+    src.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      var sx = e.clientX, sy = e.clientY, ghost = null, over = null;
+      function mv(ev) {
+        if (!ghost && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 8) {
+          ghost = src.cloneNode(true); ghost.classList.add('nc-dg-ghost'); ghost.removeAttribute('id');
+          ghost.style.width = src.offsetWidth + 'px'; document.body.appendChild(ghost); src.classList.add('nc-dg-from');
+        }
+        if (!ghost) return;
+        ev.preventDefault();
+        ghost.style.left = (ev.clientX - src.offsetWidth / 2) + 'px'; ghost.style.top = (ev.clientY - 18) + 'px';
+        ghost.style.visibility = 'hidden'; var el = document.elementFromPoint(ev.clientX, ev.clientY); ghost.style.visibility = '';
+        var t = el && el.closest ? el.closest(targetSel) : null;
+        if (over && over !== t) over.classList.remove('nc-dg-over');
+        over = t; if (t) t.classList.add('nc-dg-over');
+      }
+      function up() {
+        document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        if (over) over.classList.remove('nc-dg-over');
+        src.classList.remove('nc-dg-from');
+        if (ghost) { ghost.remove(); src.dataset.dragged = '1'; setTimeout(function () { delete src.dataset.dragged; }, 80); if (over) onDrop(over); }
+      }
+      document.addEventListener('pointermove', mv, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+  }
+  function ncPic(it, cls) { return it.img ? '<img class="' + cls + '" src="' + esc(it.img) + '" alt="" loading="lazy" draggable="false">' : '<span class="' + cls + ' nc-ic-big" aria-hidden="true">' + it.icon + '</span>'; }
+
+  /* Warm-Up: pack a sealed jar, then predict how long it stays alive */
+  function buildPack() {
+    var P = D.pack; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.pack = store.pack || {}; var S = store.pack; S.items = S.items || {};
+    var g = mk('div', 'nc-g nc-jp');
+    g.innerHTML = '<div class="nc-g-k">' + esc(P.kicker) + '</div><h4 class="nc-g-t">' + esc(P.title) + '</h4><p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<div class="nc-jp-stage">' +
+        '<div class="nc-jp-jarwrap"><figure class="nc-jp-jar" aria-label="' + esc(P.dropLabel) + '"><img src="' + esc(P.img) + '" alt="' + esc(P.alt) + '"><figcaption class="nc-jp-in" aria-live="polite"></figcaption></figure><p class="nc-credit">' + esc(P.credit) + '</p></div>' +
+        '<div class="nc-jp-side">' +
+          '<div class="nc-jp-items" role="group" aria-label="Things you could seal in the jar">' + P.items.map(function (it) {
+            return '<button type="button" class="nc-jp-it" data-k="' + it.k + '">' + ncPic(it, 'nc-jp-pic') + '<span class="nc-jp-l">' + esc(it.label) + '</span></button>';
+          }).join('') + '</div>' +
+          '<div class="nc-fb nc-jp-fb" aria-live="polite"></div>' +
+          '<div class="nc-q">' + esc(P.q) + '</div>' +
+          '<div class="nc-opts nc-jp-opts">' + P.options.map(function (o, i) { return '<button type="button" class="nc-opt nc-jp-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="nc-jp-save"><button type="button" class="nc-btn nc-jp-savebtn" disabled>' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-jp-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-jp-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var fb = g.querySelector('.nc-jp-fb'), inEl = g.querySelector('.nc-jp-in');
+    function item(k) { return P.items.filter(function (x) { return x.k === k; })[0]; }
+    function packed() { return P.items.filter(function (x) { return S.items[x.k]; }); }
+    PRED_LINE = function () {
+      var ls = packed().map(function (x) { return x.label; }).join(', ') || 'nothing yet';
+      return ['--- WARM-UP: SEAL THE JAR ---', S.saved ? 'I sealed in: ' + ls + '. My prediction: ' + P.options[S.pick].t + '.' : '(not saved yet)'];
+    };
+    function draw() {
+      $$('.nc-jp-it', g).forEach(function (b) { var on = !!S.items[b.dataset.k]; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); b.disabled = !!S.saved; });
+      var ps = packed();
+      inEl.innerHTML = ps.length ? '<b>' + esc(P.inLabel) + '</b> ' + ps.map(function (x) { return (x.icon || '') + ' ' + esc(x.label); }).join(' · ') : esc(P.emptyLabel);
+      $$('.nc-jp-o', g).forEach(function (b) { b.classList.toggle('sel', S.pick === +b.dataset.i); b.disabled = !!S.saved; });
+      var sv = g.querySelector('.nc-jp-savebtn'); sv.hidden = !!S.saved; sv.disabled = S.pick == null || !ps.length;
+      g.querySelector('.nc-jp-edit').hidden = !S.saved || !!S.revealed;
+      g.querySelector('.nc-jp-sfb').innerHTML = S.saved ? '✅ ' + esc(P.saved) + (S.revealed ? '<br>🔒 ' + esc(P.locked) : '') : (S.pick != null && !ps.length ? esc(P.needItem) : '');
+      g.classList.toggle('nc-done', !!S.saved);
+      refresh();
+    }
+    function toggle(k) {
+      if (S.saved) return;
+      var it = item(k); if (!it) return;
+      if (it.no) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🔒 ' + esc(it.note) + '</span>'; return; }
+      if (S.items[k]) { delete S.items[k]; fb.textContent = ''; }
+      else { S.items[k] = 1; fb.innerHTML = esc(it.note || ''); }
+      save(); draw();
+    }
+    $$('.nc-jp-it', g).forEach(function (b) {
+      b.addEventListener('click', function () { if (b.dataset.dragged) return; toggle(b.dataset.k); });
+      ncDrag(b, '.nc-jp-jar', function () { if (!S.items[b.dataset.k]) toggle(b.dataset.k); });
+    });
+    $$('.nc-jp-o', g).forEach(function (b) { b.addEventListener('click', function () { if (S.saved) return; S.pick = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-jp-savebtn').addEventListener('click', function () {
+      if (S.pick == null || !packed().length) return;
+      S.saved = 1; save(); ping(); bind({ pack: { items: Object.keys(S.items), pick: S.pick } });
+      note('🫙 Saved. In Part 4 you’ll check your jar against a real one.'); draw();
+      try { document.dispatchEvent(new Event('nc:pack')); } catch (e) {}
+    });
+    g.querySelector('.nc-jp-edit').addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:reveal', draw);
+    draw();
+  }
+
+  /* Part 1: read Darwin's lines; each line that proves a step places its arrow on a small model */
+  function buildArrows() {
+    var A = D.srcArrows, Src = D.source; if (!A || !Src) return;
+    var card = $('.nc-src'); if (!card) throw new Error('source card missing');
+    store.arr = store.arr || {}; var S = store.arr; S.placed = S.placed || {};
+    var NODES = A.nodes, nodeAt = {};
+    NODES.forEach(function (n) { nodeAt[n.k] = n; });
+    var need = []; Src.lines.forEach(function (l, i) { if (l.arrow && need.indexOf(l.arrow) < 0) need.push(l.arrow); });
+    var pending = null;
+    var box = mk('div', 'nc-ar');
+    function arrowPath(k) {
+      var p = k.split('>'), a = nodeAt[p[0]], b = nodeAt[p[1]];
+      var dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, r = 34;
+      var x0 = a.x + ux * r, y0 = a.y + uy * r, x1 = b.x - ux * (r + 6), y1 = b.y - uy * (r + 6);
+      var off = 9, nx = -uy * off, ny = ux * off; // keep two-way arrows apart
+      return 'M' + (x0 + nx).toFixed(1) + ' ' + (y0 + ny).toFixed(1) + ' L' + (x1 + nx).toFixed(1) + ' ' + (y1 + ny).toFixed(1);
+    }
+    box.innerHTML = '<div class="nc-ar-head"><div class="nc-g-k">' + esc(A.kicker) + '</div><h5 class="nc-ar-t">' + esc(A.title) + '</h5><p class="nc-p">' + esc(A.intro) + '</p></div>' +
+      '<div class="nc-ar-stage">' +
+        '<svg class="nc-ar-svg" viewBox="0 0 300 230" role="img" aria-label="' + esc(A.alt) + '"><defs><marker id="ncArHead" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#2f8f5b"/></marker></defs>' +
+          '<g class="nc-ar-lines"></g>' +
+          NODES.map(function (n) { return '<g transform="translate(' + n.x + ' ' + n.y + ')"><circle r="32" fill="#fbf7ef" stroke="#8a7a5c" stroke-width="2"/><text y="2" font-size="22" text-anchor="middle">' + n.icon + '</text><text y="20" font-size="9" text-anchor="middle" fill="#5a4a34">' + esc(n.label) + '</text></g>'; }).join('') +
+        '</svg>' +
+        '<div class="nc-ar-side"><div class="nc-ar-now" aria-live="polite">' + esc(A.start) + '</div>' +
+          '<div class="nc-ar-btns" role="group" aria-label="Arrow choices">' + A.choices.map(function (k) { var p = k.split('>'); return '<button type="button" class="nc-opt nc-ar-b" data-k="' + k + '" disabled>' + nodeAt[p[0]].icon + ' ' + esc(nodeAt[p[0]].label) + ' → ' + nodeAt[p[1]].icon + ' ' + esc(nodeAt[p[1]].label) + '</button>'; }).join('') + '</div>' +
+          '<div class="nc-ar-count"><b class="nc-ar-n">0</b> of ' + need.length + ' arrows placed</div>' +
+          '<button type="button" class="nc-cup-edit nc-ar-reset" hidden>' + esc(A.resetLabel) + '</button>' +
+        '</div>' +
+      '</div>';
+    var grid = card.querySelector('.nc-src-grid'); after(grid, box);
+    // mark the lines that prove an arrow
+    $$('.nc-src-hl', card).forEach(function (b) { var L = Src.lines[+b.dataset.i]; if (L && L.arrow) { b.classList.add('nc-ar-hl'); var m = mk('i', 'nc-ar-mark', '➜'); m.setAttribute('aria-hidden', 'true'); b.appendChild(m); b.setAttribute('aria-label', b.getAttribute('aria-label') + ' This line proves an arrow.'); } });
+    var now = box.querySelector('.nc-ar-now');
+    function draw() {
+      box.querySelector('.nc-ar-lines').innerHTML = need.filter(function (k) { return S.placed[k]; }).map(function (k) { return '<path d="' + arrowPath(k) + '" stroke="#2f8f5b" stroke-width="3.5" fill="none" marker-end="url(#ncArHead)"/>'; }).join('');
+      var n = need.filter(function (k) { return S.placed[k]; }).length;
+      box.querySelector('.nc-ar-n').textContent = n;
+      $$('.nc-ar-b', box).forEach(function (b) { b.disabled = pending == null || !!S.done; b.classList.toggle('ok', !!S.placed[b.dataset.k]); });
+      box.querySelector('.nc-ar-reset').hidden = !n;
+      box.classList.toggle('nc-done', !!S.done);
+      if (S.done) now.innerHTML = '✅ ' + esc(A.win);
+      refresh();
+    }
+    $$('.nc-src-hl', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.done) return;
+        var L = Src.lines[+b.dataset.i];
+        if (L.arrow && !S.placed[L.arrow]) { pending = +b.dataset.i; now.innerHTML = '➜ ' + esc(A.ask.replace('{n}', pending + 1)); }
+        else if (L.arrow) { pending = null; now.innerHTML = '✔️ ' + esc(A.already); }
+        else { pending = null; now.innerHTML = esc(A.notArrow); }
+        draw();
+      });
+    });
+    $$('.nc-ar-b', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (pending == null || S.done) return;
+        var L = Src.lines[pending];
+        if (b.dataset.k === L.arrow) {
+          S.placed[L.arrow] = 1; pending = null; ping(); now.innerHTML = '✅ ' + esc(L.arrowYes);
+          if (need.every(function (k) { return S.placed[k]; })) { S.done = 1; bind({ arrows: 1 }); note('📜 Part 1 done: Darwin’s own words proved three arrows.'); if (Snd.isOn && Snd.isOn()) Snd.chime(); }
+          save(); draw();
+        } else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); now.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(L.arrowHint) + '</span>'; }
+      });
+    });
+    box.querySelector('.nc-ar-reset').addEventListener('click', function () { S.placed = {}; S.done = 0; pending = null; save(); now.innerHTML = esc(A.start); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 1: DARWIN’S ARROWS ---', S.done ? 'From Darwin’s 1881 pages I placed three arrows: ' + need.map(function (k) { var p = k.split('>'); return nodeAt[p[0]].label + ' → ' + nodeAt[p[1]].label; }).join('; ') + '.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 2: split a fallen leaf into 10 blocks and send each one where it really goes; none can vanish */
+  function buildSplit() {
+    var T = D.split; if (!T) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.split = store.split || {}; var S = store.split; S.where = S.where || {};
+    var g = mk('div', 'nc-g nc-lf'), sel = null;
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-lf-stage">' +
+        '<div class="nc-lf-leaf"><img src="' + esc(T.img) + '" alt="' + esc(T.alt) + '"><div class="nc-lf-grid">' + T.blocks.map(function (b, i) { return '<button type="button" class="nc-lf-blk" data-i="' + i + '" aria-label="Block ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>'; }).join('') + '</div></div>' +
+        '<div class="nc-lf-side">' +
+          '<div class="nc-lf-count" aria-live="polite"></div>' +
+          '<div class="nc-lf-clue" aria-live="polite">' + esc(T.startClue) + '</div>' +
+          '<div class="nc-lf-bins" role="group" aria-label="Where the matter goes">' + T.bins.map(function (b) { return '<button type="button" class="nc-lf-bin' + (b.vanish ? ' nc-lf-vanish' : '') + '" data-k="' + b.k + '"><span class="nc-lf-bi">' + b.icon + '</span><span class="nc-lf-bl">' + esc(b.label) + '</span><b class="nc-lf-bn"></b></button>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="nc-credit">' + esc(T.credit) + '</p>' +
+      '<div class="nc-fb nc-lf-fb" aria-live="polite"></div>' +
+      '<div class="nc-lf-ctl"><button type="button" class="nc-cup-edit nc-lf-reset" hidden>' + esc(T.resetLabel) + '</button></div>';
+    body.appendChild(g);
+    var clue = g.querySelector('.nc-lf-clue'), fb = g.querySelector('.nc-lf-fb');
+    function binOf(k) { return T.bins.filter(function (b) { return b.k === k; })[0]; }
+    function draw() {
+      var moved = 0;
+      $$('.nc-lf-blk', g).forEach(function (b) {
+        var i = +b.dataset.i, w = S.where[i];
+        b.classList.toggle('sel', sel === i); b.classList.toggle('moved', !!w);
+        b.querySelector('span').textContent = w ? binOf(w).icon : (i + 1);
+        b.disabled = !!w; if (w) moved++;
+      });
+      T.bins.forEach(function (bn) { var c = Object.keys(S.where).filter(function (i) { return S.where[i] === bn.k; }).length; var el = $('.nc-lf-bin[data-k="' + bn.k + '"] .nc-lf-bn', g); if (el) el.textContent = bn.vanish ? '0' : c; });
+      g.querySelector('.nc-lf-count').innerHTML = '<b>' + esc(T.countLabel.replace('{n}', T.blocks.length).replace('{t}', T.blocks.length)) + '</b> <span>' + esc(T.leftLabel.replace('{n}', T.blocks.length - moved)) + '</span>';
+      g.querySelector('.nc-lf-reset').hidden = !moved;
+      if (moved === T.blocks.length && !S.done) { S.done = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ split: 1 }); note('🍂 Part 2 done: all 10 blocks went somewhere real.'); }
+      if (S.done) fb.innerHTML = '✅ ' + esc(T.win);
+      g.classList.toggle('nc-done', !!S.done);
+      refresh();
+    }
+    function pick(i) { if (S.where[i]) return; sel = i; clue.innerHTML = '<b>' + esc('Block ' + (i + 1)) + ':</b> ' + esc(T.blocks[i].clue); fb.textContent = ''; draw(); }
+    function send(i, k) {
+      if (i == null) { fb.textContent = T.pickFirst; return; }
+      var bn = binOf(k), b = T.blocks[i];
+      if (bn.vanish) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(bn.hint) + '</span>'; return; }
+      if (b.bin !== k) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(b.hint) + '</span>'; var el = $('.nc-lf-bin[data-k="' + k + '"]', g); if (el && !RM) { el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); } return; }
+      S.where[i] = k; sel = null; save(); ping(); fb.innerHTML = '✅ ' + esc(b.yes); clue.innerHTML = esc(T.nextClue); draw();
+    }
+    $$('.nc-lf-blk', g).forEach(function (b) {
+      b.addEventListener('click', function () { if (b.dataset.dragged) return; pick(+b.dataset.i); });
+      ncDrag(b, '.nc-lf-bin', function (t) { pick(+b.dataset.i); send(+b.dataset.i, t.dataset.k); });
+    });
+    $$('.nc-lf-bin', g).forEach(function (b) { b.addEventListener('click', function () { send(sel, b.dataset.k); }); });
+    g.querySelector('.nc-lf-reset').addEventListener('click', function () { S.where = {}; S.done = 0; sel = null; save(); fb.innerHTML = ''; clue.innerHTML = esc(T.startClue); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 2: SPLIT THE LEAF ---', S.done ? 'All 10 blocks of the leaf went somewhere real: ' + T.bins.filter(function (bn) { return !bn.vanish; }).map(function (bn) { return bn.label + ' ' + Object.keys(S.where).filter(function (i) { return S.where[i] === bn.k; }).length; }).join(', ') + '. None vanished.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 3: grow a tree year by year from its real inputs, then find where its matter came from */
+  function buildGrow() {
+    var T = D.grow; if (!T) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.grow = store.grow || {}; var S = store.grow; if (S.year == null) S.year = 0; S.fed = S.fed || {};
+    var Y = T.years, chips = T.inputs.concat(T.decoys);
+    var g = mk('div', 'nc-g nc-gw');
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-gw-stage">' +
+        '<div class="nc-gw-frame"><div class="nc-gw-tree"><img src="' + esc(T.img) + '" alt="' + esc(T.alt) + '"></div><div class="nc-gw-yr" aria-live="polite"></div></div>' +
+        '<div class="nc-gw-side">' +
+          '<div class="nc-gw-need" aria-live="polite"></div>' +
+          '<div class="nc-gw-chips" role="group" aria-label="Things you could give the tree">' + chips.map(function (c) { return '<button type="button" class="nc-opt nc-gw-c" data-k="' + c.k + '"><span class="nc-gw-ic">' + c.icon + '</span>' + esc(c.label) + '</button>'; }).join('') + '</div>' +
+          '<div class="nc-fb nc-gw-fb" aria-live="polite"></div>' +
+          '<button type="button" class="nc-btn nc-gw-grow" disabled>' + esc(T.growLabel) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="nc-credit">' + esc(T.credit) + '</p>' +
+      '<div class="nc-gw-gauge" hidden><h5 class="nc-dn-h">' + esc(T.gauge.title) + '</h5><div class="nc-gw-bar">' + T.gauge.parts.map(function (p) { return '<i style="flex:' + p.flex + ';background:' + p.color + '" title="' + esc(p.label) + '"></i>'; }).join('') + '</div>' +
+        '<ul class="nc-gw-key">' + T.gauge.parts.map(function (p) { return '<li><i style="background:' + p.color + '"></i>' + esc(p.label) + '</li>'; }).join('') + '</ul><p class="nc-credit">' + esc(T.gauge.credit) + '</p></div>' +
+      '<div class="nc-gw-ask" hidden><div class="nc-q">' + esc(T.ask) + '</div><div class="nc-opts">' + T.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-gw-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-gw-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-gw-wow" hidden><div class="nc-wow-k">' + esc(T.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(T.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(T.wow.line) + '</p></div>' +
+      '<div class="nc-lf-ctl"><button type="button" class="nc-cup-edit nc-gw-reset" hidden>' + esc(T.resetLabel) + '</button></div>';
+    body.appendChild(g);
+    var fb = g.querySelector('.nc-gw-fb'), tree = g.querySelector('.nc-gw-tree'), growB = g.querySelector('.nc-gw-grow');
+    function chip(k) { return chips.filter(function (c) { return c.k === k; })[0]; }
+    function allFed() { return T.inputs.every(function (c) { return S.fed[c.k]; }); }
+    function draw() {
+      var s = 0.45 + 0.55 * Math.min(S.year, Y) / Y;
+      tree.style.transform = 'scale(' + s.toFixed(3) + ')';
+      g.querySelector('.nc-gw-yr').textContent = S.year >= Y ? T.doneYear : T.yearLabel.replace('{n}', S.year + 1).replace('{t}', Y);
+      g.querySelector('.nc-gw-need').innerHTML = S.year >= Y ? esc(T.grownNote) : T.inputs.map(function (c) { return '<span class="' + (S.fed[c.k] ? 'on' : '') + '">' + (S.fed[c.k] ? '✅ ' : '⬜ ') + c.icon + ' ' + esc(c.short) + '</span>'; }).join('');
+      $$('.nc-gw-c', g).forEach(function (b) { b.disabled = S.year >= Y; b.classList.toggle('ok', !!S.fed[b.dataset.k]); });
+      growB.disabled = !allFed() || S.year >= Y; growB.hidden = S.year >= Y;
+      g.querySelector('.nc-gw-gauge').hidden = S.year < Y;
+      g.querySelector('.nc-gw-ask').hidden = S.year < Y;
+      g.querySelector('.nc-gw-wow').hidden = !S.answered;
+      g.querySelector('.nc-gw-reset').hidden = !S.year;
+      if (S.answered) { $$('.nc-gw-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!T.opts[+x.dataset.i].ok); }); g.querySelector('.nc-gw-afb').innerHTML = '✅ ' + esc(T.win); }
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function feed(k) {
+      if (S.year >= Y) return;
+      var c = chip(k);
+      if (!c.need) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(c.hint) + '</span>'; return; }
+      if (S.fed[k]) { fb.textContent = T.alreadyFed; return; }
+      S.fed[k] = 1; save(); ping(); fb.innerHTML = esc(c.note); draw();
+    }
+    $$('.nc-gw-c', g).forEach(function (b) {
+      b.addEventListener('click', function () { if (b.dataset.dragged) return; feed(b.dataset.k); });
+      ncDrag(b, '.nc-gw-frame', function () { feed(b.dataset.k); });
+    });
+    growB.addEventListener('click', function () {
+      if (!allFed() || S.year >= Y) return;
+      S.year++; S.fed = {}; save(); ping(); fb.textContent = S.year >= Y ? '' : T.grewNote;
+      if (S.year >= Y && Snd.isOn && Snd.isOn()) Snd.chime();
+      draw();
+    });
+    $$('.nc-gw-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = T.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ grow: 1 }); note('🌳 Part 3 done: most of a tree is built from air and water.'); draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-gw-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    g.querySelector('.nc-gw-reset').addEventListener('click', function () { S.year = 0; S.fed = {}; S.answered = 0; save(); fb.textContent = ''; g.querySelector('.nc-gw-afb').innerHTML = ''; $$('.nc-gw-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 3: GROW A TREE FROM THIN AIR ---', S.answered ? 'I grew the tree for ' + Y + ' years by giving it carbon dioxide from the air, water, and a few minerals from the soil. Most of its matter came from the air and water, not the soil.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: build a matter-cycle model, run it, switch one part off and watch it break; then the real jar */
+  function buildBoard() {
+    var B = D.board; if (!B) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.board = store.board || {}; var S = store.board; S.arrows = S.arrows || []; S.tried = S.tried || {};
+    var N = B.nodes, byK = {}; N.forEach(function (n) { byK[n.k] = n; });
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(B.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(B.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(B.cardIntro) + '</p><div class="nc-g nc-mb"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-mb'), sel = null, raf = null;
+    g.innerHTML = gameHead(B.kicker, B.title) + '<p class="nc-p">' + esc(B.intro) + '</p>' + job(B.job) +
+      '<div class="nc-mb-board">' +
+        '<svg class="nc-mb-svg" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ncMbHead" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#2f8f5b"/></marker></defs><g class="nc-mb-lines"></g><g class="nc-mb-dots"></g></svg>' +
+        N.map(function (n) { return '<button type="button" class="nc-mb-node" data-k="' + n.k + '" style="left:' + n.x + '%;top:' + (n.y / 70 * 100).toFixed(2) + '%">' + ncPic(n, 'nc-mb-pic') + '<span class="nc-mb-l">' + esc(n.label) + '</span><span class="nc-mb-off" aria-hidden="true">OFF</span></button>'; }).join('') +
+      '</div>' +
+      '<div class="nc-mb-now" aria-live="polite">' + esc(B.start) + '</div>' +
+      '<div class="nc-mb-list" aria-live="polite"></div>' +
+      '<div class="nc-mb-meter"><span class="nc-mb-ml">' + esc(B.meterLabel) + '</span><span class="nc-mb-mbar"><i></i></span><span class="nc-mb-myr"></span></div>' +
+      '<div class="nc-fb nc-mb-fb" aria-live="polite"></div>' +
+      '<div class="nc-mb-ctl"><button type="button" class="nc-btn nc-mb-run" disabled>' + esc(B.runLabel) + '</button><button type="button" class="nc-cup-edit nc-mb-clear" hidden>' + esc(B.clearLabel) + '</button></div>' +
+      '<div class="nc-mb-break" hidden><h5 class="nc-dn-h">' + esc(B.breakTitle) + '</h5><p class="nc-p">' + esc(B.breakIntro) + '</p><div class="nc-mb-offs" role="group" aria-label="Switch one part off">' + N.map(function (n) { return '<button type="button" class="nc-opt nc-mb-ob" data-k="' + n.k + '">' + (n.icon || '') + ' ' + esc(B.offWord) + ' ' + esc(n.label) + '</button>'; }).join('') + '</div><div class="nc-mb-res" aria-live="polite"></div></div>' +
+      '<div class="nc-mb-ask" hidden><div class="nc-q">' + esc(B.ask) + '</div><div class="nc-opts">' + B.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-mb-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-mb-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-mb-reveal" hidden><h5 class="nc-dn-h">' + esc(B.reveal.title) + '</h5><figure class="nc-mb-real"><img src="' + esc(B.reveal.img) + '" alt="' + esc(B.reveal.imgAlt) + '" loading="lazy"><figcaption>' + esc(B.reveal.story) + ' <span class="nc-credit">' + esc(B.reveal.imgCredit) + '</span></figcaption></figure><div class="nc-mt-rows nc-mb-rows"></div></div>' +
+      '<div class="nc-wow nc-mb-twist" hidden><div class="nc-wow-k">' + esc(B.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(B.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(B.twist.line) + '</p></div>';
+    var now = g.querySelector('.nc-mb-now'), fb = g.querySelector('.nc-mb-fb'), runB = g.querySelector('.nc-mb-run'), bar = g.querySelector('.nc-mb-mbar i'), yr = g.querySelector('.nc-mb-myr');
+    function has(a, b) { return S.arrows.some(function (x) { return x[0] === a && x[1] === b; }); }
+    function missing(off) {
+      // the matter loop the model must close (B.need, in order); a part that is OFF breaks every arrow that touches it
+      for (var i = 0; i < B.need.length; i++) {
+        var r = B.need[i], ok = r.any.some(function (alt) { return alt.every(function (p) { return has(p[0], p[1]) && p[0] !== off && p[1] !== off; }); });
+        if (!ok) return r;
+      }
+      return null;
+    }
+    function lineFor(a, b, i) {
+      var A = byK[a], Bn = byK[b];
+      var ax = A.x, ay = A.y, bx = Bn.x, by = Bn.y, dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+      var r = 8, off = 1.6, nx = -uy * off, ny = ux * off;
+      return '<path class="nc-mb-a" data-i="' + i + '" d="M' + (ax + ux * r + nx).toFixed(2) + ' ' + (ay + uy * r + ny).toFixed(2) + ' L' + (bx - ux * (r + 1.5) + nx).toFixed(2) + ' ' + (by - uy * (r + 1.5) + ny).toFixed(2) + '" stroke="#2f8f5b" stroke-width="0.9" fill="none" marker-end="url(#ncMbHead)" vector-effect="non-scaling-stroke"/>';
+    }
+    function draw() {
+      g.querySelector('.nc-mb-lines').innerHTML = S.arrows.map(function (x, i) { return lineFor(x[0], x[1], i); }).join('');
+      $$('.nc-mb-node', g).forEach(function (b) { b.classList.toggle('sel', sel === b.dataset.k); b.classList.toggle('off', S.off === b.dataset.k); });
+      g.querySelector('.nc-mb-list').innerHTML = S.arrows.length ? S.arrows.map(function (x, i) { return '<span class="nc-mb-chip">' + byK[x[0]].icon + ' ' + esc(byK[x[0]].label) + ' → ' + byK[x[1]].icon + ' ' + esc(byK[x[1]].label) + ' <button type="button" class="nc-mb-x" data-i="' + i + '" aria-label="Remove this arrow">✕</button></span>'; }).join('') : '';
+      runB.disabled = !S.arrows.length || !!raf;
+      runB.textContent = S.ran ? B.rerunLabel : B.runLabel;
+      g.querySelector('.nc-mb-clear').hidden = !S.arrows.length || !!S.ran;
+      g.querySelector('.nc-mb-break').hidden = !S.ran;
+      $$('.nc-mb-ob', g).forEach(function (b) { b.classList.toggle('sel', S.off === b.dataset.k); b.classList.toggle('tried', !!S.tried[b.dataset.k]); });
+      g.querySelector('.nc-mb-ask').hidden = !(S.ran && Object.keys(S.tried).length >= 2);
+      if (S.answered) { $$('.nc-mb-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!B.opts[+x.dataset.i].ok); }); g.querySelector('.nc-mb-afb').innerHTML = '✅ ' + esc(B.win); }
+      g.querySelector('.nc-mb-reveal').hidden = !S.answered; g.querySelector('.nc-mb-twist').hidden = !S.answered;
+      if (S.answered) buildReveal();
+      $$('.nc-mb-x', g).forEach(function (x) { x.disabled = !!S.ran; });
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function addArrow(a, b) {
+      if (a === b) return;
+      if (has(a, b)) { now.textContent = B.dupNote; return; }
+      var bad = (B.wrong || []).filter(function (w) { return w.a === a && w.b === b; })[0];
+      if (bad) { ping(true); now.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(bad.hint) + '</span>'; return; }
+      S.arrows.push([a, b]); save(); ping();
+      now.innerHTML = '➜ ' + esc(byK[a].label + ' → ' + byK[b].label) + '. ' + esc(S.ran ? B.lockedNote : B.addedNote);
+      draw();
+    }
+    $$('.nc-mb-node', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.dragged) return;
+        var k = b.dataset.k;
+        if (sel == null) { sel = k; now.textContent = B.pickTo.replace('{a}', byK[k].label); draw(); return; }
+        if (sel === k) { sel = null; now.textContent = B.start; draw(); return; }
+        var a = sel; sel = null; addArrow(a, k);
+        if (!raf) draw();
+      });
+      ncDrag(b, '.nc-mb-node', function (t) { sel = null; addArrow(b.dataset.k, t.dataset.k); });
+    });
+    g.querySelector('.nc-mb-list').addEventListener('click', function (e) { var x = e.target.closest('.nc-mb-x'); if (!x || S.ran) return; S.arrows.splice(+x.dataset.i, 1); save(); draw(); });
+    g.querySelector('.nc-mb-clear').addEventListener('click', function () { S.arrows = []; sel = null; save(); now.textContent = B.start; fb.textContent = ''; draw(); });
+    function animate(ok, done) {
+      var dots = g.querySelector('.nc-mb-dots');
+      if (RM) { bar.style.width = ok ? '100%' : '8%'; yr.textContent = ok ? B.yearsOk : B.yearsBad; done(); return; }
+      runB.disabled = true;
+      var paths = $$('.nc-mb-a', g), t0 = performance.now(), DUR = 3200;
+      dots.innerHTML = paths.map(function () { return '<circle r="1.3" fill="#e0b341" stroke="#7a5a10" stroke-width="0.3"/>'; }).join('');
+      var cs = $$('circle', dots);
+      function frame(t) {
+        var u = clamp((t - t0) / DUR, 0, 1);
+        paths.forEach(function (p, i) { var L = p.getTotalLength(), q = p.getPointAtLength(((u * 2 + i * 0.17) % 1) * L); cs[i].setAttribute('cx', q.x.toFixed(2)); cs[i].setAttribute('cy', q.y.toFixed(2)); });
+        var life = ok ? 1 : Math.max(0.08, 1 - u * 1.1);
+        bar.style.width = (life * 100).toFixed(0) + '%'; bar.parentNode.classList.toggle('bad', !ok && u > 0.3);
+        yr.textContent = B.yearWord + ' ' + Math.round(u * 50);
+        if (u < 1) raf = requestAnimationFrame(frame);
+        else { raf = null; dots.innerHTML = ''; yr.textContent = ok ? B.yearsOk : B.yearsBad; done(); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    runB.addEventListener('click', function () {
+      if (raf || !S.arrows.length) return;
+      S.off = null; var m = missing(null);
+      fb.textContent = '';
+      animate(!m, function () {
+        if (m) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🥀 ' + esc(m.fail) + '</span>'; now.textContent = B.fixNote; }
+        else { S.ran = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); fb.innerHTML = '✅ ' + esc(B.runWin); bind({ board: { arrows: S.arrows } }); }
+        draw();
+      });
+    });
+    $$('.nc-mb-ob', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (raf || !S.ran) return;
+        var k = b.dataset.k; S.off = S.off === k ? null : k;
+        var res = g.querySelector('.nc-mb-res');
+        if (!S.off) { res.textContent = ''; draw(); return; }
+        S.tried[k] = 1; save(); draw();
+        var m = missing(k), O = B.offs[k];
+        res.textContent = '';
+        animate(!m, function () { res.innerHTML = m ? '🥀 ' + esc(O.bad) : '🌱 ' + esc(O.ok); bind({ board: { arrows: S.arrows, tried: Object.keys(S.tried) } }); draw(); });
+      });
+    });
+    $$('.nc-mb-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = B.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ board: { arrows: S.arrows, tried: Object.keys(S.tried), done: 1 } }); note('🫙 Part 4 done: your model ran, and you found the part a sealed world can’t live without.'); try { store.pack = store.pack || {}; store.pack.revealed = 1; save(); document.dispatchEvent(new Event('nc:reveal')); } catch (e) {} draw(); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-mb-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+      });
+    });
+    function buildReveal() {
+      var P = store.pack || {}, R = B.reveal, Pk = D.pack;
+      var life = (P.saved && P.pick != null) ? Pk.options[P.pick].t : R.notSaved;
+      var items = (P.saved && P.items) ? Pk.items.filter(function (x) { return P.items[x.k]; }).map(function (x) { return x.label; }).join(', ') : R.notSaved;
+      g.querySelector('.nc-mb-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+        '<div class="nc-mt-r"><b>' + esc(R.rowLife) + '</b><span>' + esc(life) + '</span><span class="nc-mt-ev">' + esc(R.realLife) + '</span></div>' +
+        '<div class="nc-mt-r"><b>' + esc(R.rowPack) + '</b><span>' + esc(items) + '</span><span class="nc-mt-ev">' + esc(R.realPack) + '</span></div>';
+    }
+    EXTRA_LINES.push(function () { return ['--- PART 4: BUILD, RUN, AND BREAK THE MODEL ---', S.answered ? 'My model’s arrows: ' + S.arrows.map(function (x) { return byK[x[0]].label + ' → ' + byK[x[1]].label; }).join('; ') + '. I switched off: ' + Object.keys(S.tried).map(function (k) { return byK[k].label; }).join(', ') + '. The jar can live without the pill bugs, but not without the decomposers.' : '(not finished yet)']; });
+    draw();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -6162,6 +6599,11 @@
     guard('tracks', buildTracks);
     guard('loop', buildLoop);
     guard('atom', buildAtom);
+    guard('pack', buildPack);
+    guard('arrows', buildArrows);
+    guard('split', buildSplit);
+    guard('grow', buildGrow);
+    guard('board', buildBoard);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

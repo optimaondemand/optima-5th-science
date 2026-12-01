@@ -1,0 +1,1179 @@
+{
+ "onestep": true,
+ "lesson": "23.02",
+ "prefix": "g5sci-23-2",
+ "page": 23,
+ "part": 2,
+ "pages": 30,
+ "title": "Model: Ecosystem Matter Cycle",
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper"
+ ],
+ "figure": {
+  "sel": "#tab-explore .lesson-figure",
+  "img": "images/nc/23-02-bottle.jpg",
+  "label": "📷 Real photo · A sealed bottle garden",
+  "alt": "A sealed glass bottle with a green plant growing inside, standing by a window. Water drops cling to the inside of the glass.",
+  "caption": "Nothing goes in or out of this bottle except light. The water drops on the glass are the bottle's own water, going around and around.",
+  "credit": "Photo: Beeblebrox, Wikimedia Commons, CC BY-SA 4.0."
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 23",
+  "title": "Model: Ecosystem Matter Cycle",
+  "question": "A jar of plants can stay sealed for years and stay alive. How can its matter keep going around?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on the tiny green cells of a moss leaf and pulls back to a clump of moss, a closed bottle garden seen from above, a sealed bottle by a window, Florida seen from space, and the whole Earth.",
+  "frames": [
+   {
+    "img": "images/nc/23-02-zoom-cells.jpg",
+    "w": 1600,
+    "h": 1021,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Inside a moss leaf",
+    "scale": "picture about 0.2 mm across",
+    "line": "Tiny green cells in a moss leaf. They build new matter out of air and water."
+   },
+   {
+    "img": "images/nc/23-02-zoom-moss.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.55,
+    "fy": 0.45,
+    "label": "A clump of moss",
+    "scale": "about 3 cm across",
+    "line": "A clump of moss, the kind that can live inside a closed jar."
+   },
+   {
+    "img": "images/nc/23-02-zoom-jar.jpg",
+    "w": 1364,
+    "h": 1366,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "A sealed bottle garden",
+    "scale": "about 30 cm across",
+    "line": "Looking down into a closed bottle. No food goes in. No trash comes out."
+   },
+   {
+    "img": "images/nc/23-02-zoom-window.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.45,
+    "fy": 0.5,
+    "label": "A sealed bottle by a window",
+    "scale": "about 1 m across",
+    "line": "Sunlight gets in through the glass. Matter cannot get in or out."
+   },
+   {
+    "img": "images/nc/23-02-zoom-florida.jpg",
+    "w": 1600,
+    "h": 1292,
+    "fx": 0.6,
+    "fy": 0.5,
+    "label": "Florida, seen from space",
+    "scale": "about 800 km across",
+    "line": "Pull back. Florida is part of a much bigger sealed jar."
+   },
+   {
+    "img": "images/nc/23-01-zoom-earth.jpg",
+    "w": 1600,
+    "h": 1589,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Planet Earth",
+    "scale": "about 12,700 km across",
+    "line": "Earth is a sealed jar too. Sunlight comes in, but almost no new matter does."
+   }
+  ],
+  "credits": [
+   [
+    "Moss leaf cells (Bryum capillare)",
+    "Des_Callaghan",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Bryum_capillare_leaf_cells_showing_chloroplasts.jpg"
+   ],
+   [
+    "Moss on a tree trunk",
+    "jacilluch",
+    "CC BY-SA 2.0",
+    "https://commons.wikimedia.org/wiki/File:Musgo_-_Sobre_tronco_(6656232655).jpg"
+   ],
+   [
+    "Bottle garden, seen from above",
+    "Anne-Lise Heinrichs",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Bottle_garden.jpg"
+   ],
+   [
+    "Sealed bottle garden by a window",
+    "Beeblebrox",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Lime_pothos_wine_bottle.jpg"
+   ],
+   [
+    "Florida, 18 March 2020 (MODIS)",
+    "NASA GSFC, MODIS Land Rapid Response Team",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Florida_(MODIS_2020-03-18).jpg"
+   ],
+   [
+    "Earth from a million miles away",
+    "NASA (DSCOVR EPIC)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Africa_and_Europe_from_a_Million_Miles_Away.png"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 17.32,
+    "text": "Today's notebook page is Charles Darwin's again, from his book about worms. But first, a jar. Tap the things you would seal inside it. Then predict: with the lid shut, how long will it stay alive? Save your guess, and write why.",
+    "cues": [
+     {
+      "at": "Darwin",
+      "sel": ".nc-jp .nc-g-t",
+      "fx": "glow"
+     },
+     {
+      "at": "jar",
+      "sel": ".nc-jp-jar",
+      "fx": "pop"
+     },
+     {
+      "at": "Tap the things",
+      "sel": ".nc-jp-items",
+      "fx": "reveal"
+     },
+     {
+      "at": "how long",
+      "sel": ".nc-jp-opts",
+      "fx": "point"
+     },
+     {
+      "at": "write why",
+      "sel": "#pred-1",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 14.45,
+    "text": "These are two real pages from Darwin's worm book. Tap a yellow line to read it in plain words. Some lines have an arrow mark. Read one, then tap the arrow it proves. Find all three arrows.",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain words",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "arrow mark",
+      "sel": ".nc-ar-hl",
+      "fx": "pop",
+      "all": true
+     },
+     {
+      "at": "three arrows",
+      "sel": ".nc-ar-svg",
+      "fx": "trace"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.24,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 15.49,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, explain why your jar stays alive, and what a tree is really made of. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-2",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "pop"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 8.99,
+    "text": "Here are today's six words. Model. Producer. Consumer. Decomposer. Arrow. Limit.",
+    "cues": [
+     {
+      "at": "six words",
+      "sel": ".nc-wl-stickers",
+      "fx": "pop"
+     }
+    ]
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "model",
+    "icon": "📐",
+    "def": "A diagram that shows how something works. Today: how matter cycles through an ecosystem."
+   },
+   {
+    "w": "producer",
+    "icon": "🌿",
+    "def": "A plant that makes its own food. The starting point in most matter cycles."
+   },
+   {
+    "w": "consumer",
+    "icon": "🐰",
+    "def": "An animal that eats other living things to get matter and energy."
+   },
+   {
+    "w": "decomposer",
+    "icon": "🍄",
+    "def": "A fungus or bacterium that breaks down dead matter and returns nutrients to soil."
+   },
+   {
+    "w": "arrow",
+    "icon": "➡️",
+    "def": "In a model, shows the direction matter flows from one part to the next."
+   },
+   {
+    "w": "limit",
+    "icon": "🤔",
+    "def": "Something a model leaves out. Every model is a simplification of real life."
+   }
+  ]
+ },
+ "pack": {
+  "kicker": "Warm-Up game",
+  "title": "Seal the jar",
+  "intro": "This jar's lid screws on tight. Once it's closed, nothing gets in or out except light. What would you seal inside so it stays alive?",
+  "job": [
+   "Tap (or drag) the things you would seal in the jar.",
+   "Pick how long you think it will stay alive.",
+   "Save your prediction, then write one reason."
+  ],
+  "img": "images/nc/23-02-jar.jpg",
+  "alt": "A tall glass jar with a metal screw lid, standing on a windowsill. Inside are dark soil, green moss and a few small plants.",
+  "credit": "Example: a sealed jar garden made by schoolchildren in Germany. Photo: Dstern, Wikimedia Commons, CC BY-SA 4.0.",
+  "dropLabel": "The jar. Drop things here.",
+  "inLabel": "In the jar:",
+  "emptyLabel": "Nothing chosen yet. Tap things to seal inside.",
+  "items": [
+   {
+    "k": "plant",
+    "label": "A moss plant",
+    "icon": "🌱",
+    "img": "images/nc/23-02-card-plant.jpg",
+    "note": "Plants make food from light, air and water."
+   },
+   {
+    "k": "soil",
+    "label": "Soil",
+    "icon": "🟫",
+    "img": "images/nc/23-02-card-soil.jpg",
+    "note": "Soil is full of living things too small to see."
+   },
+   {
+    "k": "bugs",
+    "label": "Two pill bugs",
+    "icon": "🪲",
+    "img": "images/nc/23-02-card-pillbug.jpg",
+    "note": "Pill bugs eat dead leaves."
+   },
+   {
+    "k": "water",
+    "label": "A little water",
+    "icon": "💧",
+    "img": "images/nc/23-02-card-water.jpg",
+    "note": "Living things need water."
+   },
+   {
+    "k": "air",
+    "label": "Air",
+    "icon": "🌬️",
+    "note": "Air holds carbon dioxide and oxygen, even though you can't see them."
+   },
+   {
+    "k": "food",
+    "label": "A food packet for each week",
+    "icon": "📦",
+    "no": true,
+    "note": "This jar is sealed shut. Nothing can be added once the lid is on."
+   }
+  ],
+  "q": "Lid shut. How long will the jar stay alive?",
+  "options": [
+   {
+    "t": "About a week"
+   },
+   {
+    "t": "About a year"
+   },
+   {
+    "t": "Fifty years or more"
+   }
+  ],
+  "saveLabel": "🫙 Seal it and save my prediction",
+  "editLabel": "✏️ Change my prediction",
+  "saved": "Your jar and prediction are saved.",
+  "locked": "Part 4 checked it against a real jar, so it's locked now.",
+  "needItem": "Put at least one thing in the jar first.",
+  "reasonPrompt": "Why do you think so? Write at least one sentence.",
+  "placeholder": "I think the jar will... because..."
+ },
+ "source": {
+  "kicker": "Part 1 game · Two real pages from 1881",
+  "title": "Darwin's worms at work",
+  "intro": "Here are two more pages from the same 1881 book. Darwin wrote down exactly what worms do with fallen leaves. Each fact he saw is evidence for an arrow in a model.",
+  "img": "images/nc/23-02-darwin.jpg",
+  "w": 2400,
+  "h": 2012,
+  "tag": "Real source from 1881",
+  "alt": "Pages 59 and 60 of Charles Darwin's 1881 book about worms, describing how worms drag leaves into their burrows.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Lines with a ➜ mark prove an arrow. Read one, then tap the arrow it proves."
+  ],
+  "lines": [
+   {
+    "y": [
+     523,
+     638
+    ],
+    "x": [
+     130,
+     1076
+    ],
+    "en": "Worms grab leaves and other things for two reasons: to eat them, and to plug the tops of their tunnels.",
+    "arrow": "leaf>worm",
+    "arrowYes": "Right. Worms eat leaves, so leaf matter moves into the worm.",
+    "arrowHint": "Read the line again. What do worms do with the leaves? They eat them. Which way does the matter move?"
+   },
+   {
+    "y": [
+     702,
+     1004
+    ],
+    "x": [
+     130,
+     1076
+    ],
+    "en": "Leaf stems, flower stalks, rotting twigs, bits of paper, feathers, wool and horse hairs all get dragged down into their tunnels.",
+    "arrow": "leaf>soil",
+    "arrowYes": "Right. Dragged down the tunnel, the leaf's matter is now under the ground, in the soil.",
+    "arrowHint": "Where do the leaves end up? Down in the tunnels, under the ground."
+   },
+   {
+    "y": [
+     1004,
+     1190
+    ],
+    "x": [
+     130,
+     1076
+    ],
+    "en": "Darwin once saw seventeen leaf stalks sticking out of one worm hole, and ten out of another."
+   },
+   {
+    "y": [
+     460,
+     768
+    ],
+    "x": [
+     1318,
+     2283
+    ],
+    "en": "He found nine leaves in a single tunnel. The worms hadn't eaten them all yet, so they may be saved as food for later.",
+    "arrow": "leaf>worm",
+    "arrowYes": "Right. Leaves saved as food will end up inside the worm.",
+    "arrowHint": "These leaves are saved as food. Food goes into which living thing?"
+   },
+   {
+    "y": [
+     772,
+     1080
+    ],
+    "x": [
+     1318,
+     2283
+    ],
+    "en": "When lots of leaves have fallen, worms pile up more than they can use, like a little roof over the hole."
+   },
+   {
+    "y": [
+     1648,
+     1838
+    ],
+    "x": [
+     1318,
+     2283
+    ],
+    "en": "Worms fill the gaps between the leaves with wet earth that comes out of their own bodies.",
+    "arrow": "worm>soil",
+    "arrowYes": "Right. The earth that comes out of a worm's body becomes soil, so matter moves from the worm into the soil.",
+    "arrowHint": "Read it again. What comes out of the worm's body, and where does it go?"
+   }
+  ],
+  "asks": [],
+  "plate": {
+   "img": "images/nc/23-02-plug.jpg",
+   "alt": "A real earthworm burrow on a lawn, its mouth plugged with dead leaves and stems pulled half into the hole.",
+   "cap": "The same thing today: a worm's burrow plugged with leaves on a lawn in Scotland. Photo: Rosser1954, Wikimedia Commons, CC BY-SA 4.0."
+  },
+  "credit": "Charles Darwin, The Formation of Vegetable Mould, through the Action of Worms (London: John Murray, 1881), pp. 59–60. Internet Archive (formationofveget00darw_0). Public domain. Plain-English notes written for this lesson."
+ },
+ "srcArrows": {
+  "kicker": "Part 1 · Darwin's model",
+  "title": "Turn Darwin's words into arrows",
+  "intro": "A model's arrows need evidence. Read a line marked ➜, then tap the arrow it proves.",
+  "alt": "A small model with three circles: a fallen leaf, a worm, and soil. Arrows appear as you prove them.",
+  "nodes": [
+   {
+    "k": "leaf",
+    "label": "Fallen leaf",
+    "icon": "🍂",
+    "x": 60,
+    "y": 60
+   },
+   {
+    "k": "worm",
+    "label": "Worm",
+    "icon": "🪱",
+    "x": 240,
+    "y": 60
+   },
+   {
+    "k": "soil",
+    "label": "Soil",
+    "icon": "🟫",
+    "x": 150,
+    "y": 180
+   }
+  ],
+  "choices": [
+   "leaf>worm",
+   "worm>leaf",
+   "leaf>soil",
+   "soil>leaf",
+   "worm>soil",
+   "soil>worm"
+  ],
+  "start": "Tap a yellow line with a ➜ mark on Darwin's pages.",
+  "ask": "Line {n} proves an arrow. Which one? Tap it below.",
+  "already": "You already placed that arrow. Find a line with a different one.",
+  "notArrow": "That line is an interesting detail, but it doesn't prove an arrow. Try a line with a ➜ mark.",
+  "win": "Three arrows, all proved by Darwin's own words: leaf to worm, leaf to soil, and worm to soil.",
+  "resetLabel": "↺ Clear my arrows"
+ },
+ "split": {
+  "kicker": "Part 2 game · Split the leaf",
+  "title": "Where does a rotting leaf go?",
+  "intro": "Some people think a rotting leaf just disappears. Let's test that. This leaf is cut into 10 blocks of matter. Read what happened to each block, then send it where it really went.",
+  "job": [
+   "Tap a block (or drag it) to read its clue.",
+   "Tap where that block's matter went.",
+   "Watch the counter. Can any block vanish?"
+  ],
+  "img": "images/nc/23-02-leaf.jpg",
+  "alt": "A single fallen maple leaf, yellow and brown, lying on dark wet ground.",
+  "credit": "Photo: Antti Pääkkönen, Wikimedia Commons, CC0. The 10 blocks are a model; a real leaf breaks up in many ways at once.",
+  "countLabel": "Matter in the game: {n} of {t} blocks",
+  "leftLabel": "Still on the leaf: {n}",
+  "startClue": "Tap a numbered block on the leaf to read what happened to it.",
+  "nextClue": "Good. Pick another block.",
+  "pickFirst": "First tap a numbered block on the leaf.",
+  "bins": [
+   {
+    "k": "air",
+    "label": "Into the air, as a gas",
+    "icon": "🌬️"
+   },
+   {
+    "k": "fungi",
+    "label": "Into fungi and bacteria",
+    "icon": "🍄"
+   },
+   {
+    "k": "worms",
+    "label": "Into worms and pill bugs",
+    "icon": "🪱"
+   },
+   {
+    "k": "soil",
+    "label": "Into the soil",
+    "icon": "🟫"
+   },
+   {
+    "k": "gone",
+    "label": "It just disappears",
+    "icon": "✨",
+    "vanish": true,
+    "hint": "Matter can't vanish. Every block went somewhere. Read the clue again."
+   }
+  ],
+  "blocks": [
+   {
+    "clue": "Water inside the leaf dried out and floated away as water vapor.",
+    "bin": "air",
+    "yes": "Right. Water vapor is a gas in the air.",
+    "hint": "It floated away as water vapor. Where do gases go?"
+   },
+   {
+    "clue": "A fungus thread grew into this piece and fed on it.",
+    "bin": "fungi",
+    "yes": "Right. The piece became part of the fungus.",
+    "hint": "Something grew into it and fed on it. What was that something?"
+   },
+   {
+    "clue": "A worm pulled this piece into its tunnel and ate it.",
+    "bin": "worms",
+    "yes": "Right. It's inside the worm now.",
+    "hint": "Who ate it?"
+   },
+   {
+    "clue": "Bacteria fed on this piece and breathed it out as carbon dioxide gas.",
+    "bin": "air",
+    "yes": "Right. Carbon dioxide is a gas in the air.",
+    "hint": "It was breathed out as a gas. Where does a gas go?"
+   },
+   {
+    "clue": "A pill bug chewed this piece off and swallowed it.",
+    "bin": "worms",
+    "yes": "Right. It's inside the pill bug now.",
+    "hint": "Who swallowed it?"
+   },
+   {
+    "clue": "After a worm ate it, this piece came out of the worm as dark crumbs in the ground.",
+    "bin": "soil",
+    "yes": "Right. Worm crumbs become soil, just as Darwin said.",
+    "hint": "It came out of the worm. Where did the crumbs end up?"
+   },
+   {
+    "clue": "Mushroom threads soaked this piece up to build their own bodies.",
+    "bin": "fungi",
+    "yes": "Right. Mushrooms are fungi.",
+    "hint": "Mushrooms used it to build themselves. Which group are mushrooms in?"
+   },
+   {
+    "clue": "This piece crumbled into tiny bits that mixed into the dark top layer of the ground.",
+    "bin": "soil",
+    "yes": "Right. Those bits are part of the soil now.",
+    "hint": "It mixed into the dark top layer of the ground. What is that layer called?"
+   },
+   {
+    "clue": "Fungi fed on this piece and breathed it out as carbon dioxide.",
+    "bin": "air",
+    "yes": "Right. The fungi sent it into the air as a gas.",
+    "hint": "Breathed out as carbon dioxide. Is that a solid, or a gas?"
+   },
+   {
+    "clue": "Bacteria broke this piece down into nutrients that stayed in the ground.",
+    "bin": "soil",
+    "yes": "Right. Nutrients in the soil are what the next plant will use.",
+    "hint": "The nutrients stayed in the ground. Where is that?"
+   }
+  ],
+  "win": "All 10 blocks went somewhere real: into the air, into fungi and bacteria, into worms and pill bugs, and into the soil. The counter never dropped. A rotting leaf doesn't disappear. Its matter moves.",
+  "resetLabel": "↺ Put the leaf back together"
+ },
+ "grow": {
+  "kicker": "Part 3 game · Grow a tree from thin air",
+  "title": "What is a tree built from?",
+  "intro": "A simple four-box model has no box for air. Is that a problem? Grow this oak for four years and find out what it's really made of.",
+  "job": [
+   "Each year, tap (or drag) the three things a tree takes in.",
+   "Watch out: some things look useful but aren't matter the tree builds with.",
+   "Press Grow. After year 4, see what the wood is made of."
+  ],
+  "img": "images/nc/23-02-oak.jpg",
+  "alt": "A large white oak tree with a wide crown, standing on a lawn in autumn.",
+  "credit": "Photo: Marty Aligata, Wikimedia Commons, CC BY-SA 4.0. The tree growing on screen is a model.",
+  "years": 4,
+  "yearLabel": "Year {n} of {t}",
+  "doneYear": "Fully grown",
+  "growLabel": "🌳 Grow one year",
+  "grewNote": "It grew! Feed it again for the next year.",
+  "alreadyFed": "The tree already has that for this year.",
+  "grownNote": "Four years of carbon dioxide, water and a few minerals. Now look at what the wood is made of.",
+  "inputs": [
+   {
+    "k": "co2",
+    "need": true,
+    "icon": "☁️",
+    "label": "Carbon dioxide from the air",
+    "short": "carbon dioxide from the air",
+    "note": "The leaves take in carbon dioxide gas through tiny holes."
+   },
+   {
+    "k": "water",
+    "need": true,
+    "icon": "💧",
+    "label": "Water from the soil",
+    "short": "water",
+    "note": "The roots pull up water."
+   },
+   {
+    "k": "min",
+    "need": true,
+    "icon": "🪨",
+    "label": "A pinch of minerals from the soil",
+    "short": "a pinch of minerals",
+    "note": "Just a tiny amount. Minerals help the tree work, but they add very little weight."
+   }
+  ],
+  "decoys": [
+   {
+    "k": "soil",
+    "icon": "🟫",
+    "label": "A big scoop of soil",
+    "hint": "Trees don't eat soil. In lesson 17.01, van Helmont's soil hardly changed while his willow grew heavy."
+   },
+   {
+    "k": "sun",
+    "icon": "☀️",
+    "label": "Sunlight",
+    "hint": "Sunlight gives the tree energy to build, but light is not matter. It adds no weight."
+   }
+  ],
+  "gauge": {
+   "title": "What a tree's dry wood is made of",
+   "parts": [
+    {
+     "label": "Carbon, about 50 of every 100 parts. It came from carbon dioxide in the air.",
+     "flex": 50,
+     "color": "#4f7cac"
+    },
+    {
+     "label": "Oxygen, about 44 parts. It came from the air and from water.",
+     "flex": 44,
+     "color": "#8fbde0"
+    },
+    {
+     "label": "Hydrogen, about 6 parts. It came from water.",
+     "flex": 6,
+     "color": "#2e86c1"
+    },
+    {
+     "label": "Minerals from the soil: less than 1 part.",
+     "flex": 0.8,
+     "color": "#8d6e63"
+    }
+   ],
+   "credit": "Source: Roger C. Pettersen, USDA Forest Products Laboratory, “The Chemical Composition of Wood” (1984): wood is about 50% carbon, 6% hydrogen and 44% oxygen, and its minerals (ash) are usually less than 1% in trees like this oak."
+  },
+  "ask": "So where did most of the tree's matter come from?",
+  "opts": [
+   {
+    "t": "The soil it grew in",
+    "hint": "Less than 1 part in 100 came from the soil. Look at the brown sliver in the bar."
+   },
+   {
+    "t": "Air and water",
+    "ok": true
+   },
+   {
+    "t": "Sunlight",
+    "hint": "Sunlight is energy, not matter. It powered the building but added no weight."
+   }
+  ],
+  "win": "Right. A tree is built mostly from carbon dioxide out of the air, plus water. That's the arrow a four-box model leaves out.",
+  "wow": {
+   "k": "Wait, really?",
+   "head": "Half of a tree's dry wood is carbon pulled out of the air.",
+   "line": "Every log in a forest started as an invisible gas. When the log rots, decomposers send that carbon back into the air, and the next tree pulls it in again."
+  },
+  "resetLabel": "↺ Start the tree over"
+ },
+ "board": {
+  "icon": "🫙",
+  "cardTitle": "Build, Run, and Break a Model",
+  "cardIntro": "A model is only useful if you can test it. Build yours, run it, and then find out which part a sealed world can't live without.",
+  "kicker": "Part 4 game · Build it, run it, break it",
+  "title": "Build a sealed world",
+  "intro": "Here are six parts of a sealed jar garden. Draw arrows to show where matter goes. Then run your model for 50 years and see if the jar stays alive.",
+  "job": [
+   "Tap one part, then another, to draw an arrow (or drag from one to the other).",
+   "Show every way matter moves. Tap ✕ to remove an arrow.",
+   "Press Run. If the jar fails, read why and fix your model.",
+   "Then switch parts off, one at a time."
+  ],
+  "nodes": [
+   {
+    "k": "plant",
+    "label": "Plant",
+    "icon": "🌱",
+    "img": "images/nc/23-02-card-plant.jpg",
+    "x": 30,
+    "y": 13
+   },
+   {
+    "k": "bug",
+    "label": "Pill bugs",
+    "icon": "🪲",
+    "img": "images/nc/23-02-card-pillbug.jpg",
+    "x": 70,
+    "y": 13
+   },
+   {
+    "k": "mush",
+    "label": "Decomposers",
+    "icon": "🍄",
+    "img": "images/nc/23-01-zoom-mushroom.jpg",
+    "x": 87,
+    "y": 37
+   },
+   {
+    "k": "soil",
+    "label": "Soil",
+    "icon": "🟫",
+    "img": "images/nc/23-02-card-soil.jpg",
+    "x": 70,
+    "y": 58
+   },
+   {
+    "k": "water",
+    "label": "Water",
+    "icon": "💧",
+    "img": "images/nc/23-02-card-water.jpg",
+    "x": 30,
+    "y": 58
+   },
+   {
+    "k": "air",
+    "label": "Air",
+    "icon": "🌬️",
+    "x": 13,
+    "y": 37
+   }
+  ],
+  "need": [
+   {
+    "any": [
+     [
+      [
+       "air",
+       "plant"
+      ]
+     ]
+    ],
+    "fail": "The plant has no carbon dioxide, so it can't build new leaves. Which part brings it in?"
+   },
+   {
+    "any": [
+     [
+      [
+       "water",
+       "plant"
+      ]
+     ]
+    ],
+    "fail": "The plant is drying out. Draw the arrow that gives the plant water."
+   },
+   {
+    "any": [
+     [
+      [
+       "plant",
+       "mush"
+      ]
+     ],
+     [
+      [
+       "plant",
+       "bug"
+      ],
+      [
+       "bug",
+       "mush"
+      ]
+     ]
+    ],
+    "fail": "Dead leaves are piling up and nothing is breaking them down. Show how dead plant matter reaches the decomposers."
+   },
+   {
+    "any": [
+     [
+      [
+       "mush",
+       "soil"
+      ]
+     ]
+    ],
+    "fail": "The soil is running out of nutrients. Who puts them back?"
+   },
+   {
+    "any": [
+     [
+      [
+       "soil",
+       "plant"
+      ]
+     ]
+    ],
+    "fail": "The nutrients are stuck in the soil. How do they get back into the plant?"
+   },
+   {
+    "any": [
+     [
+      [
+       "mush",
+       "air"
+      ]
+     ],
+     [
+      [
+       "bug",
+       "air"
+      ]
+     ]
+    ],
+    "fail": "The air is running out of carbon dioxide. Which living things breathe it back out?"
+   }
+  ],
+  "wrong": [
+   {
+    "a": "bug",
+    "b": "plant",
+    "hint": "Pill bugs don't feed the plant directly. Their droppings go into the soil first."
+   }
+  ],
+  "start": "Tap a part to start an arrow.",
+  "pickTo": "From {a}. Now tap where the matter goes.",
+  "addedNote": "Add another arrow, or press Run.",
+  "dupNote": "You already drew that arrow.",
+  "lockedNote": "Arrow added. Switch a part off again to test it.",
+  "runLabel": "▶ Run the jar for 50 years",
+  "rerunLabel": "✔ Model works",
+  "clearLabel": "↺ Clear all arrows",
+  "meterLabel": "Jar life (model)",
+  "yearWord": "Year",
+  "yearsOk": "50 years ✓",
+  "yearsBad": "Failed",
+  "fixNote": "Fix your model, then press Run again.",
+  "runWin": "Your model works! Matter keeps going around, so in your model the jar stays alive for 50 years.",
+  "breakTitle": "Now break it",
+  "breakIntro": "Switch one part off and the model runs again. Try at least two parts.",
+  "offWord": "Switch off",
+  "offs": {
+   "plant": {
+    "bad": "No plant, no new food. The pill bugs starve, the decomposers run out of dead matter, and the jar dies.",
+    "ok": "No plant, no new food."
+   },
+   "bug": {
+    "ok": "The jar keeps going! Dead leaves still reach the decomposers, so the loop stays closed.",
+    "bad": "In your model, dead leaves only reach the decomposers through the pill bugs. But real leaves drop straight onto the soil. Add an arrow from the plant to the decomposers, then try again."
+   },
+   "mush": {
+    "bad": "No decomposers: dead leaves pile up, the soil runs out of nutrients, the air runs low on carbon dioxide, and the plant starves. The jar dies.",
+    "ok": "No decomposers."
+   },
+   "soil": {
+    "bad": "No soil: there's nowhere to store the nutrients the decomposers free up. The plant starves.",
+    "ok": "No soil."
+   },
+   "water": {
+    "bad": "No water: the plant dries out and the decomposers stop working.",
+    "ok": "No water."
+   },
+   "air": {
+    "bad": "No air: no carbon dioxide for the plant to build with, and no oxygen for the pill bugs and decomposers. Everything stops.",
+    "ok": "No air."
+   }
+  },
+  "ask": "Which part could the jar live without?",
+  "opts": [
+   {
+    "t": "The pill bugs",
+    "ok": true
+   },
+   {
+    "t": "The decomposers",
+    "hint": "Switch the decomposers off. What happens to the dead leaves?"
+   },
+   {
+    "t": "The air",
+    "hint": "Switch the air off. What can the plant no longer build with?"
+   }
+  ],
+  "win": "Right. A sealed world needs a plant, decomposers, soil, water and air to keep matter going around. The pill bugs are a bonus.",
+  "reveal": {
+   "title": "Prediction vs. evidence: a real sealed garden",
+   "img": "images/nc/23-02-bottle.jpg",
+   "imgAlt": "A sealed glass bottle with a green plant growing inside, standing by a window.",
+   "imgCredit": "Photo: a different sealed bottle garden, by Beeblebrox, Wikimedia Commons, CC BY-SA 4.0.",
+   "story": "In 1960, an English engineer named David Latimer put compost, a little water and one spiderwort seedling into a big glass bottle and sealed it. He opened it only once, in 1972, to add a little more water. Then it stayed shut, and the plant kept growing for decades.",
+   "colPred": "Your prediction",
+   "colData": "The real bottle",
+   "rowLife": "How long it lived",
+   "rowPack": "What went inside",
+   "realLife": "More than 40 years after it was sealed (still growing when it was reported in 2013).",
+   "realPack": "Compost (soil full of decomposers), a little water, air, and one plant. No animals were added.",
+   "notSaved": "(you didn't save a prediction)"
+  },
+  "twist": {
+   "k": "The twist",
+   "head": "Your model has one picture for “decomposers.” The real bottle holds more of them than you could ever count.",
+   "line": "Every model leaves things out. Your board didn't show the sunlight coming through the glass, or the millions of bacteria and fungi hiding in the compost. That's OK. A model is useful when it shows what you need to see, like the one part a sealed world can't live without."
+  }
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-lf",
+   "title": "Watch an earthworm move",
+   "src": "assets/video/23-02-worm.mp4",
+   "poster": "images/nc/23-02-worm-poster.jpg",
+   "intro": "A real earthworm on the move. Worms have no legs. They stretch and squeeze their bodies to push through the ground, swallowing earth as they dig.",
+   "look": [
+    "Watch the body stretch long and thin, then squeeze short and fat.",
+    "The worm moves without any legs at all.",
+    "Underground, worms swallow earth as they dig and leave it behind as dark crumbs."
+   ],
+   "credit": "Video: “Earthworm moving” by Syrio (CC BY-SA 4.0), via Wikimedia Commons. Cut to 15 seconds and muted for this lesson."
+  },
+  "data": {
+   "host": ".nc-mb",
+   "after": ".nc-mb-twist",
+   "title": "A giant sealed world that ran short of air",
+   "intro": "Biosphere 2 is a huge sealed glass building in Arizona. In 1991, eight people sealed themselves inside with plants, animals and soil. Here is how much oxygen was in its air.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Compare the start with 16 months later."
+   ],
+   "bars": [
+    {
+     "name": "Outside air",
+     "v": 21,
+     "color": "#8fbde0"
+    },
+    {
+     "name": "Inside, 1991",
+     "name2": "at the start",
+     "v": 21,
+     "color": "#2f8f5b"
+    },
+    {
+     "name": "Inside, 1993",
+     "name2": "16 months later",
+     "v": 14,
+     "color": "#b33"
+    }
+   ],
+   "unit": "% oxygen",
+   "step": 5,
+   "ylabel": "oxygen in the air (%)",
+   "ask": "How much of its oxygen did Biosphere 2's air lose in those 16 months?",
+   "opts": [
+    {
+     "t": "About one third of it",
+     "ok": true
+    },
+    {
+     "t": "Almost none",
+     "hint": "Compare the green bar with the red one. Is that almost the same?"
+    },
+    {
+     "t": "All of it",
+     "hint": "Look at the red bar. It didn't drop to zero."
+    }
+   ],
+   "win": "Right. It fell from about 21 parts in 100 to about 14, so a third of the oxygen was gone. Scientists found the soil held far too much rotting matter, and its decomposers used the oxygen up. The builders' model had left that out.",
+   "alt": "A bar chart: outside air has about 21 percent oxygen. Inside Biosphere 2 the air started at about 21 percent in 1991 and fell to about 14 percent 16 months later.",
+   "credit": "Data: J. P. Severinghaus and others, “Oxygen loss in Biosphere 2,” Eos 75(3): 33–37 (1994): oxygen fell from about 21% to about 14% in the first 16 months. Values rounded as reported."
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-1"
+  ],
+  "renumber": {
+   "partb-2": "1",
+   "partb-3": "2"
+  },
+  "keep": [
+   "partb-2",
+   "partb-3"
+  ],
+  "partBSub": "Answer in complete sentences about the model you built in Part 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Darwin's pages showed worms moving matter into the soil. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "Why the jar lives",
+    "prompt": "Your model ran for 50 years. Explain how matter kept going around inside the sealed jar. Use the words “decomposer” and “cycle”.",
+    "min": 15
+   },
+   {
+    "id": "nc-p3",
+    "label": "What is a tree made of?",
+    "prompt": "A classmate says a tree is made of soil. Use Part 3 to explain where most of a tree's matter really comes from.",
+    "min": 15
+   }
+  ]
+ },
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "Darwin saw worms drag leaves into their tunnels, eat them, and leave earth from their bodies in the soil.",
+   "When a leaf rots, its matter goes into the air, fungi and bacteria, worms, and the soil. None of it vanishes.",
+   "About half of a tree's dry wood is carbon taken from the air. Less than 1 part in 100 comes from soil minerals.",
+   "In my model, switching off the decomposers made dead leaves pile up and the soil run out of nutrients.",
+   "In my model, the jar kept going without the pill bugs, but not without the decomposers.",
+   "A real bottle garden sealed in 1972 was still growing more than 40 years later."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: what you sealed in the jar, your prediction, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (why the jar lives, and what a tree is made of).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ],
+ "camera": {
+  "missions": [
+   "The arrows you placed from Darwin's pages (Part 1)",
+   "Your leaf with all 10 blocks moved (Part 2)",
+   "Your full-grown tree and what its wood is made of (Part 3)",
+   "Your model running, with one part switched off (Part 4)"
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?",
+   "you": true
+  },
+  {
+   "page": 24,
+   "who": "Next: What is a galaxy?",
+   "what": "Zooming all the way out to the Milky Way."
+  }
+ ]
+}

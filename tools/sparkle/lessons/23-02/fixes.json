@@ -1,0 +1,87 @@
+[
+ {
+  "find": "<p>What can you discover about something ordinary when you observe it the way a scientist would?</p>",
+  "replace": "<p>A jar of plants can stay sealed for years and stay alive. How can its matter keep going around?</p>",
+  "why": "Generic copy-paste Big Question -> the sealed-jar question (Porter picked it in Round 4; also the opener end card)."
+ },
+ {
+  "find": "<div class=\"info-value\">SC.5.N.2.1 · TEKS 5.12(B), 5.12(C)</div>",
+  "replace": "<div class=\"info-value\">SC.5.N.2.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"act-title\">📖 Before You Investigate</div>",
+  "replace": "<div class=\"act-title\">📖 The Lesson</div>",
+  "why": "Builder leftover: the Investigate tab is merged into Part 4."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">A short refresher before you head outside</div>",
+  "replace": "<div class=\"act-subtitle\">Darwin's worms, a rotting leaf, a tree made of air, and a model you can break</div>",
+  "why": "Leftover from an outdoor-observation lesson (\"head outside\")."
+ },
+ {
+  "find": "<p>Some matter cycle models add even more: water, air, sunlight, and more types of animals. The more parts you include, the more accurate the model — but also the harder to read. A good model includes the most important parts and leaves out the rest.</p>",
+  "replace": "<p>Two more parts carry matter too, even though they are easy to forget: <strong>air</strong> and <strong>water</strong>. Plants take in carbon dioxide from the air and water from the soil. Decomposers breathe carbon dioxide back out into the air. Sunlight is different: it brings energy, not matter. A good model includes the most important parts and leaves out the rest.</p>",
+  "why": "Plan row: the model shows matter moving through producers, consumers, decomposers, air, water and soil. Added air and water (Porter ticked it). Self-Check answers unchanged."
+ },
+ {
+  "find": "<p>Don't worry if you can't draw well. Scientific sketches are about <em>accuracy</em>, not beauty. A simple drawing with labels and arrows can carry more information than three sentences of writing.</p>\n          <p><strong>Real-World Connection:</strong> Field biologists who study plants, animals, or rocks still sketch in their notebooks every single day. A photo can miss what matters. A sketch shows what the scientist <em>chose</em> to focus on — and that's evidence too.</p>",
+  "replace": "<p>Every model leaves things out. That isn't a mistake: it's what makes a model simple enough to use. But it means you have to ask what your model is missing. A four-box model has no box for air, so it hides where most of a plant's matter really comes from. A real forest also has thousands of kinds of living things, not four. When you use a model, ask two questions: what does it show well, and what does it leave out?</p>",
+  "why": "Section 3 body was a leftover from a leaf-sketching lesson; replaced with model-limits content (Porter ticked it)."
+ },
+ {
+  "find": "<p style=\"font-size:15px;color:#5A4D3E;line-height:1.65;margin:0 0 8px;\">People can change ecosystems in ways that are <strong>harmful</strong> or <strong>beneficial</strong>:</p>\n        <p style=\"font-size:15px;color:#5A4D3E;line-height:1.65;margin:0 0 8px;\">❌ <strong>Harmful:</strong> Cutting down large areas of forest removes habitat and disrupts matter cycles. Dumping waste into rivers adds harmful substances that don't belong in the cycle.</p>\n        <p style=\"font-size:15px;color:#5A4D3E;line-height:1.65;margin:0 0 8px;\">✅ <strong>Beneficial:</strong> Planting trees restores habitat and helps carbon cycle back through living things. Creating wildlife refuges protects areas so matter can cycle naturally. Cleaning up polluted waterways helps restore healthy ecosystems.</p>\n        <p style=\"font-size:15px;color:#5A4D3E;line-height:1.65;margin:0;\">🤔 <strong>Think about it:</strong> If a factory dumps chemicals into a river, how might the matter cycle in that ecosystem be disrupted? What could people do to fix it?</p>",
+  "replace": "<p style=\"font-size:15px;color:#5A4D3E;line-height:1.65;margin:0;\">❌ Cutting down large forests or dumping waste into rivers breaks the matter cycle. ✅ Planting trees, protecting wildlife areas and cleaning up waterways help matter cycle again.</p>",
+  "why": "\"Helpful or Harmful\" cut to two lines (Porter ticked it); same ideas, shorter."
+ },
+ {
+  "find": "      <div class=\"callout callout-tip\" style=\"margin-top:16px;\">\n        <span class=\"callout-icon\">🌱</span>\n        <p><strong>Quick reminder:</strong> Two senses are off-limits today — taste and smell from anything outdoors. Stick to looking, feeling (gently), and measuring.</p>\n      </div>\n",
+  "replace": "",
+  "why": "Leftover safety note from an outdoor-observation lesson (taste and smell)."
+ },
+ {
+  "find": "correct this misconception. No starter.",
+  "replace": "correct this misconception.",
+  "why": "'No starter.' is a builder's note (CER claim)."
+ },
+ {
+  "find": "Cite at least two parts of your model as evidence. No starter.",
+  "replace": "Cite at least two parts of your model as evidence.",
+  "why": "'No starter.' is a builder's note (CER evidence)."
+ },
+ {
+  "find": "Explain why decomposers are essential. No starter.",
+  "replace": "Explain why decomposers are essential.",
+  "why": "'No starter.' is a builder's note (CER reasoning)."
+ },
+ {
+  "find": "copy your gathered answers into Canvas — and add a photo of your notebook sketch and table. Use this checklist before you submit.",
+  "replace": "copy your gathered answers into Canvas. Use this checklist before you submit.",
+  "why": "What to Turn In asked for a photo of a notebook sketch and table that no longer exist."
+ },
+ {
+  "find": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences about the model you drew.</p>",
+  "replace": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences about the model you built in Part 4.</p>",
+  "why": "Part B intro pointed at a drawn model; students build it in Part 4."
+ },
+ {
+  "find": "        <div class=\"lesson-figure-label\">📷 Reference · Build Your Matter Cycle Model</div>\n        <img\n          src=\"images/23-02-matter-cycle-diagram.png\"\n          alt=\"A diagram showing a circular matter cycle in a forest, with arrows connecting a plant, a deer, a mushroom, and soil in a complete loop.\"\n          onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'; this.parentElement.querySelector('.lesson-figure-label').style.display='none';\"\n        />\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Clear educational diagram of a forest matter cycle. A green plant, a deer, a mushroom, and a brown soil patch arranged in a circle with curved yellow arrows connecting them clockwise. Simple, bright colors. Clean white background. No text labels.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/23-02-matter-cycle-diagram.jpg</div>\n        </div>\n        <div class=\"lesson-figure-caption\">\n          A simple matter cycle model. Notice how the arrows form a complete loop — matter never stops moving.\n        ",
+  "replace": "        <div class=\"lesson-figure-label\">📷 Real photo · A sealed bottle garden</div>\n        <img src=\"images/nc/23-02-bottle.jpg\" alt=\"A sealed glass bottle with a green plant growing inside, standing by a window. Water drops cling to the inside of the glass.\" />\n        <div class=\"lesson-figure-caption\">\n          Nothing goes in or out of this bottle except light. Photo: Beeblebrox, Wikimedia Commons, CC BY-SA 4.0.\n        ",
+  "why": "'Generate This' image placeholder replaced with a real photo (Porter ticked builder leftovers)."
+ }
+]
