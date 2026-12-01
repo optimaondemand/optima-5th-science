@@ -6532,6 +6532,322 @@
     draw();
   }
 
+  /* ═════════ 24.01 · What is a galaxy: dim the city lights, Galileo's lens, tap the sky, tilt the galaxy, nest the boxes ═════════ */
+  /* Warm-Up: slide city light over a real dark sky (the glow is a labeled model), then predict what the pale band is */
+  function buildDim() {
+    var P = D.dim; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.dim = store.dim || {}; var S = store.dim; if (S.lv == null) S.lv = 0; S.seen = S.seen || {};
+    var g = mk('div', 'nc-g nc-dm');
+    g.innerHTML = gameHead(P.kicker, P.title) + '<p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<figure class="nc-dm-sky"><img src="' + esc(P.img) + '" alt="' + esc(P.alt) + '" draggable="false"><div class="nc-dm-glow" aria-hidden="true"></div><span class="nc-dm-tag">' + esc(P.modelTag) + '</span><span class="nc-dm-say" aria-live="polite"></span></figure>' +
+      '<p class="nc-credit">' + esc(P.credit) + '</p>' +
+      '<div class="nc-dm-ctl"><span class="nc-dm-end">🌑 ' + esc(P.darkLabel) + '</span><input type="range" class="nc-dm-r" min="0" max="100" step="1" aria-label="' + esc(P.sliderLabel) + '"><span class="nc-dm-end">🏙️ ' + esc(P.cityLabel) + '</span></div>' +
+      '<div class="nc-fb nc-dm-fb" aria-live="polite"></div>' +
+      '<div class="nc-dm-ask" hidden><div class="nc-q">' + esc(P.q) + '</div>' +
+        '<div class="nc-opts nc-dm-opts">' + P.options.map(function (o, i) { return '<button type="button" class="nc-opt nc-dm-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div>' +
+        '<div class="nc-jp-save"><button type="button" class="nc-btn nc-dm-savebtn" disabled>' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-dm-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-dm-sfb" aria-live="polite"></div></div>' +
+        '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label></div>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.querySelector('.nc-dm-ask').appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var r = g.querySelector('.nc-dm-r'), glow = g.querySelector('.nc-dm-glow'), say = g.querySelector('.nc-dm-say'), fb = g.querySelector('.nc-dm-fb');
+    PRED_LINE = function () { return ['--- WARM-UP: DIM THE CITY LIGHTS ---', S.saved ? 'My prediction: the pale band is ' + P.options[S.pick].short + '.' : '(not saved yet)']; };
+    function stage(v) { return v < 25 ? 0 : v < 65 ? 1 : 2; }
+    function paint() {
+      var v = S.lv, t = v / 100;
+      glow.style.opacity = (t * 0.92).toFixed(3);
+      g.querySelector('.nc-dm-sky img').style.filter = 'brightness(' + (1 + t * 0.35).toFixed(3) + ') contrast(' + (1 - t * 0.45).toFixed(3) + ')';
+      say.textContent = P.says[stage(v)];
+      r.value = v; r.setAttribute('aria-valuetext', P.says[stage(v)]);
+    }
+    function draw() {
+      paint();
+      var ready = !!(S.seen.city && S.seen.dark);
+      g.querySelector('.nc-dm-ask').hidden = !ready;
+      fb.innerHTML = ready ? '✅ ' + esc(P.both) : (S.seen.city ? '🌙 ' + esc(P.backDark) : '');
+      $$('.nc-dm-o', g).forEach(function (b) { b.classList.toggle('sel', S.pick === +b.dataset.i); b.disabled = !!S.saved; });
+      var sv = g.querySelector('.nc-dm-savebtn'); sv.hidden = !!S.saved; sv.disabled = S.pick == null;
+      g.querySelector('.nc-dm-edit').hidden = !S.saved || !!S.revealed;
+      g.querySelector('.nc-dm-sfb').innerHTML = S.saved ? '✅ ' + esc(P.saved) + (S.revealed ? '<br>🔒 ' + esc(P.locked) : '') : '';
+      g.classList.toggle('nc-done', !!S.saved);
+      refresh();
+    }
+    r.addEventListener('input', function () {
+      S.lv = +r.value;
+      if (S.lv >= 85 && !S.seen.city) { S.seen.city = 1; ping(); }
+      if (S.lv <= 10 && S.seen.city && !S.seen.dark) { S.seen.dark = 1; ping(); }
+      save(); draw();
+    });
+    $$('.nc-dm-o', g).forEach(function (b) { b.addEventListener('click', function () { if (S.saved) return; S.pick = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-dm-savebtn').addEventListener('click', function () {
+      if (S.pick == null) return;
+      S.saved = 1; save(); ping(); bind({ dim: { pick: S.pick } }); note('🌌 Saved. In Part 4 you’ll check your prediction against the evidence.'); draw();
+    });
+    g.querySelector('.nc-dm-edit').addEventListener('click', function () { S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:reveal', draw);
+    draw();
+  }
+
+  /* Part 1: after Galileo's page, drag a telescope lens over a real photo of the band (the lens enlarges the same photo) */
+  function buildScope() {
+    var L = D.scope; if (!L) return;
+    var host = $('.nc-src');
+    if (!host) { var p1 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 1|Section 1/.test(e.textContent); })[0]; host = p1 && p1.closest('.card').querySelector('.card-body'); if (!host) throw new Error('Part 1 card missing'); host = host.lastElementChild; }
+    store.scope = store.scope || {}; var S = store.scope; S.found = S.found || {}; if (S.x == null) { S.x = L.start[0]; S.y = L.start[1]; }
+    var g = mk('div', 'nc-g nc-sc');
+    g.innerHTML = gameHead(L.kicker, L.title) + '<p class="nc-p">' + esc(L.intro) + '</p>' + job(L.job) +
+      '<div class="nc-sc-stage" style="aspect-ratio:' + L.w + '/' + L.h + '"><img class="nc-sc-img" src="' + esc(L.img) + '" alt="' + esc(L.alt) + '" draggable="false">' +
+        L.spots.map(function (s, i) { return '<span class="nc-sc-spot" data-i="' + i + '" style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%" aria-hidden="true">' + (i + 1) + '</span>'; }).join('') +
+        '<div class="nc-sc-lens" tabindex="0" role="button" aria-label="' + esc(L.lensLabel) + '"><div class="nc-sc-in"></div><span class="nc-sc-x">' + esc(L.zoomTag) + '</span></div>' +
+      '</div>' +
+      '<p class="nc-sc-tag">' + esc(L.modelTag) + '</p>' +
+      '<div class="nc-sc-count"><b>0</b> of ' + L.spots.length + ' ' + esc(L.countLabel) + '</div>' +
+      '<div class="nc-fb nc-sc-fb" aria-live="polite"></div>' +
+      '<div class="nc-wow nc-sc-wow" hidden><div class="nc-wow-k">' + esc(L.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(L.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(L.wow.line) + '</p></div>' +
+      '<p class="nc-credit">' + esc(L.credit) + '</p>';
+    after(host, g);
+    var st = g.querySelector('.nc-sc-stage'), lens = g.querySelector('.nc-sc-lens'), inn = g.querySelector('.nc-sc-in'), fb = g.querySelector('.nc-sc-fb');
+    inn.style.backgroundImage = 'url("' + L.img + '")';
+    function place() {
+      var W = st.clientWidth, H = st.clientHeight; if (!W) return;
+      var d = Math.max(96, Math.min(220, W * 0.26)), rr = d / 2, Z = L.zoom;
+      lens.style.width = lens.style.height = d + 'px';
+      lens.style.left = (S.x * W - rr) + 'px'; lens.style.top = (S.y * H - rr) + 'px';
+      inn.style.backgroundSize = (W * Z) + 'px ' + (H * Z) + 'px';
+      inn.style.backgroundPosition = (-(S.x * W * Z - rr)) + 'px ' + (-(S.y * H * Z - rr)) + 'px';
+    }
+    function check() {
+      var W = st.clientWidth, H = st.clientHeight, hit = -1;
+      var best = 1e9; L.spots.forEach(function (s, i) { var dx = (s.x - S.x) * W, dy = (s.y - S.y) * H, dd = Math.sqrt(dx * dx + dy * dy); if (dd < Math.max(18, W * s.r) && dd < best) { best = dd; hit = i; } }); // nearest spot wins (they sit close together on a phone)
+      if (hit < 0) return;
+      var s = L.spots[hit];
+      if (!S.found[hit]) { S.found[hit] = 1; save(); ping(); if (L.spots.every(function (x, i) { return S.found[i]; })) { bind({ scope: 1 }); note('🔭 Part 1 done: up close, the milky glow is stars.'); } }
+      fb.innerHTML = '🔭 <b>' + esc(s.name) + ':</b> ' + esc(s.say);
+      draw();
+    }
+    function draw() {
+      var n = 0;
+      $$('.nc-sc-spot', g).forEach(function (el) { var f = !!S.found[+el.dataset.i]; el.classList.toggle('ok', f); el.textContent = f ? '✓' : (+el.dataset.i + 1); if (f) n++; });
+      g.querySelector('.nc-sc-count b').textContent = n;
+      var done = n >= L.spots.length;
+      g.querySelector('.nc-sc-wow').hidden = !done;
+      g.classList.toggle('nc-done', done);
+      refresh();
+    }
+    function moveTo(e) { var b = st.getBoundingClientRect(); S.x = clamp((e.clientX - b.left) / b.width, 0, 1); S.y = clamp((e.clientY - b.top) / b.height, 0, 1); place(); }
+    lens.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    st.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      e.preventDefault(); moveTo(e);
+      try { st.setPointerCapture(e.pointerId); } catch (x) {}
+      function mv(ev) { moveTo(ev); }
+      function up() { st.removeEventListener('pointermove', mv); st.removeEventListener('pointerup', up); st.removeEventListener('pointercancel', up); save(); check(); }
+      st.addEventListener('pointermove', mv); st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+    });
+    lens.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.03], ArrowDown: [0, 0.03] }[e.key]; if (!k) return;
+      e.preventDefault(); S.x = clamp(S.x + k[0], 0, 1); S.y = clamp(S.y + k[1], 0, 1); place(); save(); check();
+    });
+    window.addEventListener('resize', place);
+    var im = g.querySelector('.nc-sc-img'); if (im.complete) place(); else im.addEventListener('load', place);
+    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.tab-btn'); if (t) setTimeout(place, 60); });
+    EXTRA_LINES.push(function () { var n = L.spots.filter(function (s, i) { return S.found[i]; }).length; return ['--- PART 1: GALILEO’S LENS ---', n >= L.spots.length ? 'Through the lens, the milky band broke up into stars: ' + L.spots.map(function (s) { return s.name; }).join(', ') + '.' : '(not finished yet)']; });
+    place(); setTimeout(place, 300); draw();
+  }
+
+  /* Part 2: tap the dots in a real night sky; star or planet? Then the Sun, then Andromeda */
+  function buildSkyTap() {
+    var T = D.skytap; if (!T) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.st = store.st || {}; var S = store.st; S.ans = S.ans || {};
+    var sel = null;
+    var g = mk('div', 'nc-g nc-st');
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-st-grid"><figure class="nc-st-ph"><img src="' + esc(T.img) + '" alt="' + esc(T.alt) + '" draggable="false">' +
+        T.dots.map(function (d, i) { return '<button type="button" class="nc-st-dot" data-i="' + i + '" style="left:' + (d.x * 100) + '%;top:' + (d.y * 100) + '%" aria-label="Dot ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>'; }).join('') +
+        '</figure>' +
+        '<div class="nc-st-side"><div class="nc-st-now" aria-live="polite">' + esc(T.start) + '</div>' +
+          '<div class="nc-opts nc-st-kinds">' + T.kinds.map(function (k) { return '<button type="button" class="nc-opt nc-st-k" data-k="' + k.k + '" disabled>' + k.icon + ' ' + esc(k.label) + '</button>'; }).join('') + '</div>' +
+          '<div class="nc-fb nc-st-fb" aria-live="polite"></div><div class="nc-st-cards"></div></div></div>' +
+      '<p class="nc-credit">' + esc(T.credit) + '</p>' +
+      '<div class="nc-st-sun" hidden><h5 class="nc-dn-h">' + esc(T.sun.title) + '</h5><div class="nc-st-sunrow"><img src="' + esc(T.sun.img) + '" alt="' + esc(T.sun.alt) + '" loading="lazy"><div><p class="nc-p">' + esc(T.sun.intro) + '</p><div class="nc-q">' + esc(T.sun.q) + '</div><div class="nc-opts">' + T.sun.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-st-so" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-st-sfb" aria-live="polite"></div></div></div><p class="nc-credit">' + esc(T.sun.credit) + '</p></div>' +
+      '<div class="nc-wow nc-st-wow" hidden><div class="nc-wow-k">' + esc(T.wow.k) + '</div><img class="nc-st-m31" src="' + esc(T.wow.img) + '" alt="' + esc(T.wow.alt) + '" loading="lazy"><blockquote class="nc-wow-q">' + esc(T.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(T.wow.line) + '</p><p class="nc-credit nc-st-wc">' + esc(T.wow.credit) + '</p></div>';
+    body.appendChild(g);
+    var now = g.querySelector('.nc-st-now'), fb = g.querySelector('.nc-st-fb');
+    function allDots() { return T.dots.every(function (d, i) { return S.ans[i]; }); }
+    function kindOf(k) { return T.kinds.filter(function (x) { return x.k === k; })[0]; }
+    function draw() {
+      $$('.nc-st-dot', g).forEach(function (b) { var i = +b.dataset.i; b.classList.toggle('ok', !!S.ans[i]); b.classList.toggle('sel', sel === i); });
+      $$('.nc-st-k', g).forEach(function (b) { b.disabled = sel == null || !!S.ans[sel]; });
+      g.querySelector('.nc-st-cards').innerHTML = T.dots.map(function (d, i) {
+        if (!S.ans[i]) return '';
+        var k = kindOf(d.k);
+        return '<div class="nc-st-card"><b>' + (i + 1) + '. ' + esc(d.name) + '</b><span>' + k.icon + ' ' + esc(k.label) + ' · ' + esc(d.dist) + '</span><span class="nc-st-home">' + esc(d.home) + '</span></div>';
+      }).join('');
+      var sun = g.querySelector('.nc-st-sun'); sun.hidden = !allDots();
+      if (S.sun) { $$('.nc-st-so', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!T.sun.opts[+b.dataset.i].ok); }); g.querySelector('.nc-st-sfb').innerHTML = '✅ ' + esc(T.sun.win); }
+      g.querySelector('.nc-st-wow').hidden = !S.sun;
+      g.classList.toggle('nc-done', !!S.sun);
+      refresh();
+    }
+    $$('.nc-st-dot', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i, d = T.dots[i]; sel = i; fb.innerHTML = '';
+        now.innerHTML = S.ans[i] ? '✔️ ' + esc(d.name) + ': ' + esc(d.yes) : '🔎 ' + esc(T.ask.replace('{n}', i + 1));
+        draw();
+      });
+    });
+    $$('.nc-st-k', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (sel == null || S.ans[sel]) return;
+        var d = T.dots[sel];
+        if (b.dataset.k === d.k) { S.ans[sel] = 1; save(); ping(); now.innerHTML = '✅ ' + esc(d.name) + ': ' + esc(d.yes); fb.innerHTML = ''; if (allDots()) note('✨ Every dot sorted. One more star to go.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(d.hint) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-st-so', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.sun) return;
+        var o = T.sun.opts[+b.dataset.i];
+        if (o.ok) { S.sun = 1; save(); ping(); bind({ skytap: 1 }); note('☀️ Part 2 done: the Sun is a star, and so is every star dot you can see.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-st-sfb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 2: TAP THE NIGHT SKY ---', S.sun ? T.dots.map(function (d) { return d.name + ' is a ' + kindOf(d.k).label.toLowerCase(); }).join('. ') + '. The Sun is a star too, just much closer.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 3: tilt a model galaxy from top view to side view, match two real galaxies, then the inside view */
+  function buildTilt() {
+    var T = D.tilt; if (!T) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.tilt = store.tilt || {}; var S = store.tilt; S.m = S.m || {}; if (S.a == null) S.a = 0;
+    var g = mk('div', 'nc-g nc-tt');
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-tt-stage"><div class="nc-tt-scene"><div class="nc-tt-disk"><img src="' + esc(T.img) + '" alt="' + esc(T.alt) + '" draggable="false"><span class="nc-tt-you" style="left:' + (T.you[0] * 100) + '%;top:' + (T.you[1] * 100) + '%">' + esc(T.youLabel) + '</span></div><div class="nc-tt-bulge" aria-hidden="true"></div></div><span class="nc-tt-tag">' + esc(T.modelTag) + '</span></div>' +
+      '<div class="nc-tt-ctl"><span>' + esc(T.topLabel) + '</span><input type="range" class="nc-tt-r" min="0" max="' + T.max + '" step="1" aria-label="' + esc(T.sliderLabel) + '"><span>' + esc(T.sideLabel) + '</span></div>' +
+      '<div class="nc-tt-real">' + T.real.map(function (x) { return '<figure class="nc-tt-fig" data-k="' + x.k + '"><img src="' + esc(x.img) + '" alt="' + esc(x.alt) + '" loading="lazy"><figcaption><b>' + esc(x.name) + '</b> ' + esc(x.cap) + '</figcaption><button type="button" class="nc-opt nc-tt-m" data-k="' + x.k + '">' + esc(T.matchLabel) + '</button></figure>'; }).join('') + '</div>' +
+      '<div class="nc-fb nc-tt-fb" aria-live="polite"></div>' +
+      '<div class="nc-tt-ask" hidden><div class="nc-q">' + esc(T.q) + '</div><div class="nc-opts">' + T.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-tt-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-tt-afb" aria-live="polite"></div></div>' +
+      '<figure class="nc-tt-inside" hidden><img src="' + esc(T.inside.img) + '" alt="' + esc(T.inside.alt) + '" loading="lazy"><figcaption>' + esc(T.inside.cap) + ' <span class="nc-credit">' + esc(T.inside.credit) + '</span></figcaption></figure>' +
+      '<p class="nc-credit">' + esc(T.credit) + '</p>';
+    body.appendChild(g);
+    var r = g.querySelector('.nc-tt-r'), disk = g.querySelector('.nc-tt-disk'), bulge = g.querySelector('.nc-tt-bulge'), fb = g.querySelector('.nc-tt-fb');
+    function paint() {
+      r.value = S.a; r.setAttribute('aria-valuetext', S.a + ' degrees');
+      disk.style.transform = 'rotateX(' + S.a + 'deg)';
+      bulge.style.opacity = smooth(0.45, 1, S.a / T.max).toFixed(3);
+    }
+    function draw() {
+      paint();
+      var both = T.real.every(function (x) { return S.m[x.k]; });
+      $$('.nc-tt-m', g).forEach(function (b) { var ok = !!S.m[b.dataset.k]; b.classList.toggle('ok', ok); b.disabled = ok; b.textContent = ok ? '✓ ' + T.matchedLabel : T.matchLabel; });
+      g.querySelector('.nc-tt-ask').hidden = !both;
+      if (S.answered) { $$('.nc-tt-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!T.opts[+b.dataset.i].ok); }); g.querySelector('.nc-tt-afb').innerHTML = '✅ ' + esc(T.win); }
+      g.querySelector('.nc-tt-inside').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    r.addEventListener('input', function () { S.a = +r.value; save(); paint(); });
+    $$('.nc-tt-m', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var x = T.real.filter(function (q) { return q.k === b.dataset.k; })[0];
+        var ok = x.k === 'face' ? S.a <= x.tol : S.a >= T.max - x.tol;
+        if (ok) { S.m[x.k] = 1; save(); ping(); fb.innerHTML = '✅ ' + esc(x.yes); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(x.hint) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-tt-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = T.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ tilt: 1 }); note('🌌 Part 3 done: from inside the disk, the galaxy looks like a band.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-tt-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 3: TILT THE GALAXY ---', S.answered ? 'Seen from the top, a spiral galaxy looks like a pinwheel. Seen from the side, it looks like a thin line. We live inside the disk, so we see it as a band of stars across the sky.' : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: nest Earth, Sun, solar system, Milky Way and universe like boxes; the basketball Sun; prediction vs evidence; the twist */
+  function buildNest() {
+    var N = D.nest; if (!N) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.nest = store.nest || {}; var S = store.nest; if (S.n == null) S.n = 0;
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(N.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(N.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(N.cardIntro) + '</p><div class="nc-g nc-ns"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-ns'), It = N.items;
+    g.innerHTML = gameHead(N.kicker, N.title) + '<p class="nc-p">' + esc(N.intro) + '</p>' + job(N.job) +
+      '<div class="nc-ns-grid"><div class="nc-ns-box" aria-live="polite"></div>' +
+        '<div class="nc-ns-side"><div class="nc-ns-chips" role="group" aria-label="Things to nest">' + N.order.map(function (i) { return '<button type="button" class="nc-opt nc-ns-c" data-i="' + i + '">' + It[i].icon + ' ' + esc(It[i].name) + '</button>'; }).join('') + '</div>' +
+        '<div class="nc-fb nc-ns-fb" aria-live="polite"></div></div></div>' +
+      '<div class="nc-ns-ball" hidden><h5 class="nc-dn-h">' + esc(N.ball.title) + '</h5><p class="nc-p">' + esc(N.ball.intro) + '</p><div class="nc-q">' + esc(N.ball.q) + '</div><div class="nc-opts">' + N.ball.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-ns-bo" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-ns-bfb" aria-live="polite"></div><p class="nc-credit">' + esc(N.ball.credit) + '</p></div>' +
+      '<div class="nc-reveal nc-ns-reveal" hidden><h5>' + esc(N.reveal.title) + '</h5><div class="nc-mt-rows nc-ns-rows"></div></div>' +
+      '<div class="nc-wow nc-ns-twist" hidden><div class="nc-wow-k">' + esc(N.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(N.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(N.twist.line) + '</p></div>' +
+      '<p class="nc-credit">' + esc(N.credit) + '</p>';
+    var box = g.querySelector('.nc-ns-box'), fb = g.querySelector('.nc-ns-fb');
+    function rings() {
+      var h = '';
+      for (var k = S.n - 1; k >= 0; k--) {
+        var it = It[k], d = 26 + 74 * k / (It.length - 1);
+        h += '<div class="nc-ns-ring nc-ns-r' + k + '" style="width:' + d + '%;height:' + d + '%"><span class="nc-ns-lab">' + it.icon + ' ' + esc(it.name) + '<small>' + esc(it.size) + '</small></span></div>';
+      }
+      box.innerHTML = h || '<p class="nc-ns-empty">' + esc(N.empty) + '</p>';
+    }
+    function buildReveal() {
+      var P = store.dim || {}, R = N.reveal, pick = (P.saved && P.pick != null) ? D.dim.options[P.pick].t : R.notSaved;
+      g.querySelector('.nc-ns-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+        '<div class="nc-mt-r"><b>' + esc(R.rowLabel) + '</b><span>' + esc(pick) + '</span><span class="nc-mt-ev">' + esc(R.real) + '</span></div>';
+    }
+    function draw() {
+      rings();
+      $$('.nc-ns-c', g).forEach(function (b) { var i = +b.dataset.i; b.disabled = i < S.n; b.classList.toggle('ok', i < S.n); });
+      var nested = S.n >= It.length;
+      g.querySelector('.nc-ns-ball').hidden = !nested;
+      if (S.ball) { $$('.nc-ns-bo', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!N.ball.opts[+b.dataset.i].ok); }); g.querySelector('.nc-ns-bfb').innerHTML = '✅ ' + esc(N.ball.win); }
+      g.querySelector('.nc-ns-reveal').hidden = !S.ball; g.querySelector('.nc-ns-twist').hidden = !S.ball;
+      if (S.ball) buildReveal();
+      g.classList.toggle('nc-done', !!S.ball);
+      refresh();
+    }
+    $$('.nc-ns-c', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i; if (i < S.n) return;
+        if (i === S.n) { S.n++; save(); ping(); fb.innerHTML = '✅ ' + esc(It[i].yes); if (S.n >= It.length) note('📦 All five nested, from Earth to the universe.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(S.n === 0 ? N.firstHint : N.tooBig.replace('{x}', It[S.n - 1].name)) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-ns-bo', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.ball) return;
+        var o = N.ball.opts[+b.dataset.i];
+        if (o.ok) {
+          S.ball = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ nest: 1 }); note('📦 Part 4 done: you built your cosmic address, one box inside the next.');
+          try { store.dim = store.dim || {}; store.dim.revealed = 1; save(); document.dispatchEvent(new Event('nc:reveal')); } catch (e) {}
+        } else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-ns-bfb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    document.addEventListener('nc:reveal', function () { if (S.ball) buildReveal(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: NEST THEM LIKE BOXES ---', S.ball ? 'From smallest to biggest: ' + It.map(function (x) { return x.name; }).join(' → ') + '. ' + N.ball.line : '(not finished yet)']; });
+    draw();
+  }
+
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -6604,6 +6920,11 @@
     guard('split', buildSplit);
     guard('grow', buildGrow);
     guard('board', buildBoard);
+    guard('dim', buildDim);
+    guard('scope', buildScope);
+    guard('skytap', buildSkyTap);
+    guard('tilt', buildTilt);
+    guard('nest', buildNest);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

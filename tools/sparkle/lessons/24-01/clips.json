@@ -1,0 +1,26 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page is Galileo's, from 1610. But first, a real night sky. Slide the city lights all the way up, then back down to a dark sky. Then predict: what is that pale band? Save your guess, and write why.",
+   "dur": 18.05
+  },
+  "k-part1": {
+   "text": "This is a real page from Galileo's 1610 book, written in Latin. Tap a yellow line to read it in plain English, and find the line that says what the Milky Way is made of. Then drag the lens over the photo of the band.",
+   "dur": 15.49
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.24
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write your cosmic address, from your town all the way out to the universe. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 15.88
+  },
+  "k-words": {
+   "text": "Here are today's six words. Galaxy. Milky Way. Star. Solar system. Planet. Orbit.",
+   "dur": 9.4
+  }
+ }
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "find": "<p>How do scientists tell the difference between what they <em>see</em> and what they <em>think it means</em>?</p>",
+  "replace": "<p>On a dark night, a pale band of light stretches across the sky. What is it, and why do we see it from inside?</p>",
+  "why": "Generic copy-paste Big Question -> the band-is-home question (Porter picked it in Round 4; also the opener end card)."
+ },
+ {
+  "find": "<div class=\"info-value\">SC.5.E.5.1 · TEKS 5.5(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.5.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval)."
+ },
+ {
+  "find": "<div class=\"info-value\">Q3 · Unit 5</div>",
+  "replace": "<div class=\"info-value\">Q3 · Unit 4</div>",
+  "why": "Porter: 24.01 is part of Unit 4 (Round 4)."
+ },
+ {
+  "find": "lines.push('  Unit 5 — Earth and Space Science');",
+  "replace": "lines.push('  Unit 4 — Living Organisms, Structures, and Ecosystems');",
+  "why": "Gathered-answers header matches the Unit 4 label (same text as 20.01 to 23.02)."
+ },
+ {
+  "find": "<div class=\"info-value\">Scientific Thinking</div>",
+  "replace": "<div class=\"info-value\">Galaxies</div>",
+  "why": "Science Focus was a copy-paste leftover."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Sections become Parts."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">Step way back. Find Earth on the cosmic map.</div>",
+  "replace": "<div class=\"act-subtitle\">Dim the city lights, then predict what the pale band is.</div>",
+  "why": "Warm-Up subtitle matches the new Warm-Up."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">Stars, solar systems, and our home galaxy</div>",
+  "replace": "<div class=\"act-subtitle\">Galileo's page, a real night sky, a galaxy you can tilt, and your cosmic address</div>",
+  "why": "Lesson subtitle matches the four parts."
+ },
+ {
+  "find": "a vast, spinning collection of more than 200 billion stars called the Milky Way Galaxy.",
+  "replace": "a vast, spinning collection of hundreds of billions of stars called the Milky Way Galaxy.",
+  "why": "Wrong fact: NASA gives 100 to 400 billion stars (now hidden in the Warm-Up, fixed anyway)."
+ },
+ {
+  "find": "All 4,000 stars you can see — and 200 BILLION more you can't — are all neighbors in the same galaxy.",
+  "replace": "All the stars you can see at one time on a dark night (about 2,500) and hundreds of billions more you can't are all neighbors in the same galaxy.",
+  "why": "Wrong facts: about 2,500 visible at once (EarthSky); hundreds of billions of stars (NASA)."
+ },
+ {
+  "find": "Has a spiral shape and contains over 200 billion stars, including our Sun.",
+  "replace": "Has a spiral shape and contains hundreds of billions of stars, including our Sun.",
+  "why": "Vocab meaning, Milky Way: star count corrected (Porter ticked wrong facts)."
+ },
+ {
+  "find": "Our galaxy — the Milky Way — is a spiral galaxy with about 200 billion stars.",
+  "replace": "Our galaxy, the Milky Way, is a spiral galaxy with hundreds of billions of stars. NASA estimates between 100 billion and 400 billion.",
+  "why": "Wrong fact: 200 billion -> NASA 100 to 400 billion."
+ },
+ {
+  "find": "<p>Our Sun is just one of 200 billion stars in the Milky Way.",
+  "replace": "<p>Our Sun is just one of hundreds of billions of stars in the Milky Way.",
+  "why": "Wrong fact: star count."
+ },
+ {
+  "find": "Our solar system sits in one of the Milky Way’s spiral arms — about two-thirds of the way out from the center.",
+  "replace": "Our solar system sits in one of the Milky Way’s spiral arms, about 26,000 light-years from the center. That is roughly halfway out to the edge.",
+  "why": "Wrong fact: about 26,000 light-years from the center, roughly halfway (Royal Museums Greenwich; National Geographic)."
+ },
+ {
+  "find": "The Milky Way is one of trillions of galaxies in the universe.",
+  "replace": "The Milky Way is one of hundreds of billions of galaxies in the universe, or more.",
+  "why": "Wrong fact: hundreds of billions of galaxies (NASA New Horizons 2021; Caltech IPAC)."
+ },
+ {
+  "find": "<p>Scientists don't ask just any question — they ask <span class=\"vtip\">testable questions<span class=\"vtip-box\"><span class=\"vtip-word\">testable question</span>A question you can answer by observing, measuring, or testing.</span></span>. \"Why are clouds beautiful?\" isn't testable. But \"Do clouds form more often in the morning or the afternoon?\" — that's something you could actually find out by watching the sky for a week.</p>",
+  "replace": "<p>The Milky Way is shaped like a flat disk, and we live inside it. When you look along the disk, you see stars behind stars behind stars, so their light blurs into one pale band. When you look straight out of the disk, you see far fewer stars. That band is our own galaxy, seen from the inside.</p>",
+  "why": "Section 3 leftover (testable questions) -> the inside-the-disk explanation its title promises (NASA Imagine the Universe)."
+ },
+ {
+  "find": "Our galaxy is the Milky Way — a spiral galaxy with about 200 billion stars.",
+  "replace": "Our galaxy is the Milky Way, a spiral galaxy with hundreds of billions of stars.",
+  "why": "Key Concept: star count."
+ },
+ {
+  "find": "<text x=\"590\" y=\"180\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"800\">7 billion miles wide</text>",
+  "replace": "<text x=\"590\" y=\"180\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"800\">5.6 billion miles wide</text>",
+  "why": "Wrong fact (hidden diagram): Neptune's orbit is about 5.6 billion miles across (NASA: 2.8 billion miles from the Sun)."
+ },
+ {
+  "find": "plus moons, asteroids, and comets. About 7 billion miles wide.",
+  "replace": "plus moons, asteroids, and comets. Neptune's path around the Sun is about 5.6 billion miles wide.",
+  "why": "Wrong fact (hidden diagram hotspot)."
+ },
+ {
+  "find": "<text x=\"590\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" fill=\"#D6BFEC\">trillions of galaxies</text>",
+  "replace": "<text x=\"590\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" fill=\"#D6BFEC\">hundreds of billions of galaxies</text>",
+  "why": "Wrong fact (hidden diagram)."
+ },
+ {
+  "find": "The Universe | There are trillions of galaxies, each with billions of stars.",
+  "replace": "The Universe | There are hundreds of billions of galaxies, or more, each with billions of stars.",
+  "why": "Wrong fact (hidden diagram hotspot)."
+ },
+ {
+  "find": "Our Milky Way is just ONE galaxy out of TRILLIONS.",
+  "replace": "Our Milky Way is just ONE galaxy out of HUNDREDS OF BILLIONS.",
+  "why": "Wrong fact (hidden diagram hotspot)."
+ },
+ {
+  "find": "There are over 200 BILLION other stars like it in our galaxy.",
+  "replace": "There are hundreds of billions of other stars in our galaxy.",
+  "why": "Wrong fact (hidden diagram hotspot)."
+ },
+ {
+  "find": "<text x=\"360\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0E1C42\" font-weight=\"800\">200B stars</text>",
+  "replace": "<text x=\"360\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0E1C42\" font-weight=\"800\">100B to 400B stars</text>",
+  "why": "Wrong fact (hidden diagram)."
+ },
+ {
+  "find": "data-info=\"200 Billion Stars | That's how many stars are in just OUR galaxy.",
+  "replace": "data-info=\"Hundreds of Billions of Stars | That's how many stars are in just OUR galaxy.",
+  "why": "Wrong fact (hidden diagram hotspot)."
+ },
+ {
+  "find": "Earth would be the size of a peppercorn — and the next nearest star would be <strong>4,000 miles</strong> away.",
+  "replace": "Earth would be about as wide as the head of a pin, and the next nearest star would be about <strong>4,300 miles</strong> away.",
+  "why": "Wrong fact (hidden Mind-Blowing Fact): size-7 basketball, NASA Sun and Proxima figures give 2 mm and 4,300 miles."
+ },
+ {
+  "find": "<td>The Milky Way — a spiral with 200 billion stars, 100,000 light-years wide.</td>",
+  "replace": "<td>The Milky Way, a spiral with hundreds of billions of stars, 100,000 light-years wide.</td>",
+  "why": "Wrong fact (hidden Investigate table)."
+ },
+ {
+  "find": "<td>The observable universe — trillions of galaxies, unimaginably vast.</td>",
+  "replace": "<td>The observable universe, with hundreds of billions of galaxies or more.</td>",
+  "why": "Wrong fact (hidden Investigate table)."
+ },
+ {
+  "find": "Our galaxy alone has 200 billion stars.</div>",
+  "replace": "Our galaxy alone has hundreds of billions of stars.</div>",
+  "why": "Self-Check feedback: star count (key unchanged)."
+ },
+ {
+  "find": "It's a spiral galaxy with over 200 billion stars — including our Sun.</div>",
+  "replace": "It's a spiral galaxy with hundreds of billions of stars, including our Sun.</div>",
+  "why": "Self-Check feedback: star count (key unchanged)."
+ },
+ {
+  "find": "→ galaxy (200 billion solar systems together).</div>",
+  "replace": "→ galaxy (hundreds of billions of stars, many with their own planets).</div>",
+  "why": "Self-Check feedback: a galaxy is not 200 billion solar systems (key unchanged)."
+ },
+ {
+  "find": " Use evidence from this lesson to correct this misconception. No starter.</p>",
+  "replace": " Use evidence from this lesson to correct this misconception.</p>",
+  "why": "\"No starter.\" is a builder's note (CER claim)."
+ },
+ {
+  "find": "Cite at least two pieces of evidence from the lesson. No starter.</p>",
+  "replace": "Cite at least two pieces of evidence from the lesson.</p>",
+  "why": "\"No starter.\" is a builder's note (CER evidence)."
+ },
+ {
+  "find": "Explain why the claim is wrong. No starter.</p>",
+  "replace": "Explain why the claim is wrong.</p>",
+  "why": "\"No starter.\" is a builder's note (CER reasoning)."
+ },
+ {
+  "find": "<img\n          src=\"images/24-01-galaxy-objects-scenario.jpg\"\n          alt=\"A nighttime photograph of the Milky Way galaxy as a bright band of stars stretching across a dark sky, with a silhouetted mountain landscape below.\"\n          onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'; this.parentElement.querySelector('.lesson-figure-label').style.display='none';\"\n        />\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photorealistic nighttime landscape photo of the Milky Way galaxy. The bright band of stars curves across the upper sky. A silhouette of mountains or trees lines the bottom. Sharp focus on the stars. No people, no text, no cartoons.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/24-01-milky-way-night.jpg</div>\n        </div>\n        <div class=\"lesson-figure-caption\">\n          The Milky Way seen from Earth. That bright band of light IS our home galaxy — seen from the inside.\n        ",
+  "replace": "<img\n          src=\"images/nc/24-01-dunes2.jpg\"\n          alt=\"A real photo of a dark night sky over sand dunes and a snowy mountain. A pale band of light, crowded with stars, crosses the sky.\"\n        />\n        <div class=\"lesson-figure-caption\">\n          The Milky Way seen from Earth. That pale band is our home galaxy, seen from the inside. Photo: Great Sand Dunes National Park and Preserve (NPS/Patrick Myers), public domain.\n        ",
+  "why": "Generate This placeholder (Investigate tab) -> a real public-domain NPS photo."
+ },
+ {
+  "find": "<div class=\"lesson-figure-label\">📷 Reference · The Milky Way at Night</div>",
+  "replace": "<div class=\"lesson-figure-label\">📷 Real photo · The Milky Way at Night</div>",
+  "why": "Label matches a real photo."
+ },
+ {
+  "find": "copy your gathered answers above into Canvas — or take a photo of your notebook. Use this checklist",
+  "replace": "copy your gathered answers above into Canvas. Use this checklist",
+  "why": "What to Turn In pointed to a notebook sketch that is no longer asked for."
+ },
+ {
+  "find": "Answer in complete sentences using your sketch and the lesson.</p>",
+  "replace": "Answer in complete sentences, using what you found in the lesson.</p>",
+  "why": "Part B intro pointed at the Part A sketch, which is hidden."
+ }
+]

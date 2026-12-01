@@ -1,0 +1,1011 @@
+{
+ "onestep": true,
+ "lesson": "24.01",
+ "prefix": "g5sci-24-1",
+ "page": 24,
+ "part": 1,
+ "pages": 30,
+ "title": "What Is a Galaxy?",
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p"
+ ],
+ "figure": {
+  "sel": "#tab-lesson .lesson-figure",
+  "img": "images/nc/24-01-dunes.jpg",
+  "label": "📷 Real photo · The Milky Way over Great Sand Dunes",
+  "alt": "A real photo of a dark night sky over sand dunes and a snowy mountain. A pale band of light, crowded with stars, crosses the sky.",
+  "caption": "That pale band is our own galaxy, the Milky Way, seen from the inside.",
+  "credit": "Photo: NPS/Patrick Myers, Great Sand Dunes National Park and Preserve. Public domain, via Wikimedia Commons."
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 24",
+  "title": "What Is a Galaxy?",
+  "question": "On a dark night, a pale band of light stretches across the sky. What is it, and why do we see it from inside?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts in a backyard at dusk and pulls back to a dark sky with the Milky Way, the whole Earth, the planets of our solar system, an artist's map of the Milky Way, and a deep photo full of faraway galaxies.",
+  "frames": [
+   {
+    "img": "images/nc/24-01-sky.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.5,
+    "fy": 0.45,
+    "label": "A backyard at dusk",
+    "scale": "what your eyes can see",
+    "line": "Look up from a backyard. A bright planet, a bright star, and many fainter dots."
+   },
+   {
+    "img": "images/nc/24-01-dunes.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.55,
+    "fy": 0.4,
+    "label": "A dark sky, far from cities",
+    "scale": "Great Sand Dunes, Colorado",
+    "line": "Far from city lights, a pale band of light stretches across the sky."
+   },
+   {
+    "img": "images/nc/23-01-zoom-earth.jpg",
+    "w": 1600,
+    "h": 1589,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Planet Earth",
+    "scale": "about 7,900 miles across",
+    "line": "Pull back. Every star you saw is far outside our planet."
+   },
+   {
+    "img": "images/nc/24-01-zoom-solsys.jpg",
+    "w": 1309,
+    "h": 1600,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Our solar system (a montage, not to scale)",
+    "scale": "Neptune's path: about 5.6 billion miles across",
+    "line": "The Sun and its eight planets. The Sun is our closest star."
+   },
+   {
+    "img": "images/nc/24-01-mw-map.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Model: an artist's map of the Milky Way",
+    "scale": "about 100,000 light-years across",
+    "line": "Our whole solar system is one tiny dot in this spiral of hundreds of billions of stars."
+   },
+   {
+    "img": "images/nc/24-01-zoom-hudf.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "A tiny patch of sky, seen by Hubble",
+    "scale": "nearly 10,000 galaxies",
+    "line": "Almost every speck here is a whole galaxy, far beyond our own."
+   }
+  ],
+  "credits": [
+   [
+    "Sirius, Orion and Venus",
+    "Uroš Novina",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Sirius,_Orion_and_Venus_(49788085662).jpg"
+   ],
+   [
+    "Milky Way over dunes, Great Sand Dunes National Park",
+    "NPS/Patrick Myers",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg"
+   ],
+   [
+    "Earth from a million miles away",
+    "NASA (DSCOVR EPIC)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Africa_and_Europe_from_a_Million_Miles_Away.png"
+   ],
+   [
+    "The Solar System montage",
+    "NASA",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:The_Solar_System_Montage_-_GPN-2000-000454.jpg"
+   ],
+   [
+    "Milky Way map (artist's illustration)",
+    "R. Hurt (NASA/JPL-Caltech); edit by Roberto Segnali all'Indiano",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Milky_Way_2010.jpg"
+   ],
+   [
+    "Hubble Ultra Deep Field",
+    "NASA and ESA",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 18.05,
+    "text": "Today's notebook page is Galileo's, from 1610. But first, a real night sky. Slide the city lights all the way up, then back down to a dark sky. Then predict: what is that pale band? Save your guess, and write why.",
+    "cues": [
+     {
+      "at": "Galileo",
+      "sel": ".nc-dm .nc-g-t",
+      "fx": "glow"
+     },
+     {
+      "at": "night sky",
+      "sel": ".nc-dm-sky",
+      "fx": "pop"
+     },
+     {
+      "at": "Slide",
+      "sel": ".nc-dm-ctl",
+      "fx": "point"
+     },
+     {
+      "at": "predict",
+      "sel": ".nc-dm .nc-job",
+      "fx": "point"
+     },
+     {
+      "at": "write why",
+      "sel": ".nc-dm-sky",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 15.49,
+    "text": "This is a real page from Galileo's 1610 book, written in Latin. Tap a yellow line to read it in plain English, and find the line that says what the Milky Way is made of. Then drag the lens over the photo of the band.",
+    "cues": [
+     {
+      "at": "real page",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "made of",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "lens",
+      "sel": ".nc-sc-lens",
+      "fx": "pop"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.24,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 15.88,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write your cosmic address, from your town all the way out to the universe. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "pop"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9.4,
+    "text": "Here are today's six words. Galaxy. Milky Way. Star. Solar system. Planet. Orbit.",
+    "cues": [
+     {
+      "at": "six words",
+      "sel": ".nc-wl-stickers",
+      "fx": "pop"
+     }
+    ]
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "galaxy",
+    "icon": "🌌",
+    "def": "A huge group of stars, gas, dust, and orbiting objects, held together by gravity. Galaxies hold billions of stars."
+   },
+   {
+    "w": "Milky Way",
+    "icon": "🌠",
+    "def": "Our home galaxy. Has a spiral shape and contains hundreds of billions of stars, including our Sun."
+   },
+   {
+    "w": "star",
+    "icon": "⭐",
+    "def": "A giant ball of hot, glowing gas. The Sun is a star. So is every twinkling light you see at night."
+   },
+   {
+    "w": "solar system",
+    "icon": "☀️",
+    "def": "A star plus everything that orbits it: planets, moons, asteroids, comets. Our solar system has the Sun in the middle."
+   },
+   {
+    "w": "planet",
+    "icon": "🪐",
+    "def": "A large object that orbits a star. Earth is a planet. So are Mars, Jupiter, and Saturn."
+   },
+   {
+    "w": "orbit",
+    "icon": "🔄",
+    "def": "A curved path one object travels around another. Planets orbit the Sun. The Sun orbits the center of the Milky Way."
+   }
+  ]
+ },
+ "dim": {
+  "kicker": "Warm-Up game",
+  "title": "Dim the city lights",
+  "intro": "This is a real photo of the night sky over Great Sand Dunes National Park in Colorado, far from any city. See the pale band across the sky?",
+  "job": [
+   "Slide the city lights all the way up. Watch the pale band.",
+   "Slide them back down to a dark sky.",
+   "Predict what the band is, then write one reason."
+  ],
+  "img": "images/nc/24-01-ridge.jpg",
+  "alt": "A real photo of a dark night sky over a sand dune ridge. A wide, pale band of light, crowded with stars and dark patches, crosses the sky.",
+  "modelTag": "Model: the orange glow is added to show city light",
+  "credit": "Photo: Great Sand Dunes National Park and Preserve (NPS). Public domain, via Wikimedia Commons. The orange glow is a model, not part of the photo.",
+  "darkLabel": "Dark sky",
+  "cityLabel": "City lights",
+  "sliderLabel": "City lights, from a dark sky to a bright city",
+  "says": [
+   "Dark sky: the pale band stretches across the sky.",
+   "Some city light: the band fades away.",
+   "Bright city: the band is gone. Only the brightest stars are left."
+  ],
+  "backDark": "Now slide back down to a dark sky.",
+  "both": "You saw it. City light hides the band, so you need a dark sky to see it.",
+  "q": "On a dark night, what do you think that pale band is?",
+  "options": [
+   {
+    "t": "A long, thin cloud",
+    "short": "a long, thin cloud"
+   },
+   {
+    "t": "Glowing gas, like fog in space",
+    "short": "glowing gas, like fog in space"
+   },
+   {
+    "t": "Countless stars",
+    "short": "countless stars"
+   },
+   {
+    "t": "A faraway galaxy",
+    "short": "a faraway galaxy"
+   }
+  ],
+  "saveLabel": "🌌 Save my prediction",
+  "editLabel": "✏️ Change my prediction",
+  "saved": "Your prediction is saved.",
+  "locked": "Part 4 checked it against the evidence, so it's locked now.",
+  "reasonPrompt": "Why do you think so? Write at least one sentence.",
+  "placeholder": "I think the band is... because..."
+ },
+ "source": {
+  "kicker": "Part 1 game · A real page from 1610",
+  "title": "Galileo looks at the Milky Way",
+  "intro": "In 1610, Galileo Galilei pointed one of the first telescopes at the night sky and wrote a short book about what he saw. Here are two real pages from it, in Latin. Each yellow line has a plain English version.",
+  "img": "images/nc/24-01-galileo.jpg",
+  "w": 2336,
+  "h": 1600,
+  "tag": "Real source from 1610",
+  "alt": "Two printed pages in Latin from Galileo's 1610 book Sidereus Nuncius. The left page has a star drawing of the Pleiades and a paragraph about the Milky Way. The right page has star drawings of Orion's Head and the Beehive cluster.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "y": [
+     858,
+     970
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "The third thing I studied was what the Milky Way is really made of. With the telescope, anyone can see it so clearly..."
+   },
+   {
+    "y": [
+     970,
+     1042
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "...that all the old arguments about it are settled by our own eyes, and we can stop arguing about it with words."
+   },
+   {
+    "y": [
+     1042,
+     1149
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "For the Galaxy is nothing else but a crowd of countless stars, planted together in clusters.",
+    "tag": "stars"
+   },
+   {
+    "y": [
+     1149,
+     1222
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "Wherever you point the telescope, a huge crowd of stars comes into view. Many of them are fairly big and very bright..."
+   },
+   {
+    "y": [
+     1222,
+     1296
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "...but the number of small ones is too great to count."
+   },
+   {
+    "y": [
+     1296,
+     1448
+    ],
+    "x": [
+     152,
+     865
+    ],
+    "en": "That milky glow, like a white cloud, is not only in the Milky Way. Small patches of the same color shine here and there. Point the telescope at any of them, and you find a tight crowd of stars."
+   },
+   {
+    "y": [
+     184,
+     336
+    ],
+    "x": [
+     1507,
+     2231
+    ],
+    "en": "Even more amazing: the stars that astronomers have always called cloudy are really flocks of tiny stars, packed close together."
+   },
+   {
+    "y": [
+     520,
+     592
+    ],
+    "x": [
+     1507,
+     2231
+    ],
+    "en": "The first is the cloudy patch called Orion's Head. In it I counted twenty-one stars.",
+    "tag": "cloud"
+   },
+   {
+    "y": [
+     592,
+     768
+    ],
+    "x": [
+     1507,
+     2231
+    ],
+    "en": "The second, called the Beehive, is not one star but a crowd of more than forty small stars. I marked thirty-six of them.",
+    "tag": "cloud"
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line where Galileo says what the Milky Way is made of.",
+    "tag": "stars",
+    "yes": "Found it. “The Galaxy is nothing else but a crowd of countless stars.” The milky glow is stars.",
+    "no": "Not that one. Look on the left page for the line with the big word GALAXYA in it."
+   },
+   {
+    "q": "Hunt 2: Find a cloudy patch that turned out to be a crowd of stars. How many stars did Galileo count?",
+    "tag": "cloud",
+    "yes": "Yes. A fuzzy patch became a group of stars: 21 in Orion's Head and 36 in the Beehive. He drew them both on this page.",
+    "no": "Look on the right page, just above the two star drawings, for the cloudy patches he names."
+   }
+  ],
+  "credit": "Source: Galileo Galilei, Sidereus Nuncius (Venice, 1610), unnumbered leaves [16a] verso and [16b] recto. Smithsonian Libraries copy, via the Internet Archive; not in copyright. Plain English: our wording, checked against the 1880 English translation by Edward Stafford Carlos, pages 42 and 43."
+ },
+ "scope": {
+  "kicker": "Part 1 game · Look through his lens",
+  "title": "What is the glow made of?",
+  "intro": "This real photo shows the whole sky, stretched flat, with the Milky Way across the middle. Drag the lens over the band, like Galileo pointing his telescope.",
+  "job": [
+   "Drag the lens (or tap a spot) to look through it.",
+   "Check all three numbered places on the band."
+  ],
+  "img": "images/nc/24-01-eso.jpg",
+  "w": 3840,
+  "h": 1920,
+  "zoom": 4,
+  "start": [
+   0.3,
+   0.25
+  ],
+  "alt": "A real photo of the whole night sky, stretched into a long rectangle. A bright band of stars with dark dusty lanes runs across the middle, brightest at the center.",
+  "lensLabel": "Telescope lens. Drag it over the photo, or use the arrow keys.",
+  "zoomTag": "enlarged 4 times",
+  "modelTag": "The lens shows this same photo, enlarged 4 times. A real telescope shows even more stars.",
+  "countLabel": "places checked",
+  "spots": [
+   {
+    "x": 0.5,
+    "y": 0.5,
+    "r": 0.05,
+    "name": "The bright middle",
+    "say": "This is the direction of our galaxy's center. Up close, the glow is a thick crowd of stars, packed so tight they blur together."
+   },
+   {
+    "x": 0.565,
+    "y": 0.445,
+    "r": 0.03,
+    "name": "A dark lane",
+    "say": "Dark clouds of dust block the light of the stars behind them. The dark lanes are dust, not empty space."
+   },
+   {
+    "x": 0.15,
+    "y": 0.515,
+    "r": 0.05,
+    "name": "A faint part of the band",
+    "say": "Even where the band is faint, the lens shows it is made of stars. Galileo found the same thing in 1610."
+   }
+  ],
+  "wow": {
+   "k": "Galileo was right",
+   "head": "The milky glow is countless stars, too faint and too far away to see one by one.",
+   "line": "Your eyes blend all that faint starlight into one pale glow. A telescope splits it back into stars."
+  },
+  "credit": "Photo: ESO/S. Brunier, the Milky Way panorama. CC BY 4.0, via Wikimedia Commons."
+ },
+ "skytap": {
+  "kicker": "Part 2 game · Tap the night sky",
+  "title": "Star or planet?",
+  "intro": "A real photo of an evening sky. Some dots are stars. Can you tell which dot is not?",
+  "job": [
+   "Tap a numbered dot.",
+   "Decide: star or planet?",
+   "Sort all three, then meet one more star."
+  ],
+  "img": "images/nc/24-01-sky.jpg",
+  "alt": "A real photo of an evening sky over trees. A very bright dot shines high on the right. A bright blue-white dot shines low on the left. Many fainter dots fill the sky.",
+  "start": "Tap a numbered dot in the photo.",
+  "ask": "Dot {n}: is it a star or a planet?",
+  "kinds": [
+   {
+    "k": "star",
+    "icon": "⭐",
+    "label": "Star"
+   },
+   {
+    "k": "planet",
+    "icon": "🪐",
+    "label": "Planet"
+   }
+  ],
+  "dots": [
+   {
+    "x": 0.922,
+    "y": 0.254,
+    "k": "planet",
+    "name": "Venus",
+    "dist": "a planet in our solar system",
+    "home": "Inside the Milky Way ✓ (it goes around our Sun)",
+    "yes": "Venus is a planet. It makes no light of its own. Sunlight bounces off it, and that makes it the brightest dot in this sky.",
+    "hint": "Look again. This dot is brighter than any star in the sky. Something close to us is shining with borrowed sunlight."
+   },
+   {
+    "x": 0.172,
+    "y": 0.518,
+    "k": "star",
+    "name": "Sirius",
+    "dist": "about 8.6 light-years away",
+    "home": "Inside the Milky Way ✓",
+    "yes": "Sirius is a star, a ball of hot, glowing gas like our Sun. It is the brightest star in the night sky.",
+    "hint": "Sirius makes its own light. Which kind of object does that?"
+   },
+   {
+    "x": 0.522,
+    "y": 0.317,
+    "k": "star",
+    "name": "A fainter dot",
+    "dist": "one of thousands of stars you can see",
+    "home": "Inside the Milky Way ✓",
+    "yes": "Almost every dot in a night sky is a star. Each one is a sun, very far away.",
+    "hint": "Most dots in the night sky are stars. Only a few planets ever show up, and they are usually among the brightest dots."
+   }
+  ],
+  "credit": "Photo: “Sirius, Orion and Venus,” Uroš Novina, CC BY 2.0, via Wikimedia Commons. Dots named from the photo's title. Facts: Sirius 8.6 light-years (Smithsonian Magazine; StarDate).",
+  "sun": {
+   "title": "One more star you know",
+   "img": "images/nc/24-01-sun.jpg",
+   "alt": "A real photo of the Sun taken by a NASA spacecraft: a glowing round ball with a few small dark spots.",
+   "intro": "This is our Sun, photographed by a NASA spacecraft. It looks huge and bright, not like a tiny dot.",
+   "q": "Is the Sun a star?",
+   "opts": [
+    {
+     "t": "Yes. It is a star that is very close to us",
+     "ok": true
+    },
+    {
+     "t": "No. Stars are tiny dots, and the Sun is huge",
+     "hint": "The Sun only looks huge because it is close. Its light reaches us in about 8 minutes. Light from Sirius takes about 8.6 years."
+    },
+    {
+     "t": "No. The Sun is a planet",
+     "hint": "A planet makes no light of its own. The Sun makes its own light."
+    }
+   ],
+   "win": "Right. The Sun is a star, a giant ball of hot, glowing gas. It looks big and bright only because it is so close. From very far away, it would look like one more dot.",
+   "credit": "Photo: NASA/SDO and the HMI science team, 10 August 2024. Public domain, via Wikimedia Commons. Fact: NASA, Sun Facts."
+  },
+  "wow": {
+   "k": "Wait, really?",
+   "img": "images/nc/24-01-m31.jpg",
+   "alt": "A real photo of the Andromeda Galaxy: a huge tilted oval of light with a bright center, surrounded by stars.",
+   "head": "Every star you can see, one by one, is inside our own galaxy.",
+   "line": "On a very dark night, you can see the Andromeda Galaxy with your eyes alone, but only as a faint smudge. Its light left it about 2.5 million years ago.",
+   "credit": "Photo: Andromeda Galaxy, Denis Paryshev, CC BY-SA 4.0, via Wikimedia Commons. Facts: NASA Imagine the Universe; Royal Museums Greenwich."
+  }
+ },
+ "tilt": {
+  "kicker": "Part 3 game · Tilt the galaxy",
+  "title": "Why a band?",
+  "intro": "No camera has ever left our galaxy, so we use a model. Tilt it, and match it to two real galaxies.",
+  "job": [
+   "Slide to tilt the model from a top view to a side view.",
+   "Match it to each real galaxy.",
+   "Then answer: what do we see from inside?"
+  ],
+  "img": "images/nc/24-01-mw-map.jpg",
+  "alt": "An artist's map of the Milky Way seen from above: a glowing center with spiral arms curling around it.",
+  "you": [
+   0.5,
+   0.72
+  ],
+  "youLabel": "☀️ You are here",
+  "max": 84,
+  "modelTag": "Model: an artist's map, tilted on screen",
+  "topLabel": "Top view",
+  "sideLabel": "Side view",
+  "sliderLabel": "Tilt the model galaxy",
+  "matchLabel": "Match this view",
+  "matchedLabel": "Matched",
+  "real": [
+   {
+    "k": "face",
+    "tol": 10,
+    "img": "images/nc/24-01-m101.jpg",
+    "name": "Pinwheel Galaxy (M101).",
+    "cap": "A real spiral galaxy, seen from the top.",
+    "alt": "A real Hubble photo of the Pinwheel Galaxy, a round spiral galaxy seen face on, with long curling arms.",
+    "yes": "Match! From the top, a spiral galaxy looks like a pinwheel.",
+    "hint": "Slide the model back toward the top view, until it looks round like this one."
+   },
+   {
+    "k": "edge",
+    "tol": 8,
+    "img": "images/nc/24-01-edge.jpg",
+    "name": "Needle Galaxy (NGC 4565).",
+    "cap": "A real spiral galaxy, seen from the side.",
+    "alt": "A real Hubble photo of part of the Needle Galaxy, a spiral galaxy seen edge on: a long, thin strip of light crossed by a dark lane of dust.",
+    "yes": "Match! From the side, the same kind of galaxy looks like a thin strip of light.",
+    "hint": "Tilt the model further, until you see it from the side, like this one."
+   }
+  ],
+  "q": "We live inside the disk, near the yellow tag. When we look out along the disk, what should we see?",
+  "opts": [
+   {
+    "t": "A band of stars that stretches across the sky",
+    "ok": true
+   },
+   {
+    "t": "A pinwheel shape, like the top view",
+    "hint": "To see the pinwheel, you would need to be far above the disk. We are inside it."
+   },
+   {
+    "t": "The same number of stars in every direction",
+    "hint": "Picture yourself inside a flat disk. Are there more stars when you look along the disk, or straight out of it?"
+   }
+  ],
+  "win": "Right. Looking along the flat disk, we see stars behind stars behind stars, so their light blurs into a band. That band is the Milky Way.",
+  "inside": {
+   "img": "images/nc/24-01-eso.jpg",
+   "alt": "A real photo of the whole night sky stretched flat, with the band of the Milky Way across the middle.",
+   "cap": "The real inside view: the whole sky in one photo, with our galaxy's disk running across the middle.",
+   "credit": "Photo: ESO/S. Brunier, CC BY 4.0."
+  },
+  "credit": "Map: R. Hurt (NASA/JPL-Caltech), artist's illustration, edited by Roberto Segnali all'Indiano; public domain. Photos: Pinwheel Galaxy, ESA and NASA (Hubble), CC BY 4.0; Needle Galaxy, NASA Hubble, CC BY 2.0; all via Wikimedia Commons. Fact: NASA Imagine the Universe, “The Milky Way Galaxy.”"
+ },
+ "nest": {
+  "icon": "📦",
+  "cardTitle": "Nest Them Like Boxes",
+  "cardIntro": "Everything in space is part of something bigger. Build your cosmic address, one box at a time.",
+  "kicker": "Part 4 game",
+  "title": "Nest them like boxes",
+  "intro": "Start with the smallest thing. Each new box must hold everything inside it.",
+  "job": [
+   "Tap the smallest thing first.",
+   "Keep tapping the next bigger one until all five are nested.",
+   "Then try the basketball Sun."
+  ],
+  "items": [
+   {
+    "icon": "🌍",
+    "name": "Earth",
+    "size": "about 7,900 miles across",
+    "yes": "Earth is our home planet. It goes in the middle."
+   },
+   {
+    "icon": "☀️",
+    "name": "Earth's path around the Sun",
+    "size": "about 186 million miles across",
+    "yes": "Earth goes around the Sun, about 93 million miles away. Its whole path fits in this box."
+   },
+   {
+    "icon": "🪐",
+    "name": "Our solar system",
+    "size": "Neptune's path: about 5.6 billion miles across",
+    "yes": "The Sun and all eight planets, out to Neptune."
+   },
+   {
+    "icon": "🌌",
+    "name": "The Milky Way",
+    "size": "about 100,000 light-years across",
+    "yes": "Our galaxy, with hundreds of billions of stars. Our Sun is one of them."
+   },
+   {
+    "icon": "✨",
+    "name": "The universe",
+    "size": "hundreds of billions of galaxies or more",
+    "yes": "Everything there is, including the Milky Way and hundreds of billions of other galaxies."
+   }
+  ],
+  "order": [
+   3,
+   0,
+   4,
+   2,
+   1
+  ],
+  "empty": "Your boxes go here. Start with the smallest.",
+  "firstHint": "Start with the smallest thing of all.",
+  "tooBig": "That one is too big for now. Which box comes right after {x}?",
+  "ball": {
+   "title": "The basketball Sun",
+   "intro": "Now shrink everything. If the Sun were a basketball, Earth would be about as wide as the head of a pin, about 84 feet away.",
+   "q": "With the Sun as a basketball, how far away is the next nearest star?",
+   "opts": [
+    {
+     "t": "Across the classroom",
+     "hint": "Even Earth is farther than that, about 84 feet away. Stars are much farther."
+    },
+    {
+     "t": "About 4 miles away, across town",
+     "hint": "Much farther. The space between stars is huge."
+    },
+    {
+     "t": "About 4,300 miles away, farther than across the whole United States",
+     "ok": true
+    }
+   ],
+   "win": "Right. The nearest star, Proxima Centauri, would be about 4,300 miles away. A galaxy is mostly empty space, with stars very far apart.",
+   "line": "If the Sun were a basketball, the next nearest star would be about 4,300 miles away.",
+   "credit": "Math: a size 7 basketball is 29.5 inches around, about 9.4 inches wide. The Sun is about 865,000 miles wide and 93 million miles from Earth. Proxima Centauri is 4.24 light-years away (NASA, Sun Facts)."
+  },
+  "reveal": {
+   "title": "Your prediction vs. the evidence",
+   "colPred": "You predicted",
+   "colData": "The evidence",
+   "rowLabel": "What the pale band is",
+   "real": "Countless stars in our own galaxy's flat disk. We see them as a band because we live inside the disk.",
+   "notSaved": "(not saved)"
+  },
+  "twist": {
+   "k": "The twist",
+   "head": "Light is the fastest thing there is, and it still takes about 100,000 years to cross the Milky Way.",
+   "line": "The light from Sirius left about 8.6 years ago. The light from Andromeda left about 2.5 million years ago. When you look far away, you look back in time."
+  },
+  "credit": "Sizes: NASA (Earth, Sun and Neptune facts; Imagine the Universe). Number of galaxies: Caltech IPAC, Cool Cosmos, “How many galaxies are in the universe?”"
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-st",
+   "title": "Fly from our sky to Andromeda",
+   "src": "assets/video/24-01-m31-zoom.mp4",
+   "poster": "images/nc/24-01-m31-poster.jpg",
+   "intro": "This video starts with a real photo of our night sky and zooms all the way into the Andromeda Galaxy, using pictures from the Hubble Space Telescope.",
+   "look": [
+    "First you see stars and the band of our own Milky Way.",
+    "Then a small smudge grows into a whole galaxy.",
+    "At the end, the smudge breaks up into its own stars."
+   ],
+   "credit": "Video: “Zooming in on the Andromeda Galaxy,” NASA, ESA, Digitized Sky Survey 2, N. Risinger (Skysurvey.org), J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler. ESA/Hubble, CC BY 4.0. Muted for this lesson."
+  },
+  "data": {
+   "host": ".nc-ns",
+   "after": ".nc-ns-twist",
+   "title": "How many stars can you see?",
+   "intro": "Astronomers rate how bright a star looks with a number. Bigger numbers mean fainter stars. In a big city you may only see stars down to about 2 or 3. In a dark sky you can see down to about 6. These bars count the stars in the whole sky, all the way around Earth.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Compare a bright city sky with a dark sky."
+   ],
+   "bars": [
+    {
+     "name": "Limit 2",
+     "name2": "big city",
+     "v": 48,
+     "color": "#c98a5a",
+     "full": "Faintest stars you can see: 2 (a big city)"
+    },
+    {
+     "name": "Limit 3",
+     "v": 171,
+     "color": "#b88f6e",
+     "full": "Faintest stars you can see: 3"
+    },
+    {
+     "name": "Limit 4",
+     "v": 513,
+     "color": "#8f8aa0",
+     "full": "Faintest stars you can see: 4"
+    },
+    {
+     "name": "Limit 5",
+     "v": 1602,
+     "color": "#5f72b0",
+     "full": "Faintest stars you can see: 5"
+    },
+    {
+     "name": "Limit 6",
+     "name2": "dark sky",
+     "v": 4800,
+     "color": "#2b3f8f",
+     "full": "Faintest stars you can see: 6 (a dark sky)"
+    }
+   ],
+   "unit": "stars",
+   "step": 1000,
+   "ylabel": "stars in the whole sky",
+   "ask": "About how many times more stars does a dark sky (limit 6) show than a city sky at limit 3?",
+   "opts": [
+    {
+     "t": "About 2 times more",
+     "hint": "Compare the bars: 171 and 4,800. Is 4,800 only double 171?"
+    },
+    {
+     "t": "About 30 times more",
+     "ok": true
+    },
+    {
+     "t": "About 1,000 times more",
+     "hint": "Check again: 171 times 1,000 would be 171,000. The dark-sky bar is 4,800."
+    }
+   ],
+   "win": "Right. 4,800 is about 28 times 171. A dark sky shows about 30 times more stars than a city sky.",
+   "alt": "A bar chart of how many stars are in the whole sky at each brightness limit: 48 at limit 2, 171 at limit 3, 513 at limit 4, 1,602 at limit 5, and 4,800 at limit 6.",
+   "credit": "Data: star counts by brightness from the National Solar Observatory “Magnitude” answer page (1997), as tabled in Wikipedia, “Apparent magnitude.” City and dark-sky limits: Astronomy Answers (Louis Strous)."
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-2": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in the lesson.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Galileo's page showed that the Milky Way is made of stars. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My cosmic address card",
+    "prompt": "Write your cosmic address in at least five lines, from your town out to the universe. Add one fact to each line.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "Why a band?",
+    "prompt": "A classmate says the Milky Way is a long cloud. Use Parts 1 and 3 to explain what the pale band really is, and why we see it as a band.",
+    "min": 15
+   }
+  ]
+ },
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1610, Galileo looked at the Milky Way through a telescope and wrote that it is nothing else but a crowd of countless stars.",
+   "Through the lens, the milky glow broke up into stars, even in the faint parts of the band.",
+   "Sirius is a star about 8.6 light-years away. The Sun is a star too, just much closer.",
+   "Seen from the side, a spiral galaxy looks like a thin strip. We live inside the Milky Way's flat disk.",
+   "The Milky Way is about 100,000 light-years across and holds hundreds of billions of stars.",
+   "If the Sun were a basketball, the next nearest star would be about 4,300 miles away."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your prediction about the pale band, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your cosmic address card, and why we see a band).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ],
+ "camera": {
+  "missions": [
+   "The lens over the Milky Way, with all three places checked (Part 1)",
+   "Your sorted sky dots and the Sun (Part 2)",
+   "Your tilted galaxy matched to a real one (Part 3)",
+   "Your five nested boxes and the basketball Sun (Part 4)"
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?",
+   "you": true
+  },
+  {
+   "page": 24,
+   "who": "Next: Our place in the Milky Way",
+   "what": "Mapping where the Sun sits in our galaxy."
+  }
+ ]
+}
