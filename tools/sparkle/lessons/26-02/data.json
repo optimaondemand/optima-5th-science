@@ -1,0 +1,1632 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your three shadow tips (Warm-Up)",
+   "Who moved? (Part 1)",
+   "The shortest shadow (Part 2)",
+   "Your star-trail protractor (Part 3)",
+   "Your shadow-tip map (Part 4)"
+  ]
+ },
+ "lesson": "26.02",
+ "prefix": "g5sci-26-2",
+ "page": 26,
+ "part": 2,
+ "title": "Model: Earth's Rotation and the Sky",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p",
+  "#tab-lesson .theme-sky .socratic-q"
+ ],
+ "leanHideText": [
+  "Shadow Patterns and the Sun"
+ ],
+ "opener": {
+  "kicker": "The Notebook Chain · Page 26",
+  "title": "Model: Earth's Rotation and the Sky",
+  "question": "Your shadow changes all day long. How does Earth's spin control where your shadow points and how long it is?",
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on star trails photographed from the Space Station, moves down to Florida at night and by day, a sunny Florida park, a sundial you stand on at Bok Tower Gardens, one long morning shadow, and a Florida sundial.",
+  "frames": [
+   {
+    "img": "images/nc/26-02-zoom-trails.jpg",
+    "w": 1600,
+    "h": 1065,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Stars streak past the Space Station",
+    "scale": "a stacked photo taken in orbit, 2012",
+    "line": "From space, the stars smear into long streaks."
+   },
+   {
+    "img": "images/nc/26-02-zoom-flnight.jpg",
+    "w": 1600,
+    "h": 1065,
+    "fx": 0.55,
+    "fy": 0.55,
+    "label": "Florida at night",
+    "scale": "seen from the Space Station, October 13, 2014",
+    "line": "Below, Florida turns through the night."
+   },
+   {
+    "img": "images/nc/23-02-zoom-florida.jpg",
+    "w": 1600,
+    "h": 1292,
+    "fx": 0.6,
+    "fy": 0.5,
+    "label": "Florida by day",
+    "scale": "MODIS satellite, March 18, 2020",
+    "line": "Then Earth's spin carries it back into sunlight."
+   },
+   {
+    "img": "images/nc/26-02-zoom-park.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.72,
+    "fy": 0.9,
+    "label": "A sunny park in Florida",
+    "scale": "St. Johns County, November 2024",
+    "line": "On the ground, everything in the sun throws a shadow."
+   },
+   {
+    "img": "images/nc/26-02-zoom-dial.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.52,
+    "fy": 0.55,
+    "label": "A sundial you stand on",
+    "scale": "Bok Tower Gardens, Lake Wales, Florida",
+    "line": "Here, your own shadow tells the time."
+   },
+   {
+    "img": "images/nc/26-02-zoom-shadow.jpg",
+    "w": 1600,
+    "h": 1178,
+    "fx": 0.74,
+    "fy": 0.62,
+    "label": "One long morning shadow",
+    "scale": "7:11 a.m., Mallorca, Spain",
+    "line": "Early in the day, shadows stretch out long."
+   },
+   {
+    "img": "images/nc/26-02-zoom-sundial.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fx": 0.53,
+    "fy": 0.28,
+    "label": "A sundial in Florida",
+    "scale": "Stranahan House, Fort Lauderdale",
+    "line": "As Earth turns, the shadow moves."
+   }
+  ],
+  "credits": [
+   [
+    "Star trails from the International Space Station (JSC2012E053859)",
+    "NASA/Don Pettit",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:International_Space_Station_star_trails_-_JSC2012E053859.jpg"
+   ],
+   [
+    "Florida Peninsula at night, October 13, 2014 (ISS041-E-74232)",
+    "NASA Johnson Space Center, Earth Science and Remote Sensing Unit",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Florida_Peninsula_at_night,_13_October_2014_(ISS041-E-74232).JPG"
+   ],
+   [
+    "Florida, March 18, 2020 (MODIS)",
+    "NASA GSFC, MODIS Land Rapid Response Team",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Florida_(MODIS_2020-03-18).jpg"
+   ],
+   [
+    "Collier Blocker Puryear Park playground, St. Johns County, Florida",
+    "Mjrmtg",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Collier_Blocker_Puryear_Park_playground.jpg"
+   ],
+   [
+    "Analemmatic sundial, Endangered Plant Garden, Bok Tower Gardens",
+    "Daderot",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Analemmatic_sundial_-_Endangered_Plant_Garden_-_Bok_Tower_Gardens_-_DSC02186.jpg"
+   ],
+   [
+    "Shadow of the photographer, Mallorca, June 8, 2015",
+    "Friedrich Haag",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:002_2015_06_08_Schatten.jpg"
+   ],
+   [
+    "Stranahan House sundial, Fort Lauderdale",
+    "MrBill3",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Stranahan_House_Fort_Lauderdale_Florida_sundial_.jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 17.24,
+    "text": "Today's notebook page comes from 1543. First, look at the stick standing on this real ground. Pick a time, then tap where its shadow tip will be at 9 a.m., at noon, and at 3 p.m. Save, and write why.",
+    "cues": [
+     {
+      "at": "stick standing",
+      "sel": ".nc-tp-stage",
+      "fx": "glow"
+     },
+     {
+      "at": "Pick a time",
+      "sel": ".nc-tp-chips",
+      "fx": "point"
+     },
+     {
+      "at": "tap where",
+      "sel": ".nc-tp-stage",
+      "fx": "point"
+     },
+     {
+      "at": "Save, and",
+      "sel": ".nc-tp-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 16.93,
+    "text": "Here are two real pages from a book printed in 1543. Tap a yellow line to read it in plain English, and find Copernicus's rule about what causes a change of place. Then flip between two real pictures and decide who moved.",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "rule about",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "flip between",
+      "sel": ".nc-wk-view",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 14.45,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe your shadow-tip map and what your model leaves out. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9.48,
+    "text": "Here are today's six words. Model. Rotation. Shadow. Sunrise. Apparent motion. Limit."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "model",
+    "icon": "📐",
+    "def": "A small, simple version of something real. Today: a ball and flashlight stand for Earth and the Sun."
+   },
+   {
+    "w": "rotation",
+    "icon": "🌀",
+    "def": "One full spin of Earth on its axis. It takes about 24 hours."
+   },
+   {
+    "w": "shadow",
+    "icon": "👤",
+    "def": "A dark area made when an object blocks light. It points away from the light."
+   },
+   {
+    "w": "sunrise",
+    "icon": "🌅",
+    "def": "The moment your part of Earth turns into sunlight. The Sun appears in the east."
+   },
+   {
+    "w": "apparent motion",
+    "icon": "👀",
+    "def": "Motion that only seems to happen. The Sun seems to cross the sky because Earth spins."
+   },
+   {
+    "w": "limit",
+    "icon": "🤔",
+    "def": "Something a model leaves out. Every model is a simplification of real life."
+   }
+  ]
+ },
+ "sun": {
+  "dirs": [
+   "north",
+   "northeast",
+   "east",
+   "southeast",
+   "south",
+   "southwest",
+   "west",
+   "northwest"
+  ],
+  "days": {
+   "dec1": {
+    "label": "December 1, 2026",
+    "clock": "EST",
+    "rise": 7.017,
+    "set": 17.467,
+    "noon": 12.25,
+    "pts": [
+     [
+      7.017,
+      0,
+      115.1
+     ],
+     [
+      7.5,
+      4.93,
+      118.2
+     ],
+     [
+      8,
+      10.62,
+      122.2
+     ],
+     [
+      8.5,
+      16.05,
+      126.7
+     ],
+     [
+      9,
+      21.16,
+      131.7
+     ],
+     [
+      9.5,
+      25.86,
+      137.3
+     ],
+     [
+      10,
+      30.05,
+      143.6
+     ],
+     [
+      10.5,
+      33.64,
+      150.6
+     ],
+     [
+      11,
+      36.48,
+      158.3
+     ],
+     [
+      11.5,
+      38.45,
+      166.8
+     ],
+     [
+      12,
+      39.46,
+      175.6
+     ],
+     [
+      12.5,
+      39.45,
+      184.6
+     ],
+     [
+      13,
+      38.4,
+      193.5
+     ],
+     [
+      13.5,
+      36.4,
+      201.9
+     ],
+     [
+      14,
+      33.53,
+      209.6
+     ],
+     [
+      14.5,
+      29.93,
+      216.6
+     ],
+     [
+      15,
+      25.71,
+      222.9
+     ],
+     [
+      15.5,
+      21.0,
+      228.4
+     ],
+     [
+      16,
+      15.88,
+      233.4
+     ],
+     [
+      16.5,
+      10.44,
+      237.9
+     ],
+     [
+      17,
+      4.74,
+      241.9
+     ],
+     [
+      17.467,
+      0,
+      244.8
+     ]
+    ]
+   },
+   "jun21": {
+    "label": "June 21, 2026 (daylight saving time)",
+    "clock": "EDT",
+    "rise": 6.483,
+    "set": 20.433,
+    "noon": 13.45,
+    "pts": [
+     [
+      6.483,
+      0,
+      63.1
+     ],
+     [
+      7,
+      5.4,
+      66.2
+     ],
+     [
+      7.5,
+      11.5,
+      69.4
+     ],
+     [
+      8,
+      17.73,
+      72.5
+     ],
+     [
+      8.5,
+      24.06,
+      75.3
+     ],
+     [
+      9,
+      30.47,
+      78.1
+     ],
+     [
+      9.5,
+      36.95,
+      80.9
+     ],
+     [
+      10,
+      43.48,
+      83.8
+     ],
+     [
+      10.5,
+      50.04,
+      86.8
+     ],
+     [
+      11,
+      56.62,
+      90.1
+     ],
+     [
+      11.5,
+      63.21,
+      94.2
+     ],
+     [
+      12,
+      69.75,
+      99.6
+     ],
+     [
+      12.5,
+      76.15,
+      108.3
+     ],
+     [
+      13,
+      82.01,
+      128.1
+     ],
+     [
+      13.5,
+      84.86,
+      186.7
+     ],
+     [
+      14,
+      81.08,
+      237.0
+     ],
+     [
+      14.5,
+      75.05,
+      253.6
+     ],
+     [
+      15,
+      68.61,
+      261.5
+     ],
+     [
+      15.5,
+      62.06,
+      266.6
+     ],
+     [
+      16,
+      55.48,
+      270.5
+     ],
+     [
+      16.5,
+      48.89,
+      273.7
+     ],
+     [
+      17,
+      42.34,
+      276.7
+     ],
+     [
+      17.5,
+      35.81,
+      279.5
+     ],
+     [
+      18,
+      29.35,
+      282.3
+     ],
+     [
+      18.5,
+      22.95,
+      285.2
+     ],
+     [
+      19,
+      16.64,
+      288.1
+     ],
+     [
+      19.5,
+      10.43,
+      291.1
+     ],
+     [
+      20.433,
+      0,
+      296.9
+     ]
+    ]
+   },
+   "mar20": {
+    "label": "March 20, 2026 (daylight saving time)",
+    "clock": "EDT",
+    "rise": 7.483,
+    "set": 19.617,
+    "noon": 13.55,
+    "pts": [
+     [
+      7.483,
+      0,
+      90.1
+     ],
+     [
+      8,
+      5.91,
+      93.3
+     ],
+     [
+      8.5,
+      12.48,
+      97.0
+     ],
+     [
+      9,
+      18.99,
+      100.8
+     ],
+     [
+      9.5,
+      25.42,
+      105.0
+     ],
+     [
+      10,
+      31.72,
+      109.7
+     ],
+     [
+      10.5,
+      37.82,
+      115.0
+     ],
+     [
+      11,
+      43.64,
+      121.2
+     ],
+     [
+      11.5,
+      49.05,
+      128.8
+     ],
+     [
+      12,
+      53.85,
+      138.0
+     ],
+     [
+      12.5,
+      57.76,
+      149.5
+     ],
+     [
+      13,
+      60.43,
+      163.2
+     ],
+     [
+      13.5,
+      61.5,
+      178.5
+     ],
+     [
+      14,
+      60.78,
+      194.0
+     ],
+     [
+      14.5,
+      58.41,
+      208.1
+     ],
+     [
+      15,
+      54.72,
+      220.0
+     ],
+     [
+      15.5,
+      50.07,
+      229.7
+     ],
+     [
+      16,
+      44.77,
+      237.5
+     ],
+     [
+      16.5,
+      39.02,
+      244.0
+     ],
+     [
+      17,
+      32.97,
+      249.5
+     ],
+     [
+      17.5,
+      26.72,
+      254.3
+     ],
+     [
+      18,
+      20.32,
+      258.5
+     ],
+     [
+      18.5,
+      13.82,
+      262.5
+     ],
+     [
+      19,
+      7.27,
+      266.2
+     ],
+     [
+      19.5,
+      0.69,
+      269.8
+     ],
+     [
+      19.617,
+      0,
+      270.2
+     ]
+    ]
+   }
+  },
+  "credit": "U.S. Naval Observatory Astronomical Applications API v4.0.1 (celnav, rstt/oneday), Orlando 28.54 N, 81.38 W, fetched December 1, 2026"
+ },
+ "tips": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Plant three shadow tips",
+  "intro": "This is a real photo of sandy ground in a Florida garden, seen from above, with a model stick 1 meter tall in the middle. Where will the tip of the stick's shadow be at 9 a.m., at noon, and at 3 p.m.?",
+  "job": [
+   "Pick a time, then tap the ground where the tip of the shadow will be. Drag a tip to move it.",
+   "Plant all three tips.",
+   "Save, then write one reason."
+  ],
+  "times": [
+   {
+    "k": "am",
+    "label": "9 a.m.",
+    "short": "9",
+    "hour": 9,
+    "color": "#ffb35c"
+   },
+   {
+    "k": "noon",
+    "label": "Noon",
+    "short": "12",
+    "hour": 12,
+    "color": "#ffe26b"
+   },
+   {
+    "k": "pm",
+    "label": "3 p.m.",
+    "short": "3",
+    "hour": 15,
+    "color": "#c9a2ff"
+   }
+  ],
+  "img": "images/nc/26-02-ground.jpg",
+  "alt": "A real photo of sandy ground seen from above, marked north, south, east and west, with a model stick in the middle.",
+  "stickLabel": "Model stick, 1 meter tall",
+  "sunSide": "The Sun rises in the east",
+  "range": 3.5,
+  "day": "dec1",
+  "tolDir": 30,
+  "tolLen": 0.5,
+  "modelTag": "Model: the stick and its shadows are drawn. The ground photo is real (Bok Tower Gardens, Lake Wales, Florida). The square is about 7 meters across.",
+  "pickSay": "Pick a time to plant its shadow tip.",
+  "placeSay": "Tap the ground where the {t} shadow tip will be.",
+  "pickFirst": "Pick a time first.",
+  "moveSay": "{t} shadow tip. Use the arrow keys to move it.",
+  "readSay": "shadow about {len} long, pointing {dir}",
+  "notYet": "not planted yet",
+  "needSay": "Plant all three tips to save.",
+  "saveLabel": "🔒 Save my prediction",
+  "editLabel": "✎ Change it",
+  "clearLabel": "↺ Clear my tips",
+  "savedNote": "Saved. In Part 4 you will check your tips against real data.",
+  "lockedNote": "Locked. The dashed lines show the real shadows on December 1.",
+  "truthSay": "Real shadows in Orlando on December 1, 2026 (dashed lines): {n} of your 3 tips matched in both direction and length.",
+  "dirYes": "direction close,",
+  "dirNo": "the real shadow pointed {dir},",
+  "lenYes": "length close.",
+  "lenNo": "the real length was about {len}.",
+  "reasonPrompt": "Why do you think the shadow will point that way and be that long? Write one reason.",
+  "placeholder": "",
+  "lineSaved": "My shadow tip prediction for a 1-meter stick:",
+  "credit": "Ground photo: analemmatic sundial path, Bok Tower Gardens, Florida, Daderot, CC0 (cropped)."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1543",
+  "title": "Copernicus: who is moving?",
+  "intro": "This is the same book by Nicolaus Copernicus, printed in 1543, a little earlier in Book 1. In Chapter 5 he gives a rule for any motion we see. It is in Latin, so each yellow line has a plain English version.",
+  "img": "images/nc/26-02-copernicus.jpg",
+  "w": 2368,
+  "h": 813,
+  "tag": "Real source from 1543",
+  "alt": "Parts of two printed pages in Latin from 1543: the bottom of the front of leaf 3, with the heading of Chapter 5 and a decorated letter I, and the top of the back of leaf 3.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     35,
+     85
+    ],
+    "en": "Chapter 5: Does Earth move in a circle? And where is its place?"
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     112,
+     293
+    ],
+    "en": "We have shown that Earth is shaped like a ball. Now we should ask if it also moves, and where it sits. Without that, we cannot explain what we see in the sky."
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     295,
+     382
+    ],
+    "en": "Most writers agree that Earth rests at the center. They think the opposite idea is unthinkable, even silly."
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     384,
+     510
+    ],
+    "en": "But if we look more closely, the question is not settled yet, so it deserves a careful look."
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     512,
+     600
+    ],
+    "en": "Every change of place that we see comes from the motion of the thing we watch, or of the one watching, or of both moving by different amounts.",
+    "tag": "rule"
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     602,
+     688
+    ],
+    "en": "When the thing and the watcher move together in the same way, no motion is seen. And Earth is the place we watch the sky go around from."
+   },
+   {
+    "x": [
+     30,
+     1000
+    ],
+    "y": [
+     690,
+     735
+    ],
+    "en": "It is from Earth that our eyes see the sky turn. So if Earth has some motion..."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     163,
+     248
+    ],
+    "en": "...that motion will show up in everything outside Earth, but going the opposite way, as if it were passing by."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     250,
+     335
+    ],
+    "en": "The daily turning is the main example. It seems to carry the whole sky around, everything except Earth and what is near it."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     337,
+     510
+    ],
+    "en": "If the sky has none of this motion, and Earth turns from west to east, look carefully at how the Sun, Moon and stars rise and set. You will find it works exactly this way."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     512,
+     600
+    ],
+    "en": "The sky holds and covers everything. So it is not clear why the motion should belong to the holder instead of the thing being held."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     602,
+     688
+    ],
+    "en": "Long ago, Heraclides, Ecphantus and Nicetas of Syracuse (as Cicero reports) already said that Earth turns at the center."
+   },
+   {
+    "x": [
+     1329,
+     2294
+    ],
+    "y": [
+     690,
+     775
+    ],
+    "en": "They thought the stars set because Earth turns in front of them, and rise when Earth turns away.",
+    "tag": "stars"
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line with Copernicus's rule about what causes a change of place.",
+    "tag": "rule",
+    "yes": "Found it. A change of place can come from the thing you watch, from you, or from both. Now test the rule just below.",
+    "no": "Not that one. Look on the left page, near the bottom."
+   },
+   {
+    "q": "Hunt 2: Find the line that explains why stars rise and set.",
+    "tag": "stars",
+    "yes": "Yes. Thinkers long ago said the stars set when Earth turns in front of them. Earth turns; the stars only seem to.",
+    "no": "Not that one. Look at the bottom of the right page."
+   }
+  ],
+  "credit": "Source: Nicolaus Copernicus, De revolutionibus orbium coelestium (Nuremberg, 1543), Book 1, Chapter 5, parts of the front and back of leaf 3. Scan via the Internet Archive; not in copyright. Plain English: our wording."
+ },
+ "blink": {
+  "kicker": "Part 1 game · Who moved?",
+  "title": "Flip and find who moved",
+  "intro": "Copernicus says a change of place comes from the thing you watch, from the watcher, or from both. Test his rule on three pairs of real pictures.",
+  "job": [
+   "Tap Flip to switch between the two pictures, or tap Blink.",
+   "Answer the question for each pair.",
+   "Finish all three pairs."
+  ],
+  "flipLabel": "🔁 Flip",
+  "autoLabel": "▶ Blink",
+  "stopLabel": "■ Stop",
+  "nextLabel": "Next pair ▶",
+  "againLabel": "↺ Try the pairs again",
+  "rounds": [
+   {
+    "name": "Moon and Earth",
+    "a": "images/nc/26-02-b-moon1.jpg",
+    "b": "images/nc/26-02-b-moon2.jpg",
+    "labA": "Picture 1",
+    "labB": "Picture 2",
+    "altA": "A real photo of the whole Earth from far away, with the gray far side of the Moon in front of the lower left.",
+    "altB": "The same view later: the Moon is now in front of the right side of Earth.",
+    "cap": "Two real pictures from NASA's DSCOVR camera, taken the same afternoon, July 16, 2015. The camera stayed in the same place in space, about one million miles from Earth.",
+    "q": "What moved across the picture?",
+    "opts": [
+     {
+      "t": "The Moon really moved",
+      "ok": true
+     },
+     {
+      "t": "The camera moved",
+      "hint": "The camera stayed put, and Earth is in the same spot in both pictures. What changed place?"
+     },
+     {
+      "t": "Nothing moved",
+      "hint": "Flip again and watch the gray Moon."
+     }
+    ],
+    "yes": "Right. The Moon passed between the camera and Earth. This time the thing being watched really moved.",
+    "credit": "Pictures: NASA EPIC camera on DSCOVR, July 16, 2015, public domain (pictures 7 and 14 of NASA's animation)."
+   },
+   {
+    "name": "From the Space Station",
+    "a": "images/nc/26-02-b-iss1.jpg",
+    "b": "images/nc/26-02-b-iss2.jpg",
+    "labA": "Picture 1",
+    "labB": "Picture 2",
+    "altA": "A real view of clouds and land from the International Space Station, with part of the station at the top.",
+    "altB": "The same camera about one minute later: different land and ocean below, and the station part still at the top.",
+    "cap": "Two real frames from a NASA time-lapse filmed on the International Space Station in 2019, about one minute apart. The part of the station at the top is in the same place in both.",
+    "q": "Why did the land and clouds move across the picture?",
+    "opts": [
+     {
+      "t": "The clouds raced by on the wind",
+      "hint": "Wind could never carry clouds across a whole picture in one minute. Look at the station parts in the corners."
+     },
+     {
+      "t": "The camera moved, riding on the Space Station",
+      "ok": true
+     },
+     {
+      "t": "Earth stopped spinning",
+      "hint": "Earth always spins. Look at what stays in the same place in both pictures."
+     }
+    ],
+    "yes": "Right. The station carries the camera around Earth very fast, so the ground below seems to slide past. This time the watcher moved.",
+    "credit": "Frames: \"Time-lapse Earth Flyover from NASA Astronaut in Space,\" NASA astronaut Nick Hague, 2019, public domain."
+   },
+   {
+    "name": "Stars over Chile",
+    "a": "images/nc/26-02-b-sky1.jpg",
+    "b": "images/nc/26-02-b-sky2.jpg",
+    "labA": "Earlier",
+    "labB": "Later",
+    "altA": "A real night photo of the Milky Way above four dish antennas in Chile.",
+    "altB": "The same camera later that night: the Milky Way has moved across the sky, and the dishes point a new way.",
+    "cap": "Two real frames from an ESO time-lapse of one night at the ALMA site in Chile. The camera sat still on the ground. The dishes turn on their own to follow the sky.",
+    "q": "The camera did not turn. So what made the stars move across the picture?",
+    "opts": [
+     {
+      "t": "The stars raced across the sky",
+      "hint": "Use Copernicus's rule: a change of place can come from the watcher. The camera sits on the ground. What is the ground sitting on?"
+     },
+     {
+      "t": "Earth turned, carrying the ground, the dishes and the camera",
+      "ok": true
+     },
+     {
+      "t": "The Milky Way fell down",
+      "hint": "Look at the whole sky. Every star moved together, the same way."
+     }
+    ],
+    "yes": "Right. Earth's spin carried the camera along, so the whole sky seemed to turn the other way. That is Copernicus's rule in action.",
+    "credit": "Frames: \"Four ALMA antennas on the Chajnantor plain,\" ESO/José Francisco Salgado (josefrancisco.org), CC BY 4.0."
+   }
+  ],
+  "rule": {
+   "k": "Copernicus's rule",
+   "head": "Every change of place comes from the thing watched, the watcher, or both.",
+   "line": "The Moon really moved. The Space Station camera really moved. And under the stars, the watcher moved too: Earth turned, carrying us along."
+  },
+  "doneNote": "Who moved? saved to your notebook.",
+  "line": "I compared three pairs of real pictures. The Moon really moved. The Space Station camera moved. Under the stars, Earth turned and carried the camera along."
+ },
+ "sunpath": {
+  "kicker": "Part 2 game · Move the Sun, watch the shadow",
+  "title": "Drag the Sun along its path",
+  "intro": "On the left is a model of the sky as you face south in Orlando. The dashed line is the Sun's real path, with a dot for each hour. On the right, a 1-meter stick's shadow falls on real ground.",
+  "job": [
+   "Drag the Sun along its path. Watch the shadow on the right.",
+   "Reach each goal, then tap Check.",
+   "Answer the question at the end."
+  ],
+  "altSky": "A model of the sky facing south, with east on the left and west on the right. A dashed path with hour marks shows where the Sun moves during the day.",
+  "east": "East",
+  "south": "South",
+  "west": "West",
+  "img": "images/nc/26-02-ground.jpg",
+  "range": 4,
+  "day": "dec1",
+  "az0": 60,
+  "az1": 300,
+  "modelTag": "Model: Sun positions from the U.S. Naval Observatory for Orlando. Stick 1 meter tall. The ground photo is real.",
+  "timeLabel": "Time:",
+  "highLabel": "Sun height:",
+  "lenLabel": "Shadow:",
+  "dirLabel": "Points:",
+  "checkLabel": "✔ Check",
+  "dayLabel": "Day:",
+  "riseSay": "sunrise {rise}, sunset {set}",
+  "goals": [
+   {
+    "day": "dec1",
+    "test": "long",
+    "min": 5,
+    "goal": "Make the stick's shadow longer than 5 meters.",
+    "yes": "Yes. At {t} the shadow is {len} long. A low Sun makes a long shadow.",
+    "hint": "Drag the Sun lower, close to where it rises or sets.",
+    "done": "A long shadow comes when the Sun is low."
+   },
+   {
+    "day": "dec1",
+    "test": "short",
+    "tol": 0.25,
+    "goal": "Make the shortest shadow of the day.",
+    "yes": "Yes. At {t} the Sun is as high as it gets today, and the shadow is only {len} long.",
+    "hint": "Drag the Sun to the highest point on its path.",
+    "done": "The shortest shadow comes when the Sun is highest, at 12:15 p.m. today."
+   },
+   {
+    "day": "dec1",
+    "test": "dir",
+    "word": "northeast",
+    "goal": "Make the shadow point northeast.",
+    "yes": "Yes. At {t} the Sun is in the southwest, so the shadow points northeast, away from it.",
+    "hint": "Shadows point away from the Sun. Where must the Sun be for the shadow to point northeast?",
+    "done": "An afternoon Sun in the southwest makes a shadow that points northeast."
+   },
+   {
+    "day": "jun21",
+    "test": "gone",
+    "tol": 0.25,
+    "goal": "Now it is June 21, the longest day of the year. Drag the Sun as high as it goes. Can you make the shadow disappear?",
+    "yes": "The Sun is as high as it ever gets in Orlando, and the shadow is still {len} long. It never disappears.",
+    "hint": "Drag the Sun to the very top of its path.",
+    "done": "On June 21 at noon, the shadow is tiny, but it is still there."
+   }
+  ],
+  "q": "Look at your four goals. When is a shadow shortest?",
+  "opts": [
+   {
+    "t": "When the Sun is highest in the sky",
+    "ok": true
+   },
+   {
+    "t": "When the Sun rises",
+    "hint": "At sunrise the Sun is low and the shadow is very long."
+   },
+   {
+    "t": "Shadows are the same length all day",
+    "hint": "Your shadow was more than 5 meters long early and about 1 meter at midday."
+   }
+  ],
+  "win": "Right. The higher the Sun, the shorter the shadow. Earth's spin moves the Sun across our sky, so the shadow changes all day.",
+  "wow": {
+   "k": "Wow",
+   "head": "In Orlando, the noon Sun is never straight overhead, not even on June 21.",
+   "line": "On June 21, 2026, the noon Sun in Orlando is about 85° high, not 90°. The Sun can be straight overhead only between 23.4° north and 23.4° south of the equator. Orlando is at about 28.5° north, roughly 350 miles farther north, so a stick's noon shadow there never disappears."
+  },
+  "doneNote": "Sun path saved to your notebook.",
+  "againLabel": "↺ Play again",
+  "line": "I moved the Sun along its real path. The shadow was longest when the Sun was low and shortest when the Sun was highest. Even on June 21 in Orlando, the noon shadow did not disappear.",
+  "credit": "Data: U.S. Naval Observatory, Astronomical Applications API, Orlando 28.54° N, 81.38° W, December 1 and June 21, 2026 (checked December 1, 2026). Ground photo: Daderot, CC0."
+ },
+ "trail": {
+  "kicker": "Part 3 game · Measure the turning sky",
+  "title": "The star-trail protractor",
+  "intro": "This real photo was made from many pictures taken one after another while the camera pointed at the North Star. Each curved line is one star moving across the sky. Measure how far the stars turned.",
+  "job": [
+   "Tap the center that all the circles go around.",
+   "Drag the two protractor arms to the two ends of the glowing trail, then tap Check.",
+   "Answer the questions."
+  ],
+  "img": "images/nc/26-02-trails.jpg",
+  "w": 1320,
+  "h": 1080,
+  "center": [
+   657,
+   462
+  ],
+  "polaris": [
+   640,
+   395
+  ],
+  "tolCenter": 38,
+  "tolEnd": 6,
+  "alt": "A real long-exposure photo of the night sky with many curved star trails making circles around one center point. A bright short arc near the center is Polaris.",
+  "trails": [
+   {
+    "r": 300,
+    "a0": 108.5,
+    "a1": 154.0
+   },
+   {
+    "r": 201,
+    "a0": 29.3,
+    "a1": 74.2
+   }
+  ],
+  "steps": [
+   "Find the center",
+   "Measure trail 1",
+   "How long?",
+   "Measure trail 2",
+   "What does it mean?"
+  ],
+  "centerYes": "Yes. Every star circles this point in the sky. It lines up with Earth's axis.",
+  "centerHint": "Look for the middle of the smallest circles, then tap there.",
+  "polarisHint": "Close! That bright little arc is Polaris, the North Star. It sits very near the center, but not right on it. Tap the middle of the smallest circles.",
+  "readSay": "Your protractor: {deg}°",
+  "checkLabel": "✔ Check my angle",
+  "measureYes": "Measured. This star turned about {deg}° around the center.",
+  "measure2Yes": "Measured. This star turned about {deg}°, and the first one turned about {deg1}°.",
+  "armsHint": "Almost. Line up each arm with one end of the glowing trail.",
+  "armsFar": "Put one arm on each end of the glowing trail. The trail glows yellow.",
+  "hoursQ": {
+   "q": "Earth turns about 15° every hour. The star turned about {deg}°. How long did the camera take pictures?",
+   "opts": [
+    {
+     "t": "About 1 hour",
+     "hint": "15° is one hour. Your angle is about three times that."
+    },
+    {
+     "t": "About 3 hours",
+     "ok": true
+    },
+    {
+     "t": "About 12 hours",
+     "hint": "In 12 hours the sky turns about 180°, half a circle. Your angle is much smaller."
+    }
+   ],
+   "yes": "Right. 45 ÷ 15 = 3. The photographer wrote that he took pictures for 3 hours."
+  },
+  "patternQ": {
+   "q": "A star near the center and a star farther out both turned about the same angle. What does that tell you?",
+   "opts": [
+    {
+     "t": "The stars stay put all night",
+     "hint": "Then the photo would show dots, not curved trails. The trails show motion."
+    },
+    {
+     "t": "The whole sky turned together, so star patterns keep their shape",
+     "ok": true
+    },
+    {
+     "t": "Stars near the center move faster",
+     "hint": "Compare your two angles. They are about the same."
+    }
+   ],
+   "yes": "Right. Every star turned the same angle in the same time, so the star patterns keep their shape as they move. They only seem to move, because Earth is turning."
+  },
+  "wow": {
+   "k": "Wow",
+   "head": "Your protractor just measured Earth's spin, using stars.",
+   "line": "Polaris barely moves because Earth's axis points almost right at it. Stars far from Polaris make bigger circles, but every star goes around once a day, about 15° each hour."
+  },
+  "doneNote": "Star-trail protractor saved to your notebook.",
+  "againLabel": "↺ Measure again",
+  "line": "I measured two star trails: about {deg}° and about {deg2}°. At about 15° each hour, the camera took pictures for about 3 hours. The whole sky turned together.",
+  "credit": "Photo: \"Abbey trails,\" AstroAnthony, County Louth, Ireland, December 27, 2016, CC BY 4.0 (cropped). He took 30-second pictures one after another for 3 hours. Trail angles measured by us on the photo."
+ },
+ "tipmap": {
+  "icon": "🗺️",
+  "cardTitle": "Shadow Stick: Track the Real Thing",
+  "cardIntro": "Now track a shadow hour by hour, and check your Warm-Up prediction.",
+  "kicker": "Part 4 game · Map the shadow tips",
+  "title": "The shadow-tip map",
+  "intro": "This is a model yard: a stick 1 meter tall in Orlando on December 1, 2026. Each hour, the real Sun position from the U.S. Naval Observatory sets where its shadow falls.",
+  "job": [
+   "Tap the button to measure the shadow each hour, from 9 a.m. to 4 p.m.",
+   "Watch the shadow tips make a curve.",
+   "Answer the question. If you can, add your own shadow-stick readings from outside."
+  ],
+  "img": "images/nc/26-02-ground.jpg",
+  "alt": "A real photo of sandy ground from above with a model stick in the middle and a shadow line for each hour.",
+  "range": 4,
+  "day": "dec1",
+  "eqDay": "mar20",
+  "hours": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "modelTag": "Model: real U.S. Naval Observatory Sun positions for Orlando, December 1, 2026, drawn for a stick 1 meter tall. The square is about 8 meters across.",
+  "firstLabel": "☀️ Measure at 9 a.m.",
+  "nextLabel": "☀️ Measure the next hour",
+  "colT": "Time",
+  "colL": "Shadow",
+  "colD": "Points toward",
+  "ownTitle": "Optional: add your own shadow-stick readings",
+  "ownIntro": "On a sunny day, stand a pencil straight up in clay on paper outside. Trace the shadow, measure it, and add each reading here. Your readings show as green dots.",
+  "ownH": "Stick height (cm)",
+  "ownTime": "Time",
+  "ownTimes": [
+   "9 a.m.",
+   "10 a.m.",
+   "11 a.m.",
+   "Noon",
+   "1 p.m.",
+   "2 p.m.",
+   "3 p.m.",
+   "4 p.m."
+  ],
+  "ownLen": "Shadow length (cm)",
+  "ownDir": "Shadow points toward",
+  "ownAdd": "＋ Add my reading",
+  "ownNeed": "Type the stick height and the shadow length first.",
+  "ownYes": "Added. Your reading is a green dot.",
+  "mineSay": "{len} cm shadow from a {h} cm stick, pointing {dir}",
+  "mineLine": "I also added {n} of my own outdoor readings.",
+  "q": "Look at your map. Where will the shadow be at 6 p.m. on December 1?",
+  "opts": [
+   {
+    "t": "Very long, pointing northeast",
+    "hint": "That would be true just before sunset. Check the time: on December 1, the Sun sets in Orlando at 5:28 p.m."
+   },
+   {
+    "t": "Short, pointing north",
+    "hint": "Short shadows come when the Sun is high, near midday."
+   },
+   {
+    "t": "There is no Sun shadow, because the Sun has set",
+    "ok": true
+   }
+  ],
+  "win": "Right. On December 1 the Sun sets in Orlando at 5:28 p.m. By 6 p.m. our side of Earth has turned away from the Sun, so there is no Sun shadow at all.",
+  "reveal": {
+   "title": "Your prediction vs the evidence",
+   "score": "Your Warm-Up tips: {n} of 3 matched the real shadows in both direction and length. Look back at the Warm-Up: the dashed lines show the real shadows.",
+   "noonYes": "You made the noon shadow shorter than the 9 a.m. shadow. The evidence agrees.",
+   "noonNo": "You made the noon shadow longer than the 9 a.m. shadow. The evidence shows the noon shadow is shorter, because the Sun is higher.",
+   "notSaved": "Save your tips in the Warm-Up to compare them with the evidence."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "On the first day of spring, the shadow tips march in a straight line.",
+   "line": "On March 20, 2026, the Sun rose almost due east and set almost due west. All day, the tip of a 1-meter stick's shadow moved in a straight line from west to east, staying about 54 cm north of the stick.",
+   "btn": "Show March 20",
+   "btnOff": "Hide March 20"
+  },
+  "doneNote": "Shadow-tip map saved to your notebook.",
+  "againLabel": "↺ Start the map again",
+  "line": "My shadow-tip map: from 9 a.m. to 4 p.m. on December 1 in Orlando, the shadow swung from northwest to north to northeast, and it was shortest near midday. At 6 p.m. there is no Sun shadow, because the Sun has set.",
+  "credit": "Data: U.S. Naval Observatory, Astronomical Applications API (celnav and rstt/oneday), Orlando 28.54° N, 81.38° W, December 1 and March 20, 2026 (checked December 1, 2026). Shadow lengths: our arithmetic for a 1-meter stick."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-pt",
+   "title": "One real night of the sky turning",
+   "src": "assets/video/26-02-alma-sky.mp4",
+   "poster": "images/nc/26-02-alma-poster.jpg",
+   "intro": "An ESO camera sat still on the ground in Chile and took pictures all night. Here they are in order, played fast.",
+   "look": [
+    "Watch the Milky Way, the cloudy band of stars.",
+    "The ground and the bases of the dishes stay in place. The whole sky turns together.",
+    "From Chile, the sky turns around a point in the south, not around Polaris."
+   ],
+   "credit": "Video: \"Four ALMA antennas on the Chajnantor plain,\" ESO/José Francisco Salgado (josefrancisco.org), CC BY 4.0. 20 seconds of the original, no sound."
+  },
+  "data": {
+   "host": ".nc-tk",
+   "after": ".nc-tk-twist",
+   "title": "How high is the noon Sun in Orlando?",
+   "intro": "Each bar shows how high the Sun is at its highest point of the day, on the 21st of each month in 2026. Straight overhead would be 90°.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Find the month with the highest noon Sun."
+   ],
+   "bars": [
+    {
+     "name": "Jan",
+     "v": 41.7,
+     "color": "#4a6bd0",
+     "full": "January"
+    },
+    {
+     "name": "Feb",
+     "v": 51.1,
+     "color": "#4a6bd0",
+     "full": "February"
+    },
+    {
+     "name": "Mar",
+     "v": 61.9,
+     "color": "#4a6bd0",
+     "full": "March"
+    },
+    {
+     "name": "Apr",
+     "v": 73.5,
+     "color": "#4a6bd0",
+     "full": "April"
+    },
+    {
+     "name": "May",
+     "v": 81.8,
+     "color": "#4a6bd0",
+     "full": "May"
+    },
+    {
+     "name": "Jun",
+     "v": 84.9,
+     "color": "#e2a23a",
+     "full": "June"
+    },
+    {
+     "name": "Jul",
+     "v": 81.8,
+     "color": "#4a6bd0",
+     "full": "July"
+    },
+    {
+     "name": "Aug",
+     "v": 73.4,
+     "color": "#4a6bd0",
+     "full": "August"
+    },
+    {
+     "name": "Sep",
+     "v": 62.0,
+     "color": "#4a6bd0",
+     "full": "September"
+    },
+    {
+     "name": "Oct",
+     "v": 50.6,
+     "color": "#4a6bd0",
+     "full": "October"
+    },
+    {
+     "name": "Nov",
+     "v": 41.4,
+     "color": "#4a6bd0",
+     "full": "November"
+    },
+    {
+     "name": "Dec",
+     "v": 38.0,
+     "color": "#4a6bd0",
+     "full": "December"
+    }
+   ],
+   "unit": "degrees",
+   "step": 10,
+   "ylabel": "noon Sun height (degrees)",
+   "ask": "In which month is the noon Sun highest?",
+   "opts": [
+    {
+     "t": "December",
+     "hint": "December has the lowest bar, about 38°."
+    },
+    {
+     "t": "June",
+     "ok": true
+    },
+    {
+     "t": "March",
+     "hint": "March is in the middle, about 62°. Is there a taller bar?"
+    }
+   ],
+   "win": "Right. In June the noon Sun reaches about 85°. Even then it is not 90°, so the noon shadow never disappears in Orlando. In December it only reaches about 38°, so noon shadows are long.",
+   "alt": "A bar chart of the noon Sun height in Orlando on the 21st of each month in 2026, in degrees: January 41.7, February 51.1, March 61.9, April 73.5, May 81.8, June 84.9, July 81.8, August 73.4, September 62.0, October 50.6, November 41.4, December 38.0.",
+   "credit": "Data: U.S. Naval Observatory, Astronomical Applications API, Sun altitude at local noon (upper transit), Orlando 28.54° N, 81.38° W, the 21st of each month in 2026 (checked December 1, 2026)."
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-2"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-3": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-3"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Copernicus said a change of place can come from the thing watched or from the watcher. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My shadow-tip map",
+    "prompt": "Describe your shadow-tip map. Tell how the shadow's length and direction changed from 9 a.m. to 4 p.m., and where it will be at 6 p.m. Write at least three sentences.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "What my model leaves out",
+    "prompt": "Explain how Earth's spin makes shadows change and stars seem to circle. Then name one thing a flashlight and ball model leaves out.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus, Ch. 5",
+   "what": "How does Earth's spin move shadows and stars?",
+   "you": true
+  },
+  {
+   "page": 27,
+   "who": "Next: How Earth's four spheres interact",
+   "what": "Land, water, air and life."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1543, Copernicus wrote that every change of place comes from the thing watched, the watcher, or both.",
+   "Frames from a camera on the Space Station showed the ground sliding past, because the camera moved.",
+   "On December 1 in Orlando, a 1-meter stick's shadow was about 2.6 m long at 9 a.m., 1.2 m at noon and 2.1 m at 3 p.m.",
+   "The shortest shadow came when the Sun was highest. On June 21 the noon Sun was about 85° high, and the shadow still did not disappear.",
+   "Two star trails both turned about 45°, which is about 3 hours at about 15° each hour.",
+   "On December 1 the Sun set in Orlando at 5:28 p.m., so at 6 p.m. there was no Sun shadow."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your three shadow tips and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your shadow-tip map, and what your model leaves out).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ]
+}

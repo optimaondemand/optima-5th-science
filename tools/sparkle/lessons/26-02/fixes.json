@@ -1,0 +1,147 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.4.E.5.1, SC.4.E.5.4, SC.5.N.2.1 · TEKS 5.9(A), 5.9(B)</div>",
+  "replace": "<div class=\"info-value\">SC.4.E.5.1, SC.4.E.5.4, SC.5.N.2.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (SC.4.E.5.1 and SC.4.E.5.4 are Grade 4 support) and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<!-- Section 1 -->",
+  "replace": "<!-- Part 1 -->",
+  "why": "Section → Part (builder comment, same fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<!-- Section 2 -->",
+  "replace": "<!-- Part 2 -->",
+  "why": "Section → Part (builder comment, same fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<!-- Section 3 -->",
+  "replace": "<!-- Part 3 -->",
+  "why": "Section → Part (builder comment, same fix)."
+ },
+ {
+  "find": "That matches real life: the Sun stays put while Earth turns.</p>",
+  "replace": "That matches real life: the Sun is not circling Earth, and Earth is the one turning.</p>",
+  "why": "Porter ticked \"Facts: the Sun stays put\": the Sun does move through the galaxy; it just does not circle Earth (same wording as 26.01)."
+ },
+ {
+  "find": "✅ Correct! Earth spins. The Sun stays still. Your model",
+  "replace": "✅ Correct! Earth spins. The Sun is not circling Earth. Your model",
+  "why": "Same tick, Self-Check Q2 correct feedback. Key unchanged (Q2 A)."
+ },
+ {
+  "find": "⬜ <strong>Midday:</strong> The Sun is high overhead, so shadows are short.",
+  "replace": "⬜ <strong>Midday:</strong> The Sun is highest in the sky, so shadows are short.",
+  "why": "Same tick (\"overhead\"): Orlando is north of the Tropic of Cancer, so the noon Sun is never straight overhead (USNO: about 85° on June 21). Box hidden by the lean shape."
+ },
+ {
+  "find": "aria-label=\"A stick and its shadow at 9 AM, noon, and 3 PM, with the Sun low in the east, high overhead, and low in the west\"",
+  "replace": "aria-label=\"A stick and its shadow at 9 AM, noon, and 3 PM, with the Sun low in the east, high in the sky, and low in the west\"",
+  "why": "Same tick; hidden diagram label."
+ },
+ {
+  "find": "move across the sky from east to west — but it's really Earth that's spinning!",
+  "replace": "move across the sky from east to west. But it's really Earth that's spinning!",
+  "why": "Wording, same meaning: dash removed (hidden box)."
+ },
+ {
+  "find": "predict where the Sun will be — and how long the shadow will be — at any time.",
+  "replace": "predict where the Sun will be, and how long the shadow will be, at any time.",
+  "why": "Wording, same meaning: dashes removed (hidden box)."
+ },
+ {
+  "find": "If Earth were the size of a ball, the real Sun",
+  "replace": "If Earth were the size of a basketball, the real Sun",
+  "why": "Porter ticked \"Scale line\": the numbers hold for a basketball (9.4 in): the Sun would be about 85 feet across and about 1.7 miles away (NASA Sun fact sheet; basketball 29.5 in around)."
+ },
+ {
+  "find": "the flashlight is inches from the globe, but the real Sun is 93 million miles away</div>",
+  "replace": "the flashlight is inches from the globe, but the real Sun is about 93 million miles away</div>",
+  "why": "Porter ticked \"93 million\": NASA gives 92.96 million miles (mean). Key unchanged (Q3 C)."
+ },
+ {
+  "find": "<span class=\"opt-letter\">C</span>The HUGE distance between the Sun and Earth — the flashlight",
+  "replace": "<span class=\"opt-letter\">C</span>The HUGE distance between the Sun and Earth: the flashlight",
+  "why": "Wording, same meaning: dash removed in a Self-Check option (as in 26.01)."
+ },
+ {
+  "find": "in real life, the Sun is 93 million miles from Earth.",
+  "replace": "in real life, the Sun is about 93 million miles from Earth.",
+  "why": "Same tick, Self-Check Q3 feedback."
+ },
+ {
+  "find": "<span class=\"opt-letter\">A</span>The globe (Earth) — keep the flashlight (Sun) still</div>",
+  "replace": "<span class=\"opt-letter\">A</span>The globe (Earth), and keep the flashlight (Sun) still</div>",
+  "why": "Wording, same meaning: dash removed in a Self-Check option."
+ },
+ {
+  "find": "<span class=\"opt-letter\">C</span>Both — spin them both at once</div>",
+  "replace": "<span class=\"opt-letter\">C</span>Both: spin them both at once</div>",
+  "why": "Wording, same meaning: dash removed in a Self-Check option."
+ },
+ {
+  "find": "the flashlight beam stays on the side that's facing it — just like in real life.</div>",
+  "replace": "the flashlight beam stays on the side that's facing it, just like in real life.</div>",
+  "why": "Wording, same meaning: dash removed in Self-Check Q1 feedback."
+ },
+ {
+  "find": "Not graded — just for you! See how much you understand.",
+  "replace": "Not graded, just for you! See how much you understand.",
+  "why": "Wording, same meaning: dash removed."
+ },
+ {
+  "find": "          src=\"images/26-02-globe-flashlight.png\"\n          alt=\"A desk lamp shining on a classroom globe, lighting the half of the globe that faces it.\"\n          onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'; this.parentElement.querySelector('.lesson-figure-label').style.display='none';\"\n        />\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photo of a desk lamp shining on a classroom globe, lighting the half that faces the lamp.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/26-02-globe-flashlight.png</div>\n        </div>\n        <div class=\"lesson-figure-caption\">\n          The lamp is the Sun and the globe is Earth. Only the half facing the light has daytime. Spin the globe, not the lamp.\n        </div>",
+  "replace": "          src=\"images/nc/26-01-terminator.jpg\"\n          alt=\"A real weather satellite photo of Earth with a sunlit day side and a dark night side.\"\n        />\n        <div class=\"lesson-figure-caption\">\n          Real photo: only the half of Earth facing the Sun has daytime. Earth spins; the Sun is not circling it. GOES imagery, CSU/CIRA and NOAA, September 22, 2024, public domain.\n        </div>",
+  "why": "Porter ticked \"Leftovers\": the \"Generate This\" placeholder is replaced by a real photo (the GOES day and night image already in the repo from 26.01). Investigate tab, hidden by the lean shape."
+ },
+ {
+  "find": "<div class=\"lesson-figure-label\">📷 Reference · A rotation model</div>",
+  "replace": "<div class=\"lesson-figure-label\">📷 Real photo · Earth's day side and night side</div>",
+  "why": "Same tick; label matches the real photo."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use your rotation model as evidence.",
+  "replace": "📋 Write your own claim. Use your rotation model as evidence.",
+  "why": "Porter ticked \"Leftovers\": \"No starter\" builder notes removed."
+ },
+ {
+  "find": "📋 Cite at least two parts of your model as evidence. No starter.",
+  "replace": "📋 Cite at least two parts of your model as evidence.",
+  "why": "Same tick."
+ },
+ {
+  "find": "📋 Explain how the model proves the claim. No starter.",
+  "replace": "📋 Explain how the model proves the claim.",
+  "why": "Same tick."
+ },
+ {
+  "find": "Use your shadow data from the Investigate tab. Open your notebook to a clean page.",
+  "replace": "Use your shadow data from Part 4 of the Lesson. Open your notebook to a clean page.",
+  "why": "Same tick: no reference to the hidden Investigate tab (Part A is hidden by the lean shape too)."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Same tick (Revise is hidden by the lean shape)."
+ },
+ {
+  "find": "use my model to explain why people see the Sun rise and set.</p>",
+  "replace": "use my model to explain why people see the Sun rise and set and why the stars seem to move across the night sky.</p>",
+  "why": "Porter ticked \"Add the stars to I-can 3\": SC.4.E.5.1 (star patterns shift across the sky) is planned only in this lesson."
+ }
+]

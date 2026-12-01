@@ -1,0 +1,28 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page comes from 1543. First, look at the stick standing on this real ground. Pick a time, then tap where its shadow tip will be at 9 a.m., at noon, and at 3 p.m. Save, and write why.",
+   "dur": 17.24
+  },
+  "k-part1": {
+   "text": "Here are two real pages from a book printed in 1543. Tap a yellow line to read it in plain English, and find Copernicus's rule about what causes a change of place. Then flip between two real pictures and decide who moved.",
+   "dur": 16.93
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.0
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe your shadow-tip map and what your model leaves out. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 14.45
+  },
+  "k-words": {
+   "text": "Here are today's six words. Model. Rotation. Shadow. Sunrise. Apparent motion. Limit.",
+   "dur": 9.48
+  }
+ },
+ "flow": "0SQ0209k5aaOIs8g97nl",
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3"
+}
