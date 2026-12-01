@@ -1,0 +1,1181 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your guess chart (Warm-Up)",
+   "The lamp table and lamp 20 (Part 1)",
+   "Two stars that look the same (Part 2)",
+   "Your 2 by 2 sort (Part 3)",
+   "The two rule-breakers (Part 4)"
+  ]
+ },
+ "lesson": "25.02",
+ "prefix": "g5sci-25-2",
+ "page": 25,
+ "part": 2,
+ "title": "Data Task: Comparing Star Brightness and Distance",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p",
+  "#tab-lesson .theme-sky .socratic-q",
+  "#tab-lesson .theme-sky .card-body > p:nth-of-type(2)"
+ ],
+ "figure": {
+  "sel": "#tab-explore .lesson-figure",
+  "img": "images/nc/25-02-sky.jpg",
+  "label": "📷 Real photo · A dark night sky full of stars",
+  "alt": "A real photo of a very dark night sky over Death Valley, full of stars of many different brightnesses.",
+  "caption": "Every one of these dots is a star. Some are smaller than the Sun, and some are hundreds of times wider.",
+  "credit": "Photo: National Park Service, Death Valley National Park, public domain."
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 25",
+  "title": "Comparing Star Brightness and Distance",
+  "question": "Is the brightest-looking star always the closest one? What else could make a star look bright or dim?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on one street lamp, pulls back to a row of lamps, a town at night, a city from the Space Station, Europe at night, and Earth's night side with stars above.",
+  "frames": [
+   {
+    "img": "images/nc/25-02-zoom-lamp.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.7,
+    "fy": 0.25,
+    "label": "One street lamp",
+    "scale": "a few steps away",
+    "line": "Up close, one street lamp is bright."
+   },
+   {
+    "img": "images/nc/25-02-zoom-road.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.737,
+    "fy": 0.174,
+    "label": "A row of street lamps",
+    "scale": "the same lamps, farther and farther away",
+    "line": "The farther lamps look dimmer, but we can still see them."
+   },
+   {
+    "img": "images/nc/25-02-zoom-street.jpg",
+    "w": 1600,
+    "h": 1084,
+    "fx": 0.43,
+    "fy": 0.17,
+    "label": "A street in a town at night",
+    "scale": "Esztergom, Hungary",
+    "line": "A whole street of lamps."
+   },
+   {
+    "img": "images/nc/25-02-zoom-city.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.45,
+    "fy": 0.55,
+    "label": "A city at night from the Space Station",
+    "scale": "about 250 miles up",
+    "line": "From space, a whole city of lamps is one patch of light."
+   },
+   {
+    "img": "images/nc/25-02-zoom-europe.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.45,
+    "fy": 0.75,
+    "label": "Europe at night",
+    "scale": "ISS, 2021",
+    "line": "Whole countries glow."
+   },
+   {
+    "img": "images/nc/25-02-zoom-limb.jpg",
+    "w": 1600,
+    "h": 1065,
+    "fx": 0.45,
+    "fy": 0.62,
+    "label": "Earth's night side, with stars above",
+    "scale": "Expedition 29, 2011",
+    "line": "And above them, the stars: lights that are much, much farther away."
+   }
+  ],
+  "credits": [
+   [
+    "Park lamp at night, Żelazna and Nowolipie, Warsaw",
+    "Oleslawlama",
+    "CC BY-SA 4.0",
+    ""
+   ],
+   [
+    "Street lights along a road in Tuntorp",
+    "W.carter",
+    "CC BY-SA 4.0",
+    ""
+   ],
+   [
+    "Esztergom by night, Simor János utca",
+    "Pudelek",
+    "CC BY-SA 4.0",
+    ""
+   ],
+   [
+    "City lights from the ISS",
+    "Alexander Gerst (ESA)",
+    "CC BY-SA 2.0",
+    ""
+   ],
+   [
+    "ISS-65 Europe, city lights from space",
+    "NASA",
+    "Public domain",
+    ""
+   ],
+   [
+    "ISS029-E-6250, Earth's night side and stars",
+    "NASA Johnson Space Center",
+    "Public domain",
+    ""
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 18.52,
+    "text": "Today's notebook page comes from 1698. First, meet six real stars. Some are close and some are far. Some look bright and some look dim. Put each star on the chart where you think it goes. Save your chart, and write why.",
+    "cues": [
+     {
+      "at": "six real stars",
+      "sel": ".nc-pg-tray",
+      "fx": "glow"
+     },
+     {
+      "at": "Put each star",
+      "sel": ".nc-pg-grid",
+      "fx": "point"
+     },
+     {
+      "at": "Save your chart",
+      "sel": ".nc-pg-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 15.31,
+    "text": "Here are two real pages from a book printed in 1698. Tap a yellow line to read it in plain English, and find the line about street lamps. Then tap each lamp on a real street and watch the light meter.",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "street lamps",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "tap each lamp",
+      "sel": ".nc-lw-photo",
+      "fx": "glow"
+     },
+     {
+      "at": "light meter",
+      "sel": ".nc-lw-meter",
+      "fx": "pop"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 13.17,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write your own rule for star brightness. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 10.03,
+    "text": "Here are today's six words. Data table. Distance. Brightness. Trillion. Giant star. Red dwarf."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "data table",
+    "icon": "📋",
+    "def": "Rows and columns of numbers. Each row is one thing; each column is one measurement."
+   },
+   {
+    "w": "distance",
+    "icon": "📏",
+    "def": "How far away something is. Star distances are measured in trillions of miles."
+   },
+   {
+    "w": "brightness",
+    "icon": "💡",
+    "def": "How bright a star looks from Earth. It depends on distance and how much light the star gives off."
+   },
+   {
+    "w": "trillion",
+    "icon": "🔢",
+    "def": "A million millions: 1,000,000,000,000. Most stars are trillions of miles away."
+   },
+   {
+    "w": "giant star",
+    "icon": "🌟",
+    "def": "A star many times wider than the Sun, like Betelgeuse or Polaris."
+   },
+   {
+    "w": "red dwarf",
+    "icon": "🔴",
+    "def": "A small, cool star that gives off very little light, like Proxima Centauri."
+   }
+  ]
+ },
+ "plot": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Plot your guess",
+  "intro": "Here are six real stars. Some are close to us and some are far. Some look bright from Earth and some look dim. Where does each star go on the chart?",
+  "job": [
+   "Tap a star, then tap a box on the chart. You can also drag it.",
+   "Right side = closer. Top = looks brighter.",
+   "Place all six, save your chart, then write one reason."
+  ],
+  "stars": [
+   {
+    "k": "sun",
+    "name": "Sun",
+    "short": "Sun",
+    "img": "images/nc/25-02-c-sun.jpg"
+   },
+   {
+    "k": "proxima",
+    "name": "Proxima Centauri",
+    "short": "Proxima",
+    "img": "images/nc/25-02-c-proxima.jpg"
+   },
+   {
+    "k": "sirius",
+    "name": "Sirius",
+    "short": "Sirius",
+    "img": "images/nc/25-02-c-sirius.jpg"
+   },
+   {
+    "k": "vega",
+    "name": "Vega",
+    "short": "Vega",
+    "img": "images/nc/25-02-c-vega.jpg"
+   },
+   {
+    "k": "polaris",
+    "name": "Polaris",
+    "short": "Polaris",
+    "img": "images/nc/25-02-c-polaris.jpg"
+   },
+   {
+    "k": "betelgeuse",
+    "name": "Betelgeuse",
+    "short": "Betel.",
+    "img": "images/nc/25-02-c-betelgeuse.jpg"
+   }
+  ],
+  "real": {
+   "sun": [
+    5,
+    5
+   ],
+   "proxima": [
+    4,
+    0
+   ],
+   "sirius": [
+    3,
+    4
+   ],
+   "vega": [
+    2,
+    3
+   ],
+   "polaris": [
+    1,
+    1
+   ],
+   "betelgeuse": [
+    0,
+    2
+   ]
+  },
+  "trayLabel": "Stars to place",
+  "trayDone": "All six stars are on the chart.",
+  "pickSay": "Tap a star to pick it up.",
+  "placeSay": "Now tap a box on the chart for {name}.",
+  "xLabel": "closer →",
+  "xFar": "farthest",
+  "xNear": "closest",
+  "yLabel": "looks brighter →",
+  "yBright": "brightest",
+  "yDim": "dimmest",
+  "cellLabel": "Closeness rank {c}, brightness rank {r}",
+  "keyLine": "Green dashed boxes: where each star really goes. Stars on the dotted line follow the rule “closer looks brighter.”",
+  "saveLabel": "🔒 Save my chart",
+  "editLabel": "✎ Change my chart",
+  "needAll": "{n} of 6 stars placed. Place all six to save.",
+  "saved": "Saved. In Part 4 you will check your chart against real data.",
+  "lockedNote": "Locked. The green boxes show where the stars really go.",
+  "savedNote": "Saved. In Part 4 you will check your chart.",
+  "reasonPrompt": "Why did you put the stars where you did? Write at least one sentence.",
+  "placeholder": "I put the brightest stars ... because ...",
+  "credit": "Star photos: real telescope pictures. Credits are listed under the power cards in Part 3 of the Lesson."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1698",
+  "title": "Huygens and the street lamps",
+  "intro": "Christiaan Huygens, a scientist from the Netherlands, wondered how we can see stars that are so far away. In these two real pages from his book (London, 1698), he answers Kepler, another astronomer. Each yellow line has a plain English version.",
+  "img": "images/nc/25-02-huygens.jpg",
+  "w": 2356,
+  "h": 1700,
+  "tag": "Real source from 1698",
+  "alt": "Two printed pages from 1698 in old English type, pages 146 and 147 of The Celestial Worlds Discover'd. The long letter s looks like an f.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     366,
+     1121
+    ],
+    "y": [
+     117,
+     317
+    ],
+    "en": "Kepler, another astronomer, had a different idea."
+   },
+   {
+    "x": [
+     366,
+     1121
+    ],
+    "y": [
+     516,
+     666
+    ],
+    "en": "He thought we would see only a few stars, and they would look very different from one another."
+   },
+   {
+    "x": [
+     366,
+     1121
+    ],
+    "y": [
+     816,
+     1065
+    ],
+    "en": "He said stars three or four times farther away would look three or four times smaller, and a little farther still, we could not see them at all."
+   },
+   {
+    "x": [
+     366,
+     1121
+    ],
+    "y": [
+     1165,
+     1315
+    ],
+    "en": "But we see thousands of stars, and they do not look much bigger or smaller than one another."
+   },
+   {
+    "x": [
+     366,
+     1121
+    ],
+    "y": [
+     1364,
+     1564
+    ],
+    "en": "Kepler's mistake: he forgot about fire. A light can be seen from very far away.",
+    "tag": "mistake"
+   },
+   {
+    "x": [
+     1227,
+     1982
+    ],
+    "y": [
+     158,
+     258
+    ],
+    "en": "It can be seen even so far away that any other object would vanish."
+   },
+   {
+    "x": [
+     1227,
+     1982
+    ],
+    "y": [
+     258,
+     458
+    ],
+    "en": "We need look no farther than the lamps along a street. They stand 100 feet apart.",
+    "tag": "lamps"
+   },
+   {
+    "x": [
+     1227,
+     1982
+    ],
+    "y": [
+     457,
+     657
+    ],
+    "en": "Yet you can count 20 of them in a row, and the 20th looks almost too small to measure."
+   },
+   {
+    "x": [
+     1227,
+     1982
+    ],
+    "y": [
+     657,
+     757
+    ],
+    "en": "The glorious light of the stars must do much more than a lamp."
+   },
+   {
+    "x": [
+     1227,
+     1982
+    ],
+    "y": [
+     757,
+     956
+    ],
+    "en": "So it is no wonder that we see a thousand or two stars with our eyes, and twenty times more with a telescope."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line that says what Kepler forgot.",
+    "tag": "mistake",
+    "yes": "Found it. Kepler forgot that a light can be seen from very far away, even when it looks tiny.",
+    "no": "Not that one. Look near the bottom of the left page."
+   },
+   {
+    "q": "Hunt 2: Find the line where Huygens points to something you could see on any street.",
+    "tag": "lamps",
+    "yes": "Yes. Street lamps. Now try his idea yourself, just below.",
+    "no": "Not that one. Look near the top of the right page."
+   }
+  ],
+  "credit": "Source: Christiaan Huygens, The Celestial Worlds Discover'd (London, 1698), pages 146 and 147. Scan via the Internet Archive; not in copyright. Plain English: our wording."
+ },
+ "lamps": {
+  "kicker": "Part 1 game · Huygens's street",
+  "title": "Walk down the lamps",
+  "intro": "Here is a real street with a row of lamps, like the street Huygens wrote about. Tap each lamp to point a light meter at it.",
+  "job": [
+   "Tap lamps 1, 2, 3 and 4.",
+   "Watch the meter and fill the table.",
+   "Then predict the meter for lamp 20."
+  ],
+  "img": "images/nc/25-02-road.jpg",
+  "alt": "A real photo of a road at dusk with a row of street lamps that get smaller and closer together as they go into the distance.",
+  "lamps": [
+   {
+    "n": 1,
+    "d": 1,
+    "x": 0.737,
+    "y": 0.207,
+    "lx": 0.737,
+    "ly": 0.207
+   },
+   {
+    "n": 2,
+    "d": 2,
+    "x": 0.4896,
+    "y": 0.4828,
+    "lx": 0.72,
+    "ly": 0.42
+   },
+   {
+    "n": 3,
+    "d": 3,
+    "x": 0.415,
+    "y": 0.5546,
+    "lx": 0.72,
+    "ly": 0.56
+   },
+   {
+    "n": 4,
+    "d": 4,
+    "x": 0.3695,
+    "y": 0.573,
+    "lx": 0.72,
+    "ly": 0.7
+   }
+  ],
+  "full": 100,
+  "lampWord": "Lamp",
+  "modelTag": "Model: same lamps, evenly spaced",
+  "meterLabel": "Light meter (model)",
+  "readSay": "Lamp {n} is {d} lamp spaces away.",
+  "colLamp": "Lamp",
+  "colDist": "Lamp spaces away",
+  "colRead": "Meter",
+  "far": {
+   "n": 20,
+   "d": 20,
+   "read": "0.25"
+  },
+  "q": "Lamp 1 reads 100, lamp 2 reads 25, lamp 4 reads about 6. What would the meter read for lamp 20?",
+  "opts": [
+   {
+    "t": "About 5",
+    "hint": "That is 100 ÷ 20. Look at lamp 2: it is 2 times as far, but the meter dropped to 1/4, not 1/2."
+   },
+   {
+    "t": "0.25, a tiny reading, but not zero",
+    "ok": true
+   },
+   {
+    "t": "0, it would be dark",
+    "hint": "Huygens could still count the 20th lamp. A tiny reading is not zero."
+   }
+  ],
+  "win": "Right. 20 × 20 = 400, and 100 ÷ 400 = 0.25. Lamp 20 sends us only 1/400 as much light as lamp 1, yet your eyes can still see it. Stars give off far more light than a lamp. That is what Kepler forgot.",
+  "againLabel": "↺ Walk the lamps again",
+  "doneNote": "Part 1 done: a light far away is dim, but it does not vanish.",
+  "line": "The meter read 100, 25, about 11 and about 6 for lamps 1 to 4. Lamp 20 would read 0.25, only 1/400 of lamp 1, but we can still see it.",
+  "credit": "Photo: “Street lights along a road in Tuntorp,” W.carter, CC BY-SA 4.0, via Wikimedia Commons. The meter is a model: our arithmetic. Lamps 100 feet apart and 20 in a row: Huygens (1698), page 147."
+ },
+ "dials": {
+  "kicker": "Part 2 game · Two dials",
+  "title": "Copy a star",
+  "intro": "How bright a star looks depends on two things: how much light it gives off, and how far away it is. Turn the two dials until your star looks just like the target star.",
+  "job": [
+   "Turn the light dial and the distance dial.",
+   "Tap Check when your star matches the target.",
+   "Find two matches at two different distances."
+  ],
+  "mineCap": "⭐ Your star",
+  "targetCap": "🎯 Target star: 1 Sun of light, 1 step away",
+  "modelTag": "Model: brightness = light ÷ (distance × distance)",
+  "pLabel": "Light it gives off",
+  "dLabel": "Distance",
+  "pUnit": "{v} Suns",
+  "dUnit": "{v} steps",
+  "dUnitOne": "1 step",
+  "maxP": 25,
+  "maxD": 5,
+  "startP": 10,
+  "startD": 1,
+  "target": 1,
+  "need": 2,
+  "readSay": "Brightness meter: your star {b}, the target {t}.",
+  "checkLabel": "✔ Check: do they match?",
+  "tooBright": "Your star looks brighter than the target. Turn down the light, or move it farther away.",
+  "tooDim": "Your star looks dimmer than the target. Turn up the light, or move it closer.",
+  "sameAgain": "You already found a match at this distance. Try a different distance.",
+  "oneYes": "A match. Now find another match at a different distance.",
+  "bothYes": "Two matches. They look exactly the same from here.",
+  "foundLine": "Match {i}: {p} Suns of light at {d} steps",
+  "q": "Your two stars look exactly the same. One is closer. What else must be true?",
+  "opts": [
+   {
+    "t": "The closer star gives off less light.",
+    "ok": true
+   },
+   {
+    "t": "The closer star is the same in every way.",
+    "hint": "Look at your two matches. Is the light dial the same for both?"
+   },
+   {
+    "t": "The closer star gives off more light.",
+    "hint": "If it were closer AND gave off more light, it would look brighter, not the same."
+   }
+  ],
+  "win": "Right. A star that looks bright could be close and weak, or far and powerful. Brightness alone cannot tell you which.",
+  "againLabel": "↺ Turn the dials again",
+  "doneNote": "Part 2 done: two different stars can look the same.",
+  "line": "I found two stars that look the same: {list}. The closer one gives off less light.",
+  "credit": "The dials and stars are a model: our arithmetic."
+ },
+ "power": {
+  "kicker": "Part 3 game · Power cards",
+  "title": "Sort the power cards",
+  "intro": "Each card shows a real star. Flip a card to see how much light the star gives off, compared with our Sun, and how far away it is.",
+  "job": [
+   "Flip all six cards.",
+   "Sort each star into the grid: close or far, weak or powerful.",
+   "Then answer the question."
+  ],
+  "cards": [
+   {
+    "k": "sun",
+    "name": "Sun",
+    "img": "images/nc/25-02-c-sun.jpg",
+    "light": "1 Sun (our measuring stick)",
+    "dist": "about 8 light-minutes",
+    "box": "cw",
+    "yes": "Yes. Close, and it gives off 1 Sun of light."
+   },
+   {
+    "k": "proxima",
+    "name": "Proxima Centauri",
+    "img": "images/nc/25-02-c-proxima.jpg",
+    "light": "less than 1/100 of a Sun",
+    "dist": "about 4.2 light-years",
+    "box": "cw",
+    "yes": "Yes. Close, but weak. It gives off less than 1/100 of the Sun's light."
+   },
+   {
+    "k": "sirius",
+    "name": "Sirius",
+    "img": "images/nc/25-02-c-sirius.jpg",
+    "light": "about 25 Suns",
+    "dist": "about 8.6 light-years",
+    "box": "cp",
+    "yes": "Yes. Close and powerful: about 25 Suns of light."
+   },
+   {
+    "k": "vega",
+    "name": "Vega",
+    "img": "images/nc/25-02-c-vega.jpg",
+    "light": "about 50 Suns",
+    "dist": "about 25 light-years",
+    "box": "cp",
+    "yes": "Yes. Close and powerful: about 50 Suns of light."
+   },
+   {
+    "k": "polaris",
+    "name": "Polaris",
+    "img": "images/nc/25-02-c-polaris.jpg",
+    "light": "more than 1,000 Suns",
+    "dist": "about 430 light-years",
+    "box": "fp",
+    "yes": "Yes. Far, but very powerful."
+   },
+   {
+    "k": "betelgeuse",
+    "name": "Betelgeuse",
+    "img": "images/nc/25-02-c-betelgeuse.jpg",
+    "light": "more than 10,000 Suns",
+    "dist": "about 550 light-years",
+    "box": "fp",
+    "yes": "Yes. The farthest of all, and the most powerful."
+   }
+  ],
+  "tapFlip": "tap to flip",
+  "flipSay": "Flip all six cards first.",
+  "pickSay": "Tap a card, then tap a box. You can also drag it.",
+  "placeSay": "Now tap a box for {name}.",
+  "allSorted": "All six cards are sorted.",
+  "closeLabel": "Close: less than 30 light-years",
+  "farLabel": "Far: hundreds of light-years",
+  "weakLabel": "Weak: the Sun's light or less",
+  "powLabel": "Powerful: more light than the Sun",
+  "hints": {
+   "dist": "Check the distance on the {name} card. Is it less than 30 light-years, or hundreds?",
+   "light": "Check the light on the {name} card. Is it more than 1 Sun, or 1 Sun or less?"
+  },
+  "q": "No star landed in the far and weak box. Why not?",
+  "opts": [
+   {
+    "t": "A weak star that is far away is too dim for us to see without a telescope.",
+    "ok": true
+   },
+   {
+    "t": "There are no weak stars far away.",
+    "hint": "Proxima is weak and close. There are weak stars everywhere. Could we see one that is also far away?"
+   },
+   {
+    "t": "Stars get stronger when they are far away.",
+    "hint": "A star does not change when we look at it from far away. Think about lamp 20."
+   }
+  ],
+  "win": "Right. Weak stars far away are out there, but they are too dim for our eyes. Every star you can see that is far away must be very powerful.",
+  "wow": {
+   "k": "Wow",
+   "head": "Most stars are like Proxima: small, cool and weak.",
+   "line": "About three out of four stars in our galaxy are red dwarfs. Not one red dwarf is bright enough for us to see easily without a telescope, so the stars we see are mostly the powerful ones."
+  },
+  "againLabel": "↺ Shuffle the cards",
+  "doneNote": "Part 3 done: the stars we see far away are the powerful ones.",
+  "line": "I sorted six stars. Close and weak: Sun, Proxima. Close and powerful: Sirius, Vega. Far and powerful: Polaris, Betelgeuse. The far and weak box was empty because those stars are too dim to see.",
+  "credit": "Star photos: the Sun, NASA/SDO, public domain; Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0; Sirius A and B, NASA, ESA, H. Bond (STScI) and M. Barstow, public domain; Vega, sebastien lebrigand, CC BY-SA 2.0; Polaris, NASA, ESA, N. Evans and H. Bond, public domain; Betelgeuse, ESO/M. Montargès et al., CC BY 4.0. Light and distances: Encyclopaedia Britannica; OpenStax Astronomy (2017); Evans and others (2024); NASA. Red dwarfs: Encyclopaedia Britannica."
+ },
+ "startable": {
+  "icon": "📊",
+  "cardTitle": "Read the Real Star Data",
+  "cardIntro": "This is the star data table for today's six stars. Sort it two ways and look for the stars that break the pattern.",
+  "kicker": "Part 4 game · Sort the table",
+  "title": "Find the rule-breakers",
+  "intro": "Tap a column heading to sort the table by that column.",
+  "job": [
+   "Sort by distance. Then sort by brightness rank.",
+   "Find the two stars that break the rule “closer looks brighter.”",
+   "Then check your Warm-Up chart."
+  ],
+  "caption": "Star data: distance, width and brightness rank (1 = looks brightest)",
+  "cols": [
+   {
+    "k": "name",
+    "label": "Star"
+   },
+   {
+    "k": "dist",
+    "label": "Distance from Earth",
+    "sort": true
+   },
+   {
+    "k": "width",
+    "label": "Width compared to the Sun"
+   },
+   {
+    "k": "bright",
+    "label": "Brightness rank",
+    "sort": true
+   }
+  ],
+  "rows": [
+   {
+    "k": "sun",
+    "name": "☀️ Sun",
+    "ly": 1.58e-05,
+    "rank": 1,
+    "distText": "93 million miles",
+    "widthText": "1",
+    "brightText": "1"
+   },
+   {
+    "k": "proxima",
+    "name": "🔴 Proxima Centauri",
+    "ly": 4.24,
+    "rank": 6,
+    "distText": "25 trillion miles",
+    "widthText": "about 1/7",
+    "brightText": "6"
+   },
+   {
+    "k": "sirius",
+    "name": "⭐ Sirius",
+    "ly": 8.6,
+    "rank": 2,
+    "distText": "50 trillion miles",
+    "widthText": "about 1.7",
+    "brightText": "2"
+   },
+   {
+    "k": "vega",
+    "name": "⭐ Vega",
+    "ly": 25.04,
+    "rank": 3,
+    "distText": "150 trillion miles",
+    "widthText": "about 2½",
+    "brightText": "3"
+   },
+   {
+    "k": "polaris",
+    "name": "⭐ Polaris",
+    "ly": 433,
+    "rank": 5,
+    "distText": "2,500 trillion miles",
+    "widthText": "about 46",
+    "brightText": "5"
+   },
+   {
+    "k": "betelgeuse",
+    "name": "🟠 Betelgeuse",
+    "ly": 548,
+    "rank": 4,
+    "distText": "about 3,200 trillion miles",
+    "widthText": "about 700",
+    "brightText": "4"
+   }
+  ],
+  "distOrder": "Closest to farthest:",
+  "brightOrder": "Brightest to dimmest:",
+  "sortSay": "Sort by distance and by brightness rank to compare the two orders.",
+  "finds": [
+   {
+    "q": "Rule-breaker 1: which star is the second closest, but looks the dimmest?",
+    "k": "proxima",
+    "yes": "Proxima Centauri. It is the closest star after the Sun, yet it ranks last.",
+    "hint": "Look at the distance order. Which star comes second? Now find its brightness rank."
+   },
+   {
+    "q": "Rule-breaker 2: which star is the farthest away, but still looks brighter than two closer stars?",
+    "k": "betelgeuse",
+    "yes": "Betelgeuse. It is the farthest, yet it looks brighter than Polaris and Proxima.",
+    "hint": "Look at the last star in the distance order. Is it also last in the brightness order?"
+   }
+  ],
+  "q": "Why do Proxima and Betelgeuse break the rule?",
+  "opts": [
+   {
+    "t": "They give off very different amounts of light: Proxima very little, Betelgeuse a huge amount.",
+    "ok": true
+   },
+   {
+    "t": "The table must be wrong.",
+    "hint": "Astronomers have measured these stars many times. Think about the power cards in Part 3."
+   },
+   {
+    "t": "Betelgeuse is really closer than Proxima.",
+    "hint": "Check the distance column again. Which one is farther?"
+   }
+  ],
+  "win": "Right. How bright a star looks depends on two things: how far away it is, and how much light it gives off.",
+  "reveal": {
+   "title": "Your prediction vs the evidence",
+   "intro": "Here is your Warm-Up chart again, with the real places as green dashed boxes.",
+   "score": "{n} of your 6 stars landed on or next to their real box.",
+   "proxDiag": "You put Proxima on the dotted line, as if closer always looks brighter. The data shows it breaks that rule.",
+   "proxOff": "You already had Proxima off the dotted line. The data agrees: it breaks the rule.",
+   "notSaved": "Save your chart in the Warm-Up to compare it with the data."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "Huygens supposed that the stars are like our Sun.",
+   "line": "If Proxima Centauri gave off as much light as our Sun, it would be one of the ten brightest stars in our sky. In fact, it is normally too dim to see without a telescope. It was not found until 1915."
+  },
+  "againLabel": "↺ Sort again",
+  "doneNote": "Part 4 done: Proxima and Betelgeuse break the rule.",
+  "line": "I sorted the star data by distance and by brightness. Proxima Centauri is the second closest but looks the dimmest. Betelgeuse is the farthest but looks brighter than Polaris and Proxima. They break the rule because they give off very different amounts of light.",
+  "credit": "Sources: NASA; OpenStax Astronomy (2017); Encyclopaedia Britannica; Evans and others (2024); Joyce and others (2020). Brightness ranks and the ten brightest: our arithmetic from these sources."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-pw",
+   "title": "The year Betelgeuse grew dim",
+   "src": "assets/video/25-02-betelgeuse.mp4",
+   "poster": "images/nc/25-02-betelgeuse-poster.jpg",
+   "intro": "In 2019 and 2020, Betelgeuse grew so dim that people could see the change with their own eyes. A telescope in Chile photographed its surface four times. This video blends those four real pictures, in order.",
+   "look": [
+    "Watch the lower part of the star grow darker, then brighter again.",
+    "The white arrow on the timeline shows the month of each picture.",
+    "Scientists found the cause: a cloud of dust that the star itself gave off."
+   ],
+   "credit": "Video: “How Betelgeuse changed in brightness in 2019 to 2020,” ESO/M. Montargès et al., CC BY 4.0 (eso2109b). Images from January 2019, December 2019, January 2020 and March 2020. Muted for this lesson."
+  },
+  "data": {
+   "host": ".nc-sd",
+   "after": ".nc-sd-twist",
+   "title": "How far away are the ten brightest stars?",
+   "intro": "Each bar shows how far away one of the ten brightest stars in our night sky is, in light-years. They go in order from brightest to tenth brightest.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Compare Sirius with Rigel."
+   ],
+   "bars": [
+    {
+     "name": "Sir",
+     "v": 8.6,
+     "color": "#4a6bd0",
+     "full": "Sirius"
+    },
+    {
+     "name": "Can",
+     "v": 309,
+     "color": "#4a6bd0",
+     "full": "Canopus"
+    },
+    {
+     "name": "αCen",
+     "v": 4.32,
+     "color": "#4a6bd0",
+     "full": "Alpha Centauri"
+    },
+    {
+     "name": "Arc",
+     "v": 36.72,
+     "color": "#4a6bd0",
+     "full": "Arcturus"
+    },
+    {
+     "name": "Vega",
+     "v": 25.04,
+     "color": "#4a6bd0",
+     "full": "Vega"
+    },
+    {
+     "name": "Cap",
+     "v": 42.8,
+     "color": "#4a6bd0",
+     "full": "Capella"
+    },
+    {
+     "name": "Rig",
+     "v": 863,
+     "color": "#e2a23a",
+     "full": "Rigel"
+    },
+    {
+     "name": "Pro",
+     "v": 11.46,
+     "color": "#4a6bd0",
+     "full": "Procyon"
+    },
+    {
+     "name": "Ach",
+     "v": 139,
+     "color": "#4a6bd0",
+     "full": "Achernar"
+    },
+    {
+     "name": "Bet",
+     "v": 548,
+     "color": "#4a6bd0",
+     "full": "Betelgeuse"
+    }
+   ],
+   "unit": "light-years",
+   "step": 200,
+   "ylabel": "distance (light-years)",
+   "ask": "Rigel is the 7th brightest star. About how many times farther away is it than Sirius?",
+   "opts": [
+    {
+     "t": "About 10 times",
+     "hint": "Read the bars: Sirius is 8.6 light-years and Rigel is 863. Divide 863 by 8.6."
+    },
+    {
+     "t": "About 100 times",
+     "ok": true
+    },
+    {
+     "t": "About the same",
+     "hint": "Compare the Sirius bar with the Rigel bar."
+    }
+   ],
+   "win": "Right. 863 ÷ 8.6 is about 100. Rigel is about 100 times farther away than Sirius, yet it is still one of the brightest stars. It must give off a huge amount of light.",
+   "alt": "A bar chart of the distances to the ten brightest stars, in light-years: Sirius 8.6, Canopus 309, Alpha Centauri 4.32, Arcturus 36.72, Vega 25.04, Capella 42.8, Rigel 863, Procyon 11.46, Achernar 139, Betelgeuse 548.",
+   "credit": "Data: OpenStax Astronomy (2017), Appendix J, “The Brightest Twenty Stars,” CC BY 4.0. Betelgeuse: NASA, about 548 light-years (OpenStax gives 498)."
+  },
+  "cabinet": {
+   "title": "The telescope that photographed today's stars",
+   "model": "assets/models/25-02-hubble.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D model of the Hubble Space Telescope: a long silver tube with an open door at one end and two flat solar panels.",
+   "text": "This is NASA's own 3D model of the Hubble Space Telescope. It went into space on April 24, 1990, and it is about as long as a school bus. Above our air, it sees stars sharply. Hubble took the photos of Proxima Centauri, Sirius and Polaris on today's cards. Spin it around and find its two long solar panels.",
+   "credit": "3D model: Hubble Space Telescope (A), NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines. Facts: NASA Hubble mission pages.",
+   "slot": 25
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-2": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Huygens used street lamps to explain why faraway stars can still be seen. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My star brightness rule",
+    "prompt": "Write your own rule for what makes a star look bright or dim. Use the words distance and light. Write at least two sentences.",
+    "min": 15
+   },
+   {
+    "id": "nc-p3",
+    "label": "My rule-breakers",
+    "prompt": "Name the two stars from Part 4 that break the rule “closer looks brighter.” Explain why each one breaks it.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?",
+   "you": true
+  },
+  {
+   "page": 26,
+   "who": "Next: What causes day and night",
+   "what": "Earth spins."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1698, Huygens wrote that we can count 20 street lamps in a row, even though the 20th looks tiny.",
+   "In my lamp model, lamp 20 sent only 1/400 as much light as lamp 1, but it could still be seen.",
+   "With the two dials, a star with 1 Sun of light at 1 step looked the same as a star with 4 Suns of light at 2 steps.",
+   "Proxima Centauri is the closest star after the Sun, about 25 trillion miles away, but it gives off less than 1/100 of the Sun's light and needs a telescope to see.",
+   "Betelgeuse is about 3,200 trillion miles away, the farthest in the table, but it gives off more than 10,000 times as much light as the Sun and looks bright.",
+   "Rigel is about 100 times farther away than Sirius, yet both are among the ten brightest stars."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your star chart, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your star brightness rule, and your rule-breakers).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ]
+}

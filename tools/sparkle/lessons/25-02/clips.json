@@ -1,0 +1,28 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page comes from 1698. First, meet six real stars. Some are close and some are far. Some look bright and some look dim. Put each star on the chart where you think it goes. Save your chart, and write why.",
+   "dur": 18.52
+  },
+  "k-part1": {
+   "text": "Here are two real pages from a book printed in 1698. Tap a yellow line to read it in plain English, and find the line about street lamps. Then tap each lamp on a real street and watch the light meter.",
+   "dur": 15.31
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.0
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write your own rule for star brightness. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 13.17
+  },
+  "k-words": {
+   "text": "Here are today's six words. Data table. Distance. Brightness. Trillion. Giant star. Red dwarf.",
+   "dur": 10.03
+  }
+ },
+ "flow": "gEpN0XTe8NYtN3x0Lk7s",
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3"
+}

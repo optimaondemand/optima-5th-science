@@ -7567,6 +7567,350 @@
     draw();
   }
 
+  /* ───────────── 25.02 (Huygens, 1698: the street lamps; brightness depends on distance AND light given off) ───────────── */
+
+  // the close/bright chart shared by the Warm-Up and Part 4: 6 columns (farthest → closest) × 6 rows (dimmest → brightest)
+  function pgRender(box, P, pos, showReal, opts) {
+    opts = opts || {};
+    var byK = {}; P.stars.forEach(function (s) { byK[s.k] = s; });
+    var h = '<div class="nc-pg-axis-y"><span>' + esc(P.yBright) + '</span><b>' + esc(P.yLabel) + '</b><span>' + esc(P.yDim) + '</span></div><div class="nc-pg-plot"><div class="nc-pg-gw"><div class="nc-pg-grid">';
+    for (var r = 5; r >= 0; r--) for (var c = 0; c < 6; c++) {
+      var here = Object.keys(pos || {}).filter(function (k) { return pos[k] && pos[k][0] === c && pos[k][1] === r; });
+      var real = showReal ? Object.keys(P.real).filter(function (k) { return P.real[k][0] === c && P.real[k][1] === r; }) : [];
+      h += '<' + (opts.buttons ? 'button type="button"' : 'div') + ' class="nc-pg-cell' + (c === r ? ' diag' : '') + (opts.sel ? ' live' : '') + '" data-c="' + c + '" data-r="' + r + '"' + (opts.buttons ? ' aria-label="' + esc(P.cellLabel.replace('{c}', 6 - c).replace('{r}', 6 - r)) + '"' : '') + '>' +
+        here.map(function (k) { return '<span class="nc-pg-chip nc-pg-in' + (opts.sel === k ? ' sel' : '') + '" data-k="' + k + '"><img src="' + esc(byK[k].img) + '" alt="" draggable="false"><i>' + esc(byK[k].short) + '</i></span>'; }).join('') +
+        real.map(function (k) { return '<span class="nc-pg-real" title="' + esc(byK[k].name) + '">' + esc(byK[k].short) + '</span>'; }).join('') +
+        '</' + (opts.buttons ? 'button' : 'div') + '>';
+    }
+    h += '</div>' + (showReal ? '<svg class="nc-pg-line" viewBox="0 0 6 6" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="6" x2="6" y2="0" stroke="#2f7d4a" stroke-width="0.05" stroke-dasharray="0.16 0.12"/></svg>' : '') + '</div>' +
+      '<div class="nc-pg-axis-x"><span>' + esc(P.xFar) + '</span><b>' + esc(P.xLabel) + '</b><span>' + esc(P.xNear) + '</span></div></div>';
+    box.innerHTML = h;
+  }
+
+  /* Warm-Up: plot your guess. Place six real star chips on a close/bright chart */
+  function buildPlot() {
+    var P = D.plot; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.plot = store.plot || {}; var S = store.plot; S.pos = S.pos || {};
+    var sel = null;
+    var g = mk('div', 'nc-g nc-pg');
+    g.innerHTML = gameHead(P.kicker, P.title) + '<p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<div class="nc-pg-tray" role="group" aria-label="' + esc(P.trayLabel) + '"></div>' +
+      '<div class="nc-pg-now" aria-live="polite"></div>' +
+      '<div class="nc-pg-box"></div>' +
+      '<div class="nc-pg-key" hidden>' + esc(P.keyLine) + '</div>' +
+      '<p class="nc-credit">' + esc(P.credit) + '</p>' +
+      '<div class="nc-jp-save"><button type="button" class="nc-btn nc-pg-save">' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-pg-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-pg-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var tray = g.querySelector('.nc-pg-tray'), box = g.querySelector('.nc-pg-box'), now = g.querySelector('.nc-pg-now');
+    function placed() { return P.stars.filter(function (s) { return S.pos[s.k]; }).length; }
+    function line() { return P.stars.map(function (s) { var p = S.pos[s.k]; return p ? s.name + ': closeness ' + (6 - p[0]) + ', brightness ' + (6 - p[1]) : s.name + ': not placed'; }).join('; '); }
+    window.NC_PLOT = function () { return S.saved ? S.pos : null; };
+    PRED_LINE = function () { return ['--- WARM-UP: PLOT YOUR GUESS (1 = closest / brightest) ---', S.saved ? line() + '.' : '(not saved yet)']; };
+    function draw() {
+      var saved = !!S.saved;
+      tray.innerHTML = P.stars.filter(function (s) { return !S.pos[s.k]; }).map(function (s) { return '<button type="button" class="nc-pg-chip' + (sel === s.k ? ' sel' : '') + '" data-k="' + s.k + '"><img src="' + esc(s.img) + '" alt="" draggable="false"><i>' + esc(s.name) + '</i></button>'; }).join('') || '<span class="nc-pg-done">' + esc(P.trayDone) + '</span>';
+      pgRender(box, P, S.pos, !!S.revealed, { buttons: !saved, sel: saved ? null : (sel || '') });
+      now.innerHTML = saved ? '' : (sel ? '👉 ' + esc(P.placeSay.replace('{name}', P.stars.filter(function (s) { return s.k === sel; })[0].name)) : '👆 ' + esc(P.pickSay));
+      g.querySelector('.nc-pg-key').hidden = !S.revealed;
+      var sv = g.querySelector('.nc-pg-save'); sv.hidden = saved; sv.disabled = placed() < P.stars.length;
+      g.querySelector('.nc-pg-edit').hidden = !saved || !!S.revealed;
+      g.querySelector('.nc-pg-sfb').innerHTML = saved ? '✅ ' + esc(S.revealed ? P.lockedNote : P.saved) : (placed() < P.stars.length ? esc(P.needAll.replace('{n}', placed())) : '');
+      g.classList.toggle('nc-done', saved);
+      if (!saved) {
+        $$('.nc-pg-chip', g).forEach(function (ch) {
+          ncDrag(ch, '.nc-pg-cell', function (cell) { place(ch.dataset.k, +cell.dataset.c, +cell.dataset.r); });
+          ch.addEventListener('click', function (e) { if (ch.dataset.dragged) return; e.stopPropagation(); sel = sel === ch.dataset.k ? null : ch.dataset.k; draw(); });
+        });
+        $$('.nc-pg-cell', g).forEach(function (cell) { cell.addEventListener('click', function () { if (sel) place(sel, +cell.dataset.c, +cell.dataset.r); }); });
+      }
+      refresh();
+    }
+    function place(k, c, r) {
+      if (S.saved) return;
+      Object.keys(S.pos).forEach(function (o) { if (o !== k && S.pos[o] && S.pos[o][0] === c && S.pos[o][1] === r) delete S.pos[o]; });
+      S.pos[k] = [c, r]; sel = null; save(); ping(); draw();
+    }
+    g.querySelector('.nc-pg-save').addEventListener('click', function () { if (placed() < P.stars.length) return; S.saved = 1; save(); ping(); bind({ plot: S.pos }); note('📍 ' + esc(P.savedNote)); draw(); });
+    g.querySelector('.nc-pg-edit').addEventListener('click', function () { if (S.revealed) return; S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:plot', function () { S.revealed = 1; save(); draw(); });
+    draw();
+  }
+
+  /* Part 1: walk down the lamps. Tap the real lamps on a street photo; a model light meter fills a table; then predict lamp 20 */
+  function buildLamps() {
+    var Lm = D.lamps; if (!Lm) return;
+    var host = $('.nc-src'); if (!host) throw new Error('source missing');
+    store.lamps = store.lamps || {}; var S = store.lamps; S.read = S.read || {};
+    var g = mk('div', 'nc-g nc-lw');
+    g.innerHTML = gameHead(Lm.kicker, Lm.title) + '<p class="nc-p">' + esc(Lm.intro) + '</p>' + job(Lm.job) +
+      '<div class="nc-lw-grid"><div class="nc-lw-photo"><img src="' + esc(Lm.img) + '" alt="' + esc(Lm.alt) + '" draggable="false">' +
+        '<svg class="nc-lw-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + Lm.lamps.map(function (l) { var lx = l.lx == null ? l.x : l.lx, ly = l.ly == null ? l.y : l.ly; return '<line x1="' + l.x * 100 + '" y1="' + l.y * 100 + '" x2="' + lx * 100 + '" y2="' + ly * 100 + '"/>'; }).join('') + '</svg>' +
+        Lm.lamps.map(function (l) { return '<span class="nc-lw-dot" style="left:' + (l.x * 100) + '%;top:' + (l.y * 100) + '%"></span>'; }).join('') +
+        Lm.lamps.map(function (l, i) { var lx = l.lx == null ? l.x : l.lx, ly = l.ly == null ? l.y : l.ly; return '<button type="button" class="nc-lw-l" data-i="' + i + '" style="left:' + (lx * 100) + '%;top:' + (ly * 100) + '%" aria-label="' + esc(Lm.lampWord + ' ' + l.n) + '"><b>' + l.n + '</b></button>'; }).join('') +
+        '<span class="nc-lw-tag">' + esc(Lm.modelTag) + '</span></div>' +
+        '<div class="nc-lw-side"><div class="nc-vp-k">' + esc(Lm.meterLabel) + '</div><div class="nc-lw-meter"><div class="nc-lw-num">–</div><div class="nc-vp-meter" aria-hidden="true"><i></i></div><div class="nc-lw-which"></div></div><div class="nc-lw-table"></div></div></div>' +
+      '<div class="nc-lw-ask" hidden><div class="nc-q">' + esc(Lm.q) + '</div><div class="nc-opts">' + Lm.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-lw-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-lw-afb" aria-live="polite"></div></div>' +
+      '<button type="button" class="nc-cup-edit nc-lw-again" hidden>' + esc(Lm.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Lm.credit) + '</p>';
+    after(host, g);
+    function val(l) { return Lm.full / (l.d * l.d); }
+    function fmt(v) { return v >= 10 ? String(Math.round(v)) : String(Math.round(v * 100) / 100); }
+    function draw() {
+      var all = Lm.lamps.every(function (l, i) { return S.read[i]; });
+      $$('.nc-lw-l', g).forEach(function (b) { var i = +b.dataset.i; b.classList.toggle('read', !!S.read[i]); b.classList.toggle('now', S.now === i); });
+      if (S.now != null) { var l = Lm.lamps[S.now], v = val(l); g.querySelector('.nc-lw-num').textContent = fmt(v); g.querySelector('.nc-lw-which').textContent = Lm.readSay.replace('{n}', l.n).replace('{d}', l.d); g.querySelector('.nc-lw-side .nc-vp-meter i').style.width = clamp((Math.log(v) / Math.LN10 + 1) / 3, 0.03, 1) * 100 + '%'; }
+      g.querySelector('.nc-lw-table').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span>' + esc(Lm.colLamp) + '</span><span>' + esc(Lm.colDist) + '</span><span>' + esc(Lm.colRead) + '</span></div>' +
+        Lm.lamps.map(function (l, i) { return '<div class="nc-mt-r"><b>' + esc(Lm.lampWord + ' ' + l.n) + '</b><span>' + l.d + '</span><span>' + (S.read[i] ? fmt(val(l)) : '?') + '</span></div>'; }).join('') +
+        '<div class="nc-mt-r"><b>' + esc(Lm.lampWord + ' ' + Lm.far.n) + '</b><span>' + Lm.far.d + '</span><span>' + (S.answered ? esc(Lm.far.read) : '?') + '</span></div>';
+      g.querySelector('.nc-lw-ask').hidden = !all;
+      if (S.answered) { $$('.nc-lw-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!Lm.opts[+b.dataset.i].ok); }); g.querySelector('.nc-lw-afb').innerHTML = '✅ ' + esc(Lm.win); }
+      g.querySelector('.nc-lw-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    $$('.nc-lw-l', g).forEach(function (b) { b.addEventListener('click', function () { var i = +b.dataset.i; S.read[i] = 1; S.now = i; save(); ping(); draw(); }); });
+    $$('.nc-lw-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = Lm.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ lamps: 1 }); note('💡 ' + esc(Lm.doneNote)); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-lw-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-lw-again').addEventListener('click', function () { S.read = {}; S.now = null; S.answered = 0; save(); g.querySelector('.nc-lw-afb').innerHTML = ''; g.querySelector('.nc-lw-num').textContent = '–'; g.querySelector('.nc-lw-which').textContent = ''; $$('.nc-lw-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 1: WALK DOWN THE LAMPS ---', S.answered ? Lm.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 2: copy a star with two dials. Light given off × distance; find two different stars that look the same */
+  function buildDials() {
+    var T = D.dials; if (!T) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.dials = store.dials || {}; var S = store.dials; if (!S.p) S.p = T.startP; if (!S.d) S.d = T.startD; S.found = S.found || [];
+    var g = mk('div', 'nc-g nc-td');
+    g.innerHTML = gameHead(T.kicker, T.title) + '<p class="nc-p">' + esc(T.intro) + '</p>' + job(T.job) +
+      '<div class="nc-ph-grid"><figure class="nc-ph-box"><div class="nc-ph-sky"><span class="nc-ph-glow nc-td-mine"></span></div><figcaption>' + esc(T.mineCap) + '</figcaption></figure>' +
+        '<figure class="nc-ph-box"><div class="nc-ph-sky"><span class="nc-ph-glow nc-td-target"></span></div><figcaption>' + esc(T.targetCap) + '</figcaption></figure></div>' +
+      '<p class="nc-ph-tag">' + esc(T.modelTag) + '</p>' +
+      '<div class="nc-dm-ctl"><span class="nc-dm-end">💡 ' + esc(T.pLabel) + '</span><input type="range" class="nc-td-p" min="1" max="' + T.maxP + '" step="1" aria-label="' + esc(T.pLabel) + '"><span class="nc-dm-end nc-td-pv"></span></div>' +
+      '<div class="nc-dm-ctl"><span class="nc-dm-end">📏 ' + esc(T.dLabel) + '</span><input type="range" class="nc-td-d" min="1" max="' + T.maxD + '" step="1" aria-label="' + esc(T.dLabel) + '"><span class="nc-dm-end nc-td-dv"></span></div>' +
+      '<div class="nc-yh-read nc-td-read" aria-live="polite"></div>' +
+      '<button type="button" class="nc-btn nc-td-check">' + esc(T.checkLabel) + '</button><div class="nc-fb nc-td-fb" aria-live="polite"></div>' +
+      '<ul class="nc-td-found"></ul>' +
+      '<div class="nc-td-ask" hidden><div class="nc-q">' + esc(T.q) + '</div><div class="nc-opts">' + T.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-td-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-td-afb" aria-live="polite"></div></div>' +
+      '<button type="button" class="nc-cup-edit nc-td-again" hidden>' + esc(T.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(T.credit) + '</p>';
+    body.appendChild(g);
+    var fb = g.querySelector('.nc-td-fb');
+    function look(el, b) { // b = brightness as the meter shows it; drawn on a log scale (a model)
+      var x = Math.log(b) / Math.LN10, d = clamp(10 + 7 * x, 3, 40), o = clamp(0.55 + 0.18 * x, 0.2, 1);
+      el.style.width = el.style.height = d.toFixed(1) + 'px'; el.style.opacity = o.toFixed(2);
+      el.style.boxShadow = '0 0 ' + (d * 1.4).toFixed(1) + 'px ' + (d * 0.5).toFixed(1) + 'px rgba(255,255,240,' + (o * 0.8).toFixed(2) + ')';
+    }
+    look(g.querySelector('.nc-td-target'), T.target);
+    function b() { return S.p / (S.d * S.d); }
+    function fmt(v) { return v >= 10 ? String(Math.round(v * 10) / 10) : String(Math.round(v * 100) / 100); }
+    function draw() {
+      g.querySelector('.nc-td-p').value = S.p; g.querySelector('.nc-td-d').value = S.d;
+      g.querySelector('.nc-td-pv').textContent = T.pUnit.replace('{v}', S.p); g.querySelector('.nc-td-dv').textContent = S.d === 1 && T.dUnitOne ? T.dUnitOne : T.dUnit.replace('{v}', S.d);
+      look(g.querySelector('.nc-td-mine'), b());
+      g.querySelector('.nc-td-read').innerHTML = '✨ ' + esc(T.readSay.replace('{b}', fmt(b())).replace('{t}', fmt(T.target)));
+      g.querySelector('.nc-td-found').innerHTML = S.found.map(function (f, i) { return '<li>✅ ' + esc(T.foundLine.replace('{i}', i + 1).replace('{p}', f[0]).replace('{d}', f[1])) + '</li>'; }).join('');
+      var done = S.found.length >= T.need;
+      g.querySelector('.nc-td-check').hidden = done;
+      g.querySelector('.nc-td-ask').hidden = !done;
+      if (S.answered) { $$('.nc-td-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!T.opts[+x.dataset.i].ok); }); g.querySelector('.nc-td-afb').innerHTML = '✅ ' + esc(T.win); }
+      g.querySelector('.nc-td-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    g.querySelector('.nc-td-p').addEventListener('input', function (e) { S.p = +e.target.value; save(); fb.innerHTML = ''; draw(); });
+    g.querySelector('.nc-td-d').addEventListener('input', function (e) { S.d = +e.target.value; save(); fb.innerHTML = ''; draw(); });
+    g.querySelector('.nc-td-check').addEventListener('click', function () {
+      var v = b();
+      if (Math.abs(v - T.target) > 1e-9) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(v > T.target ? T.tooBright : T.tooDim) + '</span>'; return; }
+      if (S.found.some(function (f) { return f[1] === S.d; })) { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(T.sameAgain) + '</span>'; return; }
+      S.found.push([S.p, S.d]); save(); ping(); fb.innerHTML = '✅ ' + esc(S.found.length >= T.need ? T.bothYes : T.oneYes); draw();
+    });
+    $$('.nc-td-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = T.opts[+x.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ dials: S.found }); note('🎛️ ' + esc(T.doneNote)); }
+        else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-td-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-td-again').addEventListener('click', function () { S.found = []; S.answered = 0; S.p = T.startP; S.d = T.startD; save(); fb.innerHTML = ''; g.querySelector('.nc-td-afb').innerHTML = ''; $$('.nc-td-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 2: COPY A STAR WITH TWO DIALS ---', S.answered ? T.line.replace('{list}', S.found.map(function (f) { return f[0] + ' Suns at ' + f[1] + ' steps'; }).join(' and ')) : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 3: power cards. Flip six real star cards to see the light each gives off, then sort them into a 2×2 grid */
+  function buildPower() {
+    var W = D.power; if (!W) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.power = store.power || {}; var S = store.power; S.flip = S.flip || {}; S.box = S.box || {};
+    var sel = null, byK = {}; W.cards.forEach(function (c) { byK[c.k] = c; });
+    var g = mk('div', 'nc-g nc-pw');
+    g.innerHTML = gameHead(W.kicker, W.title) + '<p class="nc-p">' + esc(W.intro) + '</p>' + job(W.job) +
+      '<div class="nc-pw-cards"></div>' +
+      '<div class="nc-pw-now" aria-live="polite"></div>' +
+      '<div class="nc-pw-board"><div class="nc-pw-corner"></div><div class="nc-pw-h">' + esc(W.weakLabel) + '</div><div class="nc-pw-h">' + esc(W.powLabel) + '</div>' +
+        '<div class="nc-pw-h side">' + esc(W.closeLabel) + '</div><div class="nc-pw-box" data-b="cw"></div><div class="nc-pw-box" data-b="cp"></div>' +
+        '<div class="nc-pw-h side">' + esc(W.farLabel) + '</div><div class="nc-pw-box" data-b="fw"></div><div class="nc-pw-box" data-b="fp"></div></div>' +
+      '<div class="nc-fb nc-pw-fb" aria-live="polite"></div>' +
+      '<div class="nc-pw-ask" hidden><div class="nc-q">' + esc(W.q) + '</div><div class="nc-opts">' + W.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-pw-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-pw-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-pw-wow" hidden><div class="nc-wow-k">' + esc(W.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(W.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(W.wow.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-pw-again" hidden>' + esc(W.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(W.credit) + '</p>';
+    body.appendChild(g);
+    var fb = g.querySelector('.nc-pw-fb');
+    function allFlipped() { return W.cards.every(function (c) { return S.flip[c.k]; }); }
+    function allBoxed() { return W.cards.every(function (c) { return S.box[c.k]; }); }
+    function cardHTML(c, inBox) {
+      var f = !!S.flip[c.k];
+      return '<button type="button" class="nc-pw-card' + (f ? ' flipped' : '') + (sel === c.k ? ' sel' : '') + (inBox ? ' small' : '') + '" data-k="' + c.k + '" aria-label="' + esc(c.name) + '"><img src="' + esc(c.img) + '" alt="" draggable="false"><b>' + esc(c.name) + '</b>' +
+        (inBox ? '' : (f ? '<span class="nc-pw-back">💡 ' + esc(c.light) + '<br>📏 ' + esc(c.dist) + '</span>' : '<span class="nc-pw-front">' + esc(W.tapFlip) + '</span>')) + '</button>';
+    }
+    function draw() {
+      g.querySelector('.nc-pw-cards').innerHTML = W.cards.filter(function (c) { return !S.box[c.k]; }).map(function (c) { return cardHTML(c, false); }).join('') || '<span class="nc-pg-done">' + esc(W.allSorted) + '</span>';
+      $$('.nc-pw-box', g).forEach(function (bx) { bx.innerHTML = W.cards.filter(function (c) { return S.box[c.k] === bx.dataset.b; }).map(function (c) { return cardHTML(c, true); }).join(''); bx.classList.toggle('live', !!sel); });
+      g.querySelector('.nc-pw-now').innerHTML = allBoxed() ? '' : (!allFlipped() ? '👆 ' + esc(W.flipSay) : (sel ? '👉 ' + esc(W.placeSay.replace('{name}', byK[sel].name)) : '👆 ' + esc(W.pickSay)));
+      g.querySelector('.nc-pw-ask').hidden = !allBoxed();
+      if (S.answered) { $$('.nc-pw-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!W.opts[+x.dataset.i].ok); }); g.querySelector('.nc-pw-afb').innerHTML = '✅ ' + esc(W.win); }
+      g.querySelector('.nc-pw-wow').hidden = !S.answered;
+      g.querySelector('.nc-pw-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      $$('.nc-pw-cards .nc-pw-card', g).forEach(function (cd) {
+        if (allFlipped()) ncDrag(cd, '.nc-pw-box', function (bx) { drop(cd.dataset.k, bx.dataset.b); });
+        cd.addEventListener('click', function () {
+          if (cd.dataset.dragged) return;
+          var k = cd.dataset.k;
+          if (!S.flip[k]) { S.flip[k] = 1; save(); ping(); sel = null; return draw(); }
+          if (!allFlipped()) return;
+          sel = sel === k ? null : k; draw();
+        });
+      });
+      $$('.nc-pw-box', g).forEach(function (bx) { bx.addEventListener('click', function () { if (sel) drop(sel, bx.dataset.b); }); });
+      refresh();
+    }
+    function drop(k, b) {
+      if (!allFlipped() || S.box[k]) return;
+      var c = byK[k];
+      if (c.box === b) { S.box[k] = b; save(); ping(); fb.innerHTML = '✅ ' + esc(c.yes); }
+      else { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc((c.box[0] !== b[0] ? W.hints.dist : W.hints.light).replace('{name}', c.name)) + '</span>'; }
+      sel = null; draw();
+    }
+    $$('.nc-pw-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = W.opts[+x.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ power: 1 }); note('🃏 ' + esc(W.doneNote)); }
+        else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-pw-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-pw-again').addEventListener('click', function () { S.flip = {}; S.box = {}; S.answered = 0; save(); fb.innerHTML = ''; g.querySelector('.nc-pw-afb').innerHTML = ''; $$('.nc-pw-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 3: POWER CARDS ---', S.answered ? W.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: the star data table. Sort the columns, find the two rule-breakers, then prediction vs evidence on the chart */
+  function buildStarTable() {
+    var Q = D.startable; if (!Q) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.sd = store.sd || {}; var S = store.sd; S.sorted = S.sorted || {}; S.found = S.found || {};
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(Q.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(Q.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(Q.cardIntro) + '</p><div class="nc-g nc-sd"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-sd'), C = Q.cols;
+    g.innerHTML = gameHead(Q.kicker, Q.title) + '<p class="nc-p">' + esc(Q.intro) + '</p>' + job(Q.job) +
+      '<div class="nc-sd-wrap"><table class="nc-sd-t"><caption>' + esc(Q.caption) + '</caption><thead><tr>' + C.map(function (c) { return '<th scope="col">' + (c.sort ? '<button type="button" class="nc-sd-h" data-k="' + c.k + '">' + esc(c.label) + ' <i>⇅</i></button>' : esc(c.label)) + '</th>'; }).join('') + '</tr></thead><tbody></tbody></table></div>' +
+      '<div class="nc-sd-orders"></div>' +
+      '<div class="nc-sd-finds" hidden>' + Q.finds.map(function (f, i) { return '<div class="nc-sd-f" data-i="' + i + '"><div class="nc-q">' + esc(f.q) + '</div><div class="nc-sd-pick">' + Q.rows.map(function (r) { return '<button type="button" class="nc-opt nc-sd-s" data-k="' + r.k + '">' + esc(r.name) + '</button>'; }).join('') + '</div><div class="nc-fb nc-sd-ffb" aria-live="polite"></div></div>'; }).join('') + '</div>' +
+      '<div class="nc-sd-ask" hidden><div class="nc-q">' + esc(Q.q) + '</div><div class="nc-opts">' + Q.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-sd-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-sd-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-sd-reveal" hidden><h5>' + esc(Q.reveal.title) + '</h5><p class="nc-p">' + esc(Q.reveal.intro) + '</p><div class="nc-pg-box nc-sd-chart"></div><p class="nc-pg-key">' + esc(D.plot ? D.plot.keyLine : '') + '</p><p class="nc-p nc-sd-verdict"></p></div>' +
+      '<div class="nc-wow nc-sd-twist" hidden><div class="nc-wow-k">' + esc(Q.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(Q.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(Q.twist.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-sd-again" hidden>' + esc(Q.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Q.credit) + '</p>';
+    function rows() {
+      var r = Q.rows.slice();
+      if (S.by) r.sort(function (a, b) { return S.by === 'dist' ? a.ly - b.ly : a.rank - b.rank; });
+      return r;
+    }
+    function bothSorted() { return !!(S.sorted.dist && S.sorted.bright); }
+    function foundAll() { return Q.finds.every(function (f, i) { return S.found[i]; }); }
+    function verdict() {
+      var mine = window.NC_PLOT && window.NC_PLOT(); if (!mine || !D.plot) return Q.reveal.notSaved;
+      var hits = Object.keys(D.plot.real).filter(function (k) { var a = mine[k], b = D.plot.real[k]; return a && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) <= 1; }).length;
+      var px = mine.proxima, diagProx = px && px[0] === px[1];
+      return Q.reveal.score.replace('{n}', hits) + ' ' + (diagProx ? Q.reveal.proxDiag : Q.reveal.proxOff);
+    }
+    function draw() {
+      g.querySelector('tbody').innerHTML = rows().map(function (r) { return '<tr class="' + (S.found[0] && r.k === Q.finds[0].k || S.found[1] && r.k === Q.finds[1].k ? 'flag' : '') + '">' + C.map(function (c) { return c.k === 'name' ? '<th scope="row">' + esc(r.name) + '</th>' : '<td>' + esc(r[c.k + 'Text'] || r[c.k]) + '</td>'; }).join('') + '</tr>'; }).join('');
+      $$('.nc-sd-h', g).forEach(function (b) { b.classList.toggle('on', S.by === b.dataset.k); b.setAttribute('aria-pressed', String(S.by === b.dataset.k)); });
+      var o = '';
+      if (S.sorted.dist) o += '<div class="nc-sd-o1">📏 <b>' + esc(Q.distOrder) + '</b> ' + esc(Q.rows.slice().sort(function (a, b) { return a.ly - b.ly; }).map(function (r) { return r.name; }).join(' → ')) + '</div>';
+      if (S.sorted.bright) o += '<div class="nc-sd-o1">✨ <b>' + esc(Q.brightOrder) + '</b> ' + esc(Q.rows.slice().sort(function (a, b) { return a.rank - b.rank; }).map(function (r) { return r.name; }).join(' → ')) + '</div>';
+      if (!bothSorted()) o += '<div class="nc-sd-o1 nc-sd-todo">👆 ' + esc(Q.sortSay) + '</div>';
+      g.querySelector('.nc-sd-orders').innerHTML = o;
+      g.querySelector('.nc-sd-finds').hidden = !bothSorted();
+      $$('.nc-sd-f', g).forEach(function (fd) {
+        var i = +fd.dataset.i, f = Q.finds[i], open = i === 0 || S.found[i - 1];
+        fd.hidden = !open;
+        if (S.found[i]) { $$('.nc-sd-s', fd).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', b.dataset.k === f.k); }); fd.querySelector('.nc-sd-ffb').innerHTML = '✅ ' + esc(f.yes); }
+      });
+      g.querySelector('.nc-sd-ask').hidden = !foundAll();
+      if (S.answered) { $$('.nc-sd-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!Q.opts[+x.dataset.i].ok); }); g.querySelector('.nc-sd-afb').innerHTML = '✅ ' + esc(Q.win); }
+      var rv = g.querySelector('.nc-sd-reveal'); rv.hidden = !S.answered;
+      if (S.answered && D.plot) { pgRender(g.querySelector('.nc-sd-chart'), D.plot, (window.NC_PLOT && window.NC_PLOT()) || {}, true, {}); g.querySelector('.nc-sd-verdict').textContent = verdict(); }
+      g.querySelector('.nc-sd-twist').hidden = !S.answered;
+      g.querySelector('.nc-sd-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    $$('.nc-sd-h', g).forEach(function (b) { b.addEventListener('click', function () { S.by = b.dataset.k; S.sorted[b.dataset.k] = 1; save(); ping(); draw(); }); });
+    $$('.nc-sd-f', g).forEach(function (fd) {
+      var i = +fd.dataset.i, f = Q.finds[i];
+      $$('.nc-sd-s', fd).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (S.found[i]) return;
+          if (b.dataset.k === f.k) { S.found[i] = 1; save(); ping(); }
+          else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fd.querySelector('.nc-sd-ffb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(f.hint) + '</span>'; }
+          draw();
+        });
+      });
+    });
+    $$('.nc-sd-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = Q.opts[+x.dataset.i];
+        if (o.ok) {
+          S.answered = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ startable: 1 }); note('📊 ' + esc(Q.doneNote));
+          try { store.plot = store.plot || {}; store.plot.revealed = 1; save(); document.dispatchEvent(new Event('nc:plot')); } catch (e) {}
+        } else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-sd-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-sd-again').addEventListener('click', function () { S.sorted = {}; S.found = {}; S.by = null; S.answered = 0; save(); g.querySelector('.nc-sd-afb').innerHTML = ''; $$('.nc-sd-ffb', g).forEach(function (e) { e.innerHTML = ''; }); $$('.nc-sd-s, .nc-sd-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    document.addEventListener('nc:plot', function () { if (S.answered) draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: THE STAR DATA TABLE ---', S.answered ? Q.line : '(not finished yet)']; });
+    draw();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -7654,6 +7998,11 @@
     guard('planets', buildPlanets);
     guard('move', buildMove);
     guard('squares', buildSquares);
+    guard('plot', buildPlot);
+    guard('lamps', buildLamps);
+    guard('dials', buildDials);
+    guard('power', buildPower);
+    guard('startable', buildStarTable);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

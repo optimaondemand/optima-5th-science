@@ -2073,3 +2073,99 @@ details.nc-why { margin: 10px 0 0; } details.nc-why summary { cursor: pointer; f
   .nc-mv-white[hidden] { display: none; }
 .nc-mv-white b { font-size: 14px; }
 }
+
+/* ───────────── 25.02: plot your guess, walk down the lamps, two dials, power cards, the star data table ───────────── */
+.nc-pg-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 6px; min-height: 52px; }
+.nc-pg-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 2px solid #d9cbb8; border-radius: 999px; background: #fff; font: 800 13px 'Nunito', sans-serif; color: #0E1C42; cursor: pointer; touch-action: none; user-select: none; }
+.nc-pg-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #03050b; pointer-events: none; }
+.nc-pg-chip i { font-style: normal; pointer-events: none; }
+.nc-pg-chip.sel { border-color: #e2a23a; box-shadow: 0 0 0 3px rgba(226,162,58,.35); }
+.nc-pg-done { font: 700 13px 'Nunito', sans-serif; color: #2f7d4a; align-self: center; }
+.nc-pg-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin-bottom: 6px; }
+.nc-pg-box { display: grid; grid-template-columns: 34px 1fr; gap: 6px; max-width: 560px; margin: 0 auto; }
+.nc-pg-axis-y { display: flex; flex-direction: column; justify-content: space-between; align-items: center; font: 700 11px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-pg-axis-y b { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 12px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-pg-plot { position: relative; }
+.nc-pg-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; border: 2px solid #0E1C42; border-radius: 8px; overflow: hidden; background: #0b1430; }
+.nc-pg-cell { position: relative; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); background: transparent; padding: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; font: inherit; color: #fff; }
+button.nc-pg-cell { cursor: pointer; }
+.nc-pg-cell.live:hover, .nc-pg-cell.nc-dg-over { background: rgba(226,162,58,.3); }
+.nc-pg-cell .nc-pg-chip { padding: 2px; border-width: 2px; flex-direction: column; gap: 0; font-size: 10px; border-radius: 10px; background: rgba(255,255,255,.92); }
+.nc-pg-cell .nc-pg-chip img { width: 26px; height: 26px; }
+.nc-pg-real { position: absolute; inset: 3px; border: 2px dashed #7bd389; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; font: 800 9px 'Nunito', sans-serif; color: #7bd389; pointer-events: none; padding-bottom: 1px; }
+.nc-pg-gw { position: relative; }
+.nc-pg-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nc-pg-axis-x { display: flex; justify-content: space-between; align-items: center; font: 700 11px 'Nunito', sans-serif; color: #7a6a58; margin-top: 4px; height: 28px; }
+.nc-pg-axis-x b { font: 800 12px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-pg-key { text-align: center; font: 700 12px 'Nunito', sans-serif; color: #2f7d4a; margin: 6px 0 0; }
+.nc-pg-key[hidden] { display: none; }
+
+.nc-lw-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-top: 12px; align-items: start; }
+.nc-lw-photo { position: relative; border-radius: 12px; overflow: hidden; max-width: 340px; margin: 0 auto; }
+.nc-lw-photo img { display: block; width: 100%; }
+.nc-lw-l { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid #ffd36b; background: rgba(14,28,66,.35); color: #fff; font: 900 14px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 0 0 3px rgba(0,0,0,.35); }
+.nc-lw-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nc-lw-lines line { stroke: #ffd36b; stroke-width: 0.5; vector-effect: non-scaling-stroke; stroke-width: 2px; }
+.nc-lw-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #ffd36b; box-shadow: 0 0 0 2px rgba(0,0,0,.5); pointer-events: none; }
+.nc-lw-l.read { border-color: #7bd389; }
+.nc-lw-l.now { background: rgba(226,162,58,.75); }
+.nc-lw-tag { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; font: 700 11px 'Nunito', sans-serif; padding: 2px 8px; border-radius: 999px; }
+.nc-lw-meter { text-align: center; margin: 6px 0 10px; }
+.nc-lw-num { font: 900 34px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-lw-which { font: 700 12px 'Nunito', sans-serif; color: #7a6a58; margin-top: 4px; min-height: 16px; }
+.nc-lw-table .nc-mt-r { grid-template-columns: 1.2fr 1fr 1fr; }
+.nc-lw-ask, .nc-td-ask, .nc-pw-ask, .nc-sd-ask { margin-top: 12px; }
+.nc-lw-ask[hidden], .nc-td-ask[hidden], .nc-pw-ask[hidden], .nc-sd-ask[hidden], .nc-sd-finds[hidden], .nc-sd-f[hidden], .nc-pw-wow[hidden], .nc-sd-twist[hidden], .nc-sd-reveal[hidden] { display: none; }
+
+.nc-td .nc-dm-ctl input[type=range] { flex: 1; }
+.nc-td-pv, .nc-td-dv { min-width: 74px; text-align: right; }
+.nc-td-read { text-align: center; margin: 8px 0; }
+.nc-td-found { list-style: none; padding: 0; margin: 8px 0 0; font: 700 14px 'Nunito', sans-serif; color: #2f7d4a; }
+.nc-td-check[hidden] { display: none; }
+
+.nc-pw-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.nc-pw-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border: 2px solid #d9cbb8; border-radius: 12px; background: #fff; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; cursor: pointer; touch-action: none; user-select: none; }
+.nc-pw-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #03050b; pointer-events: none; }
+.nc-pw-card b, .nc-pw-card span { pointer-events: none; }
+.nc-pw-front { font: 700 12px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-pw-back { font: 700 12px 'Nunito', sans-serif; color: #0E1C42; line-height: 1.35; }
+.nc-pw-card.flipped { background: #fff8ea; border-color: #e2a23a; }
+.nc-pw-card.sel { box-shadow: 0 0 0 3px rgba(226,162,58,.45); }
+.nc-pw-card.small { flex-direction: row; padding: 3px 8px 3px 3px; font-size: 12px; border-radius: 999px; cursor: default; }
+.nc-pw-card.small img { width: 26px; height: 26px; }
+.nc-pw-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 10px 0 6px; }
+.nc-pw-board { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 6px; max-width: 560px; margin: 0 auto; }
+.nc-pw-h { font: 800 13px 'Nunito', sans-serif; color: #0E1C42; text-align: center; align-self: end; }
+.nc-pw-h.side { align-self: center; }
+.nc-pw-box { min-height: 86px; border: 2px dashed #b9a98f; border-radius: 12px; background: #fbf7f1; padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; justify-content: center; }
+.nc-pw-box.live { cursor: pointer; border-color: #e2a23a; }
+.nc-pw-box.nc-dg-over { background: #fff1d6; }
+
+.nc-sd-wrap { overflow-x: auto; margin-top: 12px; }
+.nc-sd-t { width: 100%; border-collapse: collapse; font: 600 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-sd-t caption { font: 800 13px 'Nunito', sans-serif; color: #7a6a58; text-align: left; padding-bottom: 4px; }
+.nc-sd-t th, .nc-sd-t td { border-bottom: 1px solid #e6dccd; padding: 7px 6px; text-align: left; }
+.nc-sd-t thead th { background: #0E1C42; color: #fff; font-weight: 800; }
+.nc-sd-h { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; text-decoration: underline dotted; }
+.nc-sd-h i { font-style: normal; opacity: .7; }
+.nc-sd-h.on { color: #ffd36b; }
+.nc-sd-t tr.flag th, .nc-sd-t tr.flag td { background: #fff1d6; }
+.nc-sd-t tr.flag th::after { content: ' 🚩'; }
+.nc-sd-orders { margin-top: 10px; font: 600 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-sd-o1 { margin: 4px 0; }
+.nc-sd-todo { color: #7a6a58; font-weight: 700; }
+.nc-sd-f { margin-top: 12px; }
+.nc-sd-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.nc-sd-verdict { font-weight: 700; }
+
+@media (max-width: 560px) {
+  .nc-lw-grid { grid-template-columns: 1fr; }
+  .nc-pw-cards { grid-template-columns: repeat(2, 1fr); }
+  .nc-pw-board { grid-template-columns: 52px 1fr 1fr; }
+  .nc-pg-box { grid-template-columns: 26px 1fr; }
+  .nc-pg-cell .nc-pg-chip i { display: none; }
+  .nc-pg-cell .nc-pg-chip img { width: 22px; height: 22px; }
+  .nc-pg-real { font-size: 0; }
+  .nc-sd-t { font-size: 12px; }
+  .nc-sd-t th, .nc-sd-t td { padding: 6px 3px; }
+}

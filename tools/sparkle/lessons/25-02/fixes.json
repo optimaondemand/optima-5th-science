@@ -1,0 +1,177 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.5.1, SC.5.N.1.1 · TEKS 5.2(B)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.5.1, SC.5.N.1.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row and the footer."
+ },
+ {
+  "find": "<div class=\"act-title\">📖 Before You Investigate</div>",
+  "replace": "<div class=\"act-title\">📖 The Lesson</div>",
+  "why": "Leftover title: there is no Investigate tab in the lean shape (Porter ticked \"Before You Investigate\", Round 4)."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">How to read star data</div>",
+  "replace": "<div class=\"act-subtitle\">Huygens&#39;s street lamps, two dials, power cards, and real star data</div>",
+  "why": "Lesson subtitle matches the new Parts 1 to 4 (same tick)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "you read the COLUMN HEADERS first — they tell you what the numbers mean.",
+  "replace": "you read the COLUMN HEADERS first. They tell you what the numbers mean.",
+  "why": "Student text: no dashes (same meaning)."
+ },
+ {
+  "find": "you can compare their distances — and the dimmer one will be farther.",
+  "replace": "you can compare their distances, and the dimmer one will be farther.",
+  "why": "Student text: no dashes (same meaning)."
+ },
+ {
+  "find": "about 2 × Sun · 50 trillion mi</text>",
+  "replace": "about 1.7 × Sun · 50 trillion mi</text>",
+  "why": "Sirius A is 1.71 times the Sun's width (Britannica; Davis et al. 2011). Porter ticked \"Sirius 2× → 1.7×\". Hidden diagram."
+ },
+ {
+  "find": "about 50 × Sun · 2,500 trillion mi</text>",
+  "replace": "about 46 × Sun · 2,500 trillion mi</text>",
+  "why": "Polaris Aa is 46 times the Sun's width (Evans et al. 2024, ApJ 971:190). Porter ticked \"Polaris 50× → 46×\". Hidden diagram."
+ },
+ {
+  "find": "about 700 × Sun · 3,800 trillion mi</text>",
+  "replace": "about 700 × Sun · 3,200 trillion mi</text>",
+  "why": "Betelgeuse: NASA gives an uncertain distance of roughly 548 light-years, about 3,200 trillion miles (our arithmetic, 1 light-year = 5.88 trillion miles). Porter ticked \"Betelgeuse 3,800 → about 3,200\". Hidden diagram."
+ },
+ {
+  "find": "The North Star is a giant, about 50 times wider than the Sun.",
+  "replace": "The North Star is a giant, about 46 times wider than the Sun.",
+  "why": "Polaris 46× (same tick). Hidden diagram."
+ },
+ {
+  "find": "Even at 3,800 trillion miles, it still looks bright.",
+  "replace": "Even at about 3,200 trillion miles, it still looks bright.",
+  "why": "Betelgeuse distance (same tick). Hidden diagram."
+ },
+ {
+  "find": "<td>50 trillion miles</td><td>about 2 ×</td>",
+  "replace": "<td>50 trillion miles</td><td>about 1.7 ×</td>",
+  "why": "Sirius 1.7× (same tick). Hidden Investigate table."
+ },
+ {
+  "find": "<td>3,800 trillion miles</td><td>about 700 ×</td>",
+  "replace": "<td>about 3,200 trillion miles</td><td>about 700 ×</td>",
+  "why": "Betelgeuse distance (same tick). Hidden Investigate table."
+ },
+ {
+  "find": "<td>2,500 trillion miles</td><td>about 50 ×</td>",
+  "replace": "<td>2,500 trillion miles</td><td>about 46 ×</td>",
+  "why": "Polaris 46× (same tick). Hidden Investigate table."
+ },
+ {
+  "find": "Sirius is about 2 times wider than the Sun. Betelgeuse is about 700 times wider.",
+  "replace": "Sirius is about 1.7 times wider than the Sun. Betelgeuse is about 700 times wider.",
+  "why": "Sirius 1.7× (same tick). Hidden Investigate step 3."
+ },
+ {
+  "find": "Betelgeuse is about 350 times wider than Sirius, but Sirius looks brighter.",
+  "replace": "Betelgeuse is about 400 times wider than Sirius, but Sirius looks brighter.",
+  "why": "700 ÷ 1.71 is about 410, so about 400 (Porter ticked \"350 → about 400\"). Hidden Investigate question."
+ },
+ {
+  "find": "src=\"images/25-02-night-sky-stars.jpg\"",
+  "replace": "src=\"images/nc/25-02-sky.jpg\"",
+  "why": "\"Generate This\" placeholder replaced by a real NPS dark-sky photo (Porter ticked \"Generate This → real photo\")."
+ },
+ {
+  "find": "\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photo of a dark night sky scattered with many faint stars of different brightness.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/25-02-night-sky-stars.jpg</div>\n        </div>",
+  "replace": "",
+  "why": "\"Generate This\" placeholder block removed (same tick)."
+ },
+ {
+  "find": "Looking at the data: Betelgeuse is 700 times bigger than the Sun, but looks dim from Earth.",
+  "replace": "Looking at the data: Betelgeuse is about 700 times wider than the Sun, but looks dim from Earth.",
+  "why": "Self-Check Q2: \"700 times bigger\" → \"about 700 times wider\" (Porter ticked). The key stays B."
+ },
+ {
+  "find": "<span class=\"opt-letter\">A</span>Betelgeuse is actually small — the data is wrong",
+  "replace": "<span class=\"opt-letter\">A</span>Betelgeuse is actually small, and the data is wrong",
+  "why": "Student text: no dashes (same meaning). The key stays B."
+ },
+ {
+  "find": "But it's 3,800 trillion miles away. That distance makes it look like a small dim dot — even though up close it would dwarf our Sun.",
+  "replace": "But it's about 3,200 trillion miles away. That distance makes it look like a small dot, even though up close it would be far bigger than our Sun.",
+  "why": "Self-Check Q2 feedback: Betelgeuse distance (Porter ticked); no dash; idiom \"dwarf\" replaced."
+ },
+ {
+  "find": "The data is correct — Betelgeuse really IS 700 times bigger than the Sun.",
+  "replace": "The data is correct. Betelgeuse really IS about 700 times wider than the Sun.",
+  "why": "Self-Check Q2 feedback (same tick); no dash."
+ },
+ {
+  "find": "<span class=\"opt-letter\">A</span>The Sun looks bigger and brighter than other stars because it's much closer to Earth — not because it's bigger or special",
+  "replace": "<span class=\"opt-letter\">A</span>The Sun looks bigger and brighter than other stars because it's much closer to Earth, not because it's bigger or special",
+  "why": "Student text: no dashes (same meaning). The key stays A."
+ },
+ {
+  "find": "Not graded — just for you!",
+  "replace": "Not graded, just for you!",
+  "why": "Student text: no dashes."
+ },
+ {
+  "find": "Polaris is about 50 times wider than the Sun, but it looks only medium-bright.",
+  "replace": "Polaris is about 46 times wider than the Sun, but it looks only medium-bright.",
+  "why": "Assignment Part B question (partb-1): Porter ticked \"Polaris 50× → 46×, including Part B Q2\". Same question, corrected number."
+ },
+ {
+  "find": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences using the star data.</p>",
+  "replace": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences, using what you found in Parts 1 to 4.</p>",
+  "why": "Part B directions: the star data is now Part 4 on the page."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use the star data table as evidence.",
+  "replace": "📋 Write your own claim. Use the star data table as evidence.",
+  "why": "Builder note removed (Porter ticked \"No starter notes\")."
+ },
+ {
+  "find": "📋 Cite at least two pieces of data (numbers from the table). No starter.",
+  "replace": "📋 Cite at least two pieces of data (numbers from the table).",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "📋 Explain how the data supports your claim. No starter.",
+  "replace": "📋 Explain how the data supports your claim.",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "<span class=\"cer-icon\">🍃</span>",
+  "replace": "<span class=\"cer-icon\">⭐</span>",
+  "why": "Leaf icon leftover (Porter ticked \"🍃 icons → star\")."
+ },
+ {
+  "find": "🍃 Back to Top</button>",
+  "replace": "⭐ Back to Top</button>",
+  "why": "Leaf icon leftover (same tick)."
+ },
+ {
+  "find": "var LESSON_EMOJI = '🍃';",
+  "replace": "var LESSON_EMOJI = '⭐';",
+  "why": "Leaf icon leftover (same tick)."
+ },
+ {
+  "find": "copy your gathered answers into Canvas — and add a photo of your star data table and bar graph. Use this checklist",
+  "replace": "copy your gathered answers into Canvas. Use this checklist",
+  "why": "Turn-in photo line removed: everything is answered on the page (Porter ticked)."
+ }
+]
