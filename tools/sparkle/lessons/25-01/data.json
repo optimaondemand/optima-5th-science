@@ -1,0 +1,1152 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your hole matched to Sirius (Part 1)",
+   "Our Sun seen from Neptune (Part 2)",
+   "Our Sun moved out to Sirius's distance (Part 3)",
+   "The light spread over 9 squares (Part 4)"
+  ]
+ },
+ "lesson": "25.01",
+ "prefix": "g5sci-25-1",
+ "page": 25,
+ "part": 1,
+ "title": "Why Does the Sun Look Bigger Than Other Stars?",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p",
+  "#tab-lesson .theme-sky .socratic-q"
+ ],
+ "figure": {
+  "sel": "#tab-lesson .lesson-figure",
+  "img": "images/nc/25-01-zoom-spot.jpg",
+  "label": "📷 Real photo · Sunspots on our Sun",
+  "alt": "A real close-up photo of the Sun's orange surface with a large group of dark sunspots.",
+  "caption": "Our Sun up close (NASA, August 10, 2024). This one group of dark sunspots is wider than four Earths side by side.",
+  "credit": "Photo: NASA/SDO (HMI), public domain."
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 25",
+  "title": "Why Does the Sun Look Bigger Than Other Stars?",
+  "question": "If many stars are bigger than the Sun, why does the Sun look like the biggest, brightest thing in the sky?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on sunspots, pulls back to the whole Sun, a sunset on Earth, a sunset on Mars, the Sun as a dot seen by Voyager 1, and an evening sky with Sirius.",
+  "frames": [
+   {
+    "img": "images/nc/25-01-zoom-spot.jpg",
+    "w": 1400,
+    "h": 1050,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Sunspots on the Sun",
+    "scale": "one group is wider than four Earths",
+    "line": "Dark sunspots on the surface of our star, photographed by a NASA spacecraft."
+   },
+   {
+    "img": "images/nc/25-01-zoom-sun.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fit": "contain",
+    "fx": 0.467,
+    "fy": 0.626,
+    "label": "Our star, the Sun",
+    "scale": "about 865,000 miles across",
+    "line": "Up close, the Sun is a giant glowing ball."
+   },
+   {
+    "img": "images/nc/25-01-zoom-sunset.jpg",
+    "w": 1684,
+    "h": 1140,
+    "fx": 0.52,
+    "fy": 0.74,
+    "label": "The Sun from Earth",
+    "scale": "about 93 million miles away",
+    "line": "From here, it is the biggest and brightest thing in our sky."
+   },
+   {
+    "img": "images/nc/25-01-zoom-mars.jpg",
+    "w": 1344,
+    "h": 1080,
+    "fx": 0.343,
+    "fy": 0.59,
+    "label": "The Sun from Mars",
+    "scale": "Mars is about 142 million miles from the Sun",
+    "line": "A rover on Mars took this photo. From Mars, the Sun looks smaller."
+   },
+   {
+    "img": "images/nc/25-01-zoom-voyager.jpg",
+    "w": 1800,
+    "h": 1391,
+    "fx": 0.886,
+    "fy": 0.7,
+    "label": "The Sun from about 4 billion miles away",
+    "scale": "Voyager 1, February 14, 1990",
+    "line": "From this far away, our Sun is a bright dot."
+   },
+   {
+    "img": "images/nc/24-01-sky.jpg",
+    "w": 1600,
+    "h": 1067,
+    "fx": 0.172,
+    "fy": 0.518,
+    "label": "A star in our evening sky",
+    "scale": "Sirius, about 8.6 light-years away",
+    "line": "From far enough away, our Sun would look like one of these dots."
+   }
+  ],
+  "credits": [
+   [
+    "Sunspots and the whole Sun, August 10, 2024",
+    "NASA/SDO (HMI)",
+    "Public domain",
+    "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/08/10/"
+   ],
+   [
+    "Sunset over an ocean (Corp2739)",
+    "NOAA",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Sunset_over_an_ocean_(Corp2739).jpg"
+   ],
+   [
+    "Sunset in Mars' Gale Crater (PIA19400)",
+    "NASA/JPL-Caltech/MSSS",
+    "Public domain",
+    "https://photojournal.jpl.nasa.gov/catalog/PIA19400"
+   ],
+   [
+    "View of the Sun, Earth and Venus from Voyager 1 (PIA00450)",
+    "NASA/JPL",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:View_of_the_Sun,_Earth_and_Venus_from_Voyager_1.png"
+   ],
+   [
+    "Sirius, Orion and Venus",
+    "Uroš Novina",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Sirius,_Orion_and_Venus_(49788085662).jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 15.96,
+    "text": "Today's notebook page comes from 1698. But first, look at our Sun and at Sirius, the brightest star in the night sky. Drag the circle to show how wide you think Sirius really is. Save it, and write why.",
+    "cues": [
+     {
+      "at": "look at our Sun",
+      "sel": ".nc-sz-stage",
+      "fx": "glow"
+     },
+     {
+      "at": "Sirius, the brightest",
+      "sel": ".nc-sz-dot",
+      "fx": "pop"
+     },
+     {
+      "at": "Drag the circle",
+      "sel": ".nc-sz-stage",
+      "fx": "point"
+     },
+     {
+      "at": "Save it",
+      "sel": ".nc-sz-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 16.85,
+    "text": "Here are two real pages from a book printed in 1698. Tap a yellow line to read it in plain English, and find the line where the writer supposes Sirius is just like our Sun. Then shrink the hole until the Sun's light matches Sirius.",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "find the line",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "shrink the hole",
+      "sel": ".nc-ph-dial",
+      "fx": "pop"
+     },
+     {
+      "at": "matches Sirius",
+      "sel": ".nc-ph-sir",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 14.29,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe how our Sun looks from far away, and why. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9.48,
+    "text": "Here are today's six words. Sun. Distance. Star. Brightness. Apparent size. Light-year."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "Sun",
+    "icon": "🌞",
+    "def": "The star at the center of our solar system. It is the closest star to Earth."
+   },
+   {
+    "w": "distance",
+    "icon": "📏",
+    "def": "How far apart two things are. Distance changes how big and bright something looks."
+   },
+   {
+    "w": "star",
+    "icon": "⭐",
+    "def": "A giant ball of hot, glowing gas. The Sun is a star. So is every twinkling light you see at night."
+   },
+   {
+    "w": "brightness",
+    "icon": "💡",
+    "def": "How much light something seems to give off when you look at it."
+   },
+   {
+    "w": "apparent size",
+    "icon": "👀",
+    "def": "How big something looks from where you are, not how big it really is."
+   },
+   {
+    "w": "light-year",
+    "icon": "🔦",
+    "def": "The distance light travels in one year: about 6 trillion miles. Used to measure distances to stars."
+   }
+  ]
+ },
+ "size": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Size the star",
+  "intro": "Here is a real photo of our Sun, and one of Sirius, the brightest star in the night sky. Sirius looks like a tiny dot. How wide is it really, compared with the Sun?",
+  "job": [
+   "Drag on the picture, or use the slider, to grow or shrink the dashed circle.",
+   "Make the circle as wide as you think Sirius really is.",
+   "Save your circle, then write one reason."
+  ],
+  "alt": "A real photo of the Sun in the middle of a dark square, with a dashed circle around it that you can make bigger or smaller.",
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "sunAlt": "A real photo of the Sun: an orange ball with a few dark spots.",
+  "sunR": 0.2,
+  "dotImg": "images/nc/25-01-sirius-dot.jpg",
+  "dotAlt": "A real photo of Sirius at dusk: one bright white dot among fainter stars.",
+  "dotCap": "Sirius in a real photo of the evening sky",
+  "modelTag": "Your circle is a prediction",
+  "smallLabel": "smaller",
+  "bigLabel": "bigger",
+  "sliderLabel": "How wide Sirius is, compared with the Sun",
+  "min": 0.2,
+  "max": 4,
+  "step": 0.1,
+  "start": 1,
+  "truth": 1.7,
+  "readout": "Your Sirius: {x} times as wide as the Sun",
+  "readoutSame": "Your Sirius: just as wide as the Sun",
+  "trueLine": "The green circle shows real Sirius: about 1.7 times as wide as the Sun.",
+  "saveLabel": "🔒 Save my circle",
+  "editLabel": "✎ Change my circle",
+  "saved": "Saved. In Part 3 you will see how wide Sirius really is.",
+  "lockedNote": "Locked. The green circle shows the real size of Sirius.",
+  "savedNote": "Saved. In Part 3 you will check your circle.",
+  "lineSaved": "My Sirius circle: {x} times as wide as the Sun.",
+  "reasonPrompt": "Why did you make Sirius that size? Write at least one sentence.",
+  "placeholder": "I made Sirius that size because...",
+  "credit": "Photos: the Sun, NASA/SDO, public domain. Sirius: Uroš Novina, CC BY 2.0, via Wikimedia Commons."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1698",
+  "title": "Huygens dims the Sun",
+  "intro": "Christiaan Huygens, a scientist from the Netherlands, wanted to know how far away the stars are. He made the Sun look dimmer and dimmer through tiny holes until it matched Sirius. These are two real pages from his book (London, 1698). Each yellow line has a plain English version.",
+  "img": "images/nc/25-01-huygens.jpg",
+  "w": 2160,
+  "h": 1700,
+  "tag": "Real source from 1698",
+  "alt": "Two printed pages from 1698 in old English type, pages 153 and 154 of The Celestial Worlds Discover'd. The long letter s looks like an f.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     60,
+     830
+    ],
+    "y": [
+     268,
+     467
+    ],
+    "en": "I turned that end of the tube toward the Sun and looked through the tiny hole. I could see a piece of the Sun only about 1/182 as wide as the whole Sun."
+   },
+   {
+    "x": [
+     60,
+     830
+    ],
+    "y": [
+     467,
+     665
+    ],
+    "en": "But that little piece of the Sun was still much brighter than Sirius, the Dog Star, on the clearest night."
+   },
+   {
+    "x": [
+     60,
+     830
+    ],
+    "y": [
+     665,
+     765
+    ],
+    "en": "So I saw that I had to make the Sun look much, much smaller."
+   },
+   {
+    "x": [
+     60,
+     830
+    ],
+    "y": [
+     764,
+     1013
+    ],
+    "en": "I made another tiny hole and put a little round glass from my microscopes in front of it."
+   },
+   {
+    "x": [
+     60,
+     830
+    ],
+    "y": [
+     1012,
+     1261
+    ],
+    "en": "I looked at the Sun again, keeping all other light away from my eye. Now it looked about as bright as Sirius.",
+    "tag": "match"
+   },
+   {
+    "x": [
+     1335,
+     2100
+    ],
+    "y": [
+     219,
+     566
+    ],
+    "en": "So if the Sun looked only 1/27,664 as wide as it does every day, because it was moved that far away, it would send us the same light as Sirius."
+   },
+   {
+    "x": [
+     1335,
+     2100
+    ],
+    "y": [
+     566,
+     715
+    ],
+    "en": "Then its distance from us would be 27,664 times what it is now."
+   },
+   {
+    "x": [
+     1335,
+     2100
+    ],
+    "y": [
+     715,
+     1013
+    ],
+    "en": "Since I am supposing that Sirius is just like the Sun, Sirius must be 27,664 times farther from us than the Sun is.",
+    "tag": "same"
+   },
+   {
+    "x": [
+     1335,
+     2100
+    ],
+    "y": [
+     1161,
+     1558
+    ],
+    "en": "A cannonball that takes 25 years to fly from the Sun to us would need almost seven hundred thousand years to reach the nearest star."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line where the dimmed Sun finally looks as bright as Sirius.",
+    "tag": "match",
+    "yes": "Found it. With the tiny hole and the little glass, the piece of Sun looked about as bright as Sirius.",
+    "no": "Not that one. Look on the left page, near the bottom, where the word Sirius is in slanted letters."
+   },
+   {
+    "q": "Hunt 2: Find the line where Huygens supposes that Sirius is just like our Sun.",
+    "tag": "same",
+    "yes": "Yes. Everything he figured out depends on this guess. Keep it in mind for Part 4.",
+    "no": "Look on the right page, in the middle, where Sirius is in slanted letters."
+   }
+  ],
+  "credit": "Source: Christiaan Huygens, The Celestial Worlds Discover'd (London, 1698), pages 153 and 154. Scan via the Internet Archive; not in copyright. Plain English: our wording."
+ },
+ "hole": {
+  "kicker": "Part 1 game · Huygens's method",
+  "title": "Shrink the hole",
+  "intro": "Try Huygens's method. The smaller the hole, the less sunlight gets through.",
+  "job": [
+   "Make the hole smaller with the slider or the buttons.",
+   "Compare the two dots of light.",
+   "Tap Check when the Sun's dot looks like Sirius."
+  ],
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "sunAlt": "A real photo of the Sun.",
+  "sunCap": "☀️ The Sun through your hole",
+  "sirCap": "✨ Sirius on a clear night",
+  "modelTag": "Model: the two dots show how bright each light looks, side by side.",
+  "biggerWord": "Bigger",
+  "smallerWord": "Smaller",
+  "biggerLabel": "Make the hole bigger",
+  "smallerLabel": "Make the hole smaller",
+  "sliderLabel": "Hole size",
+  "steps": [
+   {
+    "label": "No plate: the whole Sun",
+    "frac": 1,
+    "say": "This is the whole Sun. Far too bright to compare with Sirius."
+   },
+   {
+    "label": "A hole 1/10 as wide as the Sun",
+    "frac": 0.1,
+    "say": "Still blazing."
+   },
+   {
+    "label": "A hole 1/182 as wide as the Sun",
+    "frac": 0.005494505494505495,
+    "say": "Huygens's first hole. He wrote that it was still much brighter than the Dog Star."
+   },
+   {
+    "label": "A hole 1/1,000 as wide as the Sun",
+    "frac": 0.001,
+    "say": ""
+   },
+   {
+    "label": "A hole 1/10,000 as wide as the Sun",
+    "frac": 0.0001,
+    "say": ""
+   },
+   {
+    "label": "A hole 1/27,664 as wide as the Sun",
+    "frac": 3.6148062463851935e-05,
+    "say": ""
+   },
+   {
+    "label": "A hole 1/100,000 as wide as the Sun",
+    "frac": 1e-05,
+    "say": ""
+   }
+  ],
+  "matchIndex": 5,
+  "siriusFrac": 3.6148062463851935e-05,
+  "checkLabel": "✔ Check: do they match?",
+  "tooBright": "The Sun's dot is still brighter than Sirius. Make the hole smaller.",
+  "tooDim": "Now the Sun's dot is dimmer than Sirius. Make the hole a little bigger.",
+  "matchYes": "They match. A piece of Sun 1/27,664 as wide looks about as bright as Sirius, just as Huygens found.",
+  "math": {
+   "title": "Huygens's math",
+   "lines": [
+    "Moving the Sun farther away makes it look smaller, just like a smaller hole.",
+    "To look 27,664 times narrower, the Sun would have to be 27,664 times farther away.",
+    "So, he said, if Sirius is just like our Sun, Sirius is 27,664 times farther from us than the Sun."
+   ]
+  },
+  "q": "What did Huygens decide about Sirius?",
+  "opts": [
+   {
+    "t": "If Sirius is just like the Sun, it is 27,664 times farther away than the Sun.",
+    "ok": true
+   },
+   {
+    "t": "Sirius is 27,664 times smaller than the Sun.",
+    "hint": "He supposed Sirius is the same as the Sun. Read Hunt 2 again: what did he say about its distance?"
+   },
+   {
+    "t": "Sirius is closer to us than the Sun.",
+    "hint": "The hole made the Sun look dimmer. Dimmer means farther away, not closer."
+   }
+  ],
+  "win": "Right. Notice the word if. Huygens's answer depends on Sirius being just like our Sun. You will test that in Part 4.",
+  "againLabel": "↺ Try the hole again",
+  "doneNote": "Part 1 done: Huygens dimmed the Sun until it matched Sirius.",
+  "line": "I shrank the hole until the Sun looked like Sirius: 1/27,664 as wide. Huygens decided that, if Sirius is just like the Sun, it is 27,664 times farther away.",
+  "credit": "Hole sizes: Huygens (1698), pages 153 and 154. The dots are a model."
+ },
+ "planets": {
+  "kicker": "Part 2 game · Change your viewpoint",
+  "title": "Stand on another planet",
+  "intro": "Same Sun, different places to stand. Tap a planet to stand there and look up. The Sun in the sky window is drawn to scale for that planet's distance.",
+  "job": [
+   "Tap at least 5 planets, including Neptune.",
+   "Watch the Sun's size and the light meter.",
+   "Then answer the question."
+  ],
+  "pickLabel": "Pick a planet to stand on",
+  "standOn": "Stand on",
+  "start": "earth",
+  "need": 5,
+  "mustSee": "neptune",
+  "list": [
+   {
+    "k": "mercury",
+    "name": "Mercury",
+    "img": "images/nc/25-01-p-mercury.jpg",
+    "size": 2.58,
+    "sizeText": "about 2.6 times as wide as from Earth",
+    "distText": "about 36 million miles from the Sun",
+    "wm2": 9082.7,
+    "light": 6.67355,
+    "lightText": "about 6.7 times as strong as on Earth"
+   },
+   {
+    "k": "venus",
+    "name": "Venus",
+    "img": "images/nc/25-01-p-venus.jpg",
+    "size": 1.38,
+    "sizeText": "about 1.4 times as wide as from Earth",
+    "distText": "about 67 million miles from the Sun",
+    "wm2": 2601.3,
+    "light": 1.91132,
+    "lightText": "about 1.9 times as strong as on Earth"
+   },
+   {
+    "k": "earth",
+    "name": "Earth",
+    "img": "images/nc/25-01-p-earth.jpg",
+    "size": 1.0,
+    "sizeText": "the size you know",
+    "distText": "about 93 million miles from the Sun",
+    "wm2": 1361.0,
+    "light": 1.0,
+    "lightText": "what we get on Earth"
+   },
+   {
+    "k": "mars",
+    "name": "Mars",
+    "img": "images/nc/25-01-p-mars.jpg",
+    "size": 0.656,
+    "sizeText": "about two-thirds as wide as from Earth",
+    "distText": "about 142 million miles from the Sun",
+    "wm2": 586.2,
+    "light": 0.43071,
+    "lightText": "about 2.3 times weaker than on Earth"
+   },
+   {
+    "k": "jupiter",
+    "name": "Jupiter",
+    "img": "images/nc/25-01-p-jupiter.jpg",
+    "size": 0.192,
+    "sizeText": "about 1/5 as wide as from Earth",
+    "distText": "about 484 million miles from the Sun",
+    "wm2": 50.26,
+    "light": 0.03693,
+    "lightText": "about 27 times weaker than on Earth"
+   },
+   {
+    "k": "saturn",
+    "name": "Saturn",
+    "img": "images/nc/25-01-p-saturn.jpg",
+    "size": 0.104,
+    "sizeText": "about 1/10 as wide as from Earth",
+    "distText": "about 890 million miles from the Sun",
+    "wm2": 14.82,
+    "light": 0.01089,
+    "lightText": "about 92 times weaker than on Earth"
+   },
+   {
+    "k": "uranus",
+    "name": "Uranus",
+    "img": "images/nc/25-01-p-uranus.jpg",
+    "size": 0.052,
+    "sizeText": "about 1/19 as wide as from Earth",
+    "distText": "about 1.8 billion miles from the Sun",
+    "wm2": 3.69,
+    "light": 0.00271,
+    "lightText": "about 370 times weaker than on Earth"
+   },
+   {
+    "k": "neptune",
+    "name": "Neptune",
+    "img": "images/nc/25-01-p-neptune.jpg",
+    "size": 0.033,
+    "sizeText": "about 1/30 as wide as from Earth",
+    "distText": "about 2.8 billion miles from the Sun",
+    "wm2": 1.508,
+    "light": 0.00111,
+    "lightText": "about 900 times weaker than on Earth"
+   }
+  ],
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "base": 0.3,
+  "skyAlt": "The Sun as seen from {name}, drawn to scale.",
+  "whereWord": "Seen from {name}",
+  "modelTag": "Model: Sun drawn to scale",
+  "sizeLabel": "How wide the Sun looks",
+  "meterLabel": "Sunlight there",
+  "countSay": "Planets visited: {n} of {t}. Visit at least 5, including Neptune.",
+  "readySay": "Great looking around. Now answer the question.",
+  "q": "From Neptune, the Sun looks like a tiny bright dot. What changed?",
+  "opts": [
+   {
+    "t": "The Sun got smaller.",
+    "hint": "It is the very same Sun from every planet. Look at the distance line under the size."
+   },
+   {
+    "t": "Your distance from the Sun got bigger.",
+    "ok": true
+   },
+   {
+    "t": "The Sun stopped giving off as much light.",
+    "hint": "The Sun gives off the same light all the time. What changed is where you are standing."
+   }
+  ],
+  "win": "Right. The Sun did not change. Your distance did.",
+  "wow": {
+   "k": "Wow",
+   "head": "From Neptune, the Sun is still the brightest thing in the sky.",
+   "line": "It looks about 30 times narrower than from Earth, and its light is about 900 times weaker. Even so, no other star comes close."
+  },
+  "againLabel": "↺ Visit the planets again",
+  "doneNote": "Part 2 done: the same Sun looks smaller and dimmer from farther away.",
+  "line": "I stood on other planets. From Neptune, the Sun looks about 30 times narrower than from Earth, and its light is about 900 times weaker. The Sun did not change. My distance did.",
+  "credit": "Distances and sunlight: NASA planetary fact sheets. Sizes: our arithmetic. Planet photos: NASA, public domain, via Wikimedia Commons."
+ },
+ "move": {
+  "kicker": "Part 3 game · Move the Sun away",
+  "title": "Send our Sun to the stars",
+  "intro": "This is a real photo of the evening sky, with Sirius in it. Now imagine you could push our Sun farther and farther away. What would it look like?",
+  "job": [
+   "Slide our Sun out, one stop at a time, all the way to Sirius's distance.",
+   "Read what happens at each stop.",
+   "Answer the question, then compare the sizes."
+  ],
+  "img": "images/nc/24-01-sky.jpg",
+  "alt": "A real photo of the evening sky with Sirius, Orion and Venus, with a model of our Sun added to it.",
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "sunAt": [
+   0.42,
+   0.22
+  ],
+  "siriusAt": [
+   0.172,
+   0.518
+  ],
+  "sunLabel": "our Sun",
+  "siriusLabel": "Sirius",
+  "modelTag": "Model: our Sun and the daytime sky are added to a real photo",
+  "nearLabel": "near",
+  "farLabel": "far",
+  "sliderLabel": "How far away our Sun is",
+  "stops": [
+   {
+    "label": "Earth's distance: 93 million miles",
+    "w": 0.16,
+    "dot": 0,
+    "o": 0,
+    "glare": 1.0,
+    "say": "This is today. The Sun is so bright that it lights up our whole sky with blue and hides every star."
+   },
+   {
+    "label": "Jupiter's distance",
+    "w": 0.031,
+    "dot": 0,
+    "o": 0,
+    "glare": 0.95,
+    "say": "About one-fifth as wide. Still far too bright to look at, and the sky is still bright."
+   },
+   {
+    "label": "Neptune's distance",
+    "w": 0,
+    "dot": 10,
+    "o": 1,
+    "glare": 0.6,
+    "say": "About 30 times narrower than from Earth, with about 900 times less light. The sky is getting darker."
+   },
+   {
+    "label": "1,000 times Earth's distance",
+    "w": 0,
+    "dot": 8,
+    "o": 1,
+    "glare": 0.12,
+    "say": "Now the Sun is a dazzling point of light, nearly as bright as a full Moon. Its glare is gone, and the stars show."
+   },
+   {
+    "label": "Proxima Centauri's distance: about 4.2 light-years",
+    "w": 0,
+    "dot": 5,
+    "o": 0.95,
+    "glare": 0,
+    "say": "From the distance of the nearest star, our Sun is one of the brighter stars in the sky, but not the brightest."
+   },
+   {
+    "label": "Sirius's distance: about 8.6 light-years",
+    "w": 0,
+    "dot": 3.6,
+    "o": 0.85,
+    "glare": 0,
+    "say": "From as far away as Sirius, our Sun is a medium-bright star, about as bright as the North Star. Sirius, nearby in this photo, looks brighter."
+   }
+  ],
+  "q": "When the Sun was close, the sky was bright and you could not see any stars. Where were the stars?",
+  "opts": [
+   {
+    "t": "In the sky all along, hidden by the Sun's bright light.",
+    "ok": true
+   },
+   {
+    "t": "Stars only come out at night.",
+    "hint": "Slide the Sun back and forth. Did the stars come and go, or did the bright sky cover them?"
+   },
+   {
+    "t": "The Sun was blocking them with its body.",
+    "hint": "The Sun covers only a small spot of the sky. Look at what lit up the whole sky."
+   }
+  ],
+  "win": "Right. The stars are up there in the daytime too. The Sun's light makes our air glow blue and hides them. SOHO sees them by covering the Sun.",
+  "cmp": {
+   "title": "How big is Sirius, really?",
+   "alt": "Our Sun next to a model of Sirius drawn to the same scale. Sirius is about 1.7 times as wide. A dashed orange circle shows your Warm-Up guess.",
+   "sirius": 1.71,
+   "sunWord": "our Sun",
+   "sirWord": "Sirius (model)",
+   "mineWord": "dashed circle: your guess, {x} times as wide",
+   "noMine": "(save a circle in the Warm-Up to see your guess here)",
+   "lines": [
+    "Sirius is almost twice as wide as the Sun, about 1.7 times, and it gives off about 25 times as much light.",
+    "The Sun is not the biggest star. The North Star is about 46 times as wide as the Sun, and Betelgeuse is hundreds of times wider."
+   ]
+  },
+  "bringLabel": "✨ Bring Sirius in close",
+  "sendBackLabel": "↩ Send Sirius back",
+  "whiteSay": "Sirius in the Sun's place: almost twice as wide, with about 25 times as much light. Earth would be far too hot for us.",
+  "wow": {
+   "k": "Wow",
+   "head": "Swap the two stars, and Sirius would rule our sky.",
+   "line": "Our Sun looks special only because it is so close: Sirius is about 544,000 times farther away. From Sirius, our Sun would be just one more star."
+  },
+  "againLabel": "↺ Start the trip again",
+  "doneNote": "Part 3 done: our Sun is an ordinary star that happens to be close.",
+  "line": "I moved our Sun out to Sirius's distance. It shrank to a medium-bright star, about as bright as the North Star. Sirius is really about 1.7 times as wide as the Sun.",
+  "credit": "Photo: “Sirius, Orion and Venus,” Uroš Novina, CC BY 2.0, via Wikimedia Commons. Sizes and light: Encyclopaedia Britannica; Evans and others (2024). Brightness at each stop: our arithmetic. The Sun and the daytime sky are a model."
+ },
+ "squares": {
+  "icon": "🔦",
+  "cardTitle": "Why Light Gets Dimmer With Distance",
+  "cardIntro": "Light leaves a star and spreads out. The farther it travels, the more space it has to cover. This model shows how.",
+  "kicker": "Part 4 game · Count the squares",
+  "title": "Spread the light",
+  "intro": "A flashlight shines on a card. Move the card to 1, 2 and 3 steps away. The same light lands on the card each time. Count how many squares it covers.",
+  "job": [
+   "Tap a step, or drag the card along the line.",
+   "Count the lit squares at 2 steps and at 3 steps.",
+   "Then answer the question."
+  ],
+  "sideAlt": "A model of a flashlight shining a spreading beam onto a card that can stand 1, 2 or 3 steps away.",
+  "modelTag": "Model",
+  "moveLabel": "Move the card",
+  "stepWords": [
+   "1 step",
+   "2 steps",
+   "3 steps"
+  ],
+  "cardWord": "card",
+  "faceLabel": "The card, seen from the front",
+  "faceAlt": "The front of the card at {d} steps. The yellow light covers some squares.",
+  "oneSay": "At 1 step, the light covers 1 square. Move the card farther away.",
+  "countQ": "At {d} steps, how many squares does the light cover?",
+  "gotSay": "At {d} steps the light covers {n} squares.",
+  "countYes": "Yes: {n} squares at {d} steps.",
+  "countHint": "Count the yellow squares on the front of the card: count the rows, then the squares in each row.",
+  "colDist": "Card distance",
+  "colSq": "Lit squares",
+  "colEach": "Light on each square",
+  "each": [
+   "all of it",
+   "1/4 of it",
+   "1/9 of it"
+  ],
+  "q": "At 3 steps, the same light covers 9 squares. How bright is each square, compared with 1 step?",
+  "opts": [
+   {
+    "t": "1/3 as bright",
+    "hint": "The light is shared by 9 squares, not 3. Look at your table."
+   },
+   {
+    "t": "1/9 as bright",
+    "ok": true
+   },
+   {
+    "t": "Just as bright",
+    "hint": "The same amount of light covers more squares. Each square gets a smaller share."
+   }
+  ],
+  "win": "Right. 3 times as far means 3 × 3 = 9 squares, so each square gets 1/9 of the light. That is why a faraway star looks so dim.",
+  "reveal": {
+   "title": "Your prediction vs the evidence",
+   "colPred": "You said",
+   "colData": "The evidence says",
+   "truth": 1.7,
+   "close": 0.3,
+   "mine": "{x} times as wide as the Sun",
+   "notSaved": "(save your circle in the Warm-Up)",
+   "rows": [
+    {
+     "label": "How wide is Sirius?",
+     "data": "about 1.7 times as wide as the Sun"
+    },
+    {
+     "label": "Why does Sirius look like a dot?",
+     "pred": "(your reason, in the Warm-Up box)",
+     "data": "it is about 544,000 times farther away than the Sun"
+    }
+   ],
+   "closeSay": "Very close. Sirius is a little bigger than the Sun, yet it looks like a dot because it is so far away.",
+   "smallSay": "Your circle was too small. Sirius is bigger than the Sun. It looks tiny only because it is so far away.",
+   "bigSay": "Your circle was too big. Sirius is bigger than the Sun, but not by much: about 1.7 times as wide."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "Huygens measured with care, but one guess was wrong.",
+   "line": "He supposed Sirius is just like our Sun. It is not: Sirius gives off about 25 times as much light. A star 25 times as bright can look like the Sun's dot from 5 times farther away, because 5 × 5 = 25 squares. Real Sirius is about 544,000 times as far away as the Sun, about 20 times farther than his answer of 27,664."
+  },
+  "againLabel": "↺ Count again",
+  "doneNote": "Part 4 done: twice as far, a quarter of the light.",
+  "line": "The same light covered 1 square at 1 step, 4 squares at 2 steps and 9 squares at 3 steps, so each square got 1/9 of the light at 3 steps.",
+  "credit": "Flashlight, card and squares are a model. Sirius facts: Encyclopaedia Britannica. 544,000: our arithmetic. Huygens's 27,664: page 154 of his book."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-vp",
+   "title": "Stars around the Sun, in the daytime",
+   "src": "assets/video/25-01-soho-stars.mp4",
+   "poster": "images/nc/25-01-soho-poster.jpg",
+   "intro": "The SOHO spacecraft covers the Sun with a disk and photographs what is around it. These are real pictures from 3 weeks in spring 2000, played fast.",
+   "look": [
+    "The white circle in the middle shows how big the Sun is behind the disk.",
+    "Find the tiny stars drifting slowly across the picture. They are there in the daytime too.",
+    "The bright dots with lines through them are planets: Mercury, Venus, Jupiter and Saturn."
+   ],
+   "credit": "Video: “Four planets and the Pleiades,” LASCO C3, April 28 to May 19, 2000. Courtesy of SOHO/LASCO consortium. SOHO is a project of international cooperation between ESA and NASA. Sped up and muted for this lesson."
+  },
+  "data": {
+   "host": ".nc-sq",
+   "after": ".nc-sq-twist",
+   "title": "How strong is sunlight at each planet?",
+   "intro": "Each bar is NASA's value for how much sunlight reaches each planet, in watts on each square meter. The planets go in order, from closest to the Sun to farthest.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Compare Earth with Jupiter."
+   ],
+   "bars": [
+    {
+     "name": "Mer",
+     "v": 9082.7,
+     "color": "#c98a5a",
+     "full": "Mercury"
+    },
+    {
+     "name": "Ven",
+     "v": 2601.3,
+     "color": "#d9a55a",
+     "full": "Venus"
+    },
+    {
+     "name": "Ear",
+     "v": 1361.0,
+     "color": "#3f78c4",
+     "full": "Earth"
+    },
+    {
+     "name": "Mar",
+     "v": 586.2,
+     "color": "#c4603f",
+     "full": "Mars"
+    },
+    {
+     "name": "Jup",
+     "v": 50.26,
+     "color": "#b08a6a",
+     "full": "Jupiter"
+    },
+    {
+     "name": "Sat",
+     "v": 14.82,
+     "color": "#c9b07a",
+     "full": "Saturn"
+    },
+    {
+     "name": "Ura",
+     "v": 3.69,
+     "color": "#7fb8c4",
+     "full": "Uranus"
+    },
+    {
+     "name": "Nep",
+     "v": 1.508,
+     "color": "#4a6bd0",
+     "full": "Neptune"
+    }
+   ],
+   "unit": "watts per square meter",
+   "step": 2000,
+   "ylabel": "sunlight (watts per square meter)",
+   "ask": "Jupiter is about 5 times as far from the Sun as Earth. How strong is sunlight there?",
+   "opts": [
+    {
+     "t": "About 5 times weaker than on Earth",
+     "hint": "Read the bars: Earth gets 1,361 and Jupiter gets about 50. Divide 1,361 by 50."
+    },
+    {
+     "t": "About 27 times weaker than on Earth",
+     "ok": true
+    },
+    {
+     "t": "About the same as on Earth",
+     "hint": "Compare the Earth bar with the Jupiter bar."
+    }
+   ],
+   "win": "Right. 1,361 ÷ 50.26 is about 27. That is close to 5 × 5 = 25, just like your squares. (Jupiter is a little more than 5 times as far.)",
+   "alt": "A bar chart of sunlight at each planet in watts per square meter: Mercury 9,082.7, Venus 2,601.3, Earth 1,361, Mars 586.2, Jupiter 50.26, Saturn 14.82, Uranus 3.69, Neptune 1.508.",
+   "credit": "Data: NASA Goddard planetary fact sheets, “Solar irradiance,” nssdc.gsfc.nasa.gov/planetary/factsheet (checked 1 Dec 2026)."
+  },
+  "cabinet": {
+   "title": "The spacecraft that flew closest to a star",
+   "model": "assets/models/25-01-parker.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D model of the Parker Solar Probe: a boxy spacecraft behind a large round heat shield, with solar panels.",
+   "text": "This is NASA's own 3D model of the Parker Solar Probe. It launched on August 12, 2018. On December 24, 2024, it flew just 3.8 million miles above the Sun's surface at about 430,000 miles per hour, closer to a star and faster than anything people have ever built. A carbon foam shield 4.5 inches thick faces the Sun to protect it. Spin it around and find the shield.",
+   "credit": "3D model: Parker Solar Probe, NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines. Facts: NASA, “NASA's Parker Solar Probe Makes History With Closest Pass to Sun” (December 2024); NASA Parker Solar Probe mission pages.",
+   "slot": 25
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-2": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Huygens pictured the Sun moved far away and saw that it would look like a star. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My Sun-from-far card",
+    "prompt": "Describe how our Sun looks from Earth, from Neptune, and from as far away as Sirius. Write at least three sentences.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "Why it changes",
+    "prompt": "Explain why the same Sun looks so different from each place. Use the word distance.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?",
+   "you": true
+  },
+  {
+   "page": 25,
+   "who": "Next: Star brightness and distance",
+   "what": "Reading real star data."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1698, Huygens dimmed the Sun through a tiny hole until it looked like Sirius. The piece of Sun was only 1/27,664 as wide.",
+   "From Neptune, the Sun looks about 30 times narrower than from Earth, and its light is about 900 times weaker (NASA).",
+   "Sirius is almost twice as wide as the Sun and gives off about 25 times as much light, yet it looks like a dot.",
+   "Sirius is about 8.6 light-years away, about 544,000 times farther than the Sun.",
+   "When the card was 2 times as far from the flashlight, the same light covered 4 squares. At 3 times as far, it covered 9.",
+   "Many stars are much wider than the Sun. The North Star is about 46 times as wide."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your Sirius circle, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your Sun-from-far card, and why it changes).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ]
+}

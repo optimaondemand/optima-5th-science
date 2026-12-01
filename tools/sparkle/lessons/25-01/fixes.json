@@ -1,0 +1,142 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.5.1 · TEKS 5.5(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.5.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (SC.5.E.5.1) and the footer."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">Step way back. Find Earth on the cosmic map.</div>",
+  "replace": "<div class=\"act-subtitle\">Size up Sirius, the brightest star in the night sky.</div>",
+  "why": "Leftover Warm-Up subtitle from 24.x replaced (Porter ticked \"Warm-Up subtitle\", Round 4)."
+ },
+ {
+  "find": "<div class=\"act-subtitle\">The Sun is just one of trillions — but it's our closest one.</div>",
+  "replace": "<div class=\"act-subtitle\">Huygens's tiny hole, the Sun from other planets, a trip to Sirius, and spreading light</div>",
+  "why": "Lesson subtitle matches the new Parts 1 to 4 (no dash)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-title\">The Sun Is a Star — Just Closer</div>",
+  "replace": "<div class=\"card-head-title\">The Sun Is a Star, Just Closer</div>",
+  "why": "Dash removed from a visible heading (same meaning)."
+ },
+ {
+  "find": "<p>The Sun looks bigger and brighter than other stars because it is MUCH closer to Earth — not because it's actually larger. Most stars you see at night are similar in size to our Sun, and some are even bigger. The Sun is one of billions of stars in our galaxy, the Milky Way, a huge group of stars, gas, and dust.</p>",
+  "replace": "<p>The Sun looks bigger and brighter than other stars because it is MUCH closer to Earth, not because it's actually larger. Many stars you see at night are bigger and brighter than the Sun. Most stars in our galaxy are smaller and dimmer. The Sun is one of hundreds of billions of stars in our galaxy, the Milky Way, a huge group of stars, gas, and dust.</p>",
+  "why": "Wrong fact (Porter ticked \"Key Concept star sizes\"): most naked-eye stars are bigger and brighter than the Sun; about three quarters of Milky Way stars are red dwarfs, smaller than the Sun (Britannica, \"red dwarf star\"). Hundreds of billions matches 24.01/24.02 (NASA). Dash removed."
+ },
+ {
+  "find": "LOOKS TINY · is small</text>",
+  "replace": "TOO DIM TO SEE · is small</text>",
+  "why": "Proxima Centauri is not visible to the eye (magnitude about 11). Porter ticked \"Proxima + basketball\". Hidden diagram."
+ },
+ {
+  "find": "LOOKS TINY · is 2× Sun</text>",
+  "replace": "LOOKS TINY · is 1.7× Sun</text>",
+  "why": "Sirius A is 1.71 times the Sun's width (Britannica; Davis et al. 2011). Porter ticked \"Sirius 2× → almost twice\"."
+ },
+ {
+  "find": "LOOKS DIM · is 50× Sun</text>",
+  "replace": "LOOKS DIM · is 46× Sun</text>",
+  "why": "Polaris Aa is 46 times the Sun's width (Evans et al. 2024, ApJ 971:190). Porter ticked \"Polaris 50× → about 46×\"."
+ },
+ {
+  "find": "It's actually a small star, but even smaller in our sky because of the distance.",
+  "replace": "It's actually a small star, and it is too dim to see without a telescope.",
+  "why": "Proxima: same tick as the card."
+ },
+ {
+  "find": "About TWICE the size of the Sun and 25 times brighter.",
+  "replace": "Almost twice as wide as the Sun (about 1.7 times) and gives off about 25 times as much light.",
+  "why": "Sirius: 1.71 times as wide, 25.4 times the light (Britannica)."
+ },
+ {
+  "find": "About 50 times bigger than the Sun.",
+  "replace": "About 46 times wider than the Sun.",
+  "why": "Polaris: Evans et al. 2024."
+ },
+ {
+  "find": "<strong>4,000 miles</strong>",
+  "replace": "<strong>about 4,300 miles</strong>",
+  "why": "Basketball scale: same arithmetic as 24.02 (about 4,300 miles). Hidden Mind-Blowing Fact."
+ },
+ {
+  "find": "Polaris is 50 times bigger than the Sun. Why does it look like a tiny dot from Earth?",
+  "replace": "Polaris is about 46 times wider than the Sun. Why does it look like a tiny dot from Earth?",
+  "why": "Self-Check Q2 question: Polaris 46 times (Porter ticked). The key stays A."
+ },
+ {
+  "find": "Polaris really IS 50 times bigger than the Sun.",
+  "replace": "Polaris really IS about 46 times wider than the Sun.",
+  "why": "Self-Check Q2 feedback, same tick."
+ },
+ {
+  "find": "Just one of thousands of dim stars in their night sky",
+  "replace": "Just one of the many stars in their night sky",
+  "why": "Self-Check Q3 option C (Porter ticked \"Self-Check Q3 dim\"). From 8.6 light-years the Sun would be about magnitude 1.9, close to Polaris (1.98): bright, not dim. The key stays C."
+ },
+ {
+  "find": "our Sun would be just another distant star — small, dim, and ordinary-looking.",
+  "replace": "our Sun would be just another star in the night sky, about as bright as the North Star looks to us.",
+  "why": "Self-Check Q3 correct feedback, same tick (our arithmetic: -26.74 + 5 log10(543,900) = 1.94)."
+ },
+ {
+  "find": "it would look just like any of the dim stars in our own night sky.",
+  "replace": "it would look like one of the medium-bright stars in our own night sky.",
+  "why": "Self-Check Q3 wrong feedback, same tick."
+ },
+ {
+  "find": "Sirius is about twice as wide as the Sun. Why does the Sun look so much bigger to us?",
+  "replace": "Sirius is almost twice as wide as the Sun (about 1.7 times as wide). Why does the Sun look so much bigger to us?",
+  "why": "Assignment Part B question (partb-1): Porter ticked \"Sirius 2× → almost twice\". Same question, corrected number."
+ },
+ {
+  "find": "📋 Write your own claim — no starter sentence. Use what you learned about distance and stars.",
+  "replace": "📋 Write your own claim. Use what you learned about distance and stars.",
+  "why": "Builder note removed (Porter ticked \"No starter. notes\")."
+ },
+ {
+  "find": "Cite at least two pieces of evidence from the lesson. No starter.</p>",
+  "replace": "Cite at least two pieces of evidence from the lesson.</p>",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "Explain how distance affects what we see. No starter.</p>",
+  "replace": "Explain how distance affects what we see.</p>",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "copy your gathered answers above into Canvas — or take a photo of your notebook. Use this checklist",
+  "replace": "copy your gathered answers above into Canvas. Use this checklist",
+  "why": "Everything is answered on the page; no notebook photo (same as 24.02)."
+ },
+ {
+  "find": "src=\"images/25-01-sun-close-up.jpg\"",
+  "replace": "src=\"images/nc/25-01-zoom-spot.jpg\"",
+  "why": "\"Generate This\" placeholder replaced by a real NASA/SDO photo (Porter ticked \"Generate This image\")."
+ },
+ {
+  "find": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences using your distance test and the lesson.</p>",
+  "replace": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences, using what you found in Parts 1 to 4.</p>",
+  "why": "Part B directions: the distance test is now Part 4 on the page (no separate test)."
+ },
+ {
+  "find": "\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Close-up space telescope view of the Sun&#39;s surface in orange and yellow, showing sunspots and a solar flare at the edge.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/25-01-sun-close-up.jpg</div>\n        </div>",
+  "replace": "",
+  "why": "\"Generate This\" placeholder block removed (same tick)."
+ }
+]

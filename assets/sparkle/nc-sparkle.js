@@ -7213,6 +7213,360 @@
   }
 
 
+  /* ───────────── 25.01 (Huygens, 1698: the Sun is a star, just closer) ───────────── */
+
+  /* Warm-Up: size the star. Resize a circle over a real photo of the Sun to predict how wide Sirius really is */
+  function buildSize() {
+    var P = D.size; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.size = store.size || {}; var S = store.size; if (S.x == null) S.x = P.start;
+    var SR = P.sunR;
+    var g = mk('div', 'nc-g nc-sz');
+    g.innerHTML = gameHead(P.kicker, P.title) + '<p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<div class="nc-sz-row"><div class="nc-sz-stage" role="group" aria-label="' + esc(P.alt) + '"><img class="nc-sz-sun" src="' + esc(P.sunImg) + '" alt="' + esc(P.sunAlt) + '" draggable="false" style="width:' + (SR * 100) + '%"><svg class="nc-sz-svg" viewBox="-1 -1 2 2" aria-hidden="true"></svg><span class="nc-sz-tag">' + esc(P.modelTag) + '</span></div>' +
+      '<figure class="nc-sz-dot"><img src="' + esc(P.dotImg) + '" alt="' + esc(P.dotAlt) + '" draggable="false"><figcaption>' + esc(P.dotCap) + '</figcaption></figure></div>' +
+      '<div class="nc-dm-ctl"><span class="nc-dm-end">' + esc(P.smallLabel) + '</span><input type="range" class="nc-sz-r" min="' + P.min + '" max="' + P.max + '" step="' + P.step + '" aria-label="' + esc(P.sliderLabel) + '"><span class="nc-dm-end">' + esc(P.bigLabel) + '</span></div>' +
+      '<div class="nc-yh-read nc-sz-read" aria-live="polite"></div>' +
+      '<p class="nc-credit">' + esc(P.credit) + '</p>' +
+      '<div class="nc-jp-save"><button type="button" class="nc-btn nc-sz-save">' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-sz-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-sz-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var stage = g.querySelector('.nc-sz-stage'), svg = g.querySelector('.nc-sz-svg'), r = g.querySelector('.nc-sz-r'), rd = g.querySelector('.nc-sz-read');
+    function fmt(x) { return String(Math.round(x * 10) / 10); }
+    window.NC_SIZE = function () { return S.saved ? { x: S.x, text: fmt(S.x) } : null; };
+    PRED_LINE = function () { return ['--- WARM-UP: SIZE THE STAR ---', S.saved ? P.lineSaved.replace('{x}', fmt(S.x)) : '(not saved yet)']; };
+    function draw() {
+      var saved = !!S.saved, rr = SR * S.x;
+      var h = '<circle r="' + rr.toFixed(4) + '" fill="rgba(160,200,255,0.12)" stroke="#9fd0ff" stroke-width="0.02" stroke-dasharray="0.05 0.035"/>';
+      if (!saved) h += '<circle cx="' + rr.toFixed(4) + '" cy="0" r="0.06" fill="#ffd36b" stroke="#0E1C42" stroke-width="0.016"/>';
+      if (S.revealed) h += '<circle r="' + (SR * P.truth).toFixed(4) + '" fill="none" stroke="#6fdc9a" stroke-width="0.024"/>';
+      svg.innerHTML = h;
+      r.value = S.x; r.disabled = saved; r.setAttribute('aria-valuetext', fmt(S.x) + ' times as wide as the Sun');
+      rd.innerHTML = '⭕ ' + esc(S.x === 1 ? P.readoutSame : P.readout.replace('{x}', fmt(S.x))) + (S.revealed ? '<br><span class="nc-sz-true">🟢 ' + esc(P.trueLine) + '</span>' : '');
+      stage.classList.toggle('locked', saved);
+      g.querySelector('.nc-sz-save').hidden = saved;
+      g.querySelector('.nc-sz-edit').hidden = !saved || !!S.revealed;
+      g.querySelector('.nc-sz-sfb').innerHTML = saved ? '✅ ' + esc(S.revealed ? P.lockedNote : P.saved) : '';
+      g.classList.toggle('nc-done', saved);
+      refresh();
+    }
+    function set(x) { if (S.saved) return; S.x = clamp(Math.round(x / P.step) * P.step, P.min, P.max); S.x = Math.round(S.x * 10) / 10; save(); draw(); }
+    var dragging = false;
+    function from(e) { var b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 2 - 1, y = (e.clientY - b.top) / b.height * 2 - 1; return Math.hypot(x, y) / SR; }
+    stage.addEventListener('pointerdown', function (e) { if (S.saved || e.button > 0) return; e.preventDefault(); dragging = true; try { stage.setPointerCapture(e.pointerId); } catch (x) {} set(from(e)); });
+    stage.addEventListener('pointermove', function (e) { if (dragging) set(from(e)); });
+    function up() { if (dragging) { dragging = false; ping(); } }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    r.addEventListener('input', function () { set(+r.value); });
+    g.querySelector('.nc-sz-save').addEventListener('click', function () { S.saved = 1; save(); ping(); bind({ size: S.x }); note('⭕ ' + esc(P.savedNote)); draw(); });
+    g.querySelector('.nc-sz-edit').addEventListener('click', function () { if (S.revealed) return; S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:size', function () { S.revealed = 1; save(); draw(); });
+    draw();
+  }
+
+  /* Part 1: Huygens's tiny hole. Shrink the hole over the Sun until its light matches Sirius (the dots are a model of brightness) */
+  function buildHole() {
+    var H = D.hole; if (!H) return;
+    var host = $('.nc-src'); if (!host) throw new Error('source missing');
+    store.hole = store.hole || {}; var S = store.hole; if (S.i == null) S.i = 0;
+    var ST = H.steps, M = ST.length - 1;
+    var g = mk('div', 'nc-g nc-ph');
+    g.innerHTML = gameHead(H.kicker, H.title) + '<p class="nc-p">' + esc(H.intro) + '</p>' + job(H.job) +
+      '<div class="nc-ph-grid"><figure class="nc-ph-box nc-ph-sun"><div class="nc-ph-sky"><img class="nc-ph-img" src="' + esc(H.sunImg) + '" alt="' + esc(H.sunAlt) + '" draggable="false"><span class="nc-ph-glow nc-ph-mine"></span></div><figcaption>' + esc(H.sunCap) + '</figcaption></figure>' +
+        '<figure class="nc-ph-box nc-ph-sir"><div class="nc-ph-sky"><span class="nc-ph-glow nc-ph-target"></span></div><figcaption>' + esc(H.sirCap) + '</figcaption></figure></div>' +
+      '<p class="nc-ph-tag">' + esc(H.modelTag) + '</p>' +
+      '<div class="nc-dm-ctl nc-ph-dial"><button type="button" class="nc-cup-edit nc-ph-big" aria-label="' + esc(H.biggerLabel) + '">◀ ' + esc(H.biggerWord) + '</button><input type="range" class="nc-ph-r" min="0" max="' + M + '" step="1" aria-label="' + esc(H.sliderLabel) + '"><button type="button" class="nc-cup-edit nc-ph-small" aria-label="' + esc(H.smallerLabel) + '">' + esc(H.smallerWord) + ' ▶</button></div>' +
+      '<div class="nc-yh-read nc-ph-read" aria-live="polite"></div>' +
+      '<button type="button" class="nc-btn nc-ph-check">' + esc(H.checkLabel) + '</button><div class="nc-fb nc-ph-fb" aria-live="polite"></div>' +
+      '<div class="nc-reveal nc-ph-math" hidden><h5>' + esc(H.math.title) + '</h5>' + H.math.lines.map(function (x) { return '<p class="nc-p">' + esc(x) + '</p>'; }).join('') + '</div>' +
+      '<div class="nc-ph-ask" hidden><div class="nc-q">' + esc(H.q) + '</div><div class="nc-opts">' + H.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-ph-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-ph-afb" aria-live="polite"></div></div>' +
+      '<button type="button" class="nc-cup-edit nc-ph-again" hidden>' + esc(H.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(H.credit) + '</p>';
+    after(host, g);
+    var tgt = g.querySelector('.nc-ph-target'), mine = g.querySelector('.nc-ph-mine'), img = g.querySelector('.nc-ph-img'), r = g.querySelector('.nc-ph-r'), fb = g.querySelector('.nc-ph-fb');
+    function look(el, frac) { // light through the hole goes as (hole width)²: b runs from 0 (whole Sun) to -10
+      var b = 2 * Math.log(frac) / Math.LN10, d = clamp(3 + 2.6 * (b + 10), 3, 40), o = clamp(0.25 + 0.08 * (b + 10), 0.25, 1);
+      el.style.width = el.style.height = d.toFixed(1) + 'px'; el.style.opacity = o.toFixed(2);
+      el.style.boxShadow = '0 0 ' + (d * 1.4).toFixed(1) + 'px ' + (d * 0.5).toFixed(1) + 'px rgba(255,255,240,' + (o * 0.8).toFixed(2) + ')';
+    }
+    look(tgt, H.siriusFrac);
+    function draw() {
+      var st = ST[S.i];
+      img.hidden = S.i !== 0; mine.hidden = S.i === 0; if (S.i) look(mine, st.frac);
+      r.value = S.i; r.disabled = !!S.ok; r.setAttribute('aria-valuetext', st.label);
+      g.querySelector('.nc-ph-big').disabled = !!S.ok || S.i === 0; g.querySelector('.nc-ph-small').disabled = !!S.ok || S.i === M;
+      g.querySelector('.nc-ph-read').innerHTML = '🕳️ <b>' + esc(st.label) + '</b>' + (st.say ? '<br><span class="nc-ph-say">' + esc(st.say) + '</span>' : '');
+      g.querySelector('.nc-ph-check').hidden = !!S.ok;
+      if (S.ok) fb.innerHTML = '✅ ' + esc(H.matchYes);
+      g.querySelector('.nc-ph-math').hidden = !S.ok;
+      g.querySelector('.nc-ph-ask').hidden = !S.ok;
+      if (S.answered) { $$('.nc-ph-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!H.opts[+b.dataset.i].ok); }); g.querySelector('.nc-ph-afb').innerHTML = '✅ ' + esc(H.win); }
+      g.querySelector('.nc-ph-again').hidden = !S.ok;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function go(i) { if (S.ok) return; S.i = clamp(i, 0, M); save(); fb.innerHTML = ''; draw(); }
+    r.addEventListener('input', function () { go(+r.value); });
+    g.querySelector('.nc-ph-big').addEventListener('click', function () { go(S.i - 1); });
+    g.querySelector('.nc-ph-small').addEventListener('click', function () { go(S.i + 1); });
+    g.querySelector('.nc-ph-check').addEventListener('click', function () {
+      if (S.ok) return;
+      if (S.i === H.matchIndex) { S.ok = 1; save(); ping(); }
+      else { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(S.i < H.matchIndex ? H.tooBright : H.tooDim) + '</span>'; }
+      draw();
+    });
+    $$('.nc-ph-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = H.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ hole: 1 }); note('🕳️ ' + esc(H.doneNote)); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-ph-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-ph-again').addEventListener('click', function () { S.i = 0; S.ok = 0; S.answered = 0; save(); fb.innerHTML = ''; g.querySelector('.nc-ph-afb').innerHTML = ''; $$('.nc-ph-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 1: HUYGENS’S TINY HOLE ---', S.answered ? H.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 2: stand on another planet. The Sun drawn to scale in "your sky", with a light meter from NASA's fact sheets */
+  function buildPlanets() {
+    var V = D.planets; if (!V) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.vp = store.vp || {}; var S = store.vp; S.seen = S.seen || {}; if (!S.k) S.k = V.start;
+    var L = V.list, byK = {}; L.forEach(function (p) { byK[p.k] = p; });
+    var g = mk('div', 'nc-g nc-vp');
+    g.innerHTML = gameHead(V.kicker, V.title) + '<p class="nc-p">' + esc(V.intro) + '</p>' + job(V.job) +
+      '<div class="nc-vp-pick" role="group" aria-label="' + esc(V.pickLabel) + '">' + L.map(function (p) { return '<button type="button" class="nc-vp-p" data-k="' + p.k + '" aria-label="' + esc(V.standOn + ' ' + p.name) + '"><img src="' + esc(p.img) + '" alt="" loading="lazy" draggable="false"><b>' + esc(p.name) + '</b></button>'; }).join('') + '</div>' +
+      '<div class="nc-vp-view"><div class="nc-vp-sky" role="img"><img class="nc-vp-sun" src="' + esc(V.sunImg) + '" alt="" draggable="false"><span class="nc-vp-where"></span><span class="nc-vp-tag">' + esc(V.modelTag) + '</span></div>' +
+        '<div class="nc-vp-side"><div class="nc-vp-k">' + esc(V.sizeLabel) + '</div><div class="nc-vp-size"></div><div class="nc-vp-k">' + esc(V.meterLabel) + '</div><div class="nc-vp-meter" aria-hidden="true"><i></i></div><div class="nc-vp-mt"></div></div></div>' +
+      '<div class="nc-vp-count" aria-live="polite"></div>' +
+      '<div class="nc-vp-ask" hidden><div class="nc-q">' + esc(V.q) + '</div><div class="nc-opts">' + V.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-vp-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-vp-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-vp-wow" hidden><div class="nc-wow-k">' + esc(V.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(V.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(V.wow.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-vp-again" hidden>' + esc(V.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(V.credit) + '</p>';
+    body.appendChild(g);
+    var sky = g.querySelector('.nc-vp-sky'), sun = g.querySelector('.nc-vp-sun');
+    function ready() { var n = Object.keys(S.seen).length; return n >= V.need && !!S.seen[V.mustSee]; }
+    function draw() {
+      var p = byK[S.k], w = V.base * p.size;
+      sun.style.width = sun.style.height = 'max(4px, ' + (w * 100).toFixed(2) + '%)';
+      sun.classList.toggle('dot', w < 0.04);
+      sky.setAttribute('aria-label', V.skyAlt.replace('{name}', p.name));
+      g.querySelector('.nc-vp-where').textContent = V.whereWord.replace('{name}', p.name);
+      g.querySelector('.nc-vp-size').innerHTML = '<b>' + esc(p.sizeText) + '</b><br><span>' + esc(p.distText) + '</span>';
+      var pos = clamp((Math.log(p.light) / Math.LN10 + 3.2) / 4.1, 0.03, 1);
+      g.querySelector('.nc-vp-meter i').style.width = (pos * 100).toFixed(1) + '%';
+      g.querySelector('.nc-vp-mt').innerHTML = '<b>' + esc(p.lightText) + '</b>';
+      $$('.nc-vp-p', g).forEach(function (b) { b.classList.toggle('sel', b.dataset.k === S.k); b.classList.toggle('seen', !!S.seen[b.dataset.k]); b.setAttribute('aria-pressed', String(b.dataset.k === S.k)); });
+      var n = Object.keys(S.seen).length;
+      g.querySelector('.nc-vp-count').innerHTML = ready() ? '✅ ' + esc(V.readySay) : '🪐 ' + esc(V.countSay.replace('{n}', n).replace('{t}', L.length));
+      g.querySelector('.nc-vp-ask').hidden = !ready();
+      if (S.answered) { $$('.nc-vp-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!V.opts[+b.dataset.i].ok); }); g.querySelector('.nc-vp-afb').innerHTML = '✅ ' + esc(V.win); }
+      g.querySelector('.nc-vp-wow').hidden = !S.answered;
+      g.querySelector('.nc-vp-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    S.seen[S.k] = 1;
+    $$('.nc-vp-p', g).forEach(function (b) { b.addEventListener('click', function () { S.k = b.dataset.k; S.seen[S.k] = 1; save(); ping(); draw(); }); });
+    $$('.nc-vp-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = V.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ planets: 1 }); note('🪐 ' + esc(V.doneNote)); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-vp-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-vp-again').addEventListener('click', function () { S.seen = {}; S.k = V.start; S.seen[S.k] = 1; S.answered = 0; save(); g.querySelector('.nc-vp-afb').innerHTML = ''; $$('.nc-vp-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 2: THE SUN FROM OTHER PLANETS ---', S.answered ? V.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 3: move the Sun away. Slide our Sun out to Sirius's distance over a real night sky; then reveal Sirius's real size and bring it in close */
+  function buildMove() {
+    var Mv = D.move; if (!Mv) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.mv = store.mv || {}; var S = store.mv; if (S.i == null) S.i = 0; S.seen = S.seen || {};
+    var ST = Mv.stops, L = ST.length - 1, C = Mv.cmp;
+    var g = mk('div', 'nc-g nc-mv');
+    g.innerHTML = gameHead(Mv.kicker, Mv.title) + '<p class="nc-p">' + esc(Mv.intro) + '</p>' + job(Mv.job) +
+      '<div class="nc-mv-stage" role="img" aria-label="' + esc(Mv.alt) + '"><img class="nc-mv-sky" src="' + esc(Mv.img) + '" alt="" draggable="false"><div class="nc-mv-glare"></div>' +
+        '<img class="nc-mv-sun" src="' + esc(Mv.sunImg) + '" alt="" draggable="false" style="left:' + (Mv.sunAt[0] * 100) + '%;top:' + (Mv.sunAt[1] * 100) + '%"><span class="nc-mv-dot" style="left:' + (Mv.sunAt[0] * 100) + '%;top:' + (Mv.sunAt[1] * 100) + '%"></span>' +
+        '<span class="nc-mv-lab nc-mv-sl" style="left:' + (Mv.sunAt[0] * 100) + '%;top:' + (Mv.sunAt[1] * 100) + '%">' + esc(Mv.sunLabel) + '</span><span class="nc-mv-lab nc-mv-sirl" style="left:' + (Mv.siriusAt[0] * 100) + '%;top:' + (Mv.siriusAt[1] * 100) + '%">' + esc(Mv.siriusLabel) + '</span>' +
+        '<div class="nc-mv-white" hidden><b>' + esc(Mv.whiteSay) + '</b></div><span class="nc-mv-tag">' + esc(Mv.modelTag) + '</span></div>' +
+      '<div class="nc-dm-ctl"><span class="nc-dm-end">☀️ ' + esc(Mv.nearLabel) + '</span><input type="range" class="nc-mv-r" min="0" max="' + L + '" step="1" aria-label="' + esc(Mv.sliderLabel) + '"><span class="nc-dm-end">✨ ' + esc(Mv.farLabel) + '</span></div>' +
+      '<div class="nc-yh-read nc-mv-read" aria-live="polite"></div>' +
+      '<div class="nc-mv-ask" hidden><div class="nc-q">' + esc(Mv.q) + '</div><div class="nc-opts">' + Mv.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-mv-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-mv-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-mv-size" hidden><h5>' + esc(C.title) + '</h5><svg class="nc-mv-cmp" viewBox="0 0 10 5.6" role="img" aria-label="' + esc(C.alt) + '"></svg>' +
+        C.lines.map(function (x) { return '<p class="nc-p">' + esc(x) + '</p>'; }).join('') +
+        '<button type="button" class="nc-btn nc-mv-bring">' + esc(Mv.bringLabel) + '</button></div>' +
+      '<div class="nc-wow nc-mv-wow" hidden><div class="nc-wow-k">' + esc(Mv.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(Mv.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(Mv.wow.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-mv-again" hidden>' + esc(Mv.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Mv.credit) + '</p>';
+    body.appendChild(g);
+    var stage = g.querySelector('.nc-mv-stage'), sun = g.querySelector('.nc-mv-sun'), dot = g.querySelector('.nc-mv-dot'), r = g.querySelector('.nc-mv-r');
+    function cmp() {
+      var me = window.NC_SIZE && window.NC_SIZE(), h = '<defs><radialGradient id="ncmvs"><stop offset="0" stop-color="#ffffff"/><stop offset="0.75" stop-color="#e3efff"/><stop offset="1" stop-color="#a9c8ff"/></radialGradient></defs>';
+      h += '<image href="' + esc(Mv.sunImg) + '" x="1.4" y="1.95" width="1.2" height="1.2"/>';
+      h += '<circle cx="6.6" cy="2.55" r="' + (0.6 * C.sirius).toFixed(3) + '" fill="url(#ncmvs)"/>';
+      if (me) h += '<circle cx="6.6" cy="2.55" r="' + Math.min(2.45, 0.6 * me.x).toFixed(3) + '" fill="none" stroke="#e2a23a" stroke-width="0.05" stroke-dasharray="0.16 0.1"/>';
+      h += '<text x="2" y="4.75" font-size="0.36" font-weight="800" fill="#0E1C42" text-anchor="middle">' + esc(C.sunWord) + '</text>';
+      h += '<text x="6.6" y="4.75" font-size="0.36" font-weight="800" fill="#0E1C42" text-anchor="middle">' + esc(C.sirWord) + '</text>';
+      h += '<text x="6.6" y="5.25" font-size="0.28" fill="#5A4D3E" text-anchor="middle">' + esc(me ? C.mineWord.replace('{x}', me.text) : C.noMine) + '</text>';
+      g.querySelector('.nc-mv-cmp').innerHTML = h;
+    }
+    function draw() {
+      var st = ST[S.i];
+      g.querySelector('.nc-mv-glare').style.opacity = String(S.brought ? 0 : st.glare);
+      sun.hidden = !st.w || S.brought; dot.hidden = !!st.w || S.brought;
+      if (st.w) sun.style.width = (st.w * 100) + '%';
+      else { dot.style.width = dot.style.height = st.dot + 'px'; dot.style.opacity = String(st.o); dot.style.boxShadow = '0 0 ' + (st.dot * 1.6).toFixed(1) + 'px ' + (st.dot * 0.6).toFixed(1) + 'px rgba(255,250,225,' + (st.o * 0.85).toFixed(2) + ')'; }
+      stage.classList.toggle('night', st.glare < 0.5);
+      g.querySelector('.nc-mv-white').hidden = !S.brought;
+      r.value = S.i; r.disabled = !!S.brought; r.setAttribute('aria-valuetext', st.label);
+      g.querySelector('.nc-mv-read').innerHTML = '📏 <b>' + esc(st.label) + '</b><br><span class="nc-ph-say">' + esc(st.say) + '</span>';
+      var all = Object.keys(S.seen).length > L;
+      g.querySelector('.nc-mv-ask').hidden = !all;
+      if (S.answered) { $$('.nc-mv-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!Mv.opts[+b.dataset.i].ok); }); g.querySelector('.nc-mv-afb').innerHTML = '✅ ' + esc(Mv.win); cmp(); }
+      g.querySelector('.nc-mv-size').hidden = !S.answered;
+      var bb = g.querySelector('.nc-mv-bring'); bb.textContent = S.brought ? Mv.sendBackLabel : Mv.bringLabel;
+      g.querySelector('.nc-mv-wow').hidden = !S.brought;
+      g.querySelector('.nc-mv-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.brought);
+      refresh();
+    }
+    function go(i) { if (S.brought) return; S.i = clamp(i, 0, L); S.seen[S.i] = 1; save(); draw(); }
+    S.seen[S.i] = 1;
+    r.addEventListener('input', function () { go(+r.value); });
+    r.addEventListener('change', function () { ping(); });
+    $$('.nc-mv-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = Mv.opts[+b.dataset.i];
+        if (o.ok) {
+          S.answered = 1; save(); ping();
+          try { store.size = store.size || {}; store.size.revealed = 1; save(); document.dispatchEvent(new Event('nc:size')); } catch (e) {}
+        } else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-mv-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-mv-bring').addEventListener('click', function () {
+      S.brought = S.brought ? 0 : 1; save();
+      if (S.brought) { ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ move: 1 }); note('✨ ' + esc(Mv.doneNote)); }
+      draw();
+    });
+    g.querySelector('.nc-mv-again').addEventListener('click', function () { S.i = 0; S.seen = { 0: 1 }; S.answered = 0; S.brought = 0; save(); g.querySelector('.nc-mv-afb').innerHTML = ''; $$('.nc-mv-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    document.addEventListener('nc:size', function () { if (S.answered) cmp(); });
+    EXTRA_LINES.push(function () { return ['--- PART 3: OUR SUN, MOVED AWAY ---', S.brought ? Mv.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: count the squares. The same light spreads over 1, 4, then 9 squares (a model); then prediction vs evidence and Huygens's twist */
+  function buildSquares() {
+    var Q = D.squares; if (!Q) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.sq = store.sq || {}; var S = store.sq; S.n = S.n || {}; if (!S.d) S.d = 1;
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(Q.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(Q.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(Q.cardIntro) + '</p><div class="nc-g nc-sq"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-sq');
+    g.innerHTML = gameHead(Q.kicker, Q.title) + '<p class="nc-p">' + esc(Q.intro) + '</p>' + job(Q.job) +
+      '<div class="nc-sq-rig"><svg class="nc-sq-side" viewBox="0 0 600 230" role="img" aria-label="' + esc(Q.sideAlt) + '"></svg><span class="nc-sq-tag">' + esc(Q.modelTag) + '</span></div>' +
+      '<div class="nc-sq-steps" role="group" aria-label="' + esc(Q.moveLabel) + '">' + [1, 2, 3].map(function (d) { return '<button type="button" class="nc-opt nc-sq-d" data-d="' + d + '">' + esc(Q.stepWords[d - 1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="nc-sq-face"><div class="nc-vp-k">' + esc(Q.faceLabel) + '</div><svg class="nc-sq-card" viewBox="0 0 3 3" role="img"></svg></div>' +
+      '<div class="nc-sq-count"><div class="nc-q nc-sq-cq"></div><div class="nc-sq-nums">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return '<button type="button" class="nc-opt nc-sq-n" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div><div class="nc-fb nc-sq-fb" aria-live="polite"></div></div>' +
+      '<div class="nc-sq-table"></div>' +
+      '<div class="nc-sq-ask" hidden><div class="nc-q">' + esc(Q.q) + '</div><div class="nc-opts">' + Q.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-sq-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-sq-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-sq-reveal" hidden><h5>' + esc(Q.reveal.title) + '</h5><div class="nc-mt-rows nc-sq-rows"></div></div>' +
+      '<div class="nc-wow nc-sq-twist" hidden><div class="nc-wow-k">' + esc(Q.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(Q.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(Q.twist.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-sq-again" hidden>' + esc(Q.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Q.credit) + '</p>';
+    var side = g.querySelector('.nc-sq-side'), face = g.querySelector('.nc-sq-card'), fb = g.querySelector('.nc-sq-fb');
+    var SRC = 66, LENS = 104, STEP = 150, U = 22, CY = 118, LH = U * (LENS - SRC) / STEP;
+    function counted() { return S.n[2] === 4 && S.n[3] === 9; }
+    function drawSide() {
+      var d = S.d, cx = SRC + STEP * d, h = '<defs><linearGradient id="ncsqb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b84"/><stop offset="0.45" stop-color="#2c3648"/><stop offset="1" stop-color="#151b26"/></linearGradient><linearGradient id="ncsql" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity="0.85"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0.25"/></linearGradient></defs>';
+      h += '<rect x="0" y="0" width="600" height="230" rx="12" fill="#1b2230"/>';
+      h += '<polygon points="' + LENS + ',' + (CY - LH / 2) + ' ' + cx + ',' + (CY - U * d / 2) + ' ' + cx + ',' + (CY + U * d / 2) + ' ' + LENS + ',' + (CY + LH / 2) + '" fill="url(#ncsql)"/>';
+      for (var k = 1; k <= 3; k++) { var x = SRC + STEP * k; h += '<line x1="' + x + '" y1="198" x2="' + x + '" y2="210" stroke="#8b98b0" stroke-width="2"/><text x="' + x + '" y="224" font-size="12" font-weight="800" fill="#c9d3ea" text-anchor="middle">' + esc(Q.stepWords[k - 1]) + '</text>'; }
+      h += '<line x1="' + SRC + '" y1="204" x2="' + (SRC + STEP * 3) + '" y2="204" stroke="#8b98b0" stroke-width="2"/>';
+      h += '<rect x="18" y="' + (CY - 15) + '" width="70" height="30" rx="7" fill="url(#ncsqb)" stroke="#0b0f16" stroke-width="1.5"/><rect x="84" y="' + (CY - 20) + '" width="22" height="40" rx="5" fill="url(#ncsqb)" stroke="#0b0f16" stroke-width="1.5"/><rect x="100" y="' + (CY - 14) + '" width="6" height="28" rx="2" fill="#fff6c8"/><rect x="40" y="' + (CY - 19) + '" width="14" height="5" rx="2" fill="#7fe0a8"/>';
+      h += '<g class="nc-sq-cardg" style="cursor:grab"><rect x="' + (cx - 6) + '" y="' + (CY - U * 1.5 - 8) + '" width="12" height="' + (U * 3 + 16) + '" rx="3" fill="#f4efe6" stroke="#b9ab97" stroke-width="1.5"/><rect x="' + (cx - 6) + '" y="' + (CY - U * d / 2) + '" width="12" height="' + (U * d) + '" fill="#fff6c8"/></g>';
+      h += '<text x="' + cx + '" y="' + (CY - U * 1.5 - 16) + '" font-size="12" font-weight="800" fill="#ffd36b" text-anchor="middle">' + esc(Q.cardWord) + '</text>';
+      side.innerHTML = h;
+    }
+    function drawFace() {
+      var d = S.d, off = (1.5 - d / 2) % 1, h = '<rect x="0" y="0" width="3" height="3" fill="#f4efe6"/>';
+      var s = 1.5 - d / 2;
+      h += '<rect x="' + s + '" y="' + s + '" width="' + d + '" height="' + d + '" fill="#ffe98a"/>';
+      for (var k = 0; k <= 4; k++) { var v = off + k - 1; if (v >= 0 && v <= 3) h += '<line x1="' + v + '" y1="0" x2="' + v + '" y2="3" stroke="#b9ab97" stroke-width="0.025"/><line x1="0" y1="' + v + '" x2="3" y2="' + v + '" stroke="#b9ab97" stroke-width="0.025"/>'; }
+      h += '<rect x="' + s + '" y="' + s + '" width="' + d + '" height="' + d + '" fill="none" stroke="#e2a23a" stroke-width="0.04"/>';
+      face.innerHTML = h;
+      face.setAttribute('aria-label', Q.faceAlt.replace('{d}', d));
+    }
+    function draw() {
+      drawSide(); drawFace();
+      $$('.nc-sq-d', g).forEach(function (b) { b.classList.toggle('sel', +b.dataset.d === S.d); });
+      var need = S.d > 1 && S.n[S.d] == null;
+      g.querySelector('.nc-sq-cq').textContent = S.d === 1 ? Q.oneSay : (S.n[S.d] != null ? Q.gotSay.replace('{d}', S.d).replace('{n}', S.n[S.d]) : Q.countQ.replace('{d}', S.d));
+      g.querySelector('.nc-sq-nums').hidden = !need;
+      g.querySelector('.nc-sq-table').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span>' + esc(Q.colDist) + '</span><span>' + esc(Q.colSq) + '</span><span>' + esc(Q.colEach) + '</span></div>' +
+        [1, 2, 3].map(function (d) { var n = d === 1 ? 1 : S.n[d]; return '<div class="nc-mt-r"><b>' + esc(Q.stepWords[d - 1]) + '</b><span>' + (n != null ? n : '?') + '</span><span>' + esc(n != null ? Q.each[d - 1] : '?') + '</span></div>'; }).join('');
+      g.querySelector('.nc-sq-ask').hidden = !counted();
+      if (S.answered) { $$('.nc-sq-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!Q.opts[+b.dataset.i].ok); }); g.querySelector('.nc-sq-afb').innerHTML = '✅ ' + esc(Q.win); buildReveal(); }
+      g.querySelector('.nc-sq-reveal').hidden = !S.answered; g.querySelector('.nc-sq-twist').hidden = !S.answered;
+      g.querySelector('.nc-sq-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function buildReveal() {
+      var me = window.NC_SIZE && window.NC_SIZE(), R = Q.reveal, v = '';
+      if (me) v = Math.abs(me.x - R.truth) <= R.close ? R.closeSay : (me.x < R.truth ? R.smallSay : R.bigSay);
+      g.querySelector('.nc-sq-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+        R.rows.map(function (row, i) { return '<div class="nc-mt-r"><b>' + esc(row.label) + '</b><span>' + esc(i === 0 ? (me ? R.mine.replace('{x}', me.text) : R.notSaved) : row.pred) + '</span><span class="nc-mt-ev">' + esc(row.data) + '</span></div>'; }).join('') +
+        (v ? '<p class="nc-p" style="margin-top:8px">' + esc(v) + '</p>' : '');
+    }
+    function setD(d) { S.d = clamp(d, 1, 3); save(); fb.innerHTML = ''; draw(); }
+    $$('.nc-sq-d', g).forEach(function (b) { b.addEventListener('click', function () { setD(+b.dataset.d); ping(); }); });
+    var dragging = false;
+    side.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('.nc-sq-cardg')) return; e.preventDefault(); dragging = true; try { side.setPointerCapture(e.pointerId); } catch (x) {} });
+    side.addEventListener('pointermove', function (e) { if (!dragging) return; var b = side.getBoundingClientRect(), x = (e.clientX - b.left) * 600 / b.width; var d = clamp(Math.round((x - SRC) / STEP), 1, 3); if (d !== S.d) setD(d); });
+    function up() { if (dragging) { dragging = false; ping(); } }
+    side.addEventListener('pointerup', up); side.addEventListener('pointercancel', up);
+    $$('.nc-sq-n', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.dataset.n, want = S.d * S.d;
+        if (n === want) { S.n[S.d] = n; save(); ping(); fb.innerHTML = '✅ ' + esc(Q.countYes.replace('{n}', n).replace('{d}', S.d)); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(Q.countHint) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-sq-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = Q.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ squares: 1 }); note('🔦 ' + esc(Q.doneNote)); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-sq-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-sq-again').addEventListener('click', function () { S.n = {}; S.d = 1; S.answered = 0; save(); fb.innerHTML = ''; g.querySelector('.nc-sq-afb').innerHTML = ''; $$('.nc-sq-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    document.addEventListener('nc:size', function () { if (S.answered) buildReveal(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: COUNT THE SQUARES ---', S.answered ? Q.line : '(not finished yet)']; });
+    draw();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -7295,6 +7649,11 @@
     guard('crowd', buildCrowd);
     guard('realmodel', buildRealModel);
     guard('mymap', buildMyMap);
+    guard('size', buildSize);
+    guard('hole', buildHole);
+    guard('planets', buildPlanets);
+    guard('move', buildMove);
+    guard('squares', buildSquares);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);
