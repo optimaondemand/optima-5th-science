@@ -6848,6 +6848,371 @@
   }
 
 
+  /* ═════════ 24.02 · Our place in the Milky Way: pin yourself, side view to top view, crowded or spread out, photo or model, build then overlay ═════════ */
+  /* Warm-Up: drop a YOU ARE HERE pin on a top-down model map; a readout turns the spot into light-years from the center */
+  function buildHere() {
+    var P = D.here; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.here = store.here || {}; var S = store.here;
+    var g = mk('div', 'nc-g nc-yh');
+    g.innerHTML = gameHead(P.kicker, P.title) + '<p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<div class="nc-yh-map" role="group" aria-label="' + esc(P.alt) + '"><img src="' + esc(P.img) + '" alt="' + esc(P.alt) + '" draggable="false"><span class="nc-yh-tag">' + esc(P.modelTag) + '</span><span class="nc-yh-real" hidden><b>☀️ ' + esc(P.realLabel) + '</b></span><span class="nc-yh-pin" hidden aria-hidden="true"><i>📍</i><b>' + esc(P.pinLabel) + '</b></span></div>' +
+      '<div class="nc-yh-read" aria-live="polite"></div>' +
+      '<div class="nc-yh-keys" hidden><span>' + esc(P.nudge) + '</span><button type="button" class="nc-cup-edit" data-d="-1,0" aria-label="Move the pin left">◀</button><button type="button" class="nc-cup-edit" data-d="1,0" aria-label="Move the pin right">▶</button><button type="button" class="nc-cup-edit" data-d="0,-1" aria-label="Move the pin up">▲</button><button type="button" class="nc-cup-edit" data-d="0,1" aria-label="Move the pin down">▼</button></div>' +
+      '<p class="nc-credit">' + esc(P.credit) + '</p>' +
+      '<div class="nc-jp-save"><button type="button" class="nc-btn nc-yh-save" disabled>' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-yh-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-yh-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var map = g.querySelector('.nc-yh-map'), pin = g.querySelector('.nc-yh-pin'), rd = g.querySelector('.nc-yh-read'), real = g.querySelector('.nc-yh-real');
+    real.style.left = (P.sun[0] * 100) + '%'; real.style.top = (P.sun[1] * 100) + '%';
+    function ly(x, y) { var d = Math.hypot(x - P.center[0], y - P.center[1]); return Math.round(d * P.lyPerUnit / 1000) * 1000; }
+    function zone(v) { for (var i = 0; i < P.zones.length; i++) if (v <= P.zones[i].max) return P.zones[i].t; return P.zones[P.zones.length - 1].t; }
+    function say(x, y) { var v = ly(x, y); return P.readout.replace('{ly}', v.toLocaleString('en-US')).replace('{zone}', zone(v)); }
+    window.NC_HERE = function () { return S.saved && S.x != null ? { ly: ly(S.x, S.y), zone: zone(ly(S.x, S.y)), text: say(S.x, S.y) } : null; };
+    PRED_LINE = function () { return ['--- WARM-UP: PIN YOURSELF ---', S.saved ? 'My pin: ' + say(S.x, S.y) + '.' : '(not saved yet)']; };
+    function draw() {
+      var saved = !!S.saved;
+      pin.hidden = S.x == null;
+      if (S.x != null) { pin.style.left = (S.x * 100) + '%'; pin.style.top = (S.y * 100) + '%'; }
+      rd.innerHTML = S.x == null ? esc(P.notYet) : '📍 ' + esc(say(S.x, S.y));
+      g.querySelector('.nc-yh-keys').hidden = S.x == null || saved;
+      map.classList.toggle('locked', saved);
+      var sv = g.querySelector('.nc-yh-save'); sv.hidden = saved; sv.disabled = S.x == null;
+      g.querySelector('.nc-yh-edit').hidden = !saved || !!S.revealed;
+      real.hidden = !S.revealed;
+      g.querySelector('.nc-yh-sfb').innerHTML = saved ? '✅ ' + esc(P.saved) + (S.revealed ? '<br>🔒 ' + esc(P.locked) : '') : '';
+      g.classList.toggle('nc-done', saved);
+      refresh();
+    }
+    function place(x, y) { if (S.saved) return; S.x = clamp(x, 0.02, 0.98); S.y = clamp(y, 0.02, 0.98); save(); draw(); }
+    var dragging = false;
+    function from(e) { var r = map.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+    map.addEventListener('pointerdown', function (e) { if (S.saved || e.button > 0) return; e.preventDefault(); dragging = true; try { map.setPointerCapture(e.pointerId); } catch (x) {} var p = from(e); place(p[0], p[1]); });
+    map.addEventListener('pointermove', function (e) { if (!dragging) return; var p = from(e); place(p[0], p[1]); });
+    function up() { if (dragging) { dragging = false; ping(); } }
+    map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
+    $$('.nc-yh-keys button', g).forEach(function (b) { b.addEventListener('click', function () { var d = b.dataset.d.split(','); place(S.x + 0.02 * d[0], S.y + 0.02 * d[1]); }); });
+    g.querySelector('.nc-yh-save').addEventListener('click', function () { if (S.x == null) return; S.saved = 1; save(); ping(); bind({ here: { ly: ly(S.x, S.y) } }); note('📍 Saved. In Part 4 you will check your pin against the evidence.'); draw(); });
+    g.querySelector('.nc-yh-edit').addEventListener('click', function () { if (S.revealed) return; S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:reveal', function () { S.revealed = store.here.revealed; draw(); });
+    draw();
+  }
+
+  /* Part 1: Galileo's Jupiter nights. Turn four moons around a top-view model until its side view matches his real sketch */
+  function buildMoons() {
+    var M = D.moons; if (!M) return;
+    var host = $('.nc-src');
+    if (!host) { var p1 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 1|Section 1/.test(e.textContent); })[0]; host = p1 && p1.closest('.card').querySelector('.card-body'); if (!host) throw new Error('Part 1 card missing'); host = host.lastElementChild; }
+    store.moons = store.moons || {}; var S = store.moons; if (S.n == null) S.n = 0; if (!S.a) S.a = M.moons.map(function () { return 90; });
+    var sel = 0, N = M.nights;
+    var g = mk('div', 'nc-g nc-jv');
+    g.innerHTML = gameHead(M.kicker, M.title) + '<p class="nc-p">' + esc(M.intro) + '</p>' + job(M.job) +
+      '<div class="nc-jv-night"><div class="nc-jv-nk"></div><figure class="nc-jv-sk"><img alt="" draggable="false"><figcaption>' + esc(M.sketchCap) + '</figcaption></figure></div>' +
+      '<div class="nc-jv-grid"><div class="nc-jv-top"><svg viewBox="-1.08 -1.08 2.16 2.16" class="nc-jv-svg" role="img" aria-label="' + esc(M.topAlt) + '"></svg><span class="nc-jv-tag">' + esc(M.modelTag) + '</span></div>' +
+        '<div class="nc-jv-side"><div class="nc-jv-pick" role="group" aria-label="Pick a moon">' + M.moons.map(function (m, i) { return '<button type="button" class="nc-opt nc-jv-m" data-i="' + i + '"><i style="background:' + m.color + '"></i>' + esc(m.name) + '</button>'; }).join('') + '</div>' +
+          '<div class="nc-jv-turn"><button type="button" class="nc-cup-edit nc-jv-l" aria-label="Turn the moon one way">↺ Turn</button><button type="button" class="nc-cup-edit nc-jv-r" aria-label="Turn the moon the other way">Turn ↻</button></div>' +
+          '<button type="button" class="nc-btn nc-jv-check">' + esc(M.checkLabel) + '</button><div class="nc-fb nc-jv-fb" aria-live="polite"></div></div></div>' +
+      '<div class="nc-jv-view"><span class="nc-jv-e">' + esc(M.eastLabel) + '</span><svg viewBox="-1.08 -0.16 2.16 0.32" class="nc-jv-line" role="img" aria-label="' + esc(M.lineAlt) + '"></svg><span class="nc-jv-w">' + esc(M.westLabel) + '</span></div>' +
+      '<p class="nc-jv-vcap">' + esc(M.lineCap) + '</p>' +
+      '<div class="nc-jv-ask" hidden><div class="nc-q">' + esc(M.q) + '</div><div class="nc-opts">' + M.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-jv-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-jv-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-jv-wow" hidden><div class="nc-wow-k">' + esc(M.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(M.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(M.wow.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-jv-again" hidden>' + esc(M.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(M.credit) + '</p>';
+    after(host, g);
+    var svg = g.querySelector('.nc-jv-svg'), line = g.querySelector('.nc-jv-line'), fb = g.querySelector('.nc-jv-fb');
+    function pos(i) { var t = S.a[i] * Math.PI / 180, r = M.moons[i].r; return [r * Math.cos(t), r * Math.sin(t)]; }
+    function dots() { // side view: what an observer far below the picture sees (x only); moons close to Jupiter are lost in its glare; moons very close together look like one dot
+      var xs = M.moons.map(function (m, i) { return { x: pos(i)[0], i: i }; }).filter(function (d) { return Math.abs(d.x) > M.hideR; }).sort(function (a, b) { return a.x - b.x; });
+      var out = []; xs.forEach(function (d) { var last = out[out.length - 1]; if (last && d.x - last.x < M.mergeGap) { last.n++; } else out.push({ x: d.x, n: 1, i: d.i }); });
+      return out;
+    }
+    function draw() {
+      var done = S.n >= N.length, k = Math.min(S.n, N.length - 1), nt = N[k];
+      g.querySelector('.nc-jv-nk').innerHTML = done ? '✅ ' + esc(M.allNights) : '🌙 <b>' + esc(M.nightWord) + ' ' + (S.n + 1) + ' of ' + N.length + ':</b> ' + esc(nt.label) + '. ' + esc(nt.say);
+      var im = g.querySelector('.nc-jv-sk img'); if (im.getAttribute('src') !== nt.img) im.src = nt.img; im.alt = nt.alt;
+      var h = '<defs><radialGradient id="ncjvj"><stop offset="0" stop-color="#f4dcb0"/><stop offset="1" stop-color="#b98a55"/></radialGradient></defs>';
+      M.moons.forEach(function (m) { h += '<circle r="' + m.r + '" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="0.008" stroke-dasharray="0.03 0.025"/>'; });
+      h += '<circle r="' + M.jupR + '" fill="url(#ncjvj)"/>';
+      h += '<text x="1.04" y="1.05" font-size="0.065" fill="#ffd36b" text-anchor="end">▼ ' + esc(M.earthLabel) + '</text>';
+      M.moons.forEach(function (m, i) { var p = pos(i); h += '<g class="nc-jv-mo' + (i === sel ? ' sel' : '') + '" data-i="' + i + '"><circle cx="' + p[0].toFixed(3) + '" cy="' + p[1].toFixed(3) + '" r="0.13" fill="transparent"/><circle cx="' + p[0].toFixed(3) + '" cy="' + p[1].toFixed(3) + '" r="' + (i === sel ? 0.06 : 0.047) + '" fill="' + m.color + '" stroke="#fff" stroke-width="' + (i === sel ? 0.02 : 0.008) + '"/></g>'; });
+      svg.innerHTML = h;
+      var l = '<line x1="-1.05" y1="0" x2="1.05" y2="0" stroke="rgba(14,28,66,.18)" stroke-width="0.006"/><circle r="' + M.jupR + '" fill="#fff" stroke="#2B1D12" stroke-width="0.018"/>';
+      dots().forEach(function (d) { l += '<text x="' + d.x.toFixed(3) + '" y="0.05" font-size="0.15" text-anchor="middle" fill="#2B1D12">*</text>'; });
+      line.innerHTML = l;
+      $$('.nc-jv-m', g).forEach(function (b) { b.classList.toggle('sel', +b.dataset.i === sel); });
+      g.querySelector('.nc-jv-check').hidden = done; g.querySelector('.nc-jv-turn').hidden = done;
+      g.querySelector('.nc-jv-ask').hidden = !done;
+      if (S.answered) { $$('.nc-jv-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!M.opts[+b.dataset.i].ok); }); g.querySelector('.nc-jv-afb').innerHTML = '✅ ' + esc(M.win); }
+      g.querySelector('.nc-jv-wow').hidden = !S.answered;
+      g.querySelector('.nc-jv-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function turn(i, deg) { S.a[i] = ((S.a[i] + deg) % 360 + 360) % 360; save(); fb.innerHTML = ''; draw(); }
+    var dragI = -1;
+    function angleAt(e) { var r = svg.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 2.16 - 1.08, y = ((e.clientY - r.top) / r.height) * 2.16 - 1.08; return Math.atan2(y, x) * 180 / Math.PI; }
+    svg.addEventListener('pointerdown', function (e) {
+      if (S.n >= N.length) return;
+      var t = e.target.closest && e.target.closest('.nc-jv-mo'); if (!t) return;
+      e.preventDefault(); dragI = +t.dataset.i; sel = dragI; try { svg.setPointerCapture(e.pointerId); } catch (x) {} draw();
+    });
+    svg.addEventListener('pointermove', function (e) { if (dragI < 0) return; S.a[dragI] = (angleAt(e) + 360) % 360; draw(); });
+    function up() { if (dragI >= 0) { dragI = -1; save(); fb.innerHTML = ''; } }
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    $$('.nc-jv-m', g).forEach(function (b) { b.addEventListener('click', function () { sel = +b.dataset.i; draw(); }); });
+    g.querySelector('.nc-jv-l').addEventListener('click', function () { turn(sel, -15); });
+    g.querySelector('.nc-jv-r').addEventListener('click', function () { turn(sel, 15); });
+    g.querySelector('.nc-jv-check').addEventListener('click', function () {
+      if (S.n >= N.length) return;
+      var nt = N[S.n], ds = dots(), east = ds.filter(function (d) { return d.x < 0; }).length, west = ds.length - east;
+      if (east === nt.east && west === nt.west) {
+        S.n++; save(); ping(); fb.innerHTML = '✅ ' + esc(nt.yes);
+      } else {
+        ping(true);
+        var tip = east + west === 0 ? M.noneHint : (east !== nt.east ? M.eastHint.replace('{n}', nt.east).replace('{have}', east) : M.westHint.replace('{n}', nt.west).replace('{have}', west));
+        fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(tip) + '</span>';
+      }
+      draw();
+    });
+    $$('.nc-jv-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = M.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ moons: 1 }); note('🪐 Part 1 done: a line of dots can hide circles you only see from above.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-jv-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-jv-again').addEventListener('click', function () { S.n = 0; S.answered = 0; S.a = M.moons.map(function () { return 90; }); save(); fb.innerHTML = ''; g.querySelector('.nc-jv-afb').innerHTML = ''; $$('.nc-jv-o', g).forEach(function (b) { b.disabled = false; b.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 1: GALILEO’S MOONS ---', S.answered ? M.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 2: count stars in a square on two real Hubble photos; which way is the crowded center? */
+  function buildCrowd() {
+    var C = D.crowd; if (!C) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.crowd = store.crowd || {}; var S = store.crowd; S.f = S.f || {};
+    var g = mk('div', 'nc-g nc-cw');
+    g.innerHTML = gameHead(C.kicker, C.title) + '<p class="nc-p">' + esc(C.intro) + '</p>' + job(C.job) +
+      '<div class="nc-cw-grid">' + C.photos.map(function (p, k) { return '<figure class="nc-cw-ph" data-k="' + k + '"><div class="nc-cw-lab">' + esc(p.label) + '</div><div class="nc-cw-sq"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" draggable="false"><div class="nc-cw-marks"></div></div><figcaption><b class="nc-cw-n">0</b> ' + esc(C.countWord) + ' <span class="nc-cw-st"></span></figcaption><div class="nc-fb nc-cw-fb" aria-live="polite"></div></figure>'; }).join('') + '</div>' +
+      '<div class="nc-cw-ask" hidden><div class="nc-q">' + esc(C.q) + '</div><div class="nc-opts">' + C.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-cw-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-cw-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-cw-rev" hidden><h5>' + esc(C.reveal.title) + '</h5>' + C.reveal.lines.map(function (x) { return '<p class="nc-p">' + esc(x) + '</p>'; }).join('') + '</div>' +
+      '<p class="nc-credit">' + esc(C.credit) + '</p>';
+    body.appendChild(g);
+    function found(k) { return (S.f[k] = S.f[k] || []); }
+    function full(k) { return found(k).length >= C.photos[k].need; }
+    function draw() {
+      C.photos.forEach(function (p, k) {
+        var fig = g.querySelector('.nc-cw-ph[data-k="' + k + '"]'), f = found(k);
+        fig.querySelector('.nc-cw-marks').innerHTML = f.map(function (j) { var s = p.stars[j]; return '<i style="left:' + (s[0] * 100) + '%;top:' + (s[1] * 100) + '%"></i>'; }).join('');
+        fig.querySelector('.nc-cw-n').textContent = f.length;
+        fig.querySelector('.nc-cw-st').textContent = full(k) ? '✓' : '';
+        fig.classList.toggle('done', full(k));
+        if (full(k)) fig.querySelector('.nc-cw-fb').innerHTML = '✅ ' + esc(p.done);
+      });
+      var both = C.photos.every(function (p, k) { return full(k); });
+      g.querySelector('.nc-cw-ask').hidden = !both;
+      if (S.answered) { $$('.nc-cw-o', g).forEach(function (b) { b.disabled = true; b.classList.toggle('ok', !!C.opts[+b.dataset.i].ok); }); g.querySelector('.nc-cw-afb').innerHTML = '✅ ' + esc(C.win); }
+      g.querySelector('.nc-cw-rev').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    $$('.nc-cw-sq', g).forEach(function (sq) {
+      sq.addEventListener('click', function (e) {
+        var k = +sq.closest('.nc-cw-ph').dataset.k, p = C.photos[k], fb = sq.closest('.nc-cw-ph').querySelector('.nc-cw-fb');
+        if (full(k)) return;
+        var r = sq.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, best = -1, bd = 1e9, rad = Math.max(C.hitR, 14 / r.width);
+        p.stars.forEach(function (s, j) { var d = Math.hypot(s[0] - x, s[1] - y); if (d < bd) { bd = d; best = j; } });
+        if (best > -1 && bd < rad && found(k).indexOf(best) < 0) { found(k).push(best); save(); ping(); fb.innerHTML = full(k) ? '' : esc(p.more.replace('{n}', found(k).length)); }
+        else if (best > -1 && bd < rad) { fb.innerHTML = esc(C.already); }
+        else { var sm = (p.smudges || []).some(function (s) { return Math.hypot(s[0] - x, s[1] - y) < rad * 1.6; }); ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(sm ? C.smudgeHint : C.missHint) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-cw-o', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = C.opts[+b.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ crowd: 1 }); note('🔭 Part 2 done: the center is crowded; our part of the galaxy is spread out.'); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); g.querySelector('.nc-cw-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 2: CROWDED OR SPREAD OUT ---', S.answered ? C.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 3: sort cards into Real photo or Model (the top-down Milky Way is the trap), then switch on what the model leaves out */
+  function buildRealModel() {
+    var R = D.realmodel; if (!R) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.rm = store.rm || {}; var S = store.rm; S.c = S.c || {}; S.l = S.l || {};
+    var L = R.layers;
+    var g = mk('div', 'nc-g nc-pm');
+    g.innerHTML = gameHead(R.kicker, R.title) + '<p class="nc-p">' + esc(R.intro) + '</p>' + job(R.job) +
+      '<div class="nc-pm-cards">' + R.cards.map(function (c, i) { return '<figure class="nc-pm-c" data-i="' + i + '"><img src="' + esc(c.img) + '" alt="' + esc(c.alt) + '" loading="lazy"><figcaption><b>' + esc(c.name) + '</b><span class="nc-pm-say"></span></figcaption><div class="nc-pm-bt"><button type="button" class="nc-opt nc-pm-b" data-k="photo">📷 ' + esc(R.photoWord) + '</button><button type="button" class="nc-opt nc-pm-b" data-k="model">🎨 ' + esc(R.modelWord) + '</button></div></figure>'; }).join('') + '</div>' +
+      '<div class="nc-fb nc-pm-fb" aria-live="polite"></div>' +
+      '<div class="nc-pm-lay" hidden><h5 class="nc-dn-h">' + esc(L.title) + '</h5><p class="nc-p">' + esc(L.intro) + '</p>' +
+        '<div class="nc-pm-stage"><div class="nc-pm-spin"><img class="nc-pm-map" src="' + esc(L.img) + '" alt="' + esc(L.alt) + '" draggable="false"></div><div class="nc-pm-ov nc-pm-ov-stars"></div><div class="nc-pm-ov nc-pm-ov-dust"></div><span class="nc-pm-sun" style="left:' + (L.sun[0] * 100) + '%;top:' + (L.sun[1] * 100) + '%"></span><span class="nc-pm-tag">' + esc(L.modelTag) + '</span></div>' +
+        '<div class="nc-pm-tog" role="group" aria-label="What the model leaves out">' + L.items.map(function (x) { return '<button type="button" class="nc-opt nc-pm-t" data-k="' + x.k + '" aria-pressed="false">' + x.icon + ' ' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+        '<div class="nc-pm-now" aria-live="polite"></div><div class="nc-pm-seen"></div>' +
+        '<p class="nc-credit">' + esc(L.credit) + '</p></div>' +
+      '<div class="nc-wow nc-pm-wow" hidden><div class="nc-wow-k">' + esc(R.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(R.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(R.wow.line) + '</p></div>' +
+      '<p class="nc-credit">' + esc(R.credit) + '</p>';
+    body.appendChild(g);
+    var fb = g.querySelector('.nc-pm-fb'), stage = g.querySelector('.nc-pm-stage'), now = g.querySelector('.nc-pm-now'), on = null;
+    function sorted() { return R.cards.every(function (c, i) { return S.c[i]; }); }
+    function allSeen() { return L.items.every(function (x) { return S.l[x.k]; }); }
+    function draw() {
+      $$('.nc-pm-c', g).forEach(function (f) { var i = +f.dataset.i, c = R.cards[i]; f.classList.toggle('ok', !!S.c[i]); f.querySelector('.nc-pm-say').textContent = S.c[i] ? (c.kind === 'photo' ? R.photoWord : R.modelWord) + '. ' + c.yes : ''; $$('.nc-pm-b', f).forEach(function (b) { b.disabled = !!S.c[i]; b.classList.toggle('ok', !!S.c[i] && b.dataset.k === c.kind); }); });
+      g.querySelector('.nc-pm-lay').hidden = !sorted();
+      $$('.nc-pm-t', g).forEach(function (b) { b.classList.toggle('sel', on === b.dataset.k); b.setAttribute('aria-pressed', String(on === b.dataset.k)); b.classList.toggle('seen', !!S.l[b.dataset.k]); });
+      L.items.forEach(function (x) { stage.classList.toggle('nc-pm-' + x.k, on === x.k); });
+      var n = L.items.filter(function (x) { return S.l[x.k]; }).length;
+      g.querySelector('.nc-pm-seen').textContent = n + ' of ' + L.items.length + ' ' + L.seenWord;
+      g.querySelector('.nc-pm-wow').hidden = !allSeen();
+      g.classList.toggle('nc-done', allSeen());
+      refresh();
+    }
+    $$('.nc-pm-b', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.closest('.nc-pm-c').dataset.i, c = R.cards[i]; if (S.c[i]) return;
+        if (b.dataset.k === c.kind) { S.c[i] = 1; save(); ping(); fb.innerHTML = '✅ ' + esc(c.name) + ': ' + esc(c.yes); }
+        else { ping(true); b.classList.add('no'); setTimeout(function () { b.classList.remove('no'); }, 700); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(c.name) + ': ' + esc(c.hint) + '</span>'; }
+        draw();
+      });
+    });
+    $$('.nc-pm-t', g).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.k, x = L.items.filter(function (q) { return q.k === k; })[0];
+        on = on === k ? null : k;
+        if (on) { var first = !S.l[k]; S.l[k] = 1; save(); if (first) ping(); now.innerHTML = x.icon + ' <b>' + esc(x.label) + ':</b> ' + esc(x.say); if (allSeen() && first) { bind({ realmodel: 1 }); note('🎨 Part 3 done: every map of our galaxy is a model, and every model leaves things out.'); } }
+        else now.innerHTML = '';
+        draw();
+      });
+    });
+    EXTRA_LINES.push(function () { return ['--- PART 3: PHOTO OR MODEL? ---', allSeen() ? R.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 4: build your own top-down model (center, curved arms, YOU ARE HERE), then fade the real map over it and check each part; prediction vs evidence; the twist */
+  function buildMyMap() {
+    var B = D.mymap; if (!B) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.mm = store.mm || {}; var S = store.mm; S.arms = S.arms || []; if (S.op == null) S.op = 0;
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(B.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(B.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(B.cardIntro) + '</p><div class="nc-g nc-mm"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-mm');
+    g.innerHTML = gameHead(B.kicker, B.title) + '<p class="nc-p">' + esc(B.intro) + '</p>' + job(B.job) +
+      '<div class="nc-mm-tools" role="group" aria-label="Build tools">' + B.tools.map(function (t) { return '<button type="button" class="nc-opt nc-mm-tool" data-k="' + t.k + '">' + t.icon + ' ' + esc(t.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="nc-mm-now" aria-live="polite"></div>' +
+      '<div class="nc-mm-stage"><img class="nc-mm-real" src="' + esc(B.img) + '" alt="' + esc(B.alt) + '" draggable="false"><svg class="nc-mm-svg" viewBox="0 0 1 1" preserveAspectRatio="none" role="img" aria-label="' + esc(B.myAlt) + '"></svg><span class="nc-mm-tag">' + esc(B.modelTag) + '</span></div>' +
+      '<div class="nc-mm-ctl"><button type="button" class="nc-cup-edit nc-mm-undo">' + esc(B.undoLabel) + '</button><button type="button" class="nc-cup-edit nc-mm-clear">' + esc(B.clearLabel) + '</button></div>' +
+      '<div class="nc-mm-over" hidden><div class="nc-dm-ctl"><span class="nc-dm-end">✏️ ' + esc(B.mineLabel) + '</span><input type="range" class="nc-mm-r" min="0" max="100" step="1" aria-label="' + esc(B.sliderLabel) + '"><span class="nc-dm-end">🛰️ ' + esc(B.realLabel) + '</span></div><ul class="nc-mm-checks"></ul><div class="nc-fb nc-mm-fb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-mm-reveal" hidden><h5>' + esc(B.reveal.title) + '</h5><div class="nc-mt-rows nc-mm-rows"></div></div>' +
+      '<div class="nc-wow nc-mm-twist" hidden><div class="nc-wow-k">' + esc(B.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(B.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(B.twist.line) + '</p></div>' +
+      '<p class="nc-credit">' + esc(B.credit) + '</p>';
+    var svg = g.querySelector('.nc-mm-svg'), stage = g.querySelector('.nc-mm-stage'), now = g.querySelector('.nc-mm-now'), fb = g.querySelector('.nc-mm-fb'), r = g.querySelector('.nc-mm-r'), real = g.querySelector('.nc-mm-real');
+    var tool = !S.center ? 'center' : (S.arms.length < B.minArms ? 'arms' : (!S.you ? 'you' : null)), live = null;
+    function ready() { return !!S.center && S.arms.length >= B.minArms && !!S.you; }
+    function turnOf(p) { // total change of direction along a drawn arm, in degrees
+      var tot = 0; for (var i = 2; i < p.length; i++) { var a1 = Math.atan2(p[i - 1][1] - p[i - 2][1], p[i - 1][0] - p[i - 2][0]), a2 = Math.atan2(p[i][1] - p[i - 1][1], p[i][0] - p[i - 1][0]), d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; tot += d; } return Math.abs(tot) * 180 / Math.PI;
+    }
+    function result() {
+      var c = S.center, dc = c ? Math.hypot(c[0] - B.center[0], c[1] - B.center[1]) : 9;
+      var curved = S.arms.filter(function (p) { return turnOf(p) >= B.minTurn; }).length;
+      var dy = S.you ? Math.hypot(S.you[0] - B.center[0], S.you[1] - B.center[1]) : 0;
+      return { center: dc <= B.centerTol, arms: curved >= B.minArms, you: dy >= B.youMin && dy <= B.youMax };
+    }
+    function pts(p) { return p.map(function (q) { return q[0].toFixed(4) + ',' + q[1].toFixed(4); }).join(' '); }
+    function drawSvg() {
+      var h = '<defs><radialGradient id="ncmmb"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.6" stop-color="#f0c57a"/><stop offset="1" stop-color="#f0c57a" stop-opacity="0"/></radialGradient></defs>';
+      S.arms.concat(live ? [live] : []).forEach(function (p) { h += '<polyline points="' + pts(p) + '" fill="none" stroke="#9fc4ff" stroke-width="0.022" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>'; });
+      if (S.center) h += '<circle cx="' + S.center[0] + '" cy="' + S.center[1] + '" r="0.075" fill="url(#ncmmb)"/>';
+      if (S.you) h += '<circle cx="' + S.you[0] + '" cy="' + S.you[1] + '" r="0.018" fill="#ffd36b" stroke="#0E1C42" stroke-width="0.006"/>';
+      if (S.op >= 50) h += '<circle cx="' + B.sun[0] + '" cy="' + B.sun[1] + '" r="0.026" fill="none" stroke="#6fdc9a" stroke-width="0.009"/>';
+      svg.innerHTML = h;
+      $$('.nc-mm-lab', stage).forEach(function (e) { e.remove(); });
+      function lab(p, t, cls) { var e = mk('span', 'nc-mm-lab ' + (cls || ''), esc(t)); e.style.left = (clamp(p[0], 0.1, 0.9) * 100) + '%'; e.style.top = (clamp(p[1], 0.04, 0.96) * 100) + '%'; stage.appendChild(e); }
+      if (S.center) lab([S.center[0], S.center[1] - 0.1], B.labels.center);
+      if (S.arms[0]) { var a = S.arms[0], m = a[Math.floor(a.length * 0.75)]; lab([m[0], m[1] - 0.045], B.labels.arm); }
+      if (S.you) lab([S.you[0], S.you[1] - 0.05], B.labels.you, 'you');
+      if (S.op >= 50) lab([B.sun[0], B.sun[1] + 0.055], B.labels.real, 'real');
+    }
+    function draw() {
+      drawSvg();
+      $$('.nc-mm-tool', g).forEach(function (b) { var k = b.dataset.k; b.classList.toggle('sel', tool === k); b.classList.toggle('ok', k === 'center' ? !!S.center : k === 'arms' ? S.arms.length >= B.minArms : !!S.you); b.disabled = !!S.ok; });
+      var t = B.tools.filter(function (x) { return x.k === tool; })[0];
+      now.innerHTML = S.ok ? '✅ ' + esc(B.allGood) : (t ? '👉 ' + esc((t.k === 'arms' && S.arms.length >= B.minArms && B.moreArmsSay) ? B.moreArmsSay : t.say) : (ready() ? '🛰️ ' + esc(B.readySay) : ''));
+      stage.classList.toggle('nc-mm-locked', !!S.ok);
+      g.querySelector('.nc-mm-over').hidden = !ready();
+      real.style.opacity = (S.op / 100).toFixed(2); r.value = S.op; r.setAttribute('aria-valuetext', S.op + ' percent real map');
+      var ul = g.querySelector('.nc-mm-checks');
+      if (ready() && S.op >= 80) {
+        var res = result();
+        ul.innerHTML = ['center', 'arms', 'you'].map(function (k) { return '<li class="' + (res[k] ? 'ok' : 'no') + '">' + (res[k] ? '✅ ' : '🔧 ') + esc(res[k] ? B.checks[k].yes : B.checks[k].no) + '</li>'; }).join('');
+        if (res.center && res.arms && res.you && !S.ok) {
+          S.ok = 1; save(); ping(); if (Snd.isOn && Snd.isOn()) Snd.chime(); bind({ mymap: { center: S.center, you: S.you, arms: S.arms } }); note('🗺️ Part 4 done: your model matches the real map where it counts.');
+          try { store.here = store.here || {}; store.here.revealed = 1; save(); document.dispatchEvent(new Event('nc:reveal')); } catch (e) {}
+          return draw();
+        }
+        fb.innerHTML = S.ok ? '' : esc(B.fixSay);
+      } else { ul.innerHTML = ready() ? '<li>' + esc(B.slideSay) + '</li>' : ''; fb.innerHTML = ''; }
+      g.querySelector('.nc-mm-reveal').hidden = !S.ok; g.querySelector('.nc-mm-twist').hidden = !S.ok;
+      g.querySelector('.nc-mm-undo').hidden = !!S.ok; g.querySelector('.nc-mm-clear').textContent = S.ok ? B.againLabel : B.clearLabel;
+      if (S.ok) buildReveal();
+      g.classList.toggle('nc-done', !!S.ok);
+      refresh();
+    }
+    function buildReveal() {
+      var h = window.NC_HERE && window.NC_HERE(), R = B.reveal;
+      g.querySelector('.nc-mm-rows').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span></span><span>' + esc(R.colPred) + '</span><span>' + esc(R.colData) + '</span></div>' +
+        '<div class="nc-mt-r"><b>' + esc(R.rowLabel) + '</b><span>' + esc(h ? h.text : R.notSaved) + '</span><span class="nc-mt-ev">' + esc(R.real) + '</span></div>' +
+        (h ? '<p class="nc-p" style="margin-top:8px">' + esc(Math.abs(h.ly - R.realLy) <= R.closeLy ? R.close : (h.ly < R.realLy ? R.tooIn : R.tooOut)) + '</p>' : '');
+    }
+    function at(e) { var b = stage.getBoundingClientRect(); return [clamp((e.clientX - b.left) / b.width, 0, 1), clamp((e.clientY - b.top) / b.height, 0, 1)]; }
+    stage.addEventListener('pointerdown', function (e) {
+      if (S.ok || e.button > 0 || !tool) return; e.preventDefault();
+      var p = at(e);
+      if (tool === 'center') { S.center = p; save(); ping(); tool = S.arms.length < B.minArms ? 'arms' : (!S.you ? 'you' : null); fb.innerHTML = ''; return draw(); }
+      if (tool === 'you') { S.you = p; save(); ping(); tool = null; return draw(); }
+      if (tool === 'arms') { live = [p]; try { stage.setPointerCapture(e.pointerId); } catch (x) {} drawSvg(); }
+    });
+    stage.addEventListener('pointermove', function (e) { if (!live) return; var p = at(e), q = live[live.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.012) { live.push(p); drawSvg(); } });
+    function end() {
+      if (!live) return; var p = live; live = null;
+      var len = 0; for (var i = 1; i < p.length; i++) len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      if (len < B.minLen) { now.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(B.shortHint) + '</span>'; drawSvg(); return; }
+      if (p.length > 40) { var k = p.length / 40, q = []; for (var j = 0; j < 40; j++) q.push(p[Math.floor(j * k)]); q.push(p[p.length - 1]); p = q; }
+      S.arms.push(p.map(function (q2) { return [Math.round(q2[0] * 1e4) / 1e4, Math.round(q2[1] * 1e4) / 1e4]; })); save(); ping();
+      draw();
+    }
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    $$('.nc-mm-tool', g).forEach(function (b) { b.addEventListener('click', function () { if (S.ok) return; tool = b.dataset.k; draw(); }); });
+    g.querySelector('.nc-mm-undo').addEventListener('click', function () {
+      if (S.ok) return;
+      if (tool === 'arms' && S.arms.length) S.arms.pop(); else if (tool === 'you' && S.you) S.you = null; else if (tool === 'center' && S.center) S.center = null; else if (S.you) S.you = null; else if (S.arms.length) S.arms.pop(); else S.center = null;
+      save(); tool = !S.center ? 'center' : (S.arms.length < B.minArms ? 'arms' : (!S.you ? 'you' : tool)); draw();
+    });
+    g.querySelector('.nc-mm-clear').addEventListener('click', function () { S.center = null; S.arms = []; S.you = null; S.op = 0; S.ok = 0; save(); tool = 'center'; fb.innerHTML = ''; draw(); });
+    r.addEventListener('input', function () { S.op = +r.value; save(); draw(); });
+    document.addEventListener('nc:reveal', function () { if (S.ok) buildReveal(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: MY MILKY WAY MAP ---', S.ok ? B.line : '(not finished yet)']; });
+    draw();
+  }
+
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -6925,6 +7290,11 @@
     guard('skytap', buildSkyTap);
     guard('tilt', buildTilt);
     guard('nest', buildNest);
+    guard('here', buildHere);
+    guard('moons', buildMoons);
+    guard('crowd', buildCrowd);
+    guard('realmodel', buildRealModel);
+    guard('mymap', buildMyMap);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

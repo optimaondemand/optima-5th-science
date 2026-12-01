@@ -1,0 +1,2590 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your moons matched to Galileo's sketch (Part 1)",
+   "Your star counts in both squares (Part 2)",
+   "The map with one thing it leaves out switched on (Part 3)",
+   "Your own model with the real map over it (Part 4)"
+  ]
+ },
+ "lesson": "24.02",
+ "prefix": "g5sci-24-2",
+ "page": 24,
+ "part": 2,
+ "title": "Model: Our Place in the Milky Way",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p",
+  "#tab-lesson .theme-sky .socratic-q"
+ ],
+ "opener": {
+  "kicker": "The Notebook Chain · Page 24",
+  "title": "Model: Our Place in the Milky Way",
+  "question": "No camera has ever left the Milky Way. How can we make a model that shows where we live inside it?",
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts at the Andromeda Galaxy, turns to an artist's map of our own galaxy, and zooms in to the Orion Nebula, the Sun, the whole Earth, and Florida.",
+  "frames": [
+   {
+    "img": "images/nc/24-01-m31.jpg",
+    "w": 2000,
+    "h": 1031,
+    "fx": 0.86,
+    "fy": 0.78,
+    "label": "Our neighbor, the Andromeda Galaxy",
+    "scale": "about 2.5 million light-years away",
+    "line": "This is a real photo of another galaxy. We can photograph it because we are outside it."
+   },
+   {
+    "img": "images/nc/24-02-map.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.69,
+    "label": "Model: an artist's map of our own galaxy",
+    "scale": "about 100,000 light-years across",
+    "line": "No camera has ever left our galaxy, so this top view is a model built from measurements."
+   },
+   {
+    "img": "images/nc/24-02-zoom-orion.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "The Orion Nebula, a cloud where stars are born",
+    "scale": "about 1,500 light-years away",
+    "line": "Clouds like this one lie in the same small arm of the galaxy as our Sun."
+   },
+   {
+    "img": "images/nc/18-01-zoom-sun.jpg",
+    "w": 1800,
+    "h": 1718,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Our star, the Sun",
+    "scale": "about 865,000 miles across",
+    "line": "One ordinary star among hundreds of billions."
+   },
+   {
+    "img": "images/nc/23-01-zoom-earth.jpg",
+    "w": 1600,
+    "h": 1589,
+    "fit": "contain",
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Planet Earth",
+    "scale": "about 7,900 miles across",
+    "line": "Earth circles the Sun, and the Sun circles the center of the galaxy."
+   },
+   {
+    "img": "images/nc/23-02-zoom-florida.jpg",
+    "w": 1600,
+    "h": 1292,
+    "fx": 0.6,
+    "fy": 0.5,
+    "label": "Florida, seen from space",
+    "scale": "about 800 km across",
+    "line": "Your address starts here and reaches all the way out to the galaxy."
+   }
+  ],
+  "credits": [
+   [
+    "Andromeda Galaxy",
+    "Denis Paryshev",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_M31.png"
+   ],
+   [
+    "The Milky Way Galaxy (artist's concept, ssc2008-10a1)",
+    "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)",
+    "Courtesy NASA/JPL-Caltech",
+    "https://www.spitzer.caltech.edu/image/ssc2008-10a1-the-milky-way-galaxy"
+   ],
+   [
+    "Orion Nebula, Hubble 2006 mosaic",
+    "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg"
+   ],
+   [
+    "The Sun (Solar Dynamics Observatory, 2010)",
+    "NASA/SDO (AIA)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"
+   ],
+   [
+    "Earth from a million miles away",
+    "NASA (DSCOVR EPIC)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Africa_and_Europe_from_a_Million_Miles_Away.png"
+   ],
+   [
+    "Florida, 18 March 2020 (MODIS)",
+    "NASA GSFC, MODIS Land Rapid Response Team",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Florida_(MODIS_2020-03-18).jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 15.96,
+    "text": "Today's notebook page is Galileo's again, from 1610. But first, a map of our galaxy. No camera can take this picture, so it is a model. Drag the pin to where you think we live. Save it, and write why.",
+    "cues": [
+     {
+      "at": "Galileo",
+      "sel": ".nc-yh .nc-g-t",
+      "fx": "glow"
+     },
+     {
+      "at": "a map",
+      "sel": ".nc-yh-map",
+      "fx": "pop"
+     },
+     {
+      "at": "model",
+      "sel": ".nc-yh-tag",
+      "fx": "point"
+     },
+     {
+      "at": "Drag the pin",
+      "sel": ".nc-yh-map",
+      "fx": "point"
+     },
+     {
+      "at": "Save",
+      "sel": ".nc-yh-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 14.52,
+    "text": "Here are two more real pages from Galileo's book. Tap a yellow line to read it in plain English, and find where he decides what the little stars are. Then turn the moons until your side view matches his sketch.",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "decides",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "turn the moons",
+      "sel": ".nc-jv-top",
+      "fx": "pop"
+     },
+     {
+      "at": "sketch",
+      "sel": ".nc-jv-sk",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 14.29,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe the model you built and what it leaves out. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9.72,
+    "text": "Here are today's six words. Model. Galaxy. Spiral arm. Galactic center. Location. Limit."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "model",
+    "icon": "📐",
+    "def": "A diagram that shows how something works. Today: where Earth is in the galaxy."
+   },
+   {
+    "w": "galaxy",
+    "icon": "🌌",
+    "def": "A huge group of stars, gas, and dust held together by gravity."
+   },
+   {
+    "w": "spiral arm",
+    "icon": "🌀",
+    "def": "One of the curved arms of stars that wrap around a spiral galaxy's center."
+   },
+   {
+    "w": "galactic center",
+    "icon": "💫",
+    "def": "The bright middle of a galaxy, where stars are most crowded."
+   },
+   {
+    "w": "location",
+    "icon": "📍",
+    "def": "Where something is. Our Sun is about 26,000 light-years from the galactic center, about halfway out."
+   },
+   {
+    "w": "limit",
+    "icon": "🤔",
+    "def": "Something a model leaves out. Every model is a simplification of real life."
+   }
+  ]
+ },
+ "here": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Pin yourself on the map",
+  "intro": "This is a top view of our galaxy, the Milky Way. No camera has ever left the galaxy to take this picture, so it is a model that an artist built from measurements. Where in it do we live?",
+  "job": [
+   "Drag the pin to where you think our Sun and Earth are.",
+   "Read how far your pin is from the center.",
+   "Save your pin, then write one reason."
+  ],
+  "img": "images/nc/24-02-map.jpg",
+  "alt": "NASA's artist's map of the Milky Way seen from above: a glowing center with curved spiral arms. Drag the pin on it.",
+  "modelTag": "Model · artist's map",
+  "pinLabel": "MY PIN",
+  "realLabel": "the real Sun",
+  "center": [
+   0.5,
+   0.5
+  ],
+  "sun": [
+   0.5,
+   0.69
+  ],
+  "lyPerUnit": 136842,
+  "zones": [
+   {
+    "max": 6000,
+    "t": "in the crowded middle"
+   },
+   {
+    "max": 18000,
+    "t": "close to the middle"
+   },
+   {
+    "max": 34000,
+    "t": "about halfway out"
+   },
+   {
+    "max": 48000,
+    "t": "far out, near the edge"
+   },
+   {
+    "max": 60000,
+    "t": "at the outer edge"
+   },
+   {
+    "max": 10000000,
+    "t": "outside the galaxy"
+   }
+  ],
+  "readout": "About {ly} light-years from the center: {zone}",
+  "notYet": "Tap or drag on the map to place your pin.",
+  "nudge": "Nudge your pin:",
+  "saveLabel": "🔒 Save my pin",
+  "editLabel": "✎ Move my pin",
+  "saved": "Saved. In Part 4 you will check your pin against the evidence.",
+  "locked": "Locked. The green ring shows where the evidence puts our Sun.",
+  "reasonPrompt": "Why did you put your pin there? Write at least one sentence.",
+  "placeholder": "I put my pin there because...",
+  "credit": "Map: The Milky Way Galaxy, artist's concept, NASA/JPL-Caltech/R. Hurt (SSC/Caltech), 2008. Courtesy NASA/JPL-Caltech. The light-year readout is a model based on this map."
+ },
+ "source": {
+  "kicker": "Part 1 game · Two more pages from 1610",
+  "title": "Galileo watches Jupiter",
+  "intro": "After the Milky Way, Galileo pointed his telescope at the planet Jupiter. Night after night he drew what he saw: Jupiter as a circle, and some little stars beside it. Here are two real pages from his book, in Latin. Each yellow line has a plain English version.",
+  "img": "images/nc/24-02-galileo.jpg",
+  "w": 2336,
+  "h": 1591,
+  "tag": "Real source from 1610",
+  "alt": "Two printed pages in Latin from Galileo's 1610 book Sidereus Nuncius. Each page has small drawings of a circle for Jupiter with star marks beside it, labeled Ori. on the left and Occ. on the right.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     175,
+     255
+    ],
+    "en": "On January 7, two of the little stars were on the east side of Jupiter, and one was toward the west."
+   },
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     313,
+     526
+    ],
+    "en": "But on January 8, I found something very different. All three little stars were west of Jupiter, closer together than the night before, with equal spaces between them."
+   },
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     695,
+     780
+    ],
+    "en": "I began to wonder how Jupiter could now be east of all of them, when the night before it had been west of two."
+   },
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     882,
+     960
+    ],
+    "en": "I waited eagerly for the next night, but clouds covered the whole sky."
+   },
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     964,
+     1034
+    ],
+    "en": "On January 10, only two little stars appeared, and both were east of Jupiter."
+   },
+   {
+    "x": [
+     333,
+     1010
+    ],
+    "y": [
+     1150,
+     1215
+    ],
+    "en": "The third, I thought, was hidden behind Jupiter."
+   },
+   {
+    "x": [
+     1332,
+     2032
+    ],
+    "y": [
+     298,
+     458
+    ],
+    "en": "My doubt turned into wonder. The change was not in Jupiter at all. It was in the little stars."
+   },
+   {
+    "x": [
+     1332,
+     2032
+    ],
+    "y": [
+     713,
+     852
+    ],
+    "en": "So I decided, with no doubt left, that there are three stars in the sky moving around Jupiter, the way Venus and Mercury move around the Sun.",
+    "tag": "around"
+   },
+   {
+    "x": [
+     1332,
+     2032
+    ],
+    "y": [
+     876,
+     990
+    ],
+    "en": "Later I saw that there are not three but four of these wandering stars, each making its own circle around Jupiter.",
+    "tag": "four"
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line where Galileo decides what the little stars are doing.",
+    "tag": "around",
+    "yes": "Found it. The little stars are moving around Jupiter, the way Venus and Mercury move around the Sun. They are moons.",
+    "no": "Not that one. Look on the right page, in the long paragraph under the sketch."
+   },
+   {
+    "q": "Hunt 2: Find the line that tells how many moons Galileo finally counted.",
+    "tag": "four",
+    "yes": "Yes. Not three, but four. Today we call them Io, Europa, Ganymede, and Callisto.",
+    "no": "Look on the right page, just after the line about Venus and Mercury."
+   }
+  ],
+  "credit": "Source: Galileo Galilei, Sidereus Nuncius (Venice, 1610), leaves 17 verso and 18 recto. Smithsonian Libraries copy, via the Internet Archive; not in copyright. Plain English: our wording, checked against the 1880 English translation by Edward Stafford Carlos, pages 45 to 47."
+ },
+ "moons": {
+  "kicker": "Part 1 game · Side view to top view",
+  "title": "Turn the moons until they match",
+  "intro": "From Earth, we see Jupiter's moons from the side, so they always look like dots in a line. Below is a top view model. Turn each moon around its circle and watch the side view change.",
+  "job": [
+   "Read the night and look at Galileo's real sketch.",
+   "Drag a moon around its circle, or pick it and tap Turn.",
+   "When your side view matches the sketch, tap Check."
+  ],
+  "nights": [
+   {
+    "label": "January 7, 1610",
+    "img": "images/nc/24-02-jan7.jpg",
+    "alt": "Galileo's sketch for January 7: two star marks to the east (left) of Jupiter's circle and one to the west (right).",
+    "east": 2,
+    "west": 1,
+    "say": "Galileo saw two dots to the east and one to the west.",
+    "yes": "That matches January 7: two dots east and one west. A moon close to Jupiter is lost in its glare."
+   },
+   {
+    "label": "January 10, 1610",
+    "img": "images/nc/24-02-jan10.jpg",
+    "alt": "Galileo's sketch for January 10: two star marks to the east (left) of Jupiter and none to the west.",
+    "east": 2,
+    "west": 0,
+    "say": "Only two dots, both to the east. He thought the third was hidden behind Jupiter.",
+    "yes": "That matches January 10. The other moons are hiding right behind or in front of Jupiter."
+   },
+   {
+    "label": "January 13, 1610",
+    "img": "images/nc/24-02-jan13.jpg",
+    "alt": "Galileo's sketch for January 13: one star mark to the east (left) of Jupiter and three to the west (right).",
+    "east": 1,
+    "west": 3,
+    "say": "For the first time he saw four: one to the east and three to the west.",
+    "yes": "That matches January 13: one dot east and three west. All four moons are in view."
+   }
+  ],
+  "moons": [
+   {
+    "name": "Io",
+    "r": 0.206,
+    "color": "#f0c75e"
+   },
+   {
+    "name": "Europa",
+    "r": 0.328,
+    "color": "#e8d9c0"
+   },
+   {
+    "name": "Ganymede",
+    "r": 0.523,
+    "color": "#a8a09a"
+   },
+   {
+    "name": "Callisto",
+    "r": 0.92,
+    "color": "#7d6a58"
+   }
+  ],
+  "jupR": 0.09,
+  "hideR": 0.11,
+  "mergeGap": 0.06,
+  "sketchCap": "Galileo's real sketch for this night. Ori. means east, Occ. means west.",
+  "topAlt": "A top view model of Jupiter with four moons on four circles. Earth is toward the bottom.",
+  "modelTag": "Model · spacing to scale, sizes not",
+  "earthLabel": "toward Earth",
+  "checkLabel": "Check my side view",
+  "nightWord": "Night",
+  "eastLabel": "East (Ori.)",
+  "westLabel": "West (Occ.)",
+  "lineAlt": "The side view of your model: Jupiter with the moons you can see as dots.",
+  "lineCap": "Your side view: what you would see from Earth. A moon right in front of or behind Jupiter disappears.",
+  "noneHint": "Your side view shows no dots. Every moon is hiding behind or in front of Jupiter. Turn some moons out to the sides.",
+  "eastHint": "Galileo saw {n} dot(s) to the east (left). Your side view has {have}. Turn a moon toward the left or away from it.",
+  "westHint": "Galileo saw {n} dot(s) to the west (right). Your side view has {have}. Turn a moon toward the right or away from it.",
+  "allNights": "All three nights match Galileo's sketches.",
+  "q": "The dots moved from night to night, but they always stayed near Jupiter, in a line. What did Galileo decide?",
+  "opts": [
+   {
+    "t": "They are moons circling Jupiter, and we see their circles from the side.",
+    "ok": true
+   },
+   {
+    "t": "They are faraway stars that Jupiter passes by.",
+    "hint": "If they were faraway stars, Jupiter would leave them behind. They kept up with Jupiter every night."
+   },
+   {
+    "t": "They are clouds on Jupiter.",
+    "hint": "Clouds would be on Jupiter itself. These dots were out beside it, sometimes far out."
+   }
+  ],
+  "win": "Right. On January 11, Galileo decided the little stars were moving around Jupiter, the way Venus and Mercury move around the Sun. Soon he found a fourth.",
+  "wow": {
+   "k": "Side view, top view",
+   "head": "A line of dots can hide a set of circles.",
+   "line": "We see Jupiter's moons from the side, so their circles look like a line. We see our galaxy from inside its flat disk, so it looks like a band. In both cases, scientists build the top view as a model."
+  },
+  "againLabel": "↺ Start the three nights again",
+  "line": "I turned four moons around a top view model of Jupiter until the side view matched Galileo's sketches for January 7, 10, and 13, 1610. A line of dots can be circles seen from the side.",
+  "credit": "Sketches: Galileo, Sidereus Nuncius (1610), leaves 17 recto, 17 verso, and 18 verso; Smithsonian Libraries copy via the Internet Archive, not in copyright. Moon distances from Jupiter: NASA StarChild (Io 421,800 km, Europa 671,100 km, Ganymede 1,070,400 km, Callisto 1,882,700 km). Model: the circles are to scale with each other; Jupiter and the moons are drawn bigger so you can see them."
+ },
+ "crowd": {
+  "kicker": "Part 2 game · Count and compare",
+  "title": "Crowded or spread out?",
+  "intro": "Hubble took both of these photos. Each square is a tiny patch of sky. Count the stars in each square. Stars are sharp points of light. In Hubble photos, bright stars also have thin spikes.",
+  "job": [
+   "Tap stars in square A to count them.",
+   "Tap the stars in square B.",
+   "Decide which square looks toward the crowded center."
+  ],
+  "countWord": "stars counted",
+  "hitR": 0.035,
+  "photos": [
+   {
+    "label": "Square A",
+    "img": "images/nc/24-02-toward.jpg",
+    "alt": "A Hubble photo square packed with hundreds of bright stars, white, blue, and orange, crowded edge to edge.",
+    "stars": [
+     [
+      0.7262,
+      0.0625
+     ],
+     [
+      0.7725,
+      0.395
+     ],
+     [
+      0.0475,
+      0.6575
+     ],
+     [
+      0.4575,
+      0.935
+     ],
+     [
+      0.105,
+      0.875
+     ],
+     [
+      0.6425,
+      0.1138
+     ],
+     [
+      0.83,
+      0.835
+     ],
+     [
+      0.5312,
+      0.4213
+     ],
+     [
+      0.6675,
+      0.5325
+     ],
+     [
+      0.4,
+      0.5475
+     ],
+     [
+      0.4412,
+      0.5525
+     ],
+     [
+      0.4125,
+      0.56
+     ],
+     [
+      0.3925,
+      0.5637
+     ],
+     [
+      0.3663,
+      0.265
+     ],
+     [
+      0.8425,
+      0.8225
+     ],
+     [
+      0.35,
+      0.2575
+     ],
+     [
+      0.3812,
+      0.255
+     ],
+     [
+      0.1175,
+      0.5962
+     ],
+     [
+      0.825,
+      0.8175
+     ],
+     [
+      0.8812,
+      0.2475
+     ],
+     [
+      0.365,
+      0.2475
+     ],
+     [
+      0.4188,
+      0.7575
+     ],
+     [
+      0.0725,
+      0.1875
+     ],
+     [
+      0.8413,
+      0.6112
+     ],
+     [
+      0.5775,
+      0.7113
+     ],
+     [
+      0.385,
+      0.1938
+     ],
+     [
+      0.6462,
+      0.2
+     ],
+     [
+      0.35,
+      0.2375
+     ],
+     [
+      0.9563,
+      0.0338
+     ],
+     [
+      0.3663,
+      0.23
+     ],
+     [
+      0.9337,
+      0.9113
+     ],
+     [
+      0.6813,
+      0.6488
+     ],
+     [
+      0.145,
+      0.6438
+     ],
+     [
+      0.89,
+      0.6725
+     ],
+     [
+      0.03,
+      0.6325
+     ],
+     [
+      0.8638,
+      0.685
+     ],
+     [
+      0.7525,
+      0.9537
+     ],
+     [
+      0.1975,
+      0.7063
+     ],
+     [
+      0.7,
+      0.1713
+     ],
+     [
+      0.89,
+      0.1487
+     ],
+     [
+      0.5225,
+      0.8087
+     ],
+     [
+      0.42,
+      0.8137
+     ],
+     [
+      0.6175,
+      0.255
+     ],
+     [
+      0.89,
+      0.0112
+     ],
+     [
+      0.0325,
+      0.01
+     ],
+     [
+      0.5112,
+      0.555
+     ],
+     [
+      0.445,
+      0.4662
+     ],
+     [
+      0.7488,
+      0.3013
+     ],
+     [
+      0.0425,
+      0.4475
+     ],
+     [
+      0.655,
+      0.37
+     ],
+     [
+      0.9225,
+      0.3775
+     ],
+     [
+      0.5875,
+      0.1187
+     ],
+     [
+      0.605,
+      0.8762
+     ],
+     [
+      0.4037,
+      0.94
+     ],
+     [
+      0.755,
+      0.9738
+     ],
+     [
+      0.01,
+      0.7963
+     ],
+     [
+      0.235,
+      0.2737
+     ],
+     [
+      0.5613,
+      0.3488
+     ],
+     [
+      0.9012,
+      0.1988
+     ],
+     [
+      0.2562,
+      0.6062
+     ],
+     [
+      0.195,
+      0.9688
+     ],
+     [
+      0.205,
+      0.45
+     ],
+     [
+      0.3575,
+      0.1025
+     ],
+     [
+      0.4325,
+      0.175
+     ],
+     [
+      0.2988,
+      0.1425
+     ],
+     [
+      0.9625,
+      0.7113
+     ],
+     [
+      0.3825,
+      0.2375
+     ],
+     [
+      0.7137,
+      0.8363
+     ],
+     [
+      0.7462,
+      0.1688
+     ],
+     [
+      0.6825,
+      0.7375
+     ],
+     [
+      0.0912,
+      0.7362
+     ],
+     [
+      0.27,
+      0.99
+     ],
+     [
+      0.18,
+      0.0737
+     ],
+     [
+      0.185,
+      0.8387
+     ],
+     [
+      0.5288,
+      0.1225
+     ],
+     [
+      0.8137,
+      0.4125
+     ],
+     [
+      0.4537,
+      0.9525
+     ],
+     [
+      0.9775,
+      0.4075
+     ],
+     [
+      0.4637,
+      0.135
+     ],
+     [
+      0.2925,
+      0.435
+     ],
+     [
+      0.5038,
+      0.8688
+     ],
+     [
+      0.7975,
+      0.035
+     ],
+     [
+      0.0688,
+      0.2812
+     ],
+     [
+      0.6837,
+      0.9838
+     ],
+     [
+      0.2525,
+      0.0163
+     ],
+     [
+      0.8812,
+      0.1275
+     ],
+     [
+      0.3975,
+      0.2062
+     ],
+     [
+      0.4412,
+      0.2525
+     ],
+     [
+      0.9137,
+      0.2662
+     ],
+     [
+      0.77,
+      0.0938
+     ],
+     [
+      0.595,
+      0.1375
+     ],
+     [
+      0.2737,
+      0.8888
+     ],
+     [
+      0.9363,
+      0.2863
+     ],
+     [
+      0.0587,
+      0.4637
+     ],
+     [
+      0.7887,
+      0.4025
+     ],
+     [
+      0.5813,
+      0.235
+     ],
+     [
+      0.1725,
+      0.205
+     ],
+     [
+      0.3525,
+      0.2762
+     ],
+     [
+      0.885,
+      0.3475
+     ],
+     [
+      0.8413,
+      0.6288
+     ],
+     [
+      0.73,
+      0.1875
+     ],
+     [
+      0.3563,
+      0.8812
+     ],
+     [
+      0.4975,
+      0.3113
+     ],
+     [
+      0.305,
+      0.4225
+     ],
+     [
+      0.3063,
+      0.8225
+     ],
+     [
+      0.6462,
+      0.97
+     ],
+     [
+      0.4913,
+      0.7525
+     ],
+     [
+      0.3837,
+      0.2725
+     ],
+     [
+      0.2587,
+      0.5312
+     ],
+     [
+      0.4338,
+      0.5687
+     ],
+     [
+      0.0325,
+      0.795
+     ],
+     [
+      0.555,
+      0.73
+     ],
+     [
+      0.74,
+      0.0475
+     ],
+     [
+      0.9587,
+      0.9912
+     ],
+     [
+      0.0875,
+      0.0462
+     ],
+     [
+      0.335,
+      0.2475
+     ],
+     [
+      0.355,
+      0.2162
+     ],
+     [
+      0.3937,
+      0.7588
+     ],
+     [
+      0.5437,
+      0.2313
+     ],
+     [
+      0.8525,
+      0.8588
+     ],
+     [
+      0.3987,
+      0.2512
+     ],
+     [
+      0.38,
+      0.2112
+     ],
+     [
+      0.975,
+      0.7762
+     ],
+     [
+      0.9625,
+      0.6025
+     ],
+     [
+      0.6562,
+      0.2625
+     ],
+     [
+      0.6375,
+      0.6238
+     ],
+     [
+      0.6775,
+      0.0762
+     ],
+     [
+      0.2662,
+      0.6775
+     ],
+     [
+      0.32,
+      0.8988
+     ],
+     [
+      0.4913,
+      0.4425
+     ],
+     [
+      0.755,
+      0.395
+     ],
+     [
+      0.6075,
+      0.3862
+     ],
+     [
+      0.3387,
+      0.8387
+     ],
+     [
+      0.545,
+      0.6825
+     ],
+     [
+      0.2437,
+      0.9912
+     ],
+     [
+      0.725,
+      0.1113
+     ],
+     [
+      0.82,
+      0.625
+     ],
+     [
+      0.5887,
+      0.4487
+     ],
+     [
+      0.3688,
+      0.2838
+     ],
+     [
+      0.8575,
+      0.6188
+     ],
+     [
+      0.4163,
+      0.0362
+     ],
+     [
+      0.585,
+      0.8
+     ],
+     [
+      0.0925,
+      0.8625
+     ],
+     [
+      0.1625,
+      0.61
+     ],
+     [
+      0.6275,
+      0.2263
+     ],
+     [
+      0.2013,
+      0.5587
+     ],
+     [
+      0.625,
+      0.5387
+     ],
+     [
+      0.66,
+      0.6725
+     ],
+     [
+      0.8363,
+      0.9375
+     ],
+     [
+      0.0413,
+      0.4775
+     ],
+     [
+      0.4813,
+      0.3187
+     ],
+     [
+      0.6687,
+      0.7625
+     ],
+     [
+      0.6338,
+      0.8325
+     ],
+     [
+      0.04,
+      0.4113
+     ],
+     [
+      0.0525,
+      0.5025
+     ],
+     [
+      0.3638,
+      0.02
+     ],
+     [
+      0.405,
+      0.5763
+     ],
+     [
+      0.2775,
+      0.3613
+     ],
+     [
+      0.365,
+      0.2013
+     ],
+     [
+      0.81,
+      0.8275
+     ],
+     [
+      0.1412,
+      0.0537
+     ],
+     [
+      0.4487,
+      0.125
+     ],
+     [
+      0.0325,
+      0.6675
+     ],
+     [
+      0.7675,
+      0.0075
+     ],
+     [
+      0.6012,
+      0.7825
+     ],
+     [
+      0.0762,
+      0.4637
+     ],
+     [
+      0.125,
+      0.9075
+     ],
+     [
+      0.4,
+      0.2338
+     ],
+     [
+      0.4188,
+      0.2137
+     ],
+     [
+      0.3088,
+      0.97
+     ],
+     [
+      0.4263,
+      0.655
+     ],
+     [
+      0.44,
+      0.9413
+     ],
+     [
+      0.5613,
+      0.1288
+     ],
+     [
+      0.4525,
+      0.5663
+     ],
+     [
+      0.9663,
+      0.1313
+     ],
+     [
+      0.7288,
+      0.96
+     ],
+     [
+      0.7113,
+      0.9413
+     ],
+     [
+      0.4713,
+      0.9463
+     ],
+     [
+      0.3613,
+      0.3538
+     ],
+     [
+      0.5837,
+      0.2812
+     ],
+     [
+      0.5775,
+      0.395
+     ],
+     [
+      0.0638,
+      0.4462
+     ],
+     [
+      0.6587,
+      0.2125
+     ],
+     [
+      0.545,
+      0.5575
+     ],
+     [
+      0.6462,
+      0.1775
+     ],
+     [
+      0.42,
+      0.74
+     ],
+     [
+      0.0688,
+      0.8137
+     ],
+     [
+      0.0675,
+      0.1638
+     ],
+     [
+      0.3175,
+      0.2462
+     ],
+     [
+      0.3337,
+      0.265
+     ],
+     [
+      0.67,
+      0.1963
+     ],
+     [
+      0.3387,
+      0.2238
+     ],
+     [
+      0.6987,
+      0.6462
+     ],
+     [
+      0.9888,
+      0.8912
+     ],
+     [
+      0.765,
+      0.4113
+     ],
+     [
+      0.7662,
+      0.24
+     ],
+     [
+      0.3912,
+      0.1275
+     ],
+     [
+      0.8475,
+      0.84
+     ],
+     [
+      0.29,
+      0.6362
+     ],
+     [
+      0.5962,
+      0.0213
+     ],
+     [
+      0.255,
+      0.4888
+     ],
+     [
+      0.5212,
+      0.5212
+     ],
+     [
+      0.48,
+      0.1062
+     ],
+     [
+      0.675,
+      0.5487
+     ],
+     [
+      0.3387,
+      0.2875
+     ],
+     [
+      0.9525,
+      0.8788
+     ],
+     [
+      0.275,
+      0.745
+     ],
+     [
+      0.365,
+      0.3013
+     ],
+     [
+      0.8738,
+      0.2313
+     ],
+     [
+      0.4375,
+      0.63
+     ],
+     [
+      0.1625,
+      0.6412
+     ],
+     [
+      0.1288,
+      0.5825
+     ],
+     [
+      0.6512,
+      0.3212
+     ],
+     [
+      0.945,
+      0.02
+     ],
+     [
+      0.0875,
+      0.88
+     ],
+     [
+      0.7063,
+      0.755
+     ],
+     [
+      0.8137,
+      0.0425
+     ],
+     [
+      0.4163,
+      0.2462
+     ],
+     [
+      0.37,
+      0.1837
+     ],
+     [
+      0.38,
+      0.5513
+     ],
+     [
+      0.7812,
+      0.7688
+     ],
+     [
+      0.815,
+      0.845
+     ],
+     [
+      0.4012,
+      0.2687
+     ],
+     [
+      0.5475,
+      0.4288
+     ],
+     [
+      0.4238,
+      0.5463
+     ],
+     [
+      0.3237,
+      0.4387
+     ],
+     [
+      0.4,
+      0.1837
+     ],
+     [
+      0.59,
+      0.4263
+     ],
+     [
+      0.575,
+      0.9775
+     ],
+     [
+      0.8962,
+      0.8512
+     ],
+     [
+      0.365,
+      0.3187
+     ],
+     [
+      0.8113,
+      0.33
+     ],
+     [
+      0.2975,
+      0.225
+     ],
+     [
+      0.7625,
+      0.5737
+     ],
+     [
+      0.8375,
+      0.805
+     ],
+     [
+      0.5763,
+      0.6475
+     ],
+     [
+      0.8638,
+      0.2462
+     ],
+     [
+      0.8013,
+      0.2412
+     ],
+     [
+      0.7125,
+      0.8562
+     ],
+     [
+      0.7875,
+      0.385
+     ],
+     [
+      0.0413,
+      0.865
+     ],
+     [
+      0.435,
+      0.75
+     ],
+     [
+      0.3912,
+      0.2888
+     ],
+     [
+      0.8612,
+      0.1138
+     ],
+     [
+      0.835,
+      0.8525
+     ],
+     [
+      0.3412,
+      0.205
+     ],
+     [
+      0.6225,
+      0.4938
+     ],
+     [
+      0.9812,
+      0.5737
+     ],
+     [
+      0.4625,
+      0.3538
+     ],
+     [
+      0.86,
+      0.8275
+     ],
+     [
+      0.7212,
+      0.315
+     ],
+     [
+      0.9413,
+      0.2475
+     ],
+     [
+      0.7212,
+      0.02
+     ],
+     [
+      0.15,
+      0.8387
+     ],
+     [
+      0.0663,
+      0.77
+     ],
+     [
+      0.6787,
+      0.4512
+     ],
+     [
+      0.9225,
+      0.4062
+     ],
+     [
+      0.2263,
+      0.945
+     ],
+     [
+      0.5312,
+      0.4387
+     ],
+     [
+      0.9187,
+      0.8988
+     ],
+     [
+      0.1325,
+      0.88
+     ],
+     [
+      0.4988,
+      0.095
+     ],
+     [
+      0.3825,
+      0.5787
+     ],
+     [
+      0.4225,
+      0.5825
+     ],
+     [
+      0.765,
+      0.3787
+     ],
+     [
+      0.3225,
+      0.01
+     ],
+     [
+      0.6125,
+      0.9825
+     ],
+     [
+      0.7013,
+      0.0075
+     ],
+     [
+      0.8113,
+      0.8063
+     ],
+     [
+      0.4475,
+      0.1425
+     ],
+     [
+      0.5288,
+      0.91
+     ],
+     [
+      0.9637,
+      0.0075
+     ],
+     [
+      0.7937,
+      0.895
+     ],
+     [
+      0.3775,
+      0.0963
+     ],
+     [
+      0.5425,
+      0.7
+     ],
+     [
+      0.655,
+      0.545
+     ],
+     [
+      0.4537,
+      0.8175
+     ],
+     [
+      0.2275,
+      0.7
+     ],
+     [
+      0.11,
+      0.8575
+     ],
+     [
+      0.4125,
+      0.1963
+     ],
+     [
+      0.365,
+      0.3362
+     ],
+     [
+      0.325,
+      0.2125
+     ],
+     [
+      0.32,
+      0.2762
+     ],
+     [
+      0.855,
+      0.81
+     ],
+     [
+      0.4075,
+      0.5312
+     ],
+     [
+      0.4225,
+      0.9775
+     ],
+     [
+      0.9213,
+      0.8287
+     ],
+     [
+      0.41,
+      0.795
+     ],
+     [
+      0.4537,
+      0.66
+     ],
+     [
+      0.9387,
+      0.0375
+     ],
+     [
+      0.0612,
+      0.5487
+     ],
+     [
+      0.9363,
+      0.3887
+     ],
+     [
+      0.62,
+      0.8438
+     ],
+     [
+      0.0612,
+      0.9475
+     ],
+     [
+      0.585,
+      0.5062
+     ],
+     [
+      0.9187,
+      0.2037
+     ],
+     [
+      0.0187,
+      0.6462
+     ],
+     [
+      0.9213,
+      0.0075
+     ],
+     [
+      0.335,
+      0.8825
+     ],
+     [
+      0.6837,
+      0.525
+     ],
+     [
+      0.8325,
+      0.9912
+     ],
+     [
+      0.2963,
+      0.885
+     ],
+     [
+      0.6288,
+      0.2025
+     ],
+     [
+      0.8237,
+      0.6075
+     ],
+     [
+      0.28,
+      0.4225
+     ],
+     [
+      0.14,
+      0.225
+     ],
+     [
+      0.6188,
+      0.6775
+     ],
+     [
+      0.26,
+      0.7913
+     ],
+     [
+      0.3,
+      0.245
+     ],
+     [
+      0.1187,
+      0.81
+     ],
+     [
+      0.2225,
+      0.84
+     ],
+     [
+      0.37,
+      0.5663
+     ],
+     [
+      0.1638,
+      0.2625
+     ],
+     [
+      0.0813,
+      0.0862
+     ],
+     [
+      0.7963,
+      0.9375
+     ],
+     [
+      0.7087,
+      0.25
+     ],
+     [
+      0.6,
+      0.2575
+     ],
+     [
+      0.3513,
+      0.19
+     ],
+     [
+      0.3337,
+      0.3387
+     ],
+     [
+      0.0413,
+      0.6188
+     ],
+     [
+      0.1562,
+      0.0437
+     ],
+     [
+      0.3925,
+      0.79
+     ],
+     [
+      0.39,
+      0.5325
+     ],
+     [
+      0.7825,
+      0.57
+     ],
+     [
+      0.3575,
+      0.6288
+     ]
+    ],
+    "need": 12,
+    "more": "{n} so far. Keep tapping stars.",
+    "done": "Stop! There are far too many to count. In half of the full Hubble photo this square comes from, scientists counted about 150,000 stars."
+   },
+   {
+    "label": "Square B",
+    "img": "images/nc/24-02-away.jpg",
+    "alt": "A Hubble photo square that is mostly dark, with one bright star with thin spikes in the middle and many small fuzzy smudges of different colors.",
+    "stars": [
+     [
+      0.501,
+      0.5025
+     ]
+    ],
+    "smudges": [
+     [
+      0.2575,
+      0.52
+     ],
+     [
+      0.565,
+      0.285
+     ],
+     [
+      0.5175,
+      0.9038
+     ],
+     [
+      0.455,
+      0.2437
+     ],
+     [
+      0.5913,
+      0.4738
+     ],
+     [
+      0.045,
+      0.7688
+     ],
+     [
+      0.2175,
+      0.3925
+     ],
+     [
+      0.86,
+      0.3513
+     ],
+     [
+      0.94,
+      0.3825
+     ],
+     [
+      0.7,
+      0.6125
+     ],
+     [
+      0.4138,
+      0.645
+     ],
+     [
+      0.025,
+      0.7325
+     ],
+     [
+      0.1688,
+      0.88
+     ],
+     [
+      0.5913,
+      0.4113
+     ],
+     [
+      0.815,
+      0.3
+     ],
+     [
+      0.0225,
+      0.2512
+     ],
+     [
+      0.24,
+      0.655
+     ],
+     [
+      0.305,
+      0.9637
+     ],
+     [
+      0.7075,
+      0.6637
+     ],
+     [
+      0.6375,
+      0.5962
+     ],
+     [
+      0.0437,
+      0.3225
+     ],
+     [
+      0.96,
+      0.2037
+     ],
+     [
+      0.395,
+      0.2162
+     ],
+     [
+      0.2737,
+      0.4612
+     ],
+     [
+      0.4838,
+      0.1363
+     ],
+     [
+      0.2988,
+      0.5337
+     ],
+     [
+      0.92,
+      0.62
+     ],
+     [
+      0.7612,
+      0.0575
+     ],
+     [
+      0.1613,
+      0.7762
+     ],
+     [
+      0.67,
+      0.23
+     ],
+     [
+      0.655,
+      0.1163
+     ],
+     [
+      0.0663,
+      0.92
+     ],
+     [
+      0.19,
+      0.7188
+     ],
+     [
+      0.7588,
+      0.5988
+     ],
+     [
+      0.1837,
+      0.3738
+     ],
+     [
+      0.9625,
+      0.5062
+     ],
+     [
+      0.2375,
+      0.7325
+     ],
+     [
+      0.7462,
+      0.3113
+     ],
+     [
+      0.5375,
+      0.4113
+     ],
+     [
+      0.7312,
+      0.97
+     ],
+     [
+      0.6212,
+      0.16
+     ],
+     [
+      0.34,
+      0.025
+     ],
+     [
+      0.1037,
+      0.0488
+     ],
+     [
+      0.0375,
+      0.8925
+     ],
+     [
+      0.4238,
+      0.1812
+     ],
+     [
+      0.6,
+      0.7113
+     ],
+     [
+      0.5837,
+      0.6188
+     ]
+    ],
+    "need": 1,
+    "more": "",
+    "done": "That is the only star in this square. Every fuzzy smudge here is a whole galaxy, far outside ours."
+   }
+  ],
+  "already": "You already counted that star. Find a new one.",
+  "smudgeHint": "That fuzzy smudge is a whole galaxy, far beyond ours. Look for a sharp point of light.",
+  "missHint": "Tap right on a sharp point of light.",
+  "q": "Which square looks toward the crowded center of our galaxy?",
+  "opts": [
+   {
+    "t": "Square A",
+    "ok": true
+   },
+   {
+    "t": "Square B",
+    "hint": "Square B has only one star. The center is the most crowded part of the galaxy."
+   },
+   {
+    "t": "Neither. Stars are spread out evenly everywhere.",
+    "hint": "Compare the counts: A has hundreds of stars in one square, B has one. Stars are not spread out evenly."
+   }
+  ],
+  "win": "Right. Square A looks toward the bulge at the center of our galaxy, where stars crowd together. Square B looks up out of the thin disk, past only a few stars, to galaxies far away.",
+  "reveal": {
+   "title": "Where our Sun lives",
+   "lines": [
+    "Our Sun is about 26,000 light-years from the center, about halfway out, where stars are far apart. The closest star to the Sun, Proxima Centauri, is about 4.2 light-years away.",
+    "Near the center, stars are packed much closer together around a giant black hole, a little over 4 million times the mass of the Sun.",
+    "Some scientists think a calm spot like ours may be a safer home for life, but that idea is still being tested."
+   ]
+  },
+  "line": "Toward the center of the galaxy, one small square of sky was packed with stars. Looking out of the disk, a square had only one star. The center is crowded, and our part of the galaxy is spread out.",
+  "credit": "Square A: Hubble photo toward the galactic bulge in Sagittarius (SWEEPS field), NASA, ESA, K. Sahu (STScI) and the SWEEPS science team; public domain. Square B: Hubble Ultra Deep Field, NASA and ESA; public domain. Both via Wikimedia Commons; squares cropped for this lesson. 150,000 stars: ESA/Hubble caption heic0612d. Distances: NASA. Black hole: ESO."
+ },
+ "realmodel": {
+  "kicker": "Part 3 game · Sort, then switch on",
+  "title": "Photo or model?",
+  "intro": "Some of these pictures are real photos. Some are models that artists built from measurements. Sort each one.",
+  "job": [
+   "Tap Real photo or Model under each picture.",
+   "Then switch on four things the model leaves out."
+  ],
+  "photoWord": "Real photo",
+  "modelWord": "Model",
+  "cards": [
+   {
+    "img": "images/nc/24-01-m101.jpg",
+    "alt": "The Pinwheel Galaxy seen face-on, with curved blue spiral arms.",
+    "name": "The Pinwheel Galaxy",
+    "kind": "photo",
+    "yes": "Hubble photographed it from outside, because it is another galaxy.",
+    "hint": "This one is a real photo. We can photograph other galaxies, because we are outside them."
+   },
+   {
+    "img": "images/nc/24-01-edge.jpg",
+    "alt": "The Needle Galaxy seen from the side, a thin glowing line with a dark dust lane.",
+    "name": "A galaxy from the side",
+    "kind": "photo",
+    "yes": "A real Hubble photo of another galaxy, seen edge-on.",
+    "hint": "This is a real photo of another galaxy. A telescope can see it from the side because we are outside it."
+   },
+   {
+    "img": "images/nc/24-01-eso.jpg",
+    "alt": "A real photo of the whole night sky with the Milky Way band crossing it.",
+    "name": "Our sky, from Earth",
+    "kind": "photo",
+    "yes": "A real photo of our own galaxy, taken from inside it.",
+    "hint": "Cameras on Earth can photograph our galaxy from inside. That is what this is."
+   },
+   {
+    "img": "images/nc/24-01-m31.jpg",
+    "alt": "The Andromeda Galaxy, a large tilted spiral of light.",
+    "name": "The Andromeda Galaxy",
+    "kind": "photo",
+    "yes": "A real photo of our neighbor galaxy, about 2.5 million light-years away.",
+    "hint": "This one is real. Andromeda is outside our galaxy, so we can photograph all of it."
+   },
+   {
+    "img": "images/nc/24-02-map.jpg",
+    "alt": "A top view of the Milky Way with a glowing center and curved arms.",
+    "name": "Our galaxy, from above",
+    "kind": "model",
+    "yes": "An artist built this map from telescope measurements. No camera has ever left our galaxy to take its picture from above.",
+    "hint": "It looks like a photo, but think: where would the camera be? No spacecraft has ever left our galaxy."
+   },
+   {
+    "img": "images/nc/24-02-gaia-edge.jpg",
+    "alt": "A side view of the Milky Way: a thin glowing disk with a bright bulge in the middle.",
+    "name": "Our galaxy, from the side",
+    "kind": "model",
+    "yes": "An artist's picture built from data from ESA's Gaia telescope.",
+    "hint": "To photograph our galaxy from the side, a camera would have to be far outside it. This is an artist's picture."
+   }
+  ],
+  "layers": {
+   "title": "What does the model leave out?",
+   "intro": "Every model leaves things out. Switch on each one to see it on the map.",
+   "img": "images/nc/24-02-map.jpg",
+   "alt": "NASA's artist's map of the Milky Way from above.",
+   "modelTag": "Model",
+   "sun": [
+    0.5,
+    0.69
+   ],
+   "seenWord": "switched on",
+   "items": [
+    {
+     "k": "stars",
+     "icon": "✨",
+     "label": "Every star",
+     "say": "The real Milky Way has hundreds of billions of stars. The map shows a smooth glow, because no picture could show every one."
+    },
+    {
+     "k": "move",
+     "icon": "🔄",
+     "label": "Motion",
+     "say": "Nothing in the galaxy stands still. The Sun and every other star circle the center. One lap takes the Sun about 230 million years."
+    },
+    {
+     "k": "dust",
+     "icon": "🌫️",
+     "label": "Dust",
+     "say": "Thick dust in the disk hides most of the galaxy from our eyes. Scientists used telescopes that see infrared light, like Spitzer, to see through the dust and map the arms."
+    },
+    {
+     "k": "size",
+     "icon": "🔍",
+     "label": "True sizes",
+     "say": "On a map this size, the Sun would be far too small to see. The yellow dot we draw for it is billions of times too big."
+    }
+   ],
+   "credit": "Map: NASA/JPL-Caltech/R. Hurt (SSC/Caltech), courtesy NASA/JPL-Caltech. The sparkles, spin, and dust here are effects, not real data. Facts: NASA (stars, 230 million years), NASA/JPL Spitzer 2008 release (infrared, two major arms)."
+  },
+  "wow": {
+   "k": "No camera from outside",
+   "head": "Every map of our galaxy is a model.",
+   "line": "We live inside the Milky Way, so no one has ever taken its picture from above. Scientists build the map from measurements, and every map leaves things out."
+  },
+  "line": "Real photos show other galaxies and our own sky from inside. Every top view of the Milky Way is a model. A model leaves out the real number of stars, the motion, the dust, and the true sizes.",
+  "credit": "Photos: Pinwheel Galaxy, ESA and NASA (Hubble), CC BY 4.0; Needle Galaxy, NASA Hubble, CC BY 2.0; Milky Way panorama, ESO/S. Brunier, CC BY 4.0; Andromeda Galaxy, Denis Paryshev, CC BY-SA 4.0. Models: The Milky Way Galaxy, NASA/JPL-Caltech/R. Hurt (SSC/Caltech); The best Milky Way map, by Gaia (edge-on), ESA/Gaia/DPAC, Stefan Payne-Wardenaar, CC BY-SA 3.0 IGO. Via Wikimedia Commons and Caltech."
+ },
+ "mymap": {
+  "icon": "🗺️",
+  "cardTitle": "Build Your Milky Way Model",
+  "cardIntro": "Now you are the mapmaker. Build a top view model of our galaxy, then lay the real map over it to check your work.",
+  "kicker": "Part 4 game · Build, then check",
+  "title": "Build my Milky Way model",
+  "intro": "Use the three tools in order. You can redo any part.",
+  "job": [
+   "Tap to place the galactic center.",
+   "Drag outward from the center to draw at least two spiral arms.",
+   "Tap where you think our Sun lives.",
+   "Slide the real map over your model and read the checks."
+  ],
+  "tools": [
+   {
+    "k": "center",
+    "icon": "💫",
+    "label": "Galactic center",
+    "say": "Tap where the galactic center goes."
+   },
+   {
+    "k": "arms",
+    "icon": "🌀",
+    "label": "Spiral arms",
+    "say": "Drag outward from the center to draw a spiral arm. Draw at least two."
+   },
+   {
+    "k": "you",
+    "icon": "📍",
+    "label": "YOU ARE HERE",
+    "say": "Tap where you think our Sun lives."
+   }
+  ],
+  "minArms": 2,
+  "minTurn": 45,
+  "minLen": 0.18,
+  "centerTol": 0.09,
+  "youMin": 0.12,
+  "youMax": 0.27,
+  "center": [
+   0.5,
+   0.5
+  ],
+  "sun": [
+   0.5,
+   0.69
+  ],
+  "img": "images/nc/24-02-map.jpg",
+  "alt": "NASA's artist's map of the Milky Way, which fades in over your model.",
+  "myAlt": "My own top view model of the Milky Way.",
+  "modelTag": "Model",
+  "labels": {
+   "center": "galactic center",
+   "arm": "spiral arm",
+   "you": "YOU ARE HERE",
+   "real": "real Sun"
+  },
+  "checks": {
+   "center": {
+    "yes": "Your galactic center sits in the middle, like the real bright bulge.",
+    "no": "Move your galactic center to the middle, where the real bright bulge is."
+   },
+   "arms": {
+    "yes": "Your arms curve, like real spiral arms.",
+    "no": "Real spiral arms curve as they wind out from the center. Draw at least two curved arms."
+   },
+   "you": {
+    "yes": "Your YOU ARE HERE dot is about halfway out, near the real Sun (the green ring).",
+    "no": "Compare your dot with the green ring. The real Sun is about halfway from the center to the edge."
+   }
+  },
+  "readySay": "Your model is ready. Slide the real map over it.",
+  "slideSay": "Slide all the way to the real map to check your model.",
+  "fixSay": "Fix each part with a 🔧: pick that tool and try again, or tap Start over.",
+  "allGood": "Your model passed all three checks.",
+  "shortHint": "That arm is too short. Drag farther out from the center.",
+  "undoLabel": "↶ Undo the last step",
+  "clearLabel": "↺ Start over",
+  "againLabel": "↺ Build a new model",
+  "mineLabel": "My model",
+  "realLabel": "Real map",
+  "sliderLabel": "Fade the real map over my model",
+  "reveal": {
+   "title": "Prediction vs evidence",
+   "colPred": "My Warm-Up pin",
+   "colData": "The evidence",
+   "rowLabel": "Where we live",
+   "notSaved": "(you did not save a pin)",
+   "real": "About 26,000 light-years from the center, about halfway out (NASA)",
+   "realLy": 26000,
+   "closeLy": 7000,
+   "close": "Your pin was close to the evidence.",
+   "tooIn": "Your pin was closer to the center than the evidence shows. We live farther out, in a quieter part of the disk.",
+   "tooOut": "Your pin was farther out than the evidence shows. We live about halfway from the center to the edge."
+  },
+  "twist": {
+   "k": "The twist",
+   "head": "The last time the Sun was here, the first dinosaurs were alive.",
+   "line": "One lap around the galaxy takes the Sun about 230 million years (NASA). The oldest dinosaur fossils we know are about 230 million years old (USGS). So one lap ago, dinosaurs had only just appeared on Earth."
+  },
+  "line": "I built a top view model with a galactic center, curved spiral arms, and a YOU ARE HERE dot about halfway out. The real map matched it. One lap around the galaxy takes the Sun about 230 million years.",
+  "credit": "Real map: The Milky Way Galaxy, artist's concept, NASA/JPL-Caltech/R. Hurt (SSC/Caltech), 2008, based on Spitzer Space Telescope data. Courtesy NASA/JPL-Caltech. Distance and lap time: NASA. Dinosaur age: USGS.",
+  "moreArmsSay": "Draw more arms if you like. When you are done, tap 📍 YOU ARE HERE."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-cw",
+   "title": "Watch stars race around the center",
+   "src": "assets/video/24-02-center-stars.mp4",
+   "poster": "images/nc/24-02-center-poster.jpg",
+   "intro": "These are real telescope images of the very center of our galaxy, taken over nearly 20 years and played fast. The stars are circling a giant black hole that you cannot see.",
+   "look": [
+    "Find the stars that swing in fast curves around one empty spot.",
+    "That spot is the black hole, a little over 4 million times the mass of the Sun.",
+    "The images come from ESO's Very Large Telescope in Chile."
+   ],
+   "credit": "Video: “Stars orbiting the black hole at the heart of the Milky Way,” ESO/MPE (eso1825e), CC BY 4.0. Cropped to the image area and muted for this lesson. Black hole mass: ESO."
+  },
+  "data": {
+   "host": ".nc-mm",
+   "after": ".nc-mm-twist",
+   "title": "How far is the Sun from the center?",
+   "intro": "Scientists have measured this distance many times. Each bar is a real published value, changed into light-years. The bars go in order by year.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Compare the oldest value with the newest."
+   ],
+   "bars": [
+    {
+     "name": "1918",
+     "name2": "Shapley",
+     "v": 42400,
+     "color": "#c98a5a",
+     "full": "1918, Harlow Shapley (his smallest estimate)"
+    },
+    {
+     "name": "1964",
+     "name2": "IAU",
+     "v": 32600,
+     "color": "#a88a7a",
+     "full": "1964, value agreed on by the IAU (an international group of astronomers)"
+    },
+    {
+     "name": "1985",
+     "name2": "IAU",
+     "v": 27700,
+     "color": "#6f7fa8",
+     "full": "1985, new IAU value"
+    },
+    {
+     "name": "2019",
+     "name2": "GRAVITY",
+     "v": 26700,
+     "color": "#2b3f8f",
+     "full": "2019, GRAVITY team, timing one star around the black hole"
+    }
+   ],
+   "unit": "light-years",
+   "step": 10000,
+   "ylabel": "light-years from the center",
+   "ask": "What happened to the measured distance over time?",
+   "opts": [
+    {
+     "t": "It kept getting bigger.",
+     "hint": "Read the bars from left to right: 42,400, then 32,600, then 27,700, then 26,700."
+    },
+    {
+     "t": "It got smaller, then settled near 27,000.",
+     "ok": true
+    },
+    {
+     "t": "It never changed.",
+     "hint": "Compare the 1918 bar with the 2019 bar."
+    }
+   ],
+   "win": "Right. Early measurements were too big, partly because dust made faraway stars look dimmer, so they seemed farther away. Better tools brought the number down. Science changes when better evidence arrives.",
+   "alt": "A bar chart of the measured distance from the Sun to the center of the Milky Way: 42,400 light-years in 1918, 32,600 in 1964, 27,700 in 1985, and 26,700 in 2019.",
+   "credit": "Data: Shapley 1918 (13 kiloparsecs, his smallest estimate) as reported by Francis and Anderson (2014) and de Grijs and Bono (2016); IAU 1964 and 1985 values (10 and 8.5 kiloparsecs) from Kerr and Lynden-Bell (1986), MNRAS 221, 1023; GRAVITY Collaboration (2019), A&A 625, L10 (8,178 parsecs). Changed at 1 kiloparsec = 3,262 light-years and rounded to the nearest hundred. NASA rounds today's value to about 26,000 light-years."
+  },
+  "cabinet": {
+   "title": "The telescope that mapped our galaxy's arms",
+   "model": "assets/models/24-02-spitzer.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D model of the Spitzer Space Telescope: a tall gray tube on a boxy base, with a flat panel along one side.",
+   "text": "This is NASA's own 3D model of the Spitzer Space Telescope. Spitzer saw infrared light, which passes through much of the dust that blocks our view. Its main mirror was 85 centimeters (33 inches) wide, about the size of a hula hoop. Spitzer launched on August 25, 2003, and worked until January 30, 2020. In 2008, its pictures showed that our galaxy has two major spiral arms. Spin it around and find the tube that held the mirror.",
+   "credit": "3D model: Spitzer Space Telescope, NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines. Facts: NASA Spitzer mission page; NASA/JPL Spitzer press kit; NASA/JPL 2008 release “Two of the Milky Way’s Spiral Arms Go Missing.”",
+   "slot": 24
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-2": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences, using the model you built in Part 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Galileo turned a line of dots into a top view of Jupiter's moons. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My Milky Way map",
+    "prompt": "Describe the model you built in Part 4. Name each label and tell where it goes. Write at least three sentences.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "What my map leaves out",
+    "prompt": "Name two things your map leaves out. Then explain why no one has a photo of our galaxy from above.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?",
+   "you": true
+  },
+  {
+   "page": 25,
+   "who": "Next: Why does the Sun look bigger?",
+   "what": "Comparing the Sun with other stars."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1610, Galileo saw Jupiter's moons as dots in a line. He worked out that they circle Jupiter, and we see their circles from the side.",
+   "Toward the center of our galaxy, one small square of a Hubble photo was packed with stars. Looking out of the disk, a square had only one star.",
+   "Our Sun is about 26,000 light-years from the center of the Milky Way, about halfway out (NASA).",
+   "No camera has ever left our galaxy. Every top view of the Milky Way is a model built from measurements.",
+   "The Milky Way has two major spiral arms. Our Sun is near a small arm called the Orion Spur (NASA, 2008).",
+   "One lap around the center of the galaxy takes the Sun about 230 million years."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your YOU ARE HERE pin, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your Milky Way map, and what it leaves out).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ]
+}

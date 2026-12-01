@@ -1,0 +1,213 @@
+{
+ "id": "g5sci_u04_check",
+ "unit": 4,
+ "title": "Unit 4 Check: Adaptations, Ecosystems, and Space",
+ "description": "14 questions on Unit 4 (lessons 20.01 to 24.02): structures and their jobs, fair tests, how living things respond when environments change, kinds of adaptations, how matter moves through ecosystems, and our place in the Milky Way. Read each question carefully. Some questions have a small data table.",
+ "group": "Summative Assessments",
+ "lessons": ["20.01", "20.02", "21.01", "21.02", "22.01", "22.02", "23.01", "23.02", "24.01", "24.02"],
+ "questions": [
+  {
+   "type": "mc",
+   "from": "20.01, Parts 1 to 4 (structures that do the same job)",
+   "cov": "20.01-a",
+   "q": "A tree's trunk and a giraffe's skeleton look very different. Which job do they share?",
+   "opts": [
+    "They hold the organism up",
+    "They make food from sunlight",
+    "They take in water from the ground",
+    "They keep the organism warm"
+   ],
+   "ans": 0,
+   "why": "A trunk (a stem) and a skeleton are different structures that do the same job: support.",
+   "look": "20.01, Part 1"
+  },
+  {
+   "type": "mc",
+   "from": "20.02, Part 4 (beak lab data)",
+   "cov": "20.02-a",
+   "q": "<p>A class tested two tools as model beaks. Each tool got 30 seconds with each food.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th>Tool</th><th>Seeds picked up</th><th>Worms (bits of string) picked up</th></tr><tr><td>Clothespin</td><td>18</td><td>4</td></tr><tr><td>Tweezers</td><td>7</td><td>16</td></tr></table><p>Which claim does this data support?</p>",
+   "opts": [
+    "The clothespin is the best beak for every food",
+    "The best beak shape depends on the food",
+    "The tweezers picked up the most seeds",
+    "Beak shape does not change what a bird can eat"
+   ],
+   "ans": 1,
+   "why": "Each tool did better with a different food, so the best structure depends on the job.",
+   "look": "20.02, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "20.02, Part 3 (spot the error in a fair test)",
+   "cov": "20.02-b",
+   "q": "Maria tests a spoon beak with big beans and a tweezers beak with tiny rice. Then she says the spoon is the better beak. What is wrong with her test?",
+   "opts": [
+    "Nothing. The spoon won, so it is better",
+    "She changed two things at once, the tool and the food, so the results cannot be compared",
+    "She should have used a stopwatch with bigger numbers",
+    "Spoons and tweezers are not real beaks, so no test can work"
+   ],
+   "ans": 1,
+   "why": "A fair test changes only one thing and keeps everything else the same.",
+   "look": "20.02, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "21.01, Part 2 (three ways organisms respond to change)",
+   "cov": "21.01-a",
+   "q": "A pond dries up in a hot summer. A group of ducks flies to a lake that still has water. Which response is this?",
+   "opts": [
+    "Moving to a better place",
+    "Changing their bodies to need less water",
+    "Failing to survive the change",
+    "Hibernating until the rain comes back"
+   ],
+   "ans": 0,
+   "why": "When an environment changes, organisms can survive with the traits they have, move away, or die. The ducks moved.",
+   "look": "21.01, Part 2"
+  },
+  {
+   "type": "tf",
+   "from": "21.01, Part 3 and 21.02 (variation)",
+   "cov": "21.01-b",
+   "q": "True or false: Every bird in a population is exactly the same, so a change in the environment affects all of them the same way.",
+   "ans": false,
+   "why": "Individuals vary. When the environment changes, some have traits that help them survive and some do not.",
+   "look": "21.01, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "21.02, Parts 2 and 4 (percent data before and after a change)",
+   "cov": "21.02-a",
+   "q": "<p>Imagine a population of 100 finches on an island. A long drought leaves mostly hard seeds to eat.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th></th><th>Before the drought</th><th>After the drought</th></tr><tr><td>Finches with large beaks</td><td>20%</td><td>60%</td></tr><tr><td>Finches with small beaks</td><td>80%</td><td>40%</td></tr></table><p>What is the BEST explanation for the change?</p>",
+   "opts": [
+    "The small beaks grew bigger because the birds needed them to",
+    "Birds with large beaks could crack the hard seeds, so more of them survived",
+    "The drought turned small-beaked birds into large-beaked birds",
+    "The birds chose to change their beaks"
+   ],
+   "ans": 1,
+   "why": "Birds do not change their beaks because they need to. Birds that already had large beaks survived more often, so their share of the population went up.",
+   "look": "21.02, Part 4"
+  },
+  {
+   "type": "match",
+   "from": "22.01, Parts 1 to 3 (three kinds of adaptations)",
+   "cov": "22.01-a",
+   "q": "Match each adaptation to its kind.",
+   "pairs": [
+    ["A cactus has a thick, waxy stem", "Physical"],
+    ["A bear sleeps through the winter in a den", "Behavioral"],
+    ["A frog starts life as a tadpole that lives in water", "Life cycle"]
+   ],
+   "extra": ["Learned"],
+   "why": "A physical adaptation is a body part, a behavioral adaptation is something the organism does, and a life-cycle adaptation is a stage in its life.",
+   "look": "22.01, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "22.02, Part 3 (blubber glove lab)",
+   "cov": "22.02-a",
+   "q": "<p>A class did the blubber glove test. Each student put a hand in ice water two ways and timed how long until it felt too cold.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th>Hand</th><th>Average time</th></tr><tr><td>Bare hand</td><td>14 seconds</td></tr><tr><td>Hand in a glove of fat</td><td>55 seconds</td></tr></table><p>What does this evidence show?</p>",
+   "opts": [
+    "A thick layer of fat slows heat from leaving the body",
+    "Fat makes the water warmer",
+    "Bare hands are better in cold water",
+    "Blubber helps animals swim faster"
+   ],
+   "ans": 0,
+   "why": "The fat layer is insulation. It slows heat loss, which is how blubber keeps seals and whales warm.",
+   "look": "22.02, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "23.01, Parts 2 to 4 (decomposers and the matter cycle)",
+   "cov": "23.01-a",
+   "q": "Mushrooms grow on a fallen log. Over many years the log crumbles into the soil. What are the mushrooms doing?",
+   "opts": [
+    "Making the log disappear so its matter is gone forever",
+    "Breaking the log down and returning its nutrients to the soil",
+    "Making their own food from sunlight, like plants",
+    "Eating the soil under the log"
+   ],
+   "ans": 1,
+   "why": "Mushrooms are decomposers. They break down dead matter, and the nutrients go back into the soil for new plants.",
+   "look": "23.01, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "23.02, Part 3 (feed a growing tree)",
+   "cov": "23.02-a",
+   "q": "A small acorn grows into a huge oak tree. Where does most of the new wood come from?",
+   "opts": [
+    "Soil that the roots eat",
+    "Sunlight that turns into wood",
+    "Carbon dioxide from the air, plus water",
+    "Fertilizer that people add"
+   ],
+   "ans": 2,
+   "why": "Plants build their bodies mostly from carbon dioxide in the air and water. Sunlight is the energy, not the material, and soil adds only small amounts of minerals.",
+   "look": "23.02, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "23.02, Part 4 (build, run, and break a model)",
+   "cov": "23.02-b",
+   "q": "A sealed jar with plants, soil, a few small animals, and decomposers can stay alive for years. Why doesn't the matter inside run out?",
+   "opts": [
+    "New matter leaks in through the glass",
+    "The matter keeps cycling: plants, animals, decomposers, soil, and back to plants",
+    "The plants make new matter from nothing",
+    "The sunlight turns into new soil"
+   ],
+   "ans": 1,
+   "why": "In a closed system the same matter goes around and around. Decomposers close the loop.",
+   "look": "23.02, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "24.01, Parts 1 and 3 (what the pale band is)",
+   "cov": "24.01-a",
+   "q": "On a dark night you see a pale band of light across the sky. What is it?",
+   "opts": [
+    "A long cloud high in the air",
+    "Countless stars in our own galaxy, seen from inside its flat disk",
+    "Another galaxy, far outside our own",
+    "Light from the Sun bouncing off the Moon"
+   ],
+   "ans": 1,
+   "why": "Galileo's telescope showed the band is made of stars. We see it as a band because we live inside the Milky Way's flat disk.",
+   "look": "24.01, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "24.02, Parts 2 and 4 (where our Sun lives)",
+   "cov": "24.02-a",
+   "q": "Where is our Sun in the Milky Way?",
+   "opts": [
+    "At the very center of the galaxy",
+    "About halfway out from the center, about 26,000 light-years away from it",
+    "At the outer edge of the galaxy",
+    "Outside the galaxy, looking at it from far away"
+   ],
+   "ans": 1,
+   "why": "The Sun is about 26,000 light-years from the center, about halfway out, in a part of the disk where stars are spread out.",
+   "look": "24.02, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "24.02, Part 3 (photo or model)",
+   "cov": "24.02-b",
+   "q": "Every picture of the Milky Way seen from above is a model, not a photo. Why?",
+   "opts": [
+    "Photos of galaxies are not allowed",
+    "No camera has ever left our galaxy, so scientists build the top view from measurements",
+    "The Milky Way is too dark to photograph",
+    "The Milky Way is shaped like a ball, so it has no top"
+   ],
+   "ans": 1,
+   "why": "We live inside the Milky Way. Scientists build its top view from measurements, and every model leaves things out.",
+   "look": "24.02, Part 3"
+  }
+ ]
+}
