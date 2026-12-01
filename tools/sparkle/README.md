@@ -2,6 +2,16 @@
 
 Build one lesson: `python3 tools/sparkle/build_lesson.py 17-01` (from the repo root). The page = original.html + fixes.json (find/replace) + the layer links + data.json.
 
+## Faster runs (from 27.01, decided 1 Dec 2026)
+
+**One file per lesson for new games.** A lesson's new games go in `assets/sparkle/lessons/<WW-LL>.js` and `.css`, never in the shared `nc-sparkle.js`/`.css`. The lesson file pushes `{ key, build }` onto `window.NC_LESSON`; the layer runs them in `boot()` after the shared games and before the Assignment, passing `window.NC` (D, store, save, esc, mk, $, $$, job, gameHead, after, before, hide, textEl, words, refresh, ping, note, bind, putKeeper, ncDrag, guard, RM, Snd, Voice, extraLines, setPredLine). `build_lesson.py` adds the lesson's `<link>` and `<script>` (with their own `?v=`) only to that lesson's page. Model: `assets/sparkle/lessons/26-02.js`.
+- Result: a new lesson changes no shared file, so only that lesson is rebuilt and tested. Rebuild and re-test all sparkled lessons **only** when the shared layer itself changes.
+- Still the rules: a free CSS prefix and DATA keys per game, every game in `guard`, wrong answers handled, state in `store`.
+
+**One shared play harness.** `node tools/sparkle/play.js <WW-LL> 1150 420` runs the shared checks (games rendered, NC_FAILED, Gathered Answers, journal, reload, every Listen clip to the end, NC_FAILED after clips, sideways scroll, try-again, page errors). The lesson writes only its game steps in `tools/sparkle/lessons/<WW-LL>/play.js` (`games`, `gathered`, `scenario`, `persist`, `again`, `afterAgain`). Model: `lessons/26-02/play.js`.
+
+**Variety log in the repo.** `tools/sparkle/variety-log.md`: append the lesson's row and rewrite the "For <next>" paragraph; commit it with the lesson.
+
 ## Safety: the kit never silently loses a page edit (kit_guard.py, 10 Nov 2026)
 
 Every build compares the live page with what the kit last wrote (`lessons/<key>/built.sha1`; `?v=` stamps are ignored).

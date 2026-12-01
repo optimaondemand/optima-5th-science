@@ -59,10 +59,16 @@ def main(key, flags=()):
             return hashlib.sha1(f.read()).hexdigest()[:8]
     css, js = 'assets/sparkle/nc-sparkle.css', 'assets/sparkle/nc-sparkle.js'
     head = '%s\n<link rel="stylesheet" href="%s?v=%s">\n' % (FONT, css, ver(css))
+    # this lesson's own games (from 26.02 on): assets/sparkle/lessons/<WW-LL>.css/.js, loaded with the layer
+    lcss, ljs = 'assets/sparkle/lessons/%s.css' % key, 'assets/sparkle/lessons/%s.js' % key
+    if os.path.exists(os.path.join(ROOT, lcss)):
+        head += '<link rel="stylesheet" href="%s?v=%s">\n' % (lcss, ver(lcss))
     if os.path.exists(os.path.join(ROOT, 'assets/tab-quiet.js')):  # stops sound when the tab changes (shared G3-5)
         head += '<script src="assets/tab-quiet.js?v=%s"></script>\n' % ver('assets/tab-quiet.js')
     blob = json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/')
     tail = '<script type="application/json" id="nc-data">\n%s\n</script>\n<script src="%s?v=%s"></script>\n' % (blob, js, ver(js))
+    if os.path.exists(os.path.join(ROOT, ljs)):  # before the layer, so its games are registered when the layer boots
+        tail = tail.replace('<script src="%s?v=' % js, '<script src="%s?v=%s"></script>\n<script src="%s?v=' % (ljs, ver(ljs), js), 1)
 
     assert html.count('</head>') == 1, 'head'
 

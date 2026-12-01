@@ -17,7 +17,8 @@ import difflib, hashlib, json, os, re, sys
 
 def norm(html, layer):
     # layer is a file-name pattern: 'fs-sparkle', 'nc-sparkle', or 'wf-[a-z]+' for the G3 Wonder Films files
-    return re.sub(r'(assets/sparkle/(?:%s)\.(?:js|css)\?v=)[0-9a-f]+' % layer, r'\1V', html)
+    html = re.sub(r'(assets/sparkle/(?:%s)\.(?:js|css)\?v=)[0-9a-f]+' % layer, r'\1V', html)
+    return re.sub(r'(assets/sparkle/lessons/[0-9]{2}-[0-9]{2}\.(?:js|css)\?v=)[0-9a-f]+', r'\1V', html)  # per-lesson game files
 
 
 def sha(t):
