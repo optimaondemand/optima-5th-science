@@ -1,0 +1,117 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.4.E.5.3, SC.4.E.5.4 · TEKS 5.9(A)</div>",
+  "replace": "<div class=\"info-value\">SC.4.E.5.3, SC.4.E.5.4</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (Grade 4 support benchmarks) and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<text x=\"360\" y=\"153\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5A4D3E\">Sun directly overhead</text>",
+  "replace": "<text x=\"360\" y=\"153\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5A4D3E\">Sun highest in the sky</text>",
+  "why": "Wrong fact (Porter ticked \"Noon directly overhead\"): Florida is north of the Tropic of Cancer (23.4° N), so the Sun is never directly overhead there. Hidden diagram."
+ },
+ {
+  "find": "As Earth spins, you see the Sun rise, peak overhead, set, and disappear into night.",
+  "replace": "As Earth spins, you see the Sun rise, climb high in the sky, set, and disappear into night.",
+  "why": "Same tick (\"overhead\"); hidden diagram caption."
+ },
+ {
+  "find": "<p>The Sun stays put. When it seems to climb up and sink down, you&#39;re seeing Earth&#39;s spin.",
+  "replace": "<p>The Sun is not circling Earth. When it seems to climb up and sink down, you&#39;re seeing Earth&#39;s spin.",
+  "why": "Porter ticked \"The Sun stays put / doesn't move\": the Sun does move through the galaxy; it just does not circle Earth."
+ },
+ {
+  "find": "The half facing away has night. The Sun doesn't move — Earth does.</p>",
+  "replace": "The half facing away has night. The Sun is not circling Earth. Earth's spin makes it seem to move.</p>",
+  "why": "Same tick (Key Concept); dash removed."
+ },
+ {
+  "find": "✅ Correct! Earth's rotation is the cause. The Sun stays in one place. Earth spins on its axis once every 24 hours, and that's why we get day and night.",
+  "replace": "✅ Correct! Earth's rotation is the cause. The Sun is not circling Earth. Earth spins on its axis about once every 24 hours, and that's why we get day and night.",
+  "why": "Self-Check Q1 correct feedback, same tick. The key stays B."
+ },
+ {
+  "find": "❌ Not quite. The Sun doesn't move (and it definitely doesn't turn off). What's moving is EARTH.",
+  "replace": "❌ Not quite. The Sun is not circling Earth (and it definitely doesn't turn off). What's spinning is EARTH.",
+  "why": "Self-Check Q1 wrong feedback, same tick."
+ },
+ {
+  "find": "✅ Correct! Earth makes one full rotation every 24 hours. That's exactly why a day on Earth is 24 hours long — they're the same thing!",
+  "replace": "✅ Correct! Earth makes one full spin, from noon to noon, about every 24 hours. That's why a day on Earth is about 24 hours long.",
+  "why": "Porter ticked \"Exactly 24 hours, the same thing\": one spin measured against the Sun is about 24 hours (23 h 56 min against the stars). Dash removed. The key stays A."
+ },
+ {
+  "find": "<span class=\"opt-letter\">A</span>Also noon — it's noon everywhere at the same time",
+  "replace": "<span class=\"opt-letter\">A</span>Also noon, because it's noon everywhere at the same time",
+  "why": "Student text: no dashes (same meaning). The key stays C."
+ },
+ {
+  "find": "<span class=\"opt-letter\">B</span>About 6 AM — sunrise",
+  "replace": "<span class=\"opt-letter\">B</span>About 6 AM, at sunrise",
+  "why": "Student text: no dashes."
+ },
+ {
+  "find": "<span class=\"opt-letter\">C</span>Around midnight — the opposite side of Earth is in the dark",
+  "replace": "<span class=\"opt-letter\">C</span>Around midnight, because the opposite side of Earth is in the dark",
+  "why": "Student text: no dashes."
+ },
+ {
+  "find": "That's how time zones work — different parts of Earth see the Sun at completely different moments.",
+  "replace": "That's how time zones work: different parts of Earth see the Sun at completely different moments.",
+  "why": "Student text: no dashes."
+ },
+ {
+  "find": "Not graded — just for you!",
+  "replace": "Not graded, just for you!",
+  "why": "Student text: no dashes."
+ },
+ {
+  "find": "src=\"images/26-01-earth-from-space.jpg\"",
+  "replace": "src=\"images/nc/26-01-zoom-iss.jpg\"",
+  "why": "\"Generate This\" placeholder replaced by a real NASA photo of sunrise from the Space Station (Porter ticked \"Generate This image\"). DATA figure fills it at runtime."
+ },
+ {
+  "find": "\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photo of Earth&#39;s curved horizon taken from orbit, with sunlight glowing on part of the planet.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/26-01-earth-from-space.jpg</div>\n        </div>",
+  "replace": "",
+  "why": "\"Generate This\" placeholder block removed (same tick)."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use what you learned about Earth's rotation.",
+  "replace": "📋 Write your own claim. Use what you learned about Earth's rotation.",
+  "why": "Builder note removed (Porter ticked \"No starter notes\")."
+ },
+ {
+  "find": "📋 Cite at least two pieces of evidence from the lesson. No starter.",
+  "replace": "📋 Cite at least two pieces of evidence from the lesson.",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "📋 Explain how Earth's rotation creates day and night. No starter.",
+  "replace": "📋 Explain how Earth's rotation creates day and night.",
+  "why": "Builder note removed."
+ },
+ {
+  "find": "copy your gathered answers above into Canvas — or take a photo of your notebook. Use this checklist",
+  "replace": "copy your gathered answers above into Canvas. Use this checklist",
+  "why": "Notebook photo line removed: everything is answered on the page (Porter ticked \"Notebook photo lines\")."
+ },
+ {
+  "find": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences using your model and the lesson.</p>",
+  "replace": "<p style=\"font-size:15px;color:#9A8E82;margin-bottom:14px;\">Answer in complete sentences, using what you found in Parts 1 to 4.</p>",
+  "why": "Part B directions point to the four Parts (the flashlight model is no longer on the page)."
+ }
+]

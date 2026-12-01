@@ -1,0 +1,1177 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your night painting (Warm-Up)",
+   "Your six pictures, sorted (Part 1)",
+   "Noon in Florida on the globe (Part 2)",
+   "Your spin vs orbit table (Part 3)",
+   "The sunrise race results (Part 4)"
+  ]
+ },
+ "lesson": "26.01",
+ "prefix": "g5sci-26-1",
+ "page": 26,
+ "part": 1,
+ "title": "What Causes Day and Night?",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p",
+  "#tab-lesson .theme-sky .socratic-q"
+ ],
+ "figure": {
+  "sel": "#tab-lesson .lesson-figure",
+  "img": "images/nc/26-01-zoom-iss.jpg",
+  "label": "📷 Real photo · Sunrise seen from the Space Station",
+  "alt": "A real photo from the International Space Station: a thin band of orange and blue light glows along the curved edge of Earth, with darkness above and below.",
+  "caption": "The first rays of sunrise glow along the edge of Earth, seen from the International Space Station about 257 miles up (November 2, 2024).",
+  "credit": "Photo: NASA Johnson Space Center (iss072e143829), public domain."
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 26",
+  "title": "What Causes Day and Night?",
+  "question": "Why does the Sun seem to rise, cross the sky, and set every single day?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on a sunrise over the ocean in Florida, pulls back to a sunrise seen from the Space Station, Earth's day side and night side from a weather satellite, the whole sunlit Earth from a million miles away, and Earth with the Moon.",
+  "frames": [
+   {
+    "img": "images/nc/26-01-zoom-sunrise.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.83,
+    "fy": 0.54,
+    "label": "Sunrise in Florida",
+    "scale": "South Palm Beach, January 2004",
+    "line": "Every morning, the Sun seems to climb up out of the ocean."
+   },
+   {
+    "img": "images/nc/26-01-zoom-iss.jpg",
+    "w": 1600,
+    "h": 898,
+    "fx": 0.5,
+    "fy": 0.33,
+    "label": "Sunrise seen from the Space Station",
+    "scale": "about 257 miles up",
+    "line": "Astronauts see the first rays of sunlight along the edge of Earth."
+   },
+   {
+    "img": "images/nc/26-01-zoom-terminator.jpg",
+    "w": 1600,
+    "h": 1200,
+    "fx": 0.39,
+    "fy": 0.29,
+    "label": "Earth's day side and night side",
+    "scale": "a weather satellite about 22,000 miles up, September 22, 2024",
+    "line": "Half of Earth is in sunlight. Florida is just about to roll into it."
+   },
+   {
+    "img": "images/nc/26-01-zoom-earth.jpg",
+    "w": 1600,
+    "h": 1600,
+    "fx": 0.42,
+    "fy": 0.3,
+    "label": "The whole sunlit side of Earth",
+    "scale": "DSCOVR, about 1 million miles away",
+    "line": "From the Sun's side, all you see is day."
+   },
+   {
+    "img": "images/nc/26-01-zoom-earthmoon.jpg",
+    "w": 1257,
+    "h": 1600,
+    "fit": "contain",
+    "fx": 0.3,
+    "fy": 0.3,
+    "label": "Earth and the Moon",
+    "scale": "Galileo spacecraft, 1992",
+    "line": "Both worlds turn. Each one always has a day side and a night side."
+   }
+  ],
+  "credits": [
+   [
+    "South Palm Beach, sunrise, January 2004",
+    "CZmarlin (Christopher Ziemnowicz)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:South_Palm_Beach_-_sunrise_2004_January.jpg"
+   ],
+   [
+    "Orbital sunrise from the International Space Station (iss072e143829)",
+    "NASA Johnson Space Center",
+    "Public domain",
+    ""
+   ],
+   [
+    "Watch the Terminator Sway From Season to Season, September 22, 2024",
+    "GOES imagery: CSU/CIRA and NOAA",
+    "Public domain",
+    ""
+   ],
+   [
+    "DSCOVR western hemisphere, December 21, 2020",
+    "NASA",
+    "Public domain",
+    "https://epic.gsfc.nasa.gov/"
+   ],
+   [
+    "The Earth and Moon (PIA00342)",
+    "NASA/JPL",
+    "Public domain",
+    "https://photojournal.jpl.nasa.gov/catalog/PIA00342"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 17.71,
+    "text": "Today's notebook page comes from 1543. First, look at this real photo of Earth. The Sun is off to the right. Paint the part of Earth that would be having night. Then pick what you think causes night, save it, and write why.",
+    "cues": [
+     {
+      "at": "real photo of Earth",
+      "sel": ".nc-nt-stage",
+      "fx": "glow"
+     },
+     {
+      "at": "off to the right",
+      "sel": ".nc-nt-sun",
+      "fx": "pop"
+     },
+     {
+      "at": "Paint the part",
+      "sel": ".nc-nt-grid",
+      "fx": "point"
+     },
+     {
+      "at": "pick what you think",
+      "sel": ".nc-nt-opts",
+      "fx": "glow"
+     },
+     {
+      "at": "save it",
+      "sel": ".nc-nt-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 18.68,
+    "text": "Here are two real pages from a book printed in 1543. Tap a yellow line to read it in plain English, and find the line about sailing out of a harbor. Then sort six real pictures: is each thing really moving, or does it only seem to move?",
+    "cues": [
+     {
+      "at": "real pages",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "sailing out",
+      "sel": ".nc-src-asks",
+      "fx": "point"
+     },
+     {
+      "at": "sort six",
+      "sel": ".nc-sm-cards",
+      "fx": "glow"
+     },
+     {
+      "at": "only seem",
+      "sel": ".nc-sm-bins",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 16.04,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe Earth's day side and night side, and explain who is really moving. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 8.91,
+    "text": "Here are today's six words. Rotation. Axis. Day. Night. Horizon. Orbit."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "rotation",
+    "icon": "🌀",
+    "def": "One full spin of an object. Earth makes one rotation about every 24 hours."
+   },
+   {
+    "w": "axis",
+    "icon": "📍",
+    "def": "An imaginary line through the North and South Poles that Earth spins around."
+   },
+   {
+    "w": "day",
+    "icon": "🌞",
+    "def": "The time when your side of Earth faces the Sun."
+   },
+   {
+    "w": "night",
+    "icon": "🌙",
+    "def": "The time when your side of Earth faces away from the Sun."
+   },
+   {
+    "w": "horizon",
+    "icon": "🌅",
+    "def": "The line where the land or sea seems to meet the sky. The Sun rises and sets at the horizon."
+   },
+   {
+    "w": "orbit",
+    "icon": "🔁",
+    "def": "The path Earth travels around the Sun. One orbit takes a year, not a day."
+   }
+  ]
+ },
+ "shade": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Shade the night",
+  "intro": "This is a real photo of Earth from space. The Sun was behind the camera, so all of this side is lit. Now imagine we look at Earth from the side instead, with the Sun off to the right. Which part of Earth would be having night?",
+  "job": [
+   "Paint the part of Earth that would be having night: tap or drag over the squares.",
+   "Pick what you think causes night.",
+   "Save, then write one reason."
+  ],
+  "img": "images/nc/26-01-earth-disk.jpg",
+  "alt": "A real photo of the whole round Earth from space, with clouds, ocean and South America, divided into small squares you can paint.",
+  "grid": 12,
+  "minCells": 10,
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "sunLabel": "The Sun is over here",
+  "modelTag": "Model: we chose where the Sun is; the photo of Earth is real",
+  "countSay": "{n} squares painted",
+  "clearLabel": "↺ Clear my painting",
+  "causeQ": "What do you think causes night?",
+  "causes": [
+   "The Sun moves around Earth.",
+   "Earth spins around once a day.",
+   "Earth travels around the Sun.",
+   "The Sun turns off at night."
+  ],
+  "saveLabel": "🔒 Save my prediction",
+  "editLabel": "✎ Change it",
+  "needSay": "Paint at least 10 squares and pick a cause to save.",
+  "saved": "Saved. In Part 4 you will check your painting.",
+  "lockedNote": "Locked. The green line shows the real night side.",
+  "savedNote": "Saved. In Part 4 you will check your painting.",
+  "sideAway": "on the side away from the Sun",
+  "sideToward": "on the side facing the Sun",
+  "lineSaved": "I painted night mostly {side}. I think night happens because: {cause}",
+  "reasonPrompt": "Why did you paint night there? Write at least one sentence.",
+  "placeholder": "I painted that side because...",
+  "realImg": "images/nc/26-01-terminator.jpg",
+  "realAlt": "A real weather satellite photo of Earth. The left half is dark, with city lights showing in the United States. The right half is in daylight.",
+  "realCap": "A real weather satellite photo, early morning in Florida on September 22, 2024. The half away from the Sun is having night.",
+  "scoreSay": "Your painting matched the real night side for {pct}% of Earth.",
+  "credit": "Photos: Earth from DSCOVR (December 21, 2020), NASA, public domain. Day and night photo: GOES weather satellite, CSU/CIRA and NOAA, public domain. The Sun: NASA/SDO, public domain."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1543",
+  "title": "Copernicus and the ship",
+  "intro": "Nicolaus Copernicus, an astronomer from Poland, asked a bold question: what if the sky is not turning around us each day, and Earth is spinning instead? These are two real pages from his book, printed in 1543. It is in Latin, so each yellow line has a plain English version.",
+  "img": "images/nc/26-01-copernicus.jpg",
+  "w": 2368,
+  "h": 1617,
+  "tag": "Real source from 1543",
+  "alt": "Two printed pages in Latin from 1543, the back of leaf 5 and the front of leaf 6 of Copernicus's book On the Revolutions. A chapter heading and a decorated letter H are on the left page.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     55,
+     272
+    ],
+    "en": "Ptolemy, an astronomer from long ago, warned that if Earth spun, animals and loose things would be shaken loose, and we would see the clouds always rushing off to the west."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     308,
+     352
+    ],
+    "en": "Chapter 8: Answering those arguments, and why they do not work."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     388,
+     474
+    ],
+    "en": "For these reasons and others like them, people say that Earth sits still at the center of everything."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     474,
+     556
+    ],
+    "en": "But someone who thinks Earth turns will say that its spin is natural, not forced."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     678,
+     802
+    ],
+    "en": "So Ptolemy has no reason to fear that a spin would tear Earth and everything on it apart."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     843,
+     926
+    ],
+    "en": "Why isn't he even more worried about the sky? It is so much bigger than Earth that it would have to move much faster."
+   },
+   {
+    "x": [
+     178,
+     1097
+    ],
+    "y": [
+     1090,
+     1173
+    ],
+    "en": "The sky would have to race all the way around in 24 hours."
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     233,
+     316
+    ],
+    "en": "So why do we still hold back from letting Earth move, when moving suits its round shape,"
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     316,
+     399
+    ],
+    "en": "instead of saying that the whole universe, whose edge no one knows, is turning? Why not admit that the daily turning only seems to happen in the sky,",
+    "tag": "seems"
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     399,
+     482
+    ],
+    "en": "but really happens on Earth? It is just like the line from the poet Virgil: “We sail out of the harbor, and the lands and cities slip away.”",
+    "tag": "ship"
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     482,
+     607
+    ],
+    "en": "When a ship glides over calm water, the sailors see everything outside it moving, and they think that they and everything on board are standing still."
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     607,
+     690
+    ],
+    "en": "In the same way, because Earth moves, people can think that the whole sky is going around them."
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     690,
+     857
+    ],
+    "en": "What about the clouds and other things floating in the air? Earth does not move alone with its water. A large part of the air moves along with it."
+   },
+   {
+    "x": [
+     1266,
+     2189
+    ],
+    "y": [
+     1272,
+     1439
+    ],
+    "en": "So the air closest to Earth seems calm, unless the wind blows it back and forth. After all, what is wind in the air but waves in the sea?"
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line where Copernicus says the daily turning only seems to happen in the sky.",
+    "tag": "seems",
+    "yes": "Found it. The sky only seems to turn. Next he says what really turns.",
+    "no": "Not that one. Look on the right page, near the top."
+   },
+   {
+    "q": "Hunt 2: Find the line about sailing out of a harbor.",
+    "tag": "ship",
+    "yes": "Yes. As a ship sails away, the land seems to slip away. Now sort some pictures like that, just below.",
+    "no": "Not that one. Look on the right page, a little lower, where the poet Virgil is named."
+   }
+  ],
+  "credit": "Source: Nicolaus Copernicus, De revolutionibus orbium coelestium (Nuremberg, 1543), Book 1, Chapter 8, the back of leaf 5 and the front of leaf 6. Scan via the Internet Archive; not in copyright. Plain English: our wording."
+ },
+ "seems": {
+  "kicker": "Part 1 game · Who is really moving?",
+  "title": "Really moving, or only seems?",
+  "intro": "Some things really move. Others only seem to move, because we are the ones moving. Sort these six real pictures.",
+  "job": [
+   "Tap a picture, then tap a box. You can also drag it.",
+   "Sort all six pictures.",
+   "Then answer the question."
+  ],
+  "cards": [
+   {
+    "k": "ship",
+    "label": "The island behind a boat",
+    "really": false,
+    "alt": "A real photo from the back of a moving boat, with foamy wake and an island behind it.",
+    "yes": "Right. The island stays still. The boat is moving away from it.",
+    "hint": "Is the island really moving across the sea? Look at the trail of foam behind the boat.",
+    "img": "images/nc/26-01-s-ship.jpg"
+   },
+   {
+    "k": "train",
+    "label": "Trees seen from a train",
+    "really": false,
+    "alt": "A blurry real photo of trees and water taken from a moving train window.",
+    "yes": "Right. The trees stand still. The train rushes past them.",
+    "hint": "Do trees really race by? Think about who is riding in the train.",
+    "img": "images/nc/26-01-s-train.jpg"
+   },
+   {
+    "k": "sunrise",
+    "label": "The Sun rising over the ocean",
+    "really": false,
+    "alt": "A real photo of the Sun rising over the ocean in Florida.",
+    "yes": "Right. It only seems to move. Earth's spin turns us toward the Sun.",
+    "hint": "Copernicus says this one is like the island behind the boat.",
+    "img": "images/nc/26-01-s-sunrise.jpg"
+   },
+   {
+    "k": "trails",
+    "label": "Stars making circles in a long photo",
+    "really": false,
+    "alt": "A real long-exposure photo of the night sky where the stars make curved trails around one point.",
+    "yes": "Right. The camera sat on a spinning Earth all night. The stars only seem to circle.",
+    "hint": "Which is spinning: the whole sky, or the Earth under the camera?",
+    "img": "images/nc/26-01-s-trails.jpg"
+   },
+   {
+    "k": "clouds",
+    "label": "Clouds drifting across the sky",
+    "really": true,
+    "alt": "A real photo of big clouds over a lake.",
+    "yes": "Right. The wind really pushes clouds along.",
+    "hint": "Clouds really do move. The wind pushes them, just as Copernicus said about the air.",
+    "img": "images/nc/26-01-s-clouds.jpg"
+   },
+   {
+    "k": "plane",
+    "label": "An airplane crossing the sky",
+    "really": true,
+    "alt": "A real photo of an old two-wing airplane flying in a blue sky.",
+    "yes": "Right. The airplane really is flying.",
+    "hint": "Does the airplane really fly? Its engine pulls it through the air.",
+    "img": "images/nc/26-01-s-plane.jpg"
+   }
+  ],
+  "reallyLabel": "✅ Really moving",
+  "seemsLabel": "👀 Only seems to move",
+  "pickSay": "Tap a picture to pick it up.",
+  "placeSay": "Now tap a box for: {name}.",
+  "allSorted": "All six pictures are sorted.",
+  "q": "Copernicus says the sky's daily turning is like one of these pictures. Which one?",
+  "opts": [
+   {
+    "t": "The island slipping away behind the boat",
+    "ok": true
+   },
+   {
+    "t": "The airplane crossing the sky",
+    "hint": "The airplane really is moving. Copernicus means something that only seems to move."
+   },
+   {
+    "t": "The clouds drifting by",
+    "hint": "The wind really moves clouds. Look for the picture where you are the one moving."
+   }
+  ],
+  "win": "Right. The island stays still and the boat moves. In the same way, the sky stays still each day while Earth turns. That is Copernicus's big idea.",
+  "againLabel": "↺ Sort again",
+  "doneNote": "Part 1 done: the sky only seems to turn. Earth is turning.",
+  "line": "I sorted six pictures. Really moving: the clouds and the airplane. Only seems to move: the island behind the boat, the trees from the train, the sunrise and the star circles. The sky's daily turning is like the island: we are the ones moving.",
+  "credit": "Photos: “Goodbye Peter Island!”, Joe Shlabotnik, CC BY 2.0; train window, TanvirSdq, CC BY-SA 4.0; South Palm Beach sunrise, CZmarlin, public domain; star trails, Youniverse Multiverse, CC0; Warner Wetlands clouds, BLM Oregon and Washington, public domain; Tiger Moth airplane, Pseudopanax, public domain. All via Wikimedia Commons."
+ },
+ "globe": {
+  "kicker": "Part 2 game · One spin, one day",
+  "title": "Turn the globe to the time",
+  "intro": "This globe is made from real NASA maps of Earth by day and Earth at night. You are looking down on the North Pole. The Sun shines from the right, so the right half has day and the left half has night.",
+  "job": [
+   "Drag the globe around, or use the buttons, to spin Earth.",
+   "Reach each goal and tap Check.",
+   "Answer each question, then the last one."
+  ],
+  "alt": "A globe seen from above the North Pole. The right half is in daylight and the left half is dark with city lights. Florida, London and Tokyo are marked.",
+  "tex": {
+   "day": "images/nc/26-01-tex-day.jpg",
+   "night": "images/nc/26-01-tex-night.jpg"
+  },
+  "startRot": 201.4,
+  "tol": 0.75,
+  "cities": [
+   {
+    "k": "fl",
+    "name": "Florida",
+    "lat": 28.54,
+    "lon": -81.38,
+    "home": true,
+    "offset": 0
+   },
+   {
+    "k": "ldn",
+    "name": "London",
+    "lat": 51.51,
+    "lon": -0.13,
+    "offset": 5
+   },
+   {
+    "k": "tky",
+    "name": "Tokyo",
+    "lat": 35.68,
+    "lon": 139.69,
+    "offset": 14
+   }
+  ],
+  "dayLabel": "Day ☀️",
+  "nightLabel": "🌙 Night",
+  "loading": "Loading the real maps…",
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "sunLabel": "Sunlight comes from this side →",
+  "clockLabel": "Time in Florida",
+  "inHome": "in Florida",
+  "backLabel": "◀ 1 hour back",
+  "fwdLabel": "1 hour ahead ▶",
+  "checkLabel": "✔ Check",
+  "notYet": "It is about {now} in Florida. Keep turning until it is {goal}.",
+  "targets": [
+   {
+    "hour": 12,
+    "short": "noon",
+    "goal": "Turn Earth until it is noon in Florida, then tap Check.",
+    "yes": "Noon in Florida: Florida faces the Sun.",
+    "q": "It is noon in Florida. Look at where Tokyo is. What time is it in Tokyo?",
+    "opts": [
+     {
+      "t": "About 2 a.m., in the middle of the night",
+      "ok": true
+     },
+     {
+      "t": "12 noon, the same time",
+      "hint": "Is Tokyo on the sunny half of the globe, or the dark half?"
+     },
+     {
+      "t": "About 6 a.m., at sunrise",
+      "hint": "Tokyo is deep in the dark half, far from the line where sunrise happens."
+     }
+    ],
+    "done": "Noon in Florida is about 2 a.m. in Tokyo."
+   },
+   {
+    "hour": 6,
+    "short": "sunrise (about 6 a.m.)",
+    "goal": "Now turn Earth until Florida is at sunrise, about 6 a.m.",
+    "yes": "Sunrise: Florida is just turning into the sunlight.",
+    "q": "Florida is at sunrise. What time is it in London?",
+    "opts": [
+     {
+      "t": "About 11 a.m., late morning",
+      "ok": true
+     },
+     {
+      "t": "About 6 a.m., sunrise too",
+      "hint": "Is London right on the sunrise line, or already well into the sunny half?"
+     },
+     {
+      "t": "About 1 a.m., night",
+      "hint": "Look again: London is on the sunny half."
+     }
+    ],
+    "done": "Sunrise in Florida is about 11 a.m. in London."
+   },
+   {
+    "hour": 0,
+    "short": "midnight",
+    "goal": "Now turn Earth until it is midnight in Florida.",
+    "yes": "Midnight: Florida faces straight away from the Sun.",
+    "q": "It is midnight in Florida. What time is it in Tokyo?",
+    "opts": [
+     {
+      "t": "About 2 p.m., in the afternoon",
+      "ok": true
+     },
+     {
+      "t": "Midnight, the same time",
+      "hint": "Florida and Tokyo are on opposite halves right now."
+     },
+     {
+      "t": "About 2 a.m., at night",
+      "hint": "That was Tokyo at Florida's noon. Is Tokyo dark now?"
+     }
+    ],
+    "done": "Midnight in Florida is about 2 p.m. in Tokyo."
+   }
+  ],
+  "q": "When it is noon in Florida, it is the middle of the night in Tokyo. Why?",
+  "opts": [
+   {
+    "t": "Tokyo is on the half of Earth facing away from the Sun.",
+    "ok": true
+   },
+   {
+    "t": "The Sun goes around to Tokyo later.",
+    "hint": "Remember Copernicus: the Sun only seems to move. What turned on your globe?"
+   },
+   {
+    "t": "Tokyo is farther from the Sun.",
+    "hint": "Both cities are about the same distance from the Sun. Look at which half each one is on."
+   }
+  ],
+  "win": "Right. Only half of Earth faces the Sun at a time. As Earth spins, each place takes its turn in the light.",
+  "againLabel": "↺ Spin the globe again",
+  "doneNote": "Part 2 done: one spin makes one day and one night.",
+  "line": "I turned the globe. Noon in Florida was about 2 a.m. in Tokyo, sunrise in Florida was about 11 a.m. in London, and midnight in Florida was about 2 p.m. in Tokyo. Only half of Earth faces the Sun at a time.",
+  "modelTag": "Model: real NASA maps on a globe; times are rounded to the hour and use winter clocks",
+  "credit": "Maps: NASA Blue Marble (land surface, 2002) and NASA Black Marble (night lights, 2016), public domain. Clock differences: London is 5 hours ahead of Florida and Tokyo is 14 hours ahead, in winter."
+ },
+ "spinorbit": {
+  "kicker": "Part 3 game · The orbit mix-up",
+  "title": "Spin vs orbit",
+  "intro": "Earth moves in two ways. It spins, and it travels around the Sun. Which one makes day and night? Try each one and count the sunrises for the yellow dot.",
+  "job": [
+   "Tap One spin. Count the sunrises.",
+   "Tap One trip around the Sun. Count again.",
+   "Then answer the question."
+  ],
+  "alt": "A model seen from above: the Sun in the middle, Earth on a dashed path around it, and a yellow dot on Earth that stands for you.",
+  "sunImg": "images/nc/25-01-sun-disk.jpg",
+  "modelTag": "Model: not to scale",
+  "spinLabel": "↻ One spin",
+  "orbitLabel": "☀️ One trip around the Sun",
+  "countLabel": "sunrises for the yellow dot",
+  "spinMs": 1600,
+  "orbitMs": 6000,
+  "days": 365,
+  "daysText": "365",
+  "colMove": "Motion",
+  "colSun": "Sunrises",
+  "colTime": "Time it takes",
+  "rows": [
+   {
+    "k": "spin",
+    "move": "One spin",
+    "sun": "1 sunrise",
+    "time": "1 day"
+   },
+   {
+    "k": "orbit",
+    "move": "One trip around the Sun",
+    "sun": "about 365 sunrises",
+    "time": "1 year"
+   }
+  ],
+  "q": "Which motion makes day and night?",
+  "opts": [
+   {
+    "t": "Earth's spin",
+    "ok": true
+   },
+   {
+    "t": "Earth's trip around the Sun",
+    "hint": "One trip took about 365 sunrises. That is a whole year, not one day."
+   },
+   {
+    "t": "Both, the same amount",
+    "hint": "Look at your table. Which motion gives one day and one night?"
+   }
+  ],
+  "win": "Right. One spin gives one day and one night. One trip around the Sun takes a whole year.",
+  "wow": {
+   "k": "Wow",
+   "head": "Right now, Florida is moving about 900 miles per hour.",
+   "line": "Earth is about 24,900 miles around at the equator and spins once a day, so the equator moves about 1,000 miles per hour. Florida is farther north, so it moves about 900. The air moves along with you, so you can't feel it, just as Copernicus wrote about the air."
+  },
+  "againLabel": "↺ Try both again",
+  "doneNote": "Part 3 done: the spin makes day and night; the trip around the Sun makes a year.",
+  "line": "One spin gave 1 sunrise: 1 day. One trip around the Sun gave about 365 sunrises: 1 year. Earth's spin makes day and night.",
+  "credit": "Model: our drawing, not to scale. 24,900 miles: NASA (Earth's equator is 40,075 km around). Speeds: our arithmetic (24,900 ÷ 24 hours; Florida at about 28 degrees north)."
+ },
+ "race": {
+  "icon": "🌅",
+  "cardTitle": "Who Sees the Sunrise First?",
+  "cardIntro": "Earth's spin carries every town into the sunlight, one after another. Let's test that with real sunrise times.",
+  "kicker": "Part 4 game · Sunrise race",
+  "title": "The sunrise race",
+  "intro": "Four real cities in the United States lie on almost the same line across the map. On September 22, the first day of fall, which one saw the Sun rise first?",
+  "job": [
+   "Tap the four cities in the order you predict, first to last.",
+   "Run the spin and watch the sunlight sweep across.",
+   "Check the real times, then answer the question."
+  ],
+  "predictQ": "Your prediction: tap the cities from first sunrise to last.",
+  "pickSay": "Tap a city to put it next in your order.",
+  "yourOrder": "Your order:",
+  "resetLabel": "↺ Start my order over",
+  "runLabel": "▶ Run the spin",
+  "alt": "A real map of the southern United States from NASA, with night on the left and day on the right. A dashed line between day and night moves west. Four cities are marked.",
+  "loading": "Loading the real maps…",
+  "modelTag": "Model: real NASA maps; the day and night line is drawn straight",
+  "clockSay": "Florida time: {t}",
+  "box": {
+   "lon0": -125,
+   "lon1": -70,
+   "lat0": 22,
+   "lat1": 50
+  },
+  "map": {
+   "day": "images/nc/26-01-us-day.jpg",
+   "night": "images/nc/26-01-us-night.jpg"
+  },
+  "term": {
+   "lon0": -81.66,
+   "t0": 7.25,
+   "rate": -15
+  },
+  "tStart": 6.85,
+  "tEnd": 9.85,
+  "runMs": 8000,
+  "cities": [
+   {
+    "k": "jax",
+    "name": "Jacksonville, FL",
+    "rise": 7.25,
+    "local": 7.25,
+    "mx": 78.8,
+    "my": 70.25
+   },
+   {
+    "k": "nola",
+    "name": "New Orleans, LA",
+    "rise": 7.8167,
+    "local": 6.8167,
+    "mx": 63.51,
+    "my": 71.61
+   },
+   {
+    "k": "sat",
+    "name": "San Antonio, TX",
+    "rise": 8.3833,
+    "local": 7.3833,
+    "mx": 48.2,
+    "my": 73.5
+   },
+   {
+    "k": "sd",
+    "name": "San Diego, CA",
+    "rise": 9.6167,
+    "local": 6.6167,
+    "mx": 14.25,
+    "my": 61.71
+   }
+  ],
+  "colCity": "City",
+  "colFl": "Sunrise (Florida time)",
+  "colLocal": "Sunrise (city's own clock)",
+  "scoreSay": "{n} of your 4 cities were in the right place.",
+  "q": "Why did Jacksonville see the sunrise first?",
+  "opts": [
+   {
+    "t": "It is farthest east, and Earth spins toward the east, so it turns into the sunlight first.",
+    "ok": true
+   },
+   {
+    "t": "It is the closest city to the Sun.",
+    "hint": "All four cities are about the same distance from the Sun. Look at where each city is, east or west."
+   },
+   {
+    "t": "The Sun travels from Florida to California.",
+    "hint": "Remember Copernicus: the Sun only seems to move. What is really turning?"
+   }
+  ],
+  "win": "Right. Earth spins from west to east, so places farther east turn into the sunlight first. Each city waited its turn.",
+  "reveal": {
+   "title": "Your prediction vs the evidence",
+   "score": "Your Warm-Up painting matched the real night side for {pct}% of Earth, and you painted night mostly {side}.",
+   "rightCause": 1,
+   "causeYes": "You picked Earth's spin as the cause. The evidence agrees.",
+   "causeNo": "You picked: {cause} The evidence shows that night comes from Earth's spin: each place turns away from the Sun.",
+   "notSaved": "Save your painting in the Warm-Up to compare it with the evidence."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "San Diego's clocks said 6:37 a.m. at sunrise, earlier than Jacksonville's 7:15.",
+   "line": "But the real sunrise reached San Diego more than two hours after Jacksonville. Time zones set the clocks back in the west, so that sunrise comes at about the same clock time everywhere."
+  },
+  "againLabel": "↺ Race again",
+  "doneNote": "Part 4 done: places farther east see the sunrise first.",
+  "line": "I predicted: {mine}. Real order on September 22: Jacksonville 7:15, New Orleans 7:49, San Antonio 8:23, San Diego 9:37 (Florida time). {n} of 4 were in the right place. Places farther east turn into the sunlight first.",
+  "credit": "Sunrise times: U.S. Naval Observatory, September 22, 2024, shown here in Florida (Eastern Daylight) time and in each city's own clock time. Map: NASA Blue Marble and Black Marble 2016, public domain. The straight line between day and night is a model; on the first day of fall it is very close to straight."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-gl",
+   "title": "One real day of Earth turning",
+   "src": "assets/video/26-01-epic-day.mp4",
+   "poster": "images/nc/26-01-epic-poster.jpg",
+   "intro": "A NASA camera about one million miles away took these real pictures of Earth over one whole day, September 17, 2015. Here they are in order, played twice.",
+   "look": [
+    "Pick one place, like the bright Sahara Desert, and follow it.",
+    "Earth turns from left to right in this view, the same way every day.",
+    "The camera always faces the sunlit side, so you never see night here."
+   ],
+   "credit": "Video: “Earth rotates through an entire day,” NASA EPIC camera on DSCOVR, September 17, 2015, public domain. Played at 2 pictures per second, twice, for this lesson."
+  },
+  "data": {
+   "host": ".nc-rc",
+   "after": ".nc-rc-twist",
+   "title": "How long is a day on other planets?",
+   "intro": "Each bar shows how many hours one day lasts on that planet, from one noon to the next. Mercury and Venus are left off: their days last for months. A day on Venus is about 117 Earth days.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Find the shortest day."
+   ],
+   "bars": [
+    {
+     "name": "Ear",
+     "v": 24.0,
+     "color": "#3f78c4",
+     "full": "Earth"
+    },
+    {
+     "name": "Mar",
+     "v": 24.7,
+     "color": "#4a6bd0",
+     "full": "Mars"
+    },
+    {
+     "name": "Jup",
+     "v": 9.9,
+     "color": "#4a6bd0",
+     "full": "Jupiter"
+    },
+    {
+     "name": "Sat",
+     "v": 10.7,
+     "color": "#4a6bd0",
+     "full": "Saturn"
+    },
+    {
+     "name": "Ura",
+     "v": 17.2,
+     "color": "#4a6bd0",
+     "full": "Uranus"
+    },
+    {
+     "name": "Nep",
+     "v": 16.1,
+     "color": "#4a6bd0",
+     "full": "Neptune"
+    }
+   ],
+   "unit": "hours",
+   "step": 5,
+   "ylabel": "length of one day (hours)",
+   "ask": "Which planet has the shortest day?",
+   "opts": [
+    {
+     "t": "Mars",
+     "hint": "Read the Mars bar: about 24.7 hours, a little longer than Earth's."
+    },
+    {
+     "t": "Jupiter",
+     "ok": true
+    },
+    {
+     "t": "Neptune",
+     "hint": "Neptune's day is about 16 hours. Is there a shorter bar?"
+    }
+   ],
+   "win": "Right. Jupiter, the biggest planet, spins once in about 10 hours. Its day is less than half as long as ours.",
+   "alt": "A bar chart of the length of a day in hours: Earth 24.0, Mars 24.7, Jupiter 9.9, Saturn 10.7, Uranus 17.2, Neptune 16.1.",
+   "credit": "Data: NASA Goddard planetary fact sheets, “Length of Day (hours),” nssdc.gsfc.nasa.gov/planetary/factsheet (checked December 1, 2026). Venus: 2,802 hours, our arithmetic for 117 days."
+  },
+  "cabinet": {
+   "title": "The spacecraft that watches Earth spin",
+   "model": "assets/models/26-01-dscovr.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D model of the DSCOVR spacecraft: a boxy body with two flat solar panels, a dish antenna and a camera tube.",
+   "text": "This is NASA's own 3D model of DSCOVR, the spacecraft whose camera took the whole-Earth photo and the one-day film in this lesson. It launched on February 11, 2015, and it watches Earth from about one million miles away, always looking at the sunlit side. Spin it around and find the camera tube.",
+   "credit": "3D model: Deep Space Climate Observatory (DSCOVR), NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines. Facts: NASA DSCOVR and EPIC mission pages.",
+   "slot": 26
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-2": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Copernicus said the sky only seems to turn, while Earth really does. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My day-and-night diagram",
+    "prompt": "Describe Earth's day side and night side. Tell where it is noon, midnight, sunrise and sunset, and which way Earth spins. Write at least three sentences.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "Who is really moving?",
+    "prompt": "Explain why the Sun seems to move across the sky. Use the words rotation and axis.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?",
+   "you": true
+  },
+  {
+   "page": 26,
+   "who": "Next: Model Earth's rotation and the sky",
+   "what": "Shadows, sunrises and star trails."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1543, Copernicus wrote that the daily turning only seems to happen in the sky, but really happens on Earth.",
+   "Sailors leaving a harbor see the land slip away, but it is the ship that moves (Copernicus, quoting the poet Virgil).",
+   "When it was noon in Florida, it was about 2 a.m. in Tokyo, on the half of Earth facing away from the Sun.",
+   "One spin of Earth gave 1 sunrise. One trip around the Sun took about 365 sunrises: a year, not a day.",
+   "On September 22, the Sun rose first in Jacksonville (7:15) and last in San Diego (9:37, Florida time).",
+   "As Earth spins, Florida moves about 900 miles per hour, and the air moves with us."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your night painting, your cause, and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your day-and-night diagram, and who is really moving).",
+  "C-E-R: a claim, at least two pieces of evidence, and your reasoning."
+ ]
+}

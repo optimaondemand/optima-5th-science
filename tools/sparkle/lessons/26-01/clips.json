@@ -1,0 +1,28 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page comes from 1543. First, look at this real photo of Earth. The Sun is off to the right. Paint the part of Earth that would be having night. Then pick what you think causes night, save it, and write why.",
+   "dur": 17.71
+  },
+  "k-part1": {
+   "text": "Here are two real pages from a book printed in 1543. Tap a yellow line to read it in plain English, and find the line about sailing out of a harbor. Then sort six real pictures: is each thing really moving, or does it only seem to move?",
+   "dur": 18.68
+  },
+  "k-quiz": {
+   "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+   "dur": 7.0
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe Earth's day side and night side, and explain who is really moving. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 16.04
+  },
+  "k-words": {
+   "text": "Here are today's six words. Rotation. Axis. Day. Night. Horizon. Orbit.",
+   "dur": 8.91
+  }
+ },
+ "flow": "O9IU6mb8yd6qRtLyYycU",
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3"
+}

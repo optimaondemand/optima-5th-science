@@ -7911,6 +7911,418 @@
     draw();
   }
 
+  /* ───────────── 26.01 (Copernicus, 1543: the ship leaves the harbor; who is really moving?) ───────────── */
+
+  // a polar (above the North Pole) globe built from NASA's day map and night-lights map; the Sun shines from the right
+  var GL_TEX = null, GL_WAIT = [];
+  function glTextures(T, cb) {
+    if (GL_TEX) return cb(GL_TEX);
+    GL_WAIT.push(cb); if (GL_WAIT.length > 1) return;
+    var out = {}, left = 2;
+    ['day', 'night'].forEach(function (k) {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0, 1024, 512);
+        out[k] = x.getImageData(0, 0, 1024, 512).data;
+        if (--left === 0) { GL_TEX = out; GL_WAIT.forEach(function (f) { f(out); }); GL_WAIT = []; }
+      };
+      im.onerror = function () { if (--left === 0) { GL_TEX = null; } };
+      im.src = T[k];
+    });
+  }
+  function glDraw(cv, tex, rot) {
+    var S = cv.width, ctx = cv.getContext('2d'), img = ctx.createImageData(S, S), d = img.data, c = S / 2, R = S / 2 - 2;
+    var day = tex.day, nt = tex.night, PI = Math.PI;
+    for (var py = 0; py < S; py++) for (var px = 0; px < S; px++) {
+      var u = (px - c) / R, v = (c - py) / R, r2 = u * u + v * v, o = (py * S + px) * 4;
+      if (r2 > 1) { d[o + 3] = 0; continue; }
+      var r = Math.sqrt(r2), lat = Math.acos(Math.min(1, r)), lon = Math.atan2(v, u) - rot;
+      lon = lon - 2 * PI * Math.floor((lon + PI) / (2 * PI));
+      var tx = Math.min(1023, Math.floor((lon + PI) / (2 * PI) * 1024)), ty = Math.min(511, Math.floor((PI / 2 - lat) / PI * 512)), t4 = (ty * 1024 + tx) * 4;
+      var k = Math.max(0, Math.min(1, (u + 0.05) / 0.1));
+      d[o] = day[t4] * k + Math.min(255, nt[t4] * 1.7) * (1 - k);
+      d[o + 1] = day[t4 + 1] * k + Math.min(255, nt[t4 + 1] * 1.7) * (1 - k);
+      d[o + 2] = day[t4 + 2] * k + Math.min(255, nt[t4 + 2] * 1.7 + 10) * (1 - k);
+      d[o + 3] = r > 0.985 ? Math.round(255 * (1 - r) / 0.015) : 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  function glPos(lat, lon, rot) { var a = lon * Math.PI / 180 + rot, r = Math.cos(lat * Math.PI / 180); return { x: 50 + 49 * r * Math.cos(a), y: 50 - 49 * r * Math.sin(a), a: a }; }
+  function glHour(a) { a = a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI)); return 12 + a * 12 / Math.PI; }
+  function clockText(h) { h = ((Math.round(h) % 24) + 24) % 24; var ap = h < 12 ? 'a.m.' : 'p.m.', hh = h % 12 === 0 ? 12 : h % 12; return h === 12 ? '12 noon' : h === 0 ? '12 midnight' : hh + ' ' + ap; }
+
+  /* Warm-Up: shade the night. Paint the night half on a real photo of Earth with the Sun off to one side */
+  function buildShade() {
+    var P = D.shade; if (!P) return;
+    var pred = $('#pred-1'); if (!pred) throw new Error('pred-1 missing');
+    var rq = pred.closest('.response-q') || pred.parentNode;
+    var card = pred.closest('.activity-card') || rq.parentNode;
+    var actBody = pred.closest('.act-body') || card;
+    store.shade = store.shade || {}; var S = store.shade; S.cells = S.cells || {};
+    var N = P.grid, cells = [];
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) { var cx = (i + 0.5) / N - 0.5, cy = (j + 0.5) / N - 0.5; if (cx * cx + cy * cy <= 0.25 * 0.96) cells.push({ i: i, j: j, k: i + '-' + j, night: (i + 0.5) / N < 0.5 }); }
+    var g = mk('div', 'nc-g nc-nt');
+    g.innerHTML = gameHead(P.kicker, P.title) + '<p class="nc-p">' + esc(P.intro) + '</p>' + job(P.job) +
+      '<div class="nc-nt-row"><div class="nc-nt-stage"><img class="nc-nt-earth" src="' + esc(P.img) + '" alt="' + esc(P.alt) + '" draggable="false"><div class="nc-nt-grid" style="grid-template-columns:repeat(' + N + ',1fr)"></div><div class="nc-nt-truth" hidden></div></div>' +
+        '<div class="nc-nt-sun"><img src="' + esc(P.sunImg) + '" alt="" draggable="false"><span>' + esc(P.sunLabel) + '</span><i aria-hidden="true">⟵ ⟵</i></div></div>' +
+      '<p class="nc-ph-tag">' + esc(P.modelTag) + '</p>' +
+      '<div class="nc-nt-tools"><span class="nc-nt-count" aria-live="polite"></span><button type="button" class="nc-cup-edit nc-nt-clear">' + esc(P.clearLabel) + '</button></div>' +
+      '<div class="nc-q">' + esc(P.causeQ) + '</div><div class="nc-opts nc-nt-opts">' + P.causes.map(function (o, i) { return '<button type="button" class="nc-opt nc-nt-o" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<div class="nc-nt-real" hidden><figure><img src="' + esc(P.realImg) + '" alt="' + esc(P.realAlt) + '"><figcaption>' + esc(P.realCap) + '</figcaption></figure><p class="nc-p nc-nt-score"></p></div>' +
+      '<p class="nc-credit">' + esc(P.credit) + '</p>' +
+      '<div class="nc-jp-save"><button type="button" class="nc-btn nc-nt-save">' + esc(P.saveLabel) + '</button><button type="button" class="nc-cup-edit nc-nt-edit" hidden>' + esc(P.editLabel) + '</button><div class="nc-fb nc-nt-sfb" aria-live="polite"></div></div>' +
+      '<label class="nc-np-l" for="pred-1" style="margin-top:12px">' + esc(P.reasonPrompt) + '</label>';
+    actBody.insertBefore(g, actBody.firstChild);
+    g.appendChild(rq);
+    $$('.socratic-q, .callout', card).forEach(hide);
+    pred.placeholder = P.placeholder || '';
+    putKeeper('k-warmup', g.querySelector('.nc-job'), 'after');
+    var grid = g.querySelector('.nc-nt-grid');
+    grid.innerHTML = Array.apply(null, Array(N * N)).map(function (_, n) { var i = n % N, j = Math.floor(n / N), c = cells.filter(function (x) { return x.i === i && x.j === j; })[0]; return c ? '<span class="nc-nt-c" data-k="' + c.k + '"></span>' : '<span class="nc-nt-x"></span>'; }).join('');
+    function painted() { return cells.filter(function (c) { return S.cells[c.k]; }).length; }
+    function score() { var m = cells.filter(function (c) { return !!S.cells[c.k] === c.night; }).length; return Math.round(m / cells.length * 100); }
+    function sideWord() { var l = 0, r = 0; cells.forEach(function (c) { if (S.cells[c.k]) { if (c.night) l++; else r++; } }); return l >= r ? P.sideAway : P.sideToward; }
+    window.NC_SHADE = function () { return S.saved ? { pct: score(), side: sideWord(), cause: S.cause, painted: painted() } : null; };
+    PRED_LINE = function () { return ['--- WARM-UP: SHADE THE NIGHT ---', S.saved ? P.lineSaved.replace('{side}', sideWord()).replace('{cause}', P.causes[S.cause]) : '(not saved yet)']; };
+    var painting = null;
+    function setCell(el, on) { if (S.saved) return; var k = el.dataset.k; if (on) S.cells[k] = 1; else delete S.cells[k]; el.classList.toggle('on', on); }
+    grid.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest('.nc-nt-c'); if (!el || S.saved) return;
+      e.preventDefault(); painting = !S.cells[el.dataset.k]; setCell(el, painting);
+      function mv(ev) { var t = document.elementFromPoint(ev.clientX, ev.clientY); t = t && t.closest ? t.closest('.nc-nt-c') : null; if (t) setCell(t, painting); }
+      function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); painting = null; save(); draw(); }
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+    grid.addEventListener('keydown', function (e) { var el = e.target.closest('.nc-nt-c'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setCell(el, !S.cells[el.dataset.k]); save(); draw(); } });
+    function draw() {
+      var saved = !!S.saved;
+      $$('.nc-nt-c', g).forEach(function (el) { el.classList.toggle('on', !!S.cells[el.dataset.k]); el.tabIndex = saved ? -1 : 0; });
+      g.querySelector('.nc-nt-count').textContent = P.countSay.replace('{n}', painted());
+      $$('.nc-nt-o', g).forEach(function (b) { b.classList.toggle('sel', S.cause === +b.dataset.i); b.disabled = saved; });
+      g.querySelector('.nc-nt-clear').hidden = saved;
+      var ok = painted() >= P.minCells && S.cause != null;
+      var sv = g.querySelector('.nc-nt-save'); sv.hidden = saved; sv.disabled = !ok;
+      g.querySelector('.nc-nt-edit').hidden = !saved || !!S.revealed;
+      g.querySelector('.nc-nt-sfb').innerHTML = saved ? '✅ ' + esc(S.revealed ? P.lockedNote : P.saved) : (ok ? '' : esc(P.needSay));
+      g.querySelector('.nc-nt-truth').hidden = !S.revealed;
+      g.querySelector('.nc-nt-real').hidden = !S.revealed;
+      if (S.revealed) g.querySelector('.nc-nt-score').textContent = P.scoreSay.replace('{pct}', score());
+      g.classList.toggle('nc-done', saved);
+      g.classList.toggle('nc-nt-locked', saved);
+      refresh();
+    }
+    $$('.nc-nt-o', g).forEach(function (b) { b.addEventListener('click', function () { if (S.saved) return; S.cause = +b.dataset.i; save(); draw(); }); });
+    g.querySelector('.nc-nt-clear').addEventListener('click', function () { if (S.saved) return; S.cells = {}; save(); draw(); });
+    g.querySelector('.nc-nt-save').addEventListener('click', function () { if (painted() < P.minCells || S.cause == null) return; S.saved = 1; save(); ping(); bind({ shade: painted() }); note('🌗 ' + esc(P.savedNote)); draw(); });
+    g.querySelector('.nc-nt-edit').addEventListener('click', function () { if (S.revealed) return; S.saved = 0; save(); draw(); });
+    document.addEventListener('nc:shade', function () { S.revealed = 1; save(); draw(); });
+    draw();
+  }
+
+  /* Part 1: really moving, or only seems to? Sort six real scenes into two bins */
+  function buildSeems() {
+    var M = D.seems; if (!M) return;
+    var host = $('.nc-src'); if (!host) throw new Error('source missing');
+    store.seems = store.seems || {}; var S = store.seems; S.bin = S.bin || {};
+    var sel = null, byK = {}; M.cards.forEach(function (c) { byK[c.k] = c; });
+    var g = mk('div', 'nc-g nc-sm');
+    g.innerHTML = gameHead(M.kicker, M.title) + '<p class="nc-p">' + esc(M.intro) + '</p>' + job(M.job) +
+      '<div class="nc-sm-cards"></div>' +
+      '<div class="nc-sm-now" aria-live="polite"></div>' +
+      '<div class="nc-sm-bins"><div class="nc-sm-bin" data-b="really"><div class="nc-sm-bh">' + esc(M.reallyLabel) + '</div><div class="nc-sm-in"></div></div><div class="nc-sm-bin" data-b="seems"><div class="nc-sm-bh">' + esc(M.seemsLabel) + '</div><div class="nc-sm-in"></div></div></div>' +
+      '<div class="nc-fb nc-sm-fb" aria-live="polite"></div>' +
+      '<div class="nc-sm-ask" hidden><div class="nc-q">' + esc(M.q) + '</div><div class="nc-opts">' + M.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-sm-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-sm-afb" aria-live="polite"></div></div>' +
+      '<button type="button" class="nc-cup-edit nc-sm-again" hidden>' + esc(M.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(M.credit) + '</p>';
+    after(host, g);
+    var fb = g.querySelector('.nc-sm-fb');
+    function allIn() { return M.cards.every(function (c) { return S.bin[c.k]; }); }
+    function cardHTML(c, small) { return '<button type="button" class="nc-sm-card' + (small ? ' small' : '') + (sel === c.k ? ' sel' : '') + '" data-k="' + c.k + '"><img src="' + esc(c.img) + '" alt="' + esc(c.alt) + '" draggable="false"><b>' + esc(c.label) + '</b></button>'; }
+    function draw() {
+      g.querySelector('.nc-sm-cards').innerHTML = M.cards.filter(function (c) { return !S.bin[c.k]; }).map(function (c) { return cardHTML(c, false); }).join('') || '<span class="nc-pg-done">' + esc(M.allSorted) + '</span>';
+      $$('.nc-sm-bin', g).forEach(function (bx) { bx.querySelector('.nc-sm-in').innerHTML = M.cards.filter(function (c) { return S.bin[c.k] === bx.dataset.b; }).map(function (c) { return cardHTML(c, true); }).join(''); bx.classList.toggle('live', !!sel); });
+      g.querySelector('.nc-sm-now').innerHTML = allIn() ? '' : (sel ? '👉 ' + esc(M.placeSay.replace('{name}', byK[sel].label)) : '👆 ' + esc(M.pickSay));
+      g.querySelector('.nc-sm-ask').hidden = !allIn();
+      if (S.answered) { $$('.nc-sm-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!M.opts[+x.dataset.i].ok); }); g.querySelector('.nc-sm-afb').innerHTML = '✅ ' + esc(M.win); }
+      g.querySelector('.nc-sm-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      $$('.nc-sm-cards .nc-sm-card', g).forEach(function (cd) {
+        ncDrag(cd, '.nc-sm-bin', function (bx) { drop(cd.dataset.k, bx.dataset.b); });
+        cd.addEventListener('click', function () { if (cd.dataset.dragged) return; sel = sel === cd.dataset.k ? null : cd.dataset.k; draw(); });
+      });
+      $$('.nc-sm-bin', g).forEach(function (bx) { bx.addEventListener('click', function () { if (sel) drop(sel, bx.dataset.b); }); });
+      refresh();
+    }
+    function drop(k, b) {
+      var c = byK[k]; if (S.bin[k]) return;
+      if ((c.really ? 'really' : 'seems') === b) { S.bin[k] = b; save(); ping(); fb.innerHTML = '✅ ' + esc(c.yes); }
+      else { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(c.hint) + '</span>'; }
+      sel = null; draw();
+    }
+    $$('.nc-sm-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = M.opts[+x.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ seems: 1 }); note('⛵ ' + esc(M.doneNote)); }
+        else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-sm-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-sm-again').addEventListener('click', function () { S.bin = {}; S.answered = 0; save(); fb.innerHTML = ''; g.querySelector('.nc-sm-afb').innerHTML = ''; $$('.nc-sm-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 1: REALLY MOVING, OR ONLY SEEMS? ---', S.answered ? M.line : '(not finished yet)']; });
+    draw();
+  }
+
+  /* Part 2: turn the globe to the time. A real-map globe seen from above the North Pole; reach noon, sunrise and midnight in Florida */
+  function buildGlobe() {
+    var G = D.globe; if (!G) return;
+    var p2 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 2|Section 2/.test(e.textContent); })[0];
+    var body = p2 && p2.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 2 card missing');
+    store.globe = store.globe || {}; var S = store.globe; if (S.rot == null) S.rot = G.startRot * Math.PI / 180; S.step = S.step || 0; S.got = S.got || {};
+    var g = mk('div', 'nc-g nc-gl');
+    g.innerHTML = gameHead(G.kicker, G.title) + '<p class="nc-p">' + esc(G.intro) + '</p>' + job(G.job) +
+      '<div class="nc-gl-row"><div class="nc-gl-wrap"><canvas class="nc-gl-cv" width="560" height="560" role="img" aria-label="' + esc(G.alt) + '"></canvas>' +
+        G.cities.map(function (c) { return '<span class="nc-gl-city' + (c.home ? ' home' : '') + '" data-k="' + c.k + '"><i></i><b>' + esc(c.name) + '</b></span>'; }).join('') +
+        '<span class="nc-gl-day">' + esc(G.dayLabel) + '</span><span class="nc-gl-night">' + esc(G.nightLabel) + '</span><span class="nc-gl-load">' + esc(G.loading) + '</span></div>' +
+        '<div class="nc-gl-side"><div class="nc-gl-sunbar"><img src="' + esc(G.sunImg) + '" alt=""><span>' + esc(G.sunLabel) + '</span></div>' +
+          '<div class="nc-vp-k">' + esc(G.clockLabel) + '</div><div class="nc-gl-time" aria-live="polite"></div>' +
+          '<div class="nc-gl-btns"><button type="button" class="nc-cup-edit nc-gl-back">' + esc(G.backLabel) + '</button><button type="button" class="nc-cup-edit nc-gl-fwd">' + esc(G.fwdLabel) + '</button></div>' +
+          '<div class="nc-gl-goal"></div><button type="button" class="nc-btn nc-gl-check">' + esc(G.checkLabel) + '</button><div class="nc-fb nc-gl-fb" aria-live="polite"></div></div></div>' +
+      '<p class="nc-ph-tag">' + esc(G.modelTag) + '</p>' +
+      '<div class="nc-gl-ask" hidden><div class="nc-q nc-gl-q"></div><div class="nc-opts nc-gl-opts"></div><div class="nc-fb nc-gl-afb" aria-live="polite"></div></div>' +
+      '<ul class="nc-td-found nc-gl-done"></ul>' +
+      '<div class="nc-gl-final" hidden><div class="nc-q">' + esc(G.q) + '</div><div class="nc-opts">' + G.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-gl-fo" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-gl-ffb" aria-live="polite"></div></div>' +
+      '<button type="button" class="nc-cup-edit nc-gl-again" hidden>' + esc(G.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(G.credit) + '</p>';
+    body.appendChild(g);
+    var cv = g.querySelector('.nc-gl-cv'), fb = g.querySelector('.nc-gl-fb'), tex = null, home = G.cities.filter(function (c) { return c.home; })[0];
+    function homeHour() { return glHour(home.lon * Math.PI / 180 + S.rot); }
+    function render() {
+      if (tex) glDraw(cv, tex, S.rot);
+      G.cities.forEach(function (c) { var p = glPos(c.lat, c.lon, S.rot), el = g.querySelector('.nc-gl-city[data-k="' + c.k + '"]'); el.style.left = p.x + '%'; el.style.top = p.y + '%'; el.classList.toggle('dark', Math.cos(p.a) < 0); });
+      var h = homeHour();
+      g.querySelector('.nc-gl-time').innerHTML = '<b>' + esc(clockText(h)) + '</b><span>' + esc(G.inHome) + '</span>' + G.cities.filter(function (c) { return !c.home; }).map(function (c) { return '<span class="nc-gl-other">' + esc(c.name) + ': ' + (S.answered ? esc(clockText(h + c.offset)) : '?') + '</span>'; }).join('');
+    }
+    function draw() {
+      var T = G.targets[S.step];
+      g.querySelector('.nc-gl-goal').innerHTML = T ? '🎯 ' + esc(T.goal) : '';
+      g.querySelector('.nc-gl-check').hidden = !T || !!S.asking;
+      var ask = g.querySelector('.nc-gl-ask'); ask.hidden = !S.asking;
+      if (S.asking && T) {
+        g.querySelector('.nc-gl-q').textContent = T.q;
+        var oc = g.querySelector('.nc-gl-opts');
+        if (oc.dataset.step !== String(S.step)) {
+          oc.dataset.step = S.step; g.querySelector('.nc-gl-afb').innerHTML = '';
+          oc.innerHTML = T.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-gl-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('');
+          $$('.nc-gl-o', oc).forEach(function (x) {
+            x.addEventListener('click', function () {
+              var o = T.opts[+x.dataset.i];
+              if (o.ok) { S.got[S.step] = T.done; S.step++; S.asking = 0; save(); ping(); fb.innerHTML = ''; draw(); render(); }
+              else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-gl-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+            });
+          });
+        }
+      }
+      g.querySelector('.nc-gl-done').innerHTML = G.targets.map(function (t, i) { return S.got[i] ? '<li>✅ ' + esc(S.got[i]) + '</li>' : ''; }).join('');
+      var allT = S.step >= G.targets.length;
+      g.querySelector('.nc-gl-final').hidden = !allT;
+      if (S.answered) { $$('.nc-gl-fo', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!G.opts[+x.dataset.i].ok); }); g.querySelector('.nc-gl-ffb').innerHTML = '✅ ' + esc(G.win); }
+      g.querySelector('.nc-gl-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    function turn(dRad) { if (S.asking && dRad) return; S.rot = ((S.rot + dRad) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); if (!S.asking) fb.innerHTML = ''; save(); render(); }
+    g.querySelector('.nc-gl-fwd').addEventListener('click', function () { turn(Math.PI / 12); });
+    g.querySelector('.nc-gl-back').addEventListener('click', function () { turn(-Math.PI / 12); });
+    var wrap = g.querySelector('.nc-gl-wrap');
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.button > 0 || S.asking) return; e.preventDefault();
+      var bb = wrap.getBoundingClientRect(), cx = bb.left + bb.width / 2, cy = bb.top + bb.height / 2, a0 = Math.atan2(cy - e.clientY, e.clientX - cx), r0 = S.rot, raf = 0;
+      function mv(ev) { var a = Math.atan2(cy - ev.clientY, ev.clientX - cx); S.rot = r0 + (a - a0); if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); }); }
+      function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); turn(0); }
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+    g.querySelector('.nc-gl-check').addEventListener('click', function () {
+      var T = G.targets[S.step]; if (!T) return;
+      var h = homeHour(), d = Math.abs(((h - T.hour) % 24 + 36) % 24 - 12);
+      if (d <= G.tol) { S.asking = 1; S.rot = (T.hour - 12) * Math.PI / 12 - home.lon * Math.PI / 180; save(); ping(); fb.innerHTML = '✅ ' + esc(T.yes); render(); draw(); }
+      else { ping(true); fb.innerHTML = '<span class="nc-ask-no">🤔 ' + esc(G.notYet.replace('{now}', clockText(h)).replace('{goal}', T.short)) + '</span>'; }
+    });
+    $$('.nc-gl-fo', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = G.opts[+x.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ globe: 1 }); note('🌍 ' + esc(G.doneNote)); render(); }
+        else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-gl-ffb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-gl-again').addEventListener('click', function () { S.step = 0; S.got = {}; S.asking = 0; S.answered = 0; S.rot = G.startRot * Math.PI / 180; save(); fb.innerHTML = ''; g.querySelector('.nc-gl-ffb').innerHTML = ''; $$('.nc-gl-fo', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); render(); });
+    EXTRA_LINES.push(function () { return ['--- PART 2: TURN THE GLOBE TO THE TIME ---', S.answered ? G.line : '(not finished yet)']; });
+    window.NC_GLOBE = { hour: homeHour, turnTo: function (h) { S.rot = (h - 12) * Math.PI / 12 - home.lon * Math.PI / 180; render(); } };
+    render(); draw();
+    glTextures(G.tex, function (t) { tex = t; g.querySelector('.nc-gl-load').hidden = true; render(); });
+  }
+
+  /* Part 3: spin vs orbit counter. One spin = 1 sunrise; one trip around the Sun = about 365 */
+  function buildSpinOrbit() {
+    var O = D.spinorbit; if (!O) return;
+    var p3 = $$('#tab-lesson .card-head-label').filter(function (e) { return /Part 3|Section 3/.test(e.textContent); })[0];
+    var body = p3 && p3.closest('.card').querySelector('.card-body'); if (!body) throw new Error('Part 3 card missing');
+    store.spinorbit = store.spinorbit || {}; var S = store.spinorbit;
+    var g = mk('div', 'nc-g nc-so');
+    g.innerHTML = gameHead(O.kicker, O.title) + '<p class="nc-p">' + esc(O.intro) + '</p>' + job(O.job) +
+      '<div class="nc-so-stage"><svg viewBox="0 0 300 300" role="img" aria-label="' + esc(O.alt) + '"><circle cx="150" cy="150" r="118" fill="none" stroke="#c9b99f" stroke-width="1.5" stroke-dasharray="4 5"/>' +
+        '<clipPath id="ncSoClip"><circle cx="150" cy="150" r="23"/></clipPath><image href="' + esc(O.sunImg) + '" x="124" y="124" width="52" height="52" clip-path="url(#ncSoClip)"/>' +
+        '<g class="nc-so-earth"><circle r="15" fill="#2f6fb0"/><path class="nc-so-dark" d="M0,-15 A15,15 0 0 0 0,15 Z" fill="#0b1430" opacity="0.85"/><circle class="nc-so-you" r="3.4" fill="#ffd36b" stroke="#0E1C42" stroke-width="1"/></g></svg>' +
+        '<span class="nc-so-tag">' + esc(O.modelTag) + '</span></div>' +
+      '<div class="nc-so-btns"><button type="button" class="nc-btn nc-so-spin">' + esc(O.spinLabel) + '</button><button type="button" class="nc-btn nc-so-orbit">' + esc(O.orbitLabel) + '</button></div>' +
+      '<div class="nc-so-count" aria-live="polite"><b>0</b><span>' + esc(O.countLabel) + '</span></div>' +
+      '<div class="nc-so-table"></div>' +
+      '<div class="nc-so-ask" hidden><div class="nc-q">' + esc(O.q) + '</div><div class="nc-opts">' + O.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-so-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-so-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-wow nc-so-wow" hidden><div class="nc-wow-k">' + esc(O.wow.k) + '</div><blockquote class="nc-wow-q">' + esc(O.wow.head) + '</blockquote><p class="nc-wow-nums">' + esc(O.wow.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-so-again" hidden>' + esc(O.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(O.credit) + '</p>';
+    body.appendChild(g);
+    var earth = g.querySelector('.nc-so-earth'), dark = g.querySelector('.nc-so-dark'), you = g.querySelector('.nc-so-you'), cnt = g.querySelector('.nc-so-count b'), busy = false;
+    var pos = 0, spin = Math.PI; // pos: angle of Earth around the Sun; spin: angle of "you" on Earth (π = facing away = midnight)
+    function place() {
+      var ex = 150 + 118 * Math.cos(pos), ey = 150 - 118 * Math.sin(pos);
+      earth.setAttribute('transform', 'translate(' + ex.toFixed(2) + ',' + ey.toFixed(2) + ')');
+      var toSun = Math.atan2(-(150 - ey), 150 - ex); // screen angle from Earth to Sun (math coords, y up)
+      dark.setAttribute('transform', 'rotate(' + (-(toSun * 180 / Math.PI)) + ')');
+      var a = toSun + spin; you.setAttribute('cx', (15 * Math.cos(a)).toFixed(2)); you.setAttribute('cy', (-15 * Math.sin(a)).toFixed(2));
+    }
+    function run(kind) {
+      if (busy) return; busy = true;
+      var dur = kind === 'spin' ? O.spinMs : O.orbitMs, t0 = null, p0 = pos, s0 = spin, total = kind === 'spin' ? 1 : O.days;
+      var RM2 = RM; if (RM2) dur = 300;
+      g.querySelector('.nc-so-' + (kind === 'spin' ? 'spin' : 'orbit')).disabled = true;
+      function step(ts) {
+        if (t0 == null) t0 = ts; var f = Math.min(1, (ts - t0) / dur);
+        spin = s0 + 2 * Math.PI * total * f; if (kind === 'orbit') pos = p0 + 2 * Math.PI * f;
+        you.setAttribute('opacity', kind === 'orbit' && f < 1 ? '0.35' : '1');
+        cnt.textContent = kind === 'spin' ? (f >= 0.5 ? 1 : 0) : Math.floor(O.days * f);
+        place();
+        if (f < 1) requestAnimationFrame(step);
+        else { busy = false; spin = s0; S[kind] = 1; save(); ping(); cnt.textContent = kind === 'spin' ? '1' : O.daysText; g.querySelector('.nc-so-' + (kind === 'spin' ? 'spin' : 'orbit')).disabled = false; draw(); }
+      }
+      requestAnimationFrame(step);
+    }
+    function draw() {
+      g.querySelector('.nc-so-table').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span>' + esc(O.colMove) + '</span><span>' + esc(O.colSun) + '</span><span>' + esc(O.colTime) + '</span></div>' +
+        O.rows.map(function (r) { return '<div class="nc-mt-r"><b>' + esc(r.move) + '</b><span>' + (S[r.k] ? esc(r.sun) : '?') + '</span><span>' + (S[r.k] ? esc(r.time) : '?') + '</span></div>'; }).join('');
+      g.querySelector('.nc-so-ask').hidden = !(S.spin && S.orbit);
+      if (S.answered) { $$('.nc-so-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!O.opts[+x.dataset.i].ok); }); g.querySelector('.nc-so-afb').innerHTML = '✅ ' + esc(O.win); }
+      g.querySelector('.nc-so-wow').hidden = !S.answered;
+      g.querySelector('.nc-so-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      refresh();
+    }
+    g.querySelector('.nc-so-spin').addEventListener('click', function () { run('spin'); });
+    g.querySelector('.nc-so-orbit').addEventListener('click', function () { run('orbit'); });
+    $$('.nc-so-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = O.opts[+x.dataset.i];
+        if (o.ok) { S.answered = 1; save(); ping(); bind({ spinorbit: 1 }); note('🔄 ' + esc(O.doneNote)); }
+        else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-so-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-so-again').addEventListener('click', function () { S.spin = 0; S.orbit = 0; S.answered = 0; save(); cnt.textContent = '0'; g.querySelector('.nc-so-afb').innerHTML = ''; $$('.nc-so-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 3: SPIN VS ORBIT ---', S.answered ? O.line : '(not finished yet)']; });
+    place(); draw();
+  }
+
+  /* Part 4: sunrise race. Predict the order four U.S. cities see sunrise, run the spin over real day and night maps, check real USNO times */
+  function buildRace() {
+    var Q = D.race; if (!Q) return;
+    var act = $('#tab-lesson .act-body'); if (!act) throw new Error('lesson body missing');
+    store.race = store.race || {}; var S = store.race; S.order = S.order || [];
+    var sec4 = mk('div', 'nc-part4');
+    sec4.innerHTML = '<div class="card theme-sky nc-p4card"><div class="card-head"><div class="card-head-icon">' + esc(Q.icon) + '</div><div><div class="card-head-label">Part 4</div><div class="card-head-title">' + esc(Q.cardTitle) + '</div></div></div><div class="card-body"><p>' + esc(Q.cardIntro) + '</p><div class="nc-g nc-rc"></div></div></div>';
+    act.appendChild(sec4);
+    var g = sec4.querySelector('.nc-rc'), byK = {}; Q.cities.forEach(function (c) { byK[c.k] = c; });
+    g.innerHTML = gameHead(Q.kicker, Q.title) + '<p class="nc-p">' + esc(Q.intro) + '</p>' + job(Q.job) +
+      '<div class="nc-q">' + esc(Q.predictQ) + '</div><div class="nc-rc-pick"></div><div class="nc-rc-order" aria-live="polite"></div>' +
+      '<div class="nc-rc-ctl"><button type="button" class="nc-cup-edit nc-rc-reset">' + esc(Q.resetLabel) + '</button><button type="button" class="nc-btn nc-rc-run">' + esc(Q.runLabel) + '</button></div>' +
+      '<div class="nc-rc-map"><canvas width="1200" height="611" role="img" aria-label="' + esc(Q.alt) + '"></canvas>' + Q.cities.map(function (c) { return '<span class="nc-rc-city" data-k="' + c.k + '" style="left:' + c.mx + '%;top:' + c.my + '%"><i></i><b>' + esc(c.name) + '</b><em></em></span>'; }).join('') +
+        '<span class="nc-rc-clock" aria-live="polite"></span><span class="nc-rc-tag">' + esc(Q.modelTag) + '</span><span class="nc-gl-load">' + esc(Q.loading) + '</span></div>' +
+      '<div class="nc-rc-result"></div>' +
+      '<div class="nc-rc-ask" hidden><div class="nc-q">' + esc(Q.q) + '</div><div class="nc-opts">' + Q.opts.map(function (o, i) { return '<button type="button" class="nc-opt nc-rc-o" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div><div class="nc-fb nc-rc-afb" aria-live="polite"></div></div>' +
+      '<div class="nc-reveal nc-rc-reveal" hidden><h5>' + esc(Q.reveal.title) + '</h5><p class="nc-p nc-rc-verdict"></p></div>' +
+      '<div class="nc-wow nc-rc-twist" hidden><div class="nc-wow-k">' + esc(Q.twist.k) + '</div><blockquote class="nc-wow-q">' + esc(Q.twist.head) + '</blockquote><p class="nc-wow-nums">' + esc(Q.twist.line) + '</p></div>' +
+      '<button type="button" class="nc-cup-edit nc-rc-again" hidden>' + esc(Q.againLabel) + '</button>' +
+      '<p class="nc-credit">' + esc(Q.credit) + '</p>';
+    var cv = g.querySelector('canvas'), ctx = cv.getContext('2d'), tex = null, T = Q.tStart, busy = false;
+    var real = Q.cities.slice().sort(function (a, b) { return a.rise - b.rise; }).map(function (c) { return c.k; });
+    function hm(t) { var h = Math.floor(t), m = Math.round((t - h) * 60); if (m === 60) { h++; m = 0; } return (h > 12 ? h - 12 : h) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' a.m.' : ' p.m.'); }
+    function termX(t) { var lon = Q.term.lon0 + Q.term.rate * (t - Q.term.t0); return (lon - Q.box.lon0) / (Q.box.lon1 - Q.box.lon0); }
+    function paint() {
+      if (!tex) return;
+      var W = cv.width, H = cv.height, xx = termX(T) * W;
+      ctx.drawImage(tex.night, 0, 0, W, H);
+      ctx.save(); ctx.beginPath(); ctx.rect(xx, 0, W - xx, H); ctx.clip(); ctx.drawImage(tex.day, 0, 0, W, H); ctx.restore();
+      var gr = ctx.createLinearGradient(xx - 14, 0, xx + 14, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(xx - 14, 0, 28, H);
+      ctx.strokeStyle = 'rgba(255,211,107,.9)'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.moveTo(xx, 0); ctx.lineTo(xx, H); ctx.stroke(); ctx.setLineDash([]);
+    }
+    function marks() {
+      Q.cities.forEach(function (c) { var el = g.querySelector('.nc-rc-city[data-k="' + c.k + '"]'), lit = T >= c.rise; el.classList.toggle('lit', lit); el.querySelector('em').textContent = lit && S.ran ? hm(c.rise) : ''; });
+      g.querySelector('.nc-rc-clock').textContent = Q.clockSay.replace('{t}', hm(T));
+    }
+    function hits() { return S.order.filter(function (k, i) { return real[i] === k; }).length; }
+    function draw() {
+      g.querySelector('.nc-rc-pick').innerHTML = Q.cities.map(function (c) { var n = S.order.indexOf(c.k); return '<button type="button" class="nc-opt nc-rc-c' + (n > -1 ? ' sel' : '') + '" data-k="' + c.k + '"' + (S.locked ? ' disabled' : '') + '>' + (n > -1 ? '<i>' + (n + 1) + '</i> ' : '') + esc(c.name) + '</button>'; }).join('');
+      g.querySelector('.nc-rc-order').innerHTML = S.order.length ? esc(Q.yourOrder) + ' ' + S.order.map(function (k, i) { return (i + 1) + '. ' + esc(byK[k].name); }).join(' → ') : esc(Q.pickSay);
+      g.querySelector('.nc-rc-reset').hidden = !!S.locked || !S.order.length;
+      var rb = g.querySelector('.nc-rc-run'); rb.disabled = S.order.length < Q.cities.length || busy; rb.hidden = !!S.ran;
+      if (S.ran) {
+        g.querySelector('.nc-rc-result').innerHTML = '<div class="nc-mt-r nc-mt-rh"><span>' + esc(Q.colCity) + '</span><span>' + esc(Q.colFl) + '</span><span>' + esc(Q.colLocal) + '</span></div>' +
+          real.map(function (k) { var c = byK[k]; return '<div class="nc-mt-r"><b>' + esc(c.name) + '</b><span>' + hm(c.rise) + '</span><span>' + hm(c.local) + '</span></div>'; }).join('') +
+          '<p class="nc-p nc-rc-score">' + esc(Q.scoreSay.replace('{n}', hits())) + '</p>';
+      } else g.querySelector('.nc-rc-result').innerHTML = '';
+      g.querySelector('.nc-rc-ask').hidden = !S.ran;
+      if (S.answered) {
+        $$('.nc-rc-o', g).forEach(function (x) { x.disabled = true; x.classList.toggle('ok', !!Q.opts[+x.dataset.i].ok); }); g.querySelector('.nc-rc-afb').innerHTML = '✅ ' + esc(Q.win);
+        var sh = window.NC_SHADE && window.NC_SHADE();
+        g.querySelector('.nc-rc-verdict').textContent = sh ? Q.reveal.score.replace('{pct}', sh.pct).replace('{side}', sh.side) + ' ' + (sh.cause === Q.reveal.rightCause ? Q.reveal.causeYes : Q.reveal.causeNo.replace('{cause}', D.shade ? D.shade.causes[sh.cause] : '')) : Q.reveal.notSaved;
+      }
+      g.querySelector('.nc-rc-reveal').hidden = !S.answered;
+      g.querySelector('.nc-rc-twist').hidden = !S.answered;
+      g.querySelector('.nc-rc-again').hidden = !S.answered;
+      g.classList.toggle('nc-done', !!S.answered);
+      $$('.nc-rc-c', g).forEach(function (b) { b.addEventListener('click', function () { if (S.locked) return; var k = b.dataset.k, n = S.order.indexOf(k); if (n > -1) S.order.splice(n, 1); else S.order.push(k); save(); draw(); }); });
+      refresh();
+    }
+    g.querySelector('.nc-rc-reset').addEventListener('click', function () { if (S.locked) return; S.order = []; save(); draw(); });
+    g.querySelector('.nc-rc-run').addEventListener('click', function () {
+      if (S.order.length < Q.cities.length || busy) return;
+      S.locked = 1; save(); busy = true; draw();
+      var t0 = null, dur = RM ? 400 : Q.runMs;
+      function step(ts) { if (t0 == null) t0 = ts; var f = Math.min(1, (ts - t0) / dur); T = Q.tStart + (Q.tEnd - Q.tStart) * f; paint(); marks(); if (f < 1) requestAnimationFrame(step); else { busy = false; S.ran = 1; save(); ping(); draw(); marks(); } }
+      requestAnimationFrame(step);
+    });
+    $$('.nc-rc-o', g).forEach(function (x) {
+      x.addEventListener('click', function () {
+        if (S.answered) return;
+        var o = Q.opts[+x.dataset.i];
+        if (o.ok) {
+          S.answered = 1; save(); ping(); bind({ race: 1 }); note('🌅 ' + esc(Q.doneNote));
+          try { store.shade = store.shade || {}; store.shade.revealed = 1; save(); document.dispatchEvent(new Event('nc:shade')); } catch (e) {}
+        } else { ping(true); x.classList.add('no'); setTimeout(function () { x.classList.remove('no'); }, 700); g.querySelector('.nc-rc-afb').innerHTML = '<span class="nc-ask-no">🤔 ' + esc(o.hint) + '</span>'; }
+        draw();
+      });
+    });
+    g.querySelector('.nc-rc-again').addEventListener('click', function () { S.order = []; S.locked = 0; S.ran = 0; S.answered = 0; T = Q.tStart; save(); g.querySelector('.nc-rc-afb').innerHTML = ''; $$('.nc-rc-o', g).forEach(function (x) { x.disabled = false; x.classList.remove('ok'); }); paint(); marks(); draw(); });
+    EXTRA_LINES.push(function () { return ['--- PART 4: SUNRISE RACE ---', S.answered ? Q.line.replace('{mine}', S.order.map(function (k) { return byK[k].name; }).join(', ')).replace('{n}', hits()) : '(not finished yet)']; });
+    if (S.ran) T = Q.tEnd;
+    draw(); marks();
+    (function () { var out = {}, left = 2; ['day', 'night'].forEach(function (k) { var im = new Image(); im.onload = function () { out[k] = im; if (--left === 0) { tex = out; g.querySelector('.nc-gl-load').hidden = true; paint(); } }; im.src = Q.map[k]; }); })();
+  }
+
   function boot() {
     guard('lean', buildLean);
     guard('tabs', buildTabs);
@@ -8003,6 +8415,11 @@
     guard('dials', buildDials);
     guard('power', buildPower);
     guard('startable', buildStarTable);
+    guard('shade', buildShade);
+    guard('seems', buildSeems);
+    guard('globe', buildGlobe);
+    guard('spinorbit', buildSpinOrbit);
+    guard('race', buildRace);
     guard('assignment', buildAssignment);
     guard('quizcard', function () { var q = $('#tab-quiz'); if (q) putKeeper('k-quiz', q, 'prepend'); });
     guard('wonder', buildWonder);

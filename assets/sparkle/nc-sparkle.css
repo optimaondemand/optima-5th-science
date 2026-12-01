@@ -2169,3 +2169,97 @@ button.nc-pg-cell { cursor: pointer; }
   .nc-sd-t { font-size: 12px; }
   .nc-sd-t th, .nc-sd-t td { padding: 6px 3px; }
 }
+
+/* ───────────── 26.01: shade the night, really moving or only seems, turn the globe, spin vs orbit, sunrise race ───────────── */
+.nc-nt-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+.nc-nt-stage { position: relative; width: min(340px, 72vw); aspect-ratio: 1; border-radius: 50%; background: #03050b; touch-action: none; user-select: none; }
+.nc-nt-earth { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }
+.nc-nt-grid { position: absolute; inset: 0; display: grid; }
+.nc-nt-c { border: 1px solid rgba(255,255,255,.10); cursor: crosshair; }
+.nc-nt-c.on { background: rgba(6,10,30,.80); border-color: rgba(120,140,200,.35); }
+.nc-nt-c:focus-visible { outline: 2px solid #ffd36b; }
+.nc-nt-locked .nc-nt-c { cursor: default; }
+.nc-nt-truth { position: absolute; left: 0; top: 0; width: 50%; height: 100%; border: 3px dashed #7bd389; border-right-style: solid; border-radius: 100% 0 0 100% / 50% 0 0 50%; pointer-events: none; }
+.nc-nt-truth[hidden], .nc-nt-real[hidden] { display: none; }
+.nc-nt-sun { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 86px; text-align: center; font: 800 12px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-nt-sun img { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 22px 8px rgba(255,190,80,.55); }
+.nc-nt-sun i { font-style: normal; color: #e2a23a; font-size: 18px; letter-spacing: 2px; }
+.nc-nt-tools { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 6px 0 12px; font: 700 13px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-nt-clear[hidden] { display: none; }
+.nc-nt-real { margin-top: 12px; text-align: center; }
+.nc-nt-real figure { margin: 0 auto; max-width: 300px; }
+.nc-nt-real img { width: 100%; border-radius: 50%; }
+.nc-nt-real figcaption { font: 700 12px 'Nunito', sans-serif; color: #5A4D3E; margin-top: 6px; }
+
+.nc-sm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.nc-sm-card { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 2px solid #d9cbb8; border-radius: 12px; background: #fff; font: 800 13px 'Nunito', sans-serif; color: #0E1C42; cursor: pointer; touch-action: none; user-select: none; text-align: center; }
+.nc-sm-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; pointer-events: none; }
+.nc-sm-card b { pointer-events: none; }
+.nc-sm-card.sel { border-color: #e2a23a; box-shadow: 0 0 0 3px rgba(226,162,58,.4); }
+.nc-sm-card.small { flex-direction: row; align-items: center; padding: 3px 8px 3px 3px; font-size: 12px; text-align: left; cursor: default; }
+.nc-sm-card.small img { width: 54px; aspect-ratio: 4 / 3; }
+.nc-sm-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 10px 0 6px; }
+.nc-sm-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nc-sm-bin { min-height: 110px; border: 2px dashed #b9a98f; border-radius: 12px; background: #fbf7f1; padding: 8px; }
+.nc-sm-bin.live { cursor: pointer; border-color: #e2a23a; }
+.nc-sm-bin.nc-dg-over { background: #fff1d6; }
+.nc-sm-bh { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; text-align: center; margin-bottom: 6px; }
+.nc-sm-in { display: flex; flex-direction: column; gap: 4px; }
+.nc-sm-ask, .nc-gl-ask, .nc-gl-final, .nc-so-ask, .nc-rc-ask { margin-top: 12px; }
+.nc-sm-ask[hidden], .nc-gl-ask[hidden], .nc-gl-final[hidden], .nc-so-ask[hidden], .nc-rc-ask[hidden], .nc-so-wow[hidden], .nc-rc-twist[hidden], .nc-rc-reveal[hidden] { display: none; }
+
+.nc-gl-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 12px; }
+.nc-gl-wrap { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin: 0 auto; touch-action: none; user-select: none; cursor: grab; border-radius: 50%; background: radial-gradient(circle, #0b1430 60%, #03050b 100%); }
+.nc-gl-cv { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.nc-gl-city { position: absolute; transform: translate(-50%, -50%); pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+.nc-gl-city i { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #0E1C42; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
+.nc-gl-city.home i { width: 14px; height: 14px; background: #ffd36b; }
+.nc-gl-city b { font: 800 11px 'Nunito', sans-serif; color: #fff; background: rgba(14,28,66,.75); padding: 1px 6px; border-radius: 999px; margin-top: 2px; white-space: nowrap; }
+.nc-gl-city.dark b { background: rgba(0,0,0,.75); }
+.nc-gl-day, .nc-gl-night { position: absolute; top: 4px; font: 800 11px 'Nunito', sans-serif; color: #fff; background: rgba(0,0,0,.5); padding: 2px 8px; border-radius: 999px; pointer-events: none; }
+.nc-gl-day { right: 4px; } .nc-gl-night { left: 4px; }
+.nc-gl-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 700 12px 'Nunito', sans-serif; color: #fff; pointer-events: none; }
+.nc-gl-load[hidden] { display: none; }
+.nc-gl-sunbar { display: flex; align-items: center; gap: 8px; font: 800 12px 'Nunito', sans-serif; color: #0E1C42; margin-bottom: 8px; }
+.nc-gl-sunbar img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 14px 4px rgba(255,190,80,.5); }
+.nc-gl-time { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 10px; font: 700 13px 'Nunito', sans-serif; color: #5A4D3E; }
+.nc-gl-time b { font: 900 28px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-gl-other { color: #0E1C42; }
+.nc-gl-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.nc-gl-goal { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; margin-bottom: 6px; min-height: 18px; }
+.nc-gl-check[hidden], .nc-rc-run[hidden], .nc-rc-reset[hidden] { display: none; }
+
+.nc-so-stage { position: relative; max-width: 320px; margin: 12px auto 0; }
+.nc-so-stage svg { width: 100%; display: block; background: #0b1430; border-radius: 16px; }
+.nc-so-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; font: 700 11px 'Nunito', sans-serif; padding: 2px 8px; border-radius: 999px; }
+.nc-so-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
+.nc-so-count { text-align: center; font: 700 13px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-so-count b { display: block; font: 900 34px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-so-table { margin-top: 10px; }
+.nc-so-table .nc-mt-r { grid-template-columns: 1.4fr 1fr 1fr; }
+
+.nc-rc-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.nc-rc-c i { font-style: normal; display: inline-block; min-width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: #e2a23a; color: #fff; text-align: center; font-weight: 900; }
+.nc-rc-order { font: 700 14px 'Nunito', sans-serif; color: #0E1C42; margin: 8px 0; min-height: 20px; }
+.nc-rc-ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.nc-rc-map { position: relative; border-radius: 12px; overflow: hidden; background: #0b1430; }
+.nc-rc-map canvas { display: block; width: 100%; height: auto; }
+.nc-rc-city { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.nc-rc-city i { width: 12px; height: 12px; border-radius: 50%; background: #3a3f55; border: 2px solid #fff; }
+.nc-rc-city.lit i { background: #ffd36b; box-shadow: 0 0 10px 4px rgba(255,211,107,.8); }
+.nc-rc-city b { font: 800 11px 'Nunito', sans-serif; color: #fff; background: rgba(0,0,0,.6); padding: 1px 6px; border-radius: 999px; margin-top: 2px; white-space: nowrap; }
+.nc-rc-city em { font: 800 11px 'Nunito', sans-serif; font-style: normal; color: #0E1C42; background: #ffd36b; border-radius: 999px; padding: 0 6px; margin-top: 2px; }
+.nc-rc-city em:empty { display: none; }
+.nc-rc-clock { position: absolute; right: 8px; top: 8px; background: rgba(0,0,0,.65); color: #fff; font: 800 13px 'Nunito', sans-serif; padding: 3px 10px; border-radius: 999px; }
+.nc-rc-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; font: 700 11px 'Nunito', sans-serif; padding: 2px 8px; border-radius: 999px; }
+.nc-rc-result { margin-top: 10px; }
+.nc-rc-result .nc-mt-r { grid-template-columns: 1.3fr 1fr 1fr; }
+
+@media (max-width: 560px) {
+  .nc-nt-stage { width: min(260px, 64vw); }
+  .nc-nt-sun { width: 64px; font-size: 11px; }
+  .nc-nt-sun img { width: 44px; height: 44px; }
+  .nc-sm-cards { grid-template-columns: repeat(2, 1fr); }
+  .nc-gl-row { grid-template-columns: 1fr; }
+  .nc-rc-city b { font-size: 9px; }
+}
