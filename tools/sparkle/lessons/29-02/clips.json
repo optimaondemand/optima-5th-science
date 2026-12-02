@@ -1,0 +1,37 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 651,
+  "counter_before": 966140,
+  "takes": "one take per clip, no retries",
+  "spent": 651,
+  "prices": {
+   "k-warmup": 171,
+   "k-part1": 196,
+   "k-assign": 192,
+   "k-words": 92
+  }
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Every water cycle model needs places where water is stored. Tap the photos of the places your model should have. Then star the biggest one, save your picks, and write why.",
+   "dur": 12.04
+  },
+  "k-part1": {
+   "text": "Halley wrote these pages in 1691. Tap a yellow line to read it in plain English. Find where the vapor turns into springs, and where every drop goes in the end. Then wipe the dew off his telescope.",
+   "dur": 15.8
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Describe your model in Part A, and answer the two Part B questions. In Part C, explain your slow route and what Halley's model got wrong. Then build your C-E-R.",
+   "dur": 15.15
+  },
+  "k-words": {
+   "text": "Here are today's six words. Model. Reservoir. Groundwater. Water vapor. Glacier. Limitation.",
+   "dur": 10.03
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "ypg01GmIXZnaCtTZzOlY"
+}

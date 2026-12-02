@@ -1,0 +1,52 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.7.1, SC.5.E.7.2, SC.5.N.2.1 · TEKS 5.10(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.7.1, SC.5.E.7.2, SC.5.N.2.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (29.02: SC.5.E.7.1, SC.5.E.7.2, SC.5.N.2.1)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "That's taller than most 5th graders — and nearly all of it comes back as rain.",
+  "replace": "That's about as tall as a kindergartner, and a little over 90% of it falls straight back into the sea as rain.",
+  "why": "Mind-blow (Porter ticked it): NOAA JetStream says a little over 90% of ocean evaporation falls directly back into the sea. Same sentence: 45 inches is not taller than most 5th graders (a typical 10-year-old is about 54 inches), so the comparison is now a kindergartner."
+ },
+ {
+  "find": "Take a photo of the model you built on the Investigate tab. Check that it has six reservoirs, labeled arrows, S/L/G labels, and the Sun.",
+  "replace": "Use the model map you built in Part 4, and copy it onto a notebook page. Check that it has the reservoirs, labeled arrows, S/L/G labels, and the Sun.",
+  "why": "Part A pointer: the Investigate tab is hidden in the lean shape, so it points to the Part 4 map and the notebook."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use your water cycle model.",
+  "replace": "📋 Write your own claim. Use your water cycle model.",
+  "why": "\"No starter\" builder notes removed (standing fix)."
+ },
+ {
+  "find": "📋 Cite at least two parts of your model as evidence. No starter.",
+  "replace": "📋 Cite at least two parts of your model as evidence.",
+  "why": "Same fix."
+ },
+ {
+  "find": "📋 Explain why every step is necessary. No starter.",
+  "replace": "📋 Explain why every step is necessary.",
+  "why": "Same fix."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Revise wording: the Vocabulary tab is the Warm-Up now (Revise is hidden by the lean shape)."
+ }
+]
