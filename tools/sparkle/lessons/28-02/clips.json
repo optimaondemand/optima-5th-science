@@ -1,0 +1,32 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 660,
+  "counter_before": 906229,
+  "takes": "one take per clip, no retries",
+  "spent": 660,
+  "counter_after": "906,229 at check (counter lags); 906,889 expected"
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Pretend this strip of one thousand drops is all the water on Earth. Drag across the drops to mark how many you think are fresh water in lakes and rivers. Then save your guess and write why.",
+   "dur": 13.2
+  },
+  "k-part1": {
+   "text": "This page was printed in 1777. Tap a yellow line to read it in plain English. Find how big the ice island was, and how much ice the crew got. Then feed the percents into the times ten machine.",
+   "dur": 15.28
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Make your bar graph in Part A, and answer the two Part B questions. In Part C, compare your guess with the real data, and plan how to save water. Then build your C-E-R.",
+   "dur": 15.36
+  },
+  "k-words": {
+   "text": "Here are today's six words. Data. Percent. Scale. Bar graph. Aquifer. Conserve.",
+   "dur": 8.8
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "PrmFLqDuwbRevZxrxA5l"
+}

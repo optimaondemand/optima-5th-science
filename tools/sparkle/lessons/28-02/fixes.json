@@ -1,0 +1,67 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.7.2, SC.5.N.1.1 · TEKS 5.10(A), 5.2(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.7.2, SC.5.N.1.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (28.02: SC.5.E.7.2, SC.5.N.1.1)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "font-weight=\"800\">&lt; 0.001% — Atmosphere</text>",
+  "replace": "font-weight=\"800\">about 0.001%: Atmosphere</text>",
+  "why": "Porter ticked \"Page cleanups\": USGS Where Is Earth's Water? gives the atmosphere 0.001% of all water (hero diagram)."
+ },
+ {
+  "find": "<div class=\"act-title\">📖 Before You Investigate</div>",
+  "replace": "<div class=\"act-title\">📖 Reading the Water Data</div>",
+  "why": "Same tick: the Investigate tab is hidden in the lean shape, so the header no longer points to it."
+ },
+ {
+  "find": "Not graded — just for you! See how much you understand.",
+  "replace": "Not graded, just for you! See how much you understand.",
+  "why": "Wording, same meaning: dash removed."
+ },
+ {
+  "find": "Use your scaled data from the Investigate tab. Open your notebook to a clean page.",
+  "replace": "Use your numbers from the ×10 machine (Part 1) and your graph from Part 4. Open your notebook to a clean page.",
+  "why": "Same tick: the Investigate tab is hidden; Part A now points to the Part 1 and Part 4 games."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use the percentages as evidence.",
+  "replace": "📋 Write your own claim. Use the percentages as evidence.",
+  "why": "Same tick: \"No starter\" builder notes removed."
+ },
+ {
+  "find": "📋 Cite at least two specific percentages. No starter.",
+  "replace": "📋 Cite at least two specific percentages.",
+  "why": "Same tick."
+ },
+ {
+  "find": "📋 Explain what the numbers mean for daily life. No starter.",
+  "replace": "📋 Explain what the numbers mean for daily life.",
+  "why": "Same tick."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Same tick (Revise is hidden by the lean shape)."
+ },
+ {
+  "find": "<img\n          src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Glacier_Bay_National_Park_and_Preserve_GLBA4427.jpg/960px-Glacier_Bay_National_Park_and_Preserve_GLBA4427.jpg\"\n          alt=\"A wide bay of dark blue ocean water with snow-capped, glacier-covered mountains behind it.\"\n          onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'; this.parentElement.querySelector('.lesson-figure-label').style.display='none';\"\n        />\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photo of a wide ocean bay with snowy, glacier-covered mountains in the distance.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/28-02-glacier-bay.jpg</div>\n        </div>",
+  "replace": "<img\n          src=\"images/nc/28-02-glacier-bay.jpg\"\n          alt=\"A wide bay of dark blue ocean water with snow-capped, glacier-covered mountains behind it.\"\n        />",
+  "why": "Porter ticked \"Real photo for the AI placeholder\": the hotlinked Commons file is now a local copy of the same NPS photo (public domain), and the hidden \"Suggested Image — Generate This\" box is removed. The Investigate tab is hidden, so the photo also leads the Part 2 game."
+ }
+]
