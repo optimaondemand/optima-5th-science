@@ -1,0 +1,32 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 659,
+  "counter_before": 902523,
+  "takes": "one take per clip, no retries",
+  "spent": 659,
+  "counter_after": 903182
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Today's notebook page comes from 1781. First, look at these eight real photos from space. Tap one, then tap the object it travels around. Build a tree that shows who orbits whom. Save it, and write why.",
+   "dur": 17.4
+  },
+  "k-part1": {
+   "text": "This is a real page printed in 1781. Tap a yellow line to read it in plain English, and find what William Herschel thought he had found. Then read his clues one at a time and decide: comet or planet?",
+   "dur": 16.04
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write out your sorting key and tell where Earth is. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 14.52
+  },
+  "k-words": {
+   "text": "Here are today's six words. Sun. Planet. Moon. Asteroid. Comet. Orbit.",
+   "dur": 8.59
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "rDuyi2WeviSOOSqdgXDE"
+}

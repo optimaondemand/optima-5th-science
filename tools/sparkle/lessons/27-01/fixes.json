@@ -1,0 +1,57 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.5.3 · TEKS 5.9(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.5.3</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (27.01: SC.5.E.5.3) and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "The giant outer planets have dozens each, and Mercury and Venus have none.</p>",
+  "replace": "The giant outer planets have many, from 16 at Neptune to 293 at Saturn, and Mercury and Venus have none.</p>",
+  "why": "Fact: \"dozens each\" was wrong for Neptune (16) and far too low for Jupiter (115) and Saturn (293). NASA Space Place moon counts (Jupiter as of April 2026, Saturn as of June 2026), checked December 1, 2026."
+ },
+ {
+  "find": "<td>Halley's Comet: icy, with a bright tail when it passes near the center every 76 years.</td>",
+  "replace": "<td>Halley's Comet: icy, with a bright tail when it passes near the center about every 76 years.</td>",
+  "why": "Porter ticked \"Halley\": NASA gives an average of 76 years, from 74.42 (1835 to 1910) to 79.25 (451 to 530). Table hidden with the Investigate tab; the same object is in the Part 4 key."
+ },
+ {
+  "find": "Not graded — just for you! See how much you understand.",
+  "replace": "Not graded, just for you! See how much you understand.",
+  "why": "Wording, same meaning: dash removed."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Name the best clues for sorting.",
+  "replace": "📋 Write your own claim. Name the best clues for sorting.",
+  "why": "Porter ticked \"Leftovers\": \"No starter\" builder notes removed."
+ },
+ {
+  "find": "📋 Use at least three objects from the lesson or table as examples. No starter.",
+  "replace": "📋 Use at least three objects from the lesson as examples.",
+  "why": "Same tick; also no reference to the hidden Investigate table (the six objects are in the Part 4 key)."
+ },
+ {
+  "find": "📋 Explain why those clues work. No starter.",
+  "replace": "📋 Explain why those clues work.",
+  "why": "Same tick."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Same tick (the tab is now Warm-Up; Revise is hidden by the lean shape)."
+ }
+]

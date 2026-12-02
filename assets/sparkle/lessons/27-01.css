@@ -1,0 +1,121 @@
+/* ───────────── 27.01: orbit tree, comet-or-planet clue meter, real-scale walk, comet tails, sorting key ───────────── */
+/* Warm-Up: who orbits whom? */
+.nc-ow-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 4px 0 8px; }
+.nc-ow-tree { background: radial-gradient(circle at 50% 0%, #1b2b5c, #0b1533 70%); border-radius: 14px; padding: 12px 8px 14px; overflow-x: auto; }
+.nc-ow-node { display: flex; flex-direction: column; align-items: center; }
+.nc-ow-kids { display: flex; gap: 8px; justify-content: center; margin-top: 10px; padding-top: 10px; border-top: 2px dashed rgba(255,255,255,.35); flex-wrap: wrap; }
+.nc-ow-card { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 78px; padding: 5px 4px 6px; border-radius: 12px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font: 800 11.5px/1.15 'Nunito', sans-serif; cursor: pointer; touch-action: none; user-select: none; }
+.nc-ow-card img { width: 60px; height: 60px; object-fit: cover; border-radius: 50%; pointer-events: none; background: #000; }
+.nc-ow-card.root { width: 96px; border-color: #ffc94d; }
+.nc-ow-card.root img { width: 76px; height: 76px; }
+.nc-ow-card.sel { outline: 3px solid #ffc94d; outline-offset: 1px; }
+.nc-ow-card.ok { border-color: #5fe08f; box-shadow: 0 0 0 2px #5fe08f; }
+.nc-ow-card.bad { border-color: #ff8a65; box-shadow: 0 0 0 2px #ff8a65; }
+.nc-ow-card.nc-dg-over { background: rgba(255,201,77,.35); }
+.nc-ow-card:disabled { cursor: default; opacity: 1; }
+.nc-ow-trayk { font: 800 12px 'Nunito', sans-serif; color: #7a6a58; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: .4px; }
+.nc-ow-tray { display: flex; flex-wrap: wrap; gap: 8px; background: #1a2347; border-radius: 12px; padding: 8px; }
+.nc-ow-tray[hidden], .nc-ow-trayk[hidden], .nc-ow-truth[hidden], .nc-ow-save[hidden], .nc-ow-clear[hidden] { display: none; }
+.nc-ow-truth { margin-top: 10px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; }
+
+/* Part 1: clue meter */
+.nc-cq-meter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 12px 0 4px; font: 900 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-cq-bar { position: relative; height: 18px; border-radius: 999px; background: linear-gradient(90deg, #8fd3ff, #d9d2f5 50%, #ffcf8a); box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.12); }
+.nc-cq-needle { position: absolute; top: -7px; width: 6px; height: 32px; margin-left: -3px; border-radius: 3px; background: #0E1C42; box-shadow: 0 0 0 2px #fff; transition: left .6s ease; }
+.nc-cq-say { text-align: center; font: 700 12.5px 'Nunito', sans-serif; color: #7a6a58; min-height: 16px; }
+.nc-cq-card { background: #fffaf0; border: 2px solid #ecdcbf; border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.nc-cq-n { font: 900 12px 'Nunito', sans-serif; color: #b0762a; text-transform: uppercase; letter-spacing: .5px; }
+.nc-cq-from { font: 700 12.5px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-cq-clue { margin: 6px 0 0; font: 800 16px/1.45 'Nunito', sans-serif; color: #2B1D12; }
+.nc-cq-done { margin: 8px 0 0; padding-left: 0; list-style: none; font: 600 13.5px 'Nunito', sans-serif; color: #3a2e22; display: grid; gap: 4px; }
+.nc-cq-done:empty { display: none; }
+.nc-cq-done b { color: #1f6b3a; font-weight: 800; }
+
+/* Part 2: real-scale walk */
+.nc-rs-view { position: relative; height: 150px; margin: 10px 0 6px; border-radius: 12px; overflow: hidden; background: #070d24; }
+.nc-rs-ruler span { position: absolute; bottom: 4px; transform: translateX(-50%); font: 800 11px 'Nunito', sans-serif; color: #9fb0d8; }
+.nc-rs-ruler span::before { content: ''; position: absolute; left: 50%; bottom: 15px; width: 1px; height: 8px; background: #5b6c99; }
+.nc-rs-belt { position: absolute; top: 18px; bottom: 26px; background: repeating-linear-gradient(90deg, rgba(160,135,110,.18) 0 4px, transparent 4px 9px); border-left: 1px dashed rgba(200,170,140,.4); border-right: 1px dashed rgba(200,170,140,.4); }
+.nc-rs-belt span { position: absolute; top: 2px; left: 4px; font: 700 10px 'Nunito', sans-serif; color: #cdb79a; white-space: nowrap; }
+.nc-rs-sun { position: absolute; top: 50%; transform: translate(-50%, -58%); width: 64px; height: 64px; }
+.nc-rs-sun img { width: 100%; height: 100%; border-radius: 50%; }
+.nc-rs-pl { position: absolute; top: 50%; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center; animation: nc-rs-pop .5s ease; }
+.nc-rs-pl img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.nc-rs-pl b { font: 800 11px 'Nunito', sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
+@keyframes nc-rs-pop { from { transform: translate(-50%, -62%) scale(.3); opacity: 0; } to { transform: translate(-50%, -62%) scale(1); opacity: 1; } }
+.nc-rs-me { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-size: 22px; }
+.nc-rs-me::after { content: ''; position: absolute; left: 50%; top: 28px; width: 2px; height: 104px; background: rgba(255,201,77,.6); }
+.nc-rs-ctl { display: flex; gap: 10px; align-items: center; }
+.nc-rs-range { flex: 1; accent-color: #0E1C42; }
+.nc-rs-read { font: 700 14px 'Nunito', sans-serif; color: #0E1C42; margin: 6px 0; }
+.nc-rs-pop { font: 700 14px 'Nunito', sans-serif; color: #1f6b3a; min-height: 20px; }
+.nc-rs-mini { position: relative; height: 40px; margin: 10px 6px 4px; }
+.nc-rs-mbar { position: absolute; left: 0; right: 0; top: 12px; height: 3px; border-radius: 2px; background: #d9cdbe; }
+.nc-rs-msun { position: absolute; left: 0; top: 0; transform: translateX(-50%); font-size: 18px; }
+.nc-rs-mme { position: absolute; top: 4px; width: 3px; height: 20px; margin-left: -1px; background: #e2a23a; }
+.nc-rs-md { position: absolute; top: 8px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.nc-rs-md i { width: 10px; height: 10px; border-radius: 50%; background: #0E1C42; }
+.nc-rs-md b { font: 800 9.5px 'Nunito', sans-serif; color: #3a2e22; }
+.nc-rs-md b.nc-rs-in { position: absolute; top: 12px; left: -6px; white-space: nowrap; }
+.nc-rs-md b { white-space: nowrap; }
+.nc-rs-table .nc-mt-r { grid-template-columns: 1.2fr 1fr 1fr; font-size: 13.5px; }
+.nc-rs-table .nc-mt-r.me { background: #eef6ff; }
+.nc-rs-walk[hidden], .nc-rs-ask[hidden] { display: none; }
+
+/* Part 3: comet tails */
+.nc-ct-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.nc-ct-steps span { font: 800 12px 'Nunito', sans-serif; padding: 3px 10px; border-radius: 999px; background: #f2ece3; color: #7a6a58; }
+.nc-ct-steps span.me { background: #0E1C42; color: #fff; }
+.nc-ct-steps span.ok { background: #e2f5e8; color: #1f6b3a; }
+.nc-ct-stage { max-width: 640px; margin: 0 auto; touch-action: none; user-select: none; }
+.nc-ct-stage svg { display: block; width: 100%; height: auto; cursor: crosshair; }
+.nc-ct-stars circle { fill: #cfd8f5; opacity: .7; }
+.nc-ct-orbit { fill: none; stroke: #6f86c9; stroke-width: 2; stroke-dasharray: 6 6; }
+.nc-ct-arrow { fill: none; stroke: #9fb0e8; stroke-width: 2; }
+.nc-ct-sun { fill: #ffc94d; filter: drop-shadow(0 0 10px #ffb300); }
+.nc-ct-lab, .nc-ct-num { fill: #fff; font: 800 13px 'Nunito', sans-serif; text-anchor: middle; }
+.nc-ct-num { fill: #ffc94d; }
+.nc-ct-tail { stroke: #8fd3ff; stroke-linecap: round; opacity: .8; }
+.nc-ct-tail.live { stroke: #b7e4ff; opacity: .95; }
+.nc-ct-tail.done { stroke: #7fe0a6; opacity: .65; }
+.nc-ct-head { fill: #fff; stroke: #8fd3ff; stroke-width: 2; }
+.nc-ct-grip { fill: #ffc94d; stroke: #0E1C42; stroke-width: 2; cursor: grab; }
+.nc-ct-grip:focus { outline: none; stroke: #fff; stroke-width: 3; }
+.nc-ct-lens { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 6px; }
+.nc-ct-photo { margin: 14px auto 6px; max-width: 420px; }
+.nc-ct-photo img { width: 100%; border-radius: 12px; display: block; }
+.nc-ct-photo figcaption { font: 600 13px 'Nunito', sans-serif; color: #5A4D3E; margin-top: 6px; }
+.nc-ct-photo[hidden], .nc-ct-ask[hidden], .nc-ct-check[hidden] { display: none; }
+
+/* Part 4: sorting key */
+.nc-ky-objs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.nc-ky-objs figure { margin: 0; text-align: center; }
+.nc-ky-objs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #000; }
+.nc-ky-objs figcaption { font: 700 11px/1.2 'Nunito', sans-serif; color: #3a2e22; }
+.nc-ky-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 6px 0; }
+.nc-ky-pool { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.nc-ky-q.used { border-style: dashed; color: #9A8E82; }
+.nc-ky-slots { margin: 12px 0 8px; padding-left: 22px; display: grid; gap: 8px; }
+.nc-ky-slots li { font: 700 13.5px 'Nunito', sans-serif; color: #3a2e22; }
+.nc-ky-slot { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; border: 2px dashed #b9ad9e; background: #fffaf0; font: 800 14px 'Nunito', sans-serif; color: #2B1D12; cursor: pointer; }
+.nc-ky-slot.full { border-style: solid; border-color: #0E1C42; background: #eef2fa; }
+.nc-ky-slot.fixed { border-color: #b9ad9e; background: #f2ece3; cursor: default; }
+.nc-ky-slot:disabled { opacity: 1; }
+.nc-ky-bin { display: block; margin: 3px 0 0 4px; font-size: 12.5px; color: #7a6a58; }
+.nc-ky-last { list-style: none; margin-left: -22px; font-size: 13.5px; }
+.nc-ky-table .nc-mt-r { grid-template-columns: 1.5fr 1fr 1fr; font-size: 13.5px; }
+.nc-ky-table .nc-mt-r.bad { background: #fff3ef; }
+.nc-ky-pl[hidden], .nc-ky-run[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .nc-ow-card { width: 66px; font-size: 10.5px; }
+  .nc-ow-card img { width: 48px; height: 48px; }
+  .nc-ow-card.root { width: 80px; }
+  .nc-ow-card.root img { width: 60px; height: 60px; }
+  .nc-ow-kids { gap: 5px; }
+  .nc-cq-meter { font-size: 12.5px; gap: 6px; }
+  .nc-rs-view { height: 132px; }
+  .nc-rs-pl img { width: 38px; height: 38px; }
+  .nc-ky-objs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nc-ky-pool { grid-template-columns: 1fr; }
+}

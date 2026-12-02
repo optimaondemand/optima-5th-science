@@ -1,0 +1,1269 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your orbit tree (Warm-Up)",
+   "Your clue meter (Part 1)",
+   "Neptune on the real-scale line (Part 2)",
+   "Your four comet tails (Part 3)",
+   "Your sorting key (Part 4)"
+  ]
+ },
+ "lesson": "27.01",
+ "prefix": "g5sci-27-1",
+ "page": 27,
+ "part": 1,
+ "title": "What Objects Are in Our Solar System?",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p"
+ ],
+ "leanHideText": [],
+ "opener": {
+  "kicker": "The Notebook Chain · Page 27",
+  "title": "What Objects Are in Our Solar System?",
+  "question": "What else shares our corner of space besides the Sun and Earth?",
+  "out": true,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that starts on our Moon and pulls back to Earth and the Moon, Mars, the asteroid Vesta, Jupiter with its moon Ganymede, Saturn, Halley's Comet, and Earth as one tiny dot seen from 3.7 billion miles away.",
+  "frames": [
+   {
+    "img": "images/nc/27-01-zoom-moon.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Our Moon",
+    "scale": "NASA Lunar Reconnaissance Orbiter, December 2010",
+    "line": "Start close to home. The Moon travels around Earth."
+   },
+   {
+    "img": "images/nc/27-01-zoom-earthmoon.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.66,
+    "fy": 0.83,
+    "label": "Earth and the Moon",
+    "scale": "two Galileo spacecraft pictures put together, 1992",
+    "line": "Earth and its Moon travel around the Sun together."
+   },
+   {
+    "img": "images/nc/27-01-zoom-mars.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.86,
+    "fy": 0.22,
+    "label": "Mars",
+    "scale": "Viking 1 orbiter, 1980",
+    "line": "Farther out is Mars, the fourth planet."
+   },
+   {
+    "img": "images/nc/27-01-zoom-vesta.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.13,
+    "fy": 0.16,
+    "label": "Vesta, an asteroid",
+    "scale": "Dawn spacecraft, July 24, 2011",
+    "line": "Past Mars is the asteroid belt. Vesta is one of its biggest rocks."
+   },
+   {
+    "img": "images/nc/27-01-zoom-jupiter.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.6,
+    "fy": 0.18,
+    "label": "Jupiter and its moon Ganymede",
+    "scale": "two Juno spacecraft pictures put together, 2021",
+    "line": "Jupiter is the biggest planet. Its moon Ganymede travels around it."
+   },
+   {
+    "img": "images/nc/27-01-zoom-saturn.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.88,
+    "fy": 0.2,
+    "label": "Saturn",
+    "scale": "Cassini spacecraft, 2008",
+    "line": "Saturn and its rings, far out where it is cold."
+   },
+   {
+    "img": "images/nc/27-01-zoom-halley.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.74,
+    "fy": 0.24,
+    "label": "Halley's Comet",
+    "scale": "photo from Easter Island, March 8, 1986",
+    "line": "A comet swings in from far away and grows a tail."
+   },
+   {
+    "img": "images/nc/27-01-zoom-dot.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.25,
+    "fy": 0.3,
+    "label": "Earth, one tiny dot",
+    "scale": "Voyager 1, February 14, 1990, about 3.7 billion miles from the Sun",
+    "line": "Look back. Earth is one tiny dot in a ray of sunlight."
+   }
+  ],
+  "credits": [
+   [
+    "Moon nearside, Lunar Reconnaissance Orbiter Wide Angle Camera mosaic",
+    "NASA/GSFC/Arizona State University",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO_5000.jpg"
+   ],
+   [
+    "The Earth and Moon (PIA00342), separate images combined",
+    "NASA/JPL",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:PIA00342_The_Earth_and_Moon.jpg"
+   ],
+   [
+    "Mars, Viking 1 Orbiter global mosaic (PIA04304)",
+    "NASA/USGS",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Mars_Valles_Marineris.jpeg"
+   ],
+   [
+    "Vesta in natural color, Dawn data from July 24, 2011",
+    "NASA/JPL/MPS/DLR/IDA/Björn Jónsson",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Vesta_in_natural_color.jpg"
+   ],
+   [
+    "Jupiter and Ganymede portrait, composite of Juno Perijove 35 images",
+    "NASA/SwRI/MSSS/Andrea Luck",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Jupiter_and_Ganymede_Portrait_-_Composite_Image_-_Nasa%E2%80%99s_Juno_PJ_35_(51664512987).png"
+   ],
+   [
+    "Saturn during Equinox (PIA11141)",
+    "NASA/JPL/Space Science Institute",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"
+   ],
+   [
+    "Comet Halley, March 8, 1986, Easter Island (International Halley Watch)",
+    "NASA/W. Liller",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg"
+   ],
+   [
+    "Pale Blue Dot Revisited (PIA23645), cropped",
+    "NASA/JPL-Caltech",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:PIA23645-Earth-PaleBlueDot-6Bkm-Voyager1-orig19900214-upd20200212.jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 17.4,
+    "text": "Today's notebook page comes from 1781. First, look at these eight real photos from space. Tap one, then tap the object it travels around. Build a tree that shows who orbits whom. Save it, and write why.",
+    "cues": [
+     {
+      "at": "real photos",
+      "sel": ".nc-ow-tray",
+      "fx": "glow"
+     },
+     {
+      "at": "Tap one",
+      "sel": ".nc-ow-card",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "Build a tree",
+      "sel": ".nc-ow-tree",
+      "fx": "point"
+     },
+     {
+      "at": "Save it",
+      "sel": ".nc-ow-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 16.04,
+    "text": "This is a real page printed in 1781. Tap a yellow line to read it in plain English, and find what William Herschel thought he had found. Then read his clues one at a time and decide: comet or planet?",
+    "cues": [
+     {
+      "at": "real page",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "his clues",
+      "sel": ".nc-cq-meter",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 14.52,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, write out your sorting key and tell where Earth is. Then tap evidence cards in the planner and build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "planner",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 8.59,
+    "text": "Here are today's six words. Sun. Planet. Moon. Asteroid. Comet. Orbit."
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "Sun",
+    "icon": "☀️",
+    "def": "The star at the center of our solar system. It holds everything else in orbit with its gravity."
+   },
+   {
+    "w": "planet",
+    "icon": "🌍",
+    "def": "A large, round object that orbits the Sun and has cleared its path of other big objects."
+   },
+   {
+    "w": "moon",
+    "icon": "🌙",
+    "def": "A natural object that orbits a planet. Earth has one moon."
+   },
+   {
+    "w": "asteroid",
+    "icon": "🪨",
+    "def": "A rocky or metal object, smaller than a planet, that orbits the Sun. Most are between Mars and Jupiter."
+   },
+   {
+    "w": "comet",
+    "icon": "☄️",
+    "def": "A ball of ice, dust, and rock. Near the Sun, it grows a glowing tail."
+   },
+   {
+    "w": "orbit",
+    "icon": "🔄",
+    "def": "The curved path one object takes around another, held by gravity."
+   }
+  ]
+ },
+ "orbits": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Who orbits whom?",
+  "intro": "These are eight real photos of objects in our solar system. Some travel around the Sun. Some travel around something else. Build a tree that shows what each one orbits.",
+  "job": [
+   "Tap a photo, then tap the object it travels around.",
+   "Place all seven, then save and write one reason."
+  ],
+  "objs": {
+   "sun": {
+    "name": "the Sun",
+    "img": "images/nc/27-01-c-sun.jpg",
+    "alt": "A real ultraviolet photo of the Sun, a glowing orange ball."
+   },
+   "earth": {
+    "name": "Earth",
+    "img": "images/nc/27-01-c-earth.jpg",
+    "alt": "A real photo of the whole Earth with blue oceans and white clouds."
+   },
+   "moon": {
+    "name": "the Moon",
+    "img": "images/nc/27-01-c-moon.jpg",
+    "alt": "A real photo of the full Moon, gray with dark patches and craters."
+   },
+   "mars": {
+    "name": "Mars",
+    "img": "images/nc/27-01-c-mars.jpg",
+    "alt": "A real photo of Mars, a tan and orange ball with a long canyon across it."
+   },
+   "jupiter": {
+    "name": "Jupiter",
+    "img": "images/nc/27-01-c-jupiter.jpg",
+    "alt": "A real photo of Jupiter with tan and white bands and a red oval storm."
+   },
+   "ganymede": {
+    "name": "Ganymede",
+    "img": "images/nc/27-01-c-ganymede.jpg",
+    "alt": "A real close-up photo of Ganymede, a gray, cratered world."
+   },
+   "vesta": {
+    "name": "Vesta",
+    "img": "images/nc/27-01-c-vesta.jpg",
+    "alt": "A real photo of Vesta, a lumpy gray rock with craters."
+   },
+   "halley": {
+    "name": "Halley's Comet",
+    "img": "images/nc/27-01-c-halley.jpg",
+    "alt": "A real photo of Halley's Comet, a bright head with a long glowing tail among stars."
+   }
+  },
+  "root": "sun",
+  "order": [
+   "earth",
+   "moon",
+   "mars",
+   "jupiter",
+   "ganymede",
+   "vesta",
+   "halley"
+  ],
+  "truth": {
+   "earth": "sun",
+   "moon": "earth",
+   "mars": "sun",
+   "jupiter": "sun",
+   "ganymede": "jupiter",
+   "vesta": "sun",
+   "halley": "sun"
+  },
+  "tray": "Not placed yet",
+  "pickSay": "Tap a photo to pick it up.",
+  "placeSay": "Now tap the object that {n} travels around.",
+  "loopSay": "That would make a loop. Pick a different object.",
+  "selfSay": "An object cannot orbit itself.",
+  "needSay": "Place all seven photos to save.",
+  "saveLabel": "🔒 Save my tree",
+  "editLabel": "✎ Change it",
+  "clearLabel": "↺ Start over",
+  "savedNote": "Saved. In Part 4 you will check your tree against the evidence.",
+  "lockedNote": "Locked. Green borders show the real orbits.",
+  "truthSay": "The evidence: {n} of your 7 objects orbit what you said.",
+  "wrongSay": "{a} really orbits {b}.",
+  "reasonPrompt": "Why did you put the photos where you did? Write one reason.",
+  "lineSaved": "My orbit tree:",
+  "orbitsWord": "orbits",
+  "credit": "Photos: NASA SDO; NASA Apollo 17; NASA LRO; NASA Viking; NASA/ESA Hubble (A. Simon); NASA/JPL-Caltech/SwRI/MSSS Juno; NASA Dawn (Björn Jónsson); NASA/W. Liller. All public domain."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1781",
+  "title": "Herschel: what is that new light?",
+  "intro": "This is a real page printed in 1781 by the Royal Society in London. William Herschel was looking through a telescope he built himself when he saw something new. Each yellow line has a plain English version.",
+  "img": "images/nc/27-01-herschel.jpg",
+  "w": 1400,
+  "h": 1883,
+  "tag": "Real source from 1781",
+  "alt": "A printed page from 1781 with the heading Account of a Comet, By Mr. Herschel, and a long paragraph in old type.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     27,
+     155
+    ],
+    "en": "Paper 32. An Account of a Comet, by Mr. Herschel, a member of the Royal Society. Sent in by Dr. Watson Jr. of Bath."
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     356,
+     419
+    ],
+    "en": "It was read out loud to the Royal Society on April 26, 1781."
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     515,
+     776
+    ],
+    "en": "On Tuesday, March 13, between ten and eleven at night, I was looking at the small stars near a star called H Geminorum. I noticed one that looked bigger than the rest.",
+    "tag": "notice"
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     778,
+     968
+    ],
+    "en": "It looked so big that I compared it with H Geminorum and another small star nearby. It was much bigger than both, so I suspected it was a comet.",
+    "tag": "guess"
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     972,
+     1296
+    ],
+    "en": "At that time I was measuring stars with very strong lenses. I had magnifiers of 227, 460, 932, 1,536 and 2,010 times ready to use."
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     1300,
+     1424
+    ],
+    "en": "When I first saw the comet, I was using the one that magnifies 227 times."
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     1428,
+     1556
+    ],
+    "en": "I knew that a stronger magnifier does not make stars look bigger. But it does make planets look bigger.",
+    "tag": "rule"
+   },
+   {
+    "x": [
+     29,
+     1371
+    ],
+    "y": [
+     1560,
+     1820
+    ],
+    "en": "So I tried 460 and 932 times. The comet grew bigger each time, as it should if it is not a star. The stars I compared it with did not grow."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line where Herschel says what he thought the new object was.",
+    "tag": "guess",
+    "yes": "Found it. He suspected it was a comet. Keep reading to see how he tested it.",
+    "no": "Not that one. Look in the middle of the first paragraph."
+   },
+   {
+    "q": "Hunt 2: Find the line with the rule Herschel used. What looks bigger in a stronger telescope?",
+    "tag": "rule",
+    "yes": "Yes. Stars stay tiny points, but planets look bigger. Now use his clues below.",
+    "no": "Not that one. Look near the bottom of the page."
+   }
+  ],
+  "credit": "Source: William Herschel, \"Account of a Comet,\" Philosophical Transactions of the Royal Society, volume 71 (1781), page 492, read April 26, 1781. Scan via the Internet Archive (philtrans06874267); not in copyright. Plain English: our wording."
+ },
+ "clues": {
+  "kicker": "Part 1 game · Clue by clue",
+  "title": "Comet or planet?",
+  "intro": "Herschel wrote \"comet\" at the top of his page. Read his clues one at a time. Does each clue point to a comet, to a planet, or could it be either one? Watch the meter.",
+  "job": [
+   "Read the clue, then pick what it points to.",
+   "Use all five clues, then decide what Herschel found."
+  ],
+  "left": "Comet",
+  "right": "Planet",
+  "start": 0.25,
+  "startSay": "Herschel's first guess: a comet",
+  "picks": [
+   {
+    "k": "comet",
+    "t": "☄️ Points to a comet"
+   },
+   {
+    "k": "either",
+    "t": "🤷 Could be either one"
+   },
+   {
+    "k": "planet",
+    "t": "🪐 Points to a planet"
+   }
+  ],
+  "list": [
+   {
+    "from": "Herschel's page, March 1781",
+    "clue": "A stronger magnifier made it look bigger, but the stars stayed tiny points.",
+    "k": "either",
+    "move": 0,
+    "yes": "Right. This proves it is not a star. Comets and planets both look bigger in a stronger telescope.",
+    "hints": {
+     "comet": "A comet would look bigger too, but so would a planet. Does this clue tell them apart?",
+     "planet": "A planet would look bigger, but so would a comet. Does this clue tell them apart?"
+    }
+   },
+   {
+    "from": "Herschel's notes, spring 1781",
+    "clue": "Over an hour or two, it moved slowly against the stars.",
+    "k": "either",
+    "move": 0,
+    "yes": "Right. Comets and planets both travel across the stars. This clue cannot tell them apart.",
+    "hints": {
+     "comet": "Comets move against the stars, but planets do too.",
+     "planet": "Planets move against the stars, but comets do too."
+    }
+   },
+   {
+    "from": "Herschel's notes, April 6, 1781",
+    "clue": "At 278 times, its edges looked perfectly sharp and clear.",
+    "k": "planet",
+    "move": 0.25,
+    "yes": "Yes. A planet has a hard, round edge. A comet's head looks fuzzy.",
+    "hints": {
+     "comet": "A comet's head is a fuzzy cloud of gas and dust. Would it have sharp edges?",
+     "either": "Think about a comet's fuzzy head. Does a sharp edge fit both?"
+    }
+   },
+   {
+    "from": "Herschel's notes, April 6, 1781",
+    "clue": "It showed no beard or tail at all.",
+    "k": "planet",
+    "move": 0.25,
+    "yes": "Yes. Planets never grow tails. Comets often do.",
+    "hints": {
+     "comet": "Comets are known for their tails. This one had none.",
+     "either": "Which kind of object grows a tail? Did this one have one?"
+    }
+   },
+   {
+    "from": "Other astronomers, soon after",
+    "clue": "They worked out its path. It goes around the Sun in an almost round circle, about twice as far out as Saturn.",
+    "k": "planet",
+    "move": 0.25,
+    "yes": "Yes. Planets travel in nearly round paths. Comets travel in long, stretched paths.",
+    "hints": {
+     "comet": "Comets travel in long, stretched paths that swing close to the Sun. Is this path stretched?",
+     "either": "Comet paths are long and stretched. Planet paths are almost round. Which is this?"
+    }
+   }
+  ],
+  "q": "So what did Herschel really find?",
+  "opts": [
+   {
+    "t": "A comet with no tail yet",
+    "hint": "Three clues point to a planet: sharp edges, no tail, and a round path around the Sun."
+   },
+   {
+    "t": "A new planet",
+    "ok": true
+   },
+   {
+    "t": "A star",
+    "hint": "Clue 1 ruled that out. Stars stay tiny points in a stronger telescope."
+   }
+  ],
+  "win": "Right. Herschel had found a new planet, the seventh from the Sun. It was later named Uranus.",
+  "wow": {
+   "k": "Wow",
+   "head": "Uranus was the first planet ever found with a telescope.",
+   "line": "Every planet out to Saturn had been known since ancient times. Herschel earned his living as a musician and built his own telescopes. He first called his planet a comet, and the evidence changed his mind."
+  },
+  "doneNote": "Clue meter saved to your notebook.",
+  "againLabel": "↺ Try the clues again",
+  "nextLabel": "Next clue ▶",
+  "line": "I followed five clues about Herschel's new object. Sharp edges, no tail, and a nearly round path around the Sun showed it was a planet, not a comet. It was Uranus.",
+  "credit": "Clues: Herschel, \"Account of a Comet,\" Philosophical Transactions 71 (1781), pages 492 to 501; NASA JPL Solar System Dynamics, \"Planetary Discovery Circumstances\"; Royal Museums Greenwich, \"The discovery of Uranus\"; NASA, \"Uranus Discovered\" (first planet found with a telescope)."
+ },
+ "scale": {
+  "kicker": "Part 2 game · Walk it",
+  "title": "Walk the real-scale line",
+  "intro": "Pretend the distance from the Sun to Earth is one big step. Walk out from the Sun. Each planet pops up where it really sits on this scale.",
+  "job": [
+   "First, guess how many steps it takes to reach Neptune.",
+   "Drag the walker, or press Walk, until you have found all eight planets."
+  ],
+  "guessQ": "If the Sun to Earth is one step, how many steps is the Sun to Neptune?",
+  "guess": [
+   {
+    "t": "About 8 steps",
+    "v": 8
+   },
+   {
+    "t": "About 30 steps",
+    "v": 30
+   },
+   {
+    "t": "About 300 steps",
+    "v": 300
+   }
+  ],
+  "guessSaved": "Your guess: {g}. Now walk and find out.",
+  "planets": [
+   {
+    "k": "mercury",
+    "name": "Mercury",
+    "au": 0.387,
+    "mi": "36.0",
+    "img": "images/nc/27-01-c-mercury.jpg"
+   },
+   {
+    "k": "venus",
+    "name": "Venus",
+    "au": 0.723,
+    "mi": "67.2",
+    "img": "images/nc/27-01-c-venus.jpg"
+   },
+   {
+    "k": "earth",
+    "name": "Earth",
+    "au": 1.0,
+    "mi": "93.0",
+    "img": "images/nc/27-01-c-earth.jpg"
+   },
+   {
+    "k": "mars",
+    "name": "Mars",
+    "au": 1.52,
+    "mi": "141.6",
+    "img": "images/nc/27-01-c-mars.jpg"
+   },
+   {
+    "k": "jupiter",
+    "name": "Jupiter",
+    "au": 5.2,
+    "mi": "483.7",
+    "img": "images/nc/27-01-c-jupiter.jpg"
+   },
+   {
+    "k": "saturn",
+    "name": "Saturn",
+    "au": 9.57,
+    "mi": "889.8",
+    "img": "images/nc/27-01-c-saturn.jpg"
+   },
+   {
+    "k": "uranus",
+    "name": "Uranus",
+    "au": 19.17,
+    "mi": "1,781.5",
+    "img": "images/nc/27-01-c-uranus.jpg"
+   },
+   {
+    "k": "neptune",
+    "name": "Neptune",
+    "au": 30.18,
+    "mi": "2,805.5",
+    "img": "images/nc/27-01-c-neptune.jpg"
+   }
+  ],
+  "sunImg": "images/nc/27-01-c-sun.jpg",
+  "belt": [
+   2.2,
+   3.2
+  ],
+  "beltLabel": "Asteroid belt (model)",
+  "innerLabel": "Mercury to Mars",
+  "max": 31,
+  "walkLabel": "▶ Walk",
+  "stopLabel": "■ Stop",
+  "stepsSay": "{s} steps from the Sun",
+  "foundSay": "{n} of 8 planets found",
+  "popSay": "{p}: {s} steps. Real distance: about {mi} million miles.",
+  "modelTag": "Distances are to scale. The planet pictures are made much bigger so you can see them. The asteroid belt band is a model.",
+  "tableH": [
+   "Planet",
+   "Steps from the Sun",
+   "Million miles"
+  ],
+  "after": "Your guess was {g}. The real answer: about 30 steps.",
+  "q": "Look at your table. Where is Earth?",
+  "opts": [
+   {
+    "t": "Third from the Sun, between Venus and Mars",
+    "ok": true
+   },
+   {
+    "t": "In the middle of all the planets",
+    "hint": "Count the rows in your table from the top. Four planets are much farther out."
+   },
+   {
+    "t": "Next to Jupiter",
+    "hint": "Jupiter is over 5 steps out. Earth is at 1 step."
+   }
+  ],
+  "win": "Right. Earth is the third planet. The four inner planets all fit inside two steps. The outer planets are spread far apart.",
+  "wow": {
+   "k": "Wow",
+   "head": "The outer solar system is mostly empty space.",
+   "line": "From Uranus to Neptune is about 11 steps on this line, more than ten times the whole trip from the Sun to Earth."
+  },
+  "doneNote": "Real-scale walk saved to your notebook.",
+  "againLabel": "↺ Walk again",
+  "line": "On a line where the Sun to Earth is one step, Mercury is 0.39 steps, Earth is 1, Jupiter is 5.2, and Neptune is about 30 steps. Earth is the third planet.",
+  "credit": "Distances: NASA Planetary Fact Sheet (mean distance from the Sun), checked December 1, 2026. Photos: NASA MESSENGER, Mariner 10, Apollo 17, Viking, Hubble, Cassini, Voyager 2; all public domain."
+ },
+ "tails": {
+  "kicker": "Part 3 game · Point it",
+  "title": "Point the comet's tail",
+  "intro": "This is a model of a comet's long path around the Sun. At each of four stops, drag the tail to point the way you think it goes. Then pick how long it is.",
+  "job": [
+   "At each stop, drag the tail around the comet's head.",
+   "Pick no tail, short or long, then check."
+  ],
+  "alt": "A model of a long, oval comet path with the Sun near one end and four numbered stops along the path.",
+  "stops": [
+   {
+    "name": "Stop 1: far away, coming in",
+    "deg": -30,
+    "len": "none",
+    "say": "Far from the Sun, the comet is a frozen ball. Nothing to make a tail yet."
+   },
+   {
+    "name": "Stop 2: closer, coming in",
+    "deg": -120,
+    "len": "short",
+    "say": "Closer in, the Sun warms the ice. Gas and dust start to stream away from the Sun."
+   },
+   {
+    "name": "Stop 3: swinging past the Sun",
+    "deg": 180,
+    "len": "long",
+    "say": "Closest to the Sun, the tail is longest. It still points away from the Sun."
+   },
+   {
+    "name": "Stop 4: heading back out",
+    "deg": 130,
+    "len": "short",
+    "say": "Going away, the tail is now in front of the comet. It still points away from the Sun."
+   }
+  ],
+  "lens": [
+   {
+    "k": "none",
+    "t": "No tail"
+   },
+   {
+    "k": "short",
+    "t": "Short tail"
+   },
+   {
+    "k": "long",
+    "t": "Long tail"
+   }
+  ],
+  "tol": 30,
+  "checkLabel": "✔ Check",
+  "nextLabel": "Next stop ▶",
+  "dirHint": "Look at where the Sun is. Which way do the Sun's light and wind push the gas and dust?",
+  "backHint": "Many people point the tail behind the comet, like smoke from a train. Look at the Sun instead.",
+  "lenHint": "Think about how close this stop is to the Sun. Is it warm enough for ice to turn to gas?",
+  "noneOk": "Right. No tail out here.",
+  "modelTag": "Model: the path, the Sun and the tails are drawn. Real comet paths are even longer.",
+  "photo": {
+   "img": "images/nc/27-01-halebopp.jpg",
+   "alt": "A real photo of Comet Hale-Bopp among stars, with a straight blue tail and a wider whitish tail.",
+   "cap": "Comet Hale-Bopp, March 14, 1997. The blue gas tail points straight away from the Sun. The wider dust tail curves a little.",
+   "credit": "Photo: ESO/E. Slawik, CC BY 4.0."
+  },
+  "q": "Why does a comet's tail always point away from the Sun?",
+  "opts": [
+   {
+    "t": "The Sun's light and the wind of particles from the Sun push the gas and dust away",
+    "ok": true
+   },
+   {
+    "t": "The tail trails behind the comet like smoke",
+    "hint": "Look at Stop 4. The tail was in front of the comet there."
+   },
+   {
+    "t": "Wind in space always blows the same way",
+    "hint": "There is no air in space. The push comes from the Sun, so it depends on where the Sun is."
+   }
+  ],
+  "win": "Right. Light and a wind of tiny particles stream out from the Sun in every direction, so the tail always points away from it.",
+  "doneNote": "Comet tails saved to your notebook.",
+  "againLabel": "↺ Try the stops again",
+  "line": "I pointed a comet's tail at four stops. Far out it had no tail. Near the Sun it was longest. Going away, the tail was in front of the comet. It always pointed away from the Sun.",
+  "credit": "Facts: NASA Space Place, \"What Is a Comet?\" (both tails point away from the Sun and grow longer closer to the Sun); NASA StarChild (heading away, the tail is in front)."
+ },
+ "keygame": {
+  "icon": "🗝️",
+  "cardTitle": "Sorting Key: Test Your Clues",
+  "cardIntro": "Now build a key that sorts the six mystery objects, and check your Warm-Up tree.",
+  "kicker": "Part 4 game · Build and run",
+  "title": "Build and run a sorting key",
+  "intro": "A sorting key asks yes or no questions in order. An object goes down the key until it gets a yes. Someone started this key, but one question is a bad one. Fill the empty slots, run it, and fix what goes wrong.",
+  "job": [
+   "Tap a question card, then tap a slot to put it there.",
+   "Press Run. Fix the key until all six objects land in the right group."
+  ],
+  "objs": [
+   {
+    "k": "sun",
+    "name": "Object 1: the Sun",
+    "img": "images/nc/27-01-c-sun.jpg",
+    "is": "Sun"
+   },
+   {
+    "k": "mars",
+    "name": "Object 2: Mars",
+    "img": "images/nc/27-01-c-mars.jpg",
+    "is": "planet"
+   },
+   {
+    "k": "ganymede",
+    "name": "Object 3: Ganymede",
+    "img": "images/nc/27-01-c-ganymede.jpg",
+    "is": "moon"
+   },
+   {
+    "k": "vesta",
+    "name": "Object 4: Vesta",
+    "img": "images/nc/27-01-c-vesta.jpg",
+    "is": "asteroid"
+   },
+   {
+    "k": "halley",
+    "name": "Object 5: Halley's Comet",
+    "img": "images/nc/27-01-c-halley.jpg",
+    "is": "comet"
+   },
+   {
+    "k": "jupiter",
+    "name": "Object 6: Jupiter",
+    "img": "images/nc/27-01-c-jupiter.jpg",
+    "is": "planet"
+   }
+  ],
+  "qs": [
+   {
+    "k": "light",
+    "t": "Does it make its own light?",
+    "yes": [
+     "sun"
+    ]
+   },
+   {
+    "k": "orbitp",
+    "t": "Does it orbit a planet?",
+    "yes": [
+     "ganymede"
+    ]
+   },
+   {
+    "k": "tail",
+    "t": "Does it grow a tail near the Sun?",
+    "yes": [
+     "halley"
+    ]
+   },
+   {
+    "k": "cleared",
+    "t": "Is it big and round, with its path cleared of other big objects?",
+    "yes": [
+     "mars",
+     "jupiter"
+    ]
+   },
+   {
+    "k": "big",
+    "t": "Is it bigger than Mercury?",
+    "yes": [
+     "sun",
+     "ganymede",
+     "jupiter",
+     "mars"
+    ]
+   },
+   {
+    "k": "rings",
+    "t": "Does it have rings?",
+    "yes": [
+     "jupiter"
+    ]
+   }
+  ],
+  "slots": [
+   {
+    "bin": "Sun",
+    "fixed": "light"
+   },
+   {
+    "bin": "moon",
+    "start": "big"
+   },
+   {
+    "bin": "comet"
+   },
+   {
+    "bin": "planet"
+   }
+  ],
+  "lastBin": "asteroid",
+  "yesWord": "yes",
+  "noWord": "no",
+  "slotSay": "Slot {n}: if yes, it is a",
+  "lastSay": "If every answer is no, it is an",
+  "pickSay": "Tap a question card, then tap a slot.",
+  "emptySay": "Fill every slot before you run the key.",
+  "runLabel": "▶ Run the key",
+  "tableH": [
+   "Object",
+   "Path",
+   "Lands in"
+  ],
+  "allOk": "All six objects landed in the right group. Your key works.",
+  "someBad": "{n} of 6 landed in the wrong group. Look at the ❌ rows. Which question sent them the wrong way?",
+  "stuckHint": "Mars and Jupiter are bigger than Mercury, but they are planets. Size does not make something a moon. What does a moon orbit?",
+  "reveal": {
+   "title": "Your Warm-Up tree vs the evidence",
+   "score": "Your Warm-Up tree: {n} of 7 objects orbit what you said.",
+   "good": "Your tree matches the evidence.",
+   "fix": "Look back at the Warm-Up: green borders now show the real orbits.",
+   "notSaved": "Save your tree in the Warm-Up to compare it with the evidence."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "Run Pluto through your key.",
+   "line": "Pluto makes no light, orbits the Sun, has no tail, and is round, but its path is full of other icy objects. Your key sends it to the last group. In 2006, scientists made a new group for worlds like it: dwarf planets.",
+   "btn": "Run Pluto",
+   "pluto": "Pluto: no, no, no, no. Lands in: asteroid group. Scientists call it a dwarf planet."
+  },
+  "doneNote": "Sorting key saved to your notebook.",
+  "againLabel": "↺ Build the key again",
+  "line": "My sorting key: {key}. All six mystery objects landed in the right group.",
+  "credit": "Key questions use the lesson's vocabulary. Facts: NASA (Ganymede is larger than Mercury; Vesta orbits in the main asteroid belt; Halley's Comet; Jupiter's faint rings); International Astronomical Union, 2006 (dwarf planets)."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-ct",
+   "title": "A real asteroid, turning",
+   "src": "assets/video/27-01-vesta-spin.mp4",
+   "poster": "images/nc/27-01-vesta-poster.jpg",
+   "intro": "NASA's Dawn spacecraft took these pictures of the asteroid Vesta on July 24, 2011, from about 3,200 miles away. Vesta turns once in about five hours. Here it is played fast.",
+   "look": [
+    "Find the bumps and craters as it turns.",
+    "Vesta is lumpy, not round like a planet.",
+    "It has no tail. It is rock, not ice."
+   ],
+   "credit": "Video: \"Vesta Full Rotation Movie\" (PIA14321), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, public domain. 16 seconds, no sound."
+  },
+  "data": {
+   "host": ".nc-rs",
+   "after": ".nc-rs-wow",
+   "title": "How many moons does each planet have?",
+   "intro": "Each bar shows how many known moons a planet has. Astronomers keep finding more, so these numbers grow.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Find the planet with the most known moons."
+   ],
+   "bars": [
+    {
+     "name": "Mer",
+     "v": 0,
+     "color": "#8a8f99",
+     "full": "Mercury"
+    },
+    {
+     "name": "Ven",
+     "v": 0,
+     "color": "#d9b77a",
+     "full": "Venus"
+    },
+    {
+     "name": "Ear",
+     "v": 1,
+     "color": "#3f86d9",
+     "full": "Earth"
+    },
+    {
+     "name": "Mar",
+     "v": 2,
+     "color": "#c8643a",
+     "full": "Mars"
+    },
+    {
+     "name": "Jup",
+     "v": 115,
+     "color": "#c99a6b",
+     "full": "Jupiter"
+    },
+    {
+     "name": "Sat",
+     "v": 293,
+     "color": "#e2a23a",
+     "full": "Saturn"
+    },
+    {
+     "name": "Ura",
+     "v": 29,
+     "color": "#6cc6cf",
+     "full": "Uranus"
+    },
+    {
+     "name": "Nep",
+     "v": 16,
+     "color": "#3f5fd9",
+     "full": "Neptune"
+    }
+   ],
+   "unit": "moons",
+   "step": 50,
+   "ylabel": "known moons",
+   "ask": "Which planet has the most known moons?",
+   "opts": [
+    {
+     "t": "Jupiter",
+     "hint": "Jupiter has 115. Is there a taller bar?"
+    },
+    {
+     "t": "Saturn",
+     "ok": true
+    },
+    {
+     "t": "Earth",
+     "hint": "Earth has just one moon."
+    }
+   ],
+   "win": "Right. Saturn has 293 known moons, more than all the other planets put together. Mercury and Venus have none.",
+   "alt": "A bar chart of known moons for each planet: Mercury 0, Venus 0, Earth 1, Mars 2, Jupiter 115, Saturn 293, Uranus 29, Neptune 16.",
+   "credit": "Data: NASA Space Place, \"How Many Moons Does Each Planet Have?\" (Jupiter as of April 2026, Saturn as of June 2026), checked December 1, 2026."
+  },
+  "cabinet": {
+   "title": "A real asteroid you can spin",
+   "model": "assets/models/27-01-bennu.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D shape model of the asteroid Bennu: a gray, diamond-shaped rock with a ridge around its middle.",
+   "text": "This is NASA's 3D shape model of the asteroid Bennu. Bennu is about one third of a mile wide. On October 20, 2020, the spacecraft touched it and grabbed rocks and dust, and on September 24, 2023, it dropped them off on Earth. Spin it and find the ridge around its middle.",
+   "credit": "3D model: Asteroid 101955 Bennu, NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines; shape only, colored gray by us. Facts: NASA Bennu and OSIRIS-REx pages.",
+   "slot": 27
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-2"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-3": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-3"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Herschel sorted a new object with evidence, one clue at a time. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My sorting key",
+    "prompt": "Write your sorting key as yes or no questions, in order. Then tell where each of the six mystery objects landed.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "Where Earth is",
+    "prompt": "Describe where Earth is in the solar system. Name its two neighbor planets and tell what Earth orbits.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus, Ch. 5",
+   "what": "How does Earth's spin move shadows and stars?"
+  },
+  {
+   "page": 27,
+   "who": "1781 · Herschel",
+   "what": "Comet or planet? What else shares our space?",
+   "you": true
+  },
+  {
+   "page": 27,
+   "who": "Next: Comparing planet properties",
+   "what": "Size, distance and more, planet by planet."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "In 1781, Herschel's new object looked bigger in a stronger telescope, but the stars did not, so it was not a star.",
+   "Herschel's object had sharp edges, no tail, and a nearly round path around the Sun. It was a planet, Uranus.",
+   "Ganymede is bigger than Mercury, but it orbits Jupiter, so it is a moon.",
+   "Vesta is a rocky object about 525 km wide in the belt between Mars and Jupiter. It orbits the Sun and has no tail, so it is an asteroid.",
+   "A comet's tail always points away from the Sun, even when the comet is heading away from it.",
+   "On a line where the Sun to Earth is one step, Earth is the third planet and Neptune is about 30 steps out."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your orbit tree and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your sorting key, and where Earth is).",
+  "C-E-R: a claim, at least three objects as evidence, and your reasoning."
+ ]
+}
