@@ -1,0 +1,35 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 631,
+  "counter_before": 983525,
+  "takes": "one take per clip, no retries",
+  "spent": 631,
+  "prices": {
+   "k-warmup": 169,
+   "k-part1": 186,
+   "k-assign": 186,
+   "k-words": 90
+  }
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Here are two days in the same town. Set the five gauges for each day: temperature, air pressure, humidity, wind, and precipitation. Then save your guesses and write why.",
+   "dur": 12.96
+  },
+  "k-part1": {
+   "text": "Robert FitzRoy printed this book in 1863. Tap a yellow line to read it in plain English. Find the warning sign for a storm, and the sign for snow. Then read his barometer for three days.",
+   "dur": 14.88
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Write your own weather report in Part A, and answer the two Part B questions. In Part C, explain your forecasts and FitzRoy's rule. Then build your C-E-R.",
+   "dur": 15.2
+  },
+  "k-words": {
+   "text": "Here are today's six words. Weather. Air temperature. Air pressure. Humidity. Wind. Sleet.",
+   "dur": 9.04
+  }
+ }
+}

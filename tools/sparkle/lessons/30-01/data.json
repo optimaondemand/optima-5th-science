@@ -1,0 +1,1207 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your weather gauges (Warm-Up)",
+   "Your barometer log (Part 1)",
+   "Your weather station (Part 2)",
+   "Your layered sky (Part 3)",
+   "Your five-day forecasts (Part 5)"
+  ]
+ },
+ "lesson": "30.01",
+ "prefix": "g5sci-30-1",
+ "page": 30,
+ "part": 1,
+ "title": "What Factors Determine Weather?",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper"
+ ],
+ "leanHideText": [],
+ "opener": {
+  "kicker": "The Notebook Chain · Page 30",
+  "title": "What Factors Determine Weather?",
+  "question": "What makes today's weather different from yesterday's?",
+  "out": false,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that follows one storm from space to the street: a big low-pressure storm swirling over North America seen by a weather satellite, a supercell thunderstorm over Kansas, a hand holding hailstones over hail-covered grass, and a clear blue sky afterward.",
+  "frames": [
+   {
+    "img": "images/nc/30-01-zoom-goes.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "A storm from space",
+    "scale": "GOES East weather satellite, October 6, 2019",
+    "line": "Low air pressure makes the clouds swirl over a whole continent."
+   },
+   {
+    "img": "images/nc/30-01-zoom-storm.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "A thunderstorm over Kansas",
+    "scale": "NOAA storm scientists, May 27, 2019",
+    "line": "Warm, wet air rises fast and builds a giant thundercloud."
+   },
+   {
+    "img": "images/nc/30-01-zoom-hail.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Hail on the ground",
+    "scale": "after a summer storm, June 17, 2023",
+    "line": "Inside the storm, ice grew into hailstones and fell."
+   },
+   {
+    "img": "images/nc/30-01-zoom-clear.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "The next day",
+    "scale": "a clear sky over Wisconsin fields",
+    "line": "The pressure rose, the air dried out, and the sky cleared."
+   }
+  ],
+  "credits": [
+   [
+    "GOES East Watches Large Low Pressure Storm System (NESDIS 2019-10-07), cropped",
+    "NOAA",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:GOES_East_Watches_Large_Low_Pressure_Storm_System_(NESDIS_2019-10-07).jpg"
+   ],
+   [
+    "Supercell thunderstorm in Kansas, cropped",
+    "NOAA National Severe Storms Laboratory (Mike Coniglio)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Supercell-thunderstorm-in-Kansas.jpg"
+   ],
+   [
+    "Kroupy (hail), cropped",
+    "Karel Štípek",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Kroupy.jpg"
+   ],
+   [
+    "Blue sky over fields, Governor Dodge State Park, Wisconsin, cropped",
+    "Yinan Chen",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Gfp-wisconsin-governor-dodge-state-park-blue-sky-over-fields.jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 13,
+    "text": "Here are two days in the same town. Set the five gauges for each day: temperature, air pressure, humidity, wind, and precipitation. Then save your guesses and write why.",
+    "cues": [
+     {
+      "at": "two days",
+      "sel": ".nc-gz-days",
+      "fx": "glow"
+     },
+     {
+      "at": "five gauges",
+      "sel": ".nc-gz-g",
+      "fx": "point",
+      "i": 0
+     },
+     {
+      "at": "save your guesses",
+      "sel": ".nc-gz-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 15,
+    "text": "Robert FitzRoy printed this book in 1863. Tap a yellow line to read it in plain English. Find the warning sign for a storm, and the sign for snow. Then read his barometer for three days.",
+    "cues": [
+     {
+      "at": "book",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "barometer",
+      "sel": ".nc-brm-dial",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 15,
+    "text": "Now add your page to the chain. Write your own weather report in Part A, and answer the two Part B questions. In Part C, explain your forecasts and FitzRoy's rule. Then build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part A",
+      "sel": "#parta-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "C-E-R",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9,
+    "text": "Here are today's six words. Weather. Air temperature. Air pressure. Humidity. Wind. Sleet."
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "weather",
+    "icon": "🌦️",
+    "def": "What the air is like at one place and time: hot or cold, wet or dry, calm or windy."
+   },
+   {
+    "w": "air temperature",
+    "icon": "🌡️",
+    "def": "How hot or cold the air is. It is measured with a thermometer."
+   },
+   {
+    "w": "air pressure",
+    "icon": "⏲️",
+    "def": "The weight of the air pushing down on Earth. Falling pressure often means a storm is coming."
+   },
+   {
+    "w": "humidity",
+    "icon": "💧",
+    "def": "How much water vapor is in the air. High humidity makes air feel sticky."
+   },
+   {
+    "w": "wind",
+    "icon": "🌬️",
+    "def": "Air moving from one place to another. We measure its speed and the direction it comes from."
+   },
+   {
+    "w": "sleet",
+    "icon": "🧊",
+    "def": "Little ice pellets. They form when falling snow partly melts, then refreezes before it lands."
+   }
+  ]
+ },
+ "source": {
+  "kicker": "Part 1 game · Pages from 1863",
+  "title": "FitzRoy: reading the barometer",
+  "intro": "Robert FitzRoy was a sea captain who wanted to save sailors from storms. In 1861 he started sending out the first public weather forecasts. This is a real page spread from his Weather Book, printed in London in 1863. Each yellow line has a plain English version.",
+  "img": "images/nc/30-01-fitzroy.jpg",
+  "w": 1340,
+  "h": 4360,
+  "tag": "Real source from 1863",
+  "alt": "Two printed pages from 1863, pages 16 and 17 of FitzRoy's Weather Book, with rules for reading the barometer and thermometer.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     47,
+     172
+    ],
+    "en": "...may be expected from the southeast, south, or southwest."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     172,
+     297
+    ],
+    "en": "In winter, a big drop in the barometer while the thermometer is low (30° to 40°) means snow is coming.",
+    "tag": "snow"
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     297,
+     669
+    ],
+    "en": "There are exceptions. Before cold north winds bring rain, hail or snow, the barometer sometimes rises, just because the wind is changing. People who see only the rise expect good weather right away, and they are fooled."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     669,
+     919
+    ],
+    "en": "When the barometer is a little low (about 29 and a half inches at sea level), a rise may mean less wind, a change toward the north, or drier weather;"
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     919,
+     1167
+    ],
+    "en": "but after it has been very low, about 29 inches, the first rise usually comes before strong wind and heavy squalls from the northwest, north or northeast."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     1167,
+     1544
+    ],
+    "en": "After that, a slowly rising barometer means better weather, if the thermometer falls. If it stays warm, more wind from the south or southwest will probably follow, especially if the rise was sudden or jumpy."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     1544,
+     1855
+    ],
+    "en": "The most dangerous wind shifts, and the worst gales from the north, come soon after the barometer starts rising from a very low point."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     1855,
+     2165
+    ],
+    "en": "Whether the barometer is falling or rising tells you more about coming weather than how high it is. Still, a reading above 30 inches at sea level points to fine weather and"
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     2239,
+     2425
+    ],
+    "en": "gentle winds, except that winds from the east or north can sometimes blow hard for a while, even with a high barometer."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     2425,
+     2738
+    ],
+    "en": "A quick rise means the weather is still unsettled. A slow, long rise means the opposite. A steady barometer, together with dry air, means very fine weather that will last."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     2738,
+     2988
+    ],
+    "en": "A rapid and big fall is a sign of stormy weather and rain (or snow). A barometer that keeps going up and down means unsettled, unpleasant weather.",
+    "tag": "storm"
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     2988,
+     3175
+    ],
+    "en": "The lowest readings come with gales from the southeast, south or southwest. The highest readings come with wind from the northwest, north or northeast, or with calm."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     3175,
+     3549
+    ],
+    "en": "The barometer usually falls for a south wind and rises for a north wind, but sometimes it is the other way around. Then the south wind is dry and fine, or the north wind is violent with rain, snow or hail, sometimes with lightning."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     3549,
+     3988
+    ],
+    "en": "When the barometer sinks a lot, strong wind and rain (maybe with hail) or snow will follow. The wind will come from the north if the thermometer is low, and from the south if it is high. Sometimes a low barometer brings only lightning, while the storm is far away."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     3988,
+     4174
+    ],
+    "en": "A sudden fall of the barometer with a west wind is sometimes followed by a violent storm from the northwest, north or northeast."
+   },
+   {
+    "x": [
+     10,
+     1330
+    ],
+    "y": [
+     4174,
+     4355
+    ],
+    "en": "If a gale starts from the east and the wind turns toward the south, the barometer keeps falling until a big change is near."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line that warns that stormy weather is coming.",
+    "tag": "storm",
+    "yes": "Found it. \"A rapid and considerable fall is a sign of stormy weather.\" Watch the barometer fall fast in the game below.",
+    "no": "Not that one. Look for \"a rapid and considerable fall\" on page 17."
+   },
+   {
+    "q": "Hunt 2: Find the line that says when to expect snow.",
+    "tag": "snow",
+    "yes": "Yes. In winter, a big fall with the thermometer at 30° to 40° means snow. Two tools together make a better forecast than one.",
+    "no": "Not that one. Look for \"foretells snow\" near the top of page 16."
+   }
+  ],
+  "credit": "Source: Robert FitzRoy, The Weather Book: A Manual of Practical Meteorology (London: Longman, Green, Longman, Roberts, & Green, 1863), pages 16 and 17. Scan via the Internet Archive (weatherbookmanua00fitz), public domain. Plain English: our wording."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-brm",
+   "title": "A thunderstorm building",
+   "src": "assets/video/30-01-storm.mp4",
+   "poster": "images/nc/30-01-storm-poster.jpg",
+   "intro": "This time-lapse shows a line of thunderstorms over the Front Range of Colorado, sped up. Warm, moist air rises, cools, and its water vapor condenses into towering clouds.",
+   "look": [
+    "Watch the cloud tops bubble upward: that's rising air.",
+    "Find the flat, spread-out top: the storm has hit the top of the lower atmosphere.",
+    "Look for rain falling from the dark base."
+   ],
+   "credit": "Video: \"Time Lapse of Thunderstorms,\" Sean D. Korbitz, CC BY 3.0, via Wikimedia Commons. Trimmed to 16 seconds, no sound."
+  },
+  "data": {
+   "host": ".nc-clim",
+   "after": ".nc-clim",
+   "title": "Three climates, one country",
+   "intro": "Climate is the usual weather of a place over many years. These are NOAA's official yearly average temperatures for three real weather stations.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Find the coldest place. Is it cold because it's far north, or because it's high up?"
+   ],
+   "bars": [
+    {
+     "name": "Miami",
+     "v": 77.4,
+     "color": "#ff7a59",
+     "full": "Miami, Florida (near the equator side of the U.S., by the ocean, 29 ft up)"
+    },
+    {
+     "name": "Leadville",
+     "v": 34.6,
+     "color": "#7d5fff",
+     "full": "Leadville, Colorado (about 9,900 ft up in the Rocky Mountains)"
+    },
+    {
+     "name": "Utqiaġvik",
+     "v": 13.7,
+     "color": "#3f86d9",
+     "full": "Utqiaġvik (Barrow), Alaska (far north, on the Arctic Ocean)"
+    }
+   ],
+   "unit": "°F a year on average",
+   "step": 20,
+   "ylabel": "°F",
+   "ask": "Leadville and Miami are both in the U.S. Why is Leadville so much colder?",
+   "opts": [
+    {
+     "t": "It is very high up: higher places are colder.",
+     "ok": true
+    },
+    {
+     "t": "It is right next to the ocean.",
+     "hint": "Leadville is in the middle of the Rocky Mountains, far from the ocean. Look at how high it is."
+    },
+    {
+     "t": "It is farther north than Alaska.",
+     "hint": "Utqiaġvik, Alaska is much farther north. What's special about Leadville?"
+    }
+   ],
+   "win": "Right. Elevation matters: Leadville is about 9,900 feet up, so it averages about 43 degrees colder than Miami. Utqiaġvik is cold because of latitude: it's far north.",
+   "alt": "A bar chart of yearly average temperature: Miami 77.4°F, Leadville 34.6°F, Utqiaġvik 13.7°F.",
+   "credit": "Data: NOAA NCEI, U.S. Climate Normals 1991–2020 (annual mean temperature: Miami Intl Airport 77.4°F; Leadville Lake County Airport 34.6°F, elevation 3,027 m; Utqiaġvik/Barrow Post-Rogers Airport 13.7°F), checked December 2, 2026."
+  }
+ },
+ "partA": {
+  "head": "--- PART A: MY WEATHER REPORT ---"
+ },
+ "assignment": {
+  "hideQ": [
+   "partb-3"
+  ],
+  "renumber": {
+   "partb-1": "2",
+   "partb-2": "3"
+  },
+  "keep": [
+   "partb-1",
+   "partb-2"
+  ],
+  "partBSub": "Answer in complete sentences using the lesson and your forecast cards from Part 5.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "FitzRoy read the barometer and saved ships. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My best forecast",
+    "prompt": "Pick one day from Part 5. Which readings did you use, what did you predict, and what happened? Use numbers.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "FitzRoy's rule",
+    "prompt": "Explain FitzRoy's rule about a rapid fall of the barometer in your own words. Why does falling pressure often bring clouds and rain?",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus, Ch. 5",
+   "what": "How does Earth's spin move shadows and stars?"
+  },
+  {
+   "page": 27,
+   "who": "1781 · Herschel",
+   "what": "Comet or planet? What else shares our space?"
+  },
+  {
+   "page": 27,
+   "who": "1783 · Herschel, pp. 13–14",
+   "what": "How big is the new planet, and how do planets compare?"
+  },
+  {
+   "page": 28,
+   "who": "1777 · Cook",
+   "what": "Where is most of Earth's water?"
+  },
+  {
+   "page": 28,
+   "who": "1777 · Cook, p. 54",
+   "what": "How much of Earth's water can we use?"
+  },
+  {
+   "page": 29,
+   "who": "1687 · Halley",
+   "what": "How does water move through Earth's systems?"
+  },
+  {
+   "page": 29,
+   "who": "1691 · Halley, pp. 471–472",
+   "what": "How is every drop connected to the ocean?"
+  },
+  {
+   "page": 30,
+   "who": "1863 · FitzRoy",
+   "what": "What factors determine weather?",
+   "you": true
+  },
+  {
+   "page": 30,
+   "who": "Next: Weather data",
+   "what": "What does the data say about precipitation?"
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "On the stormy Monday the pressure was falling fast and the humidity was 90%; 1.2 inches of rain fell.",
+   "On the clear Tuesday the pressure was rising and the humidity was 40%; no rain fell.",
+   "FitzRoy: \"A rapid and considerable fall is a sign of stormy weather and rain (or snow).\"",
+   "FitzRoy: in winter, a big fall with the thermometer at 30° to 40° foretells snow.",
+   "Snow that melts in a warm layer and refreezes in deep cold air near the ground lands as sleet.",
+   "Hail grows in strong thunderstorm updrafts, even on hot summer days."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your ten gauges and one reason.",
+  "Part A: your own weather report with all five factors.",
+  "Part B: questions 2 and 3, in complete sentences.",
+  "Part C: your notebook page (your best forecast and FitzRoy's rule).",
+  "C-E-R: a claim, at least two pieces of station data as evidence, and your reasoning."
+ ],
+ "gauges": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Set the gauges",
+  "intro": "Monday was hot and sticky, and a thunderstorm dumped rain on the town. Tuesday, in the same town, was cool, dry and clear. What would five weather tools have shown each day?",
+  "job": [
+   "For each day, tap a side of each gauge.",
+   "Set all ten, save, and write one reason."
+  ],
+  "days": [
+   {
+    "k": "d1",
+    "name": "Monday",
+    "img": "images/nc/30-01-day-storm.jpg",
+    "alt": "Sheets of rain pouring from a dark thunderstorm over flat land.",
+    "real": {
+     "temp": "b",
+     "pres": "a",
+     "hum": "b",
+     "wind": "b",
+     "prec": "b"
+    },
+    "realTxt": {
+     "temp": "84°F",
+     "pres": "falling fast",
+     "hum": "90%",
+     "wind": "from the south, 15 mph, gusts",
+     "prec": "1.2 inches (thunderstorm)"
+    }
+   },
+   {
+    "k": "d2",
+    "name": "Tuesday",
+    "img": "images/nc/30-01-day-clear.jpg",
+    "alt": "A clear blue sky over green fields and trees.",
+    "real": {
+     "temp": "a",
+     "pres": "b",
+     "hum": "a",
+     "wind": "a",
+     "prec": "a"
+    },
+    "realTxt": {
+     "temp": "74°F",
+     "pres": "rising",
+     "hum": "40%",
+     "wind": "from the northwest, 8 mph",
+     "prec": "none"
+    }
+   }
+  ],
+  "gauges": [
+   {
+    "k": "temp",
+    "icon": "🌡️",
+    "name": "Air temperature",
+    "a": "Cool",
+    "b": "Hot"
+   },
+   {
+    "k": "pres",
+    "icon": "⏲️",
+    "name": "Air pressure",
+    "a": "Falling",
+    "b": "Rising"
+   },
+   {
+    "k": "hum",
+    "icon": "💧",
+    "name": "Humidity",
+    "a": "Dry",
+    "b": "Sticky"
+   },
+   {
+    "k": "wind",
+    "icon": "🌬️",
+    "name": "Wind",
+    "a": "Light",
+    "b": "Gusty"
+   },
+   {
+    "k": "prec",
+    "icon": "🌧️",
+    "name": "Precipitation",
+    "a": "None",
+    "b": "Rain"
+   }
+  ],
+  "needSay": "Set all ten gauges to save.",
+  "countSay": "{n} of 10 gauges set",
+  "saveLabel": "🔒 Save my gauges",
+  "editLabel": "✎ Change them",
+  "savedNote": "Saved. In Part 5 you'll see the real station data for these two days.",
+  "lockedNote": "Locked. The station data is on your gauges now.",
+  "truthHead": "Station data for these two days (from the lesson's weather station table):",
+  "matchSay": "You matched {n} of 10.",
+  "reasonPrompt": "Why did you set the gauges that way? Write one reason.",
+  "lineHead": "--- WARM-UP: SET THE GAUGES ---",
+  "credit": "Photos: Thunderstorm, NOAA Photo Library (public domain); Blue sky over fields in Wisconsin, Yinan Chen (public domain). Via Wikimedia Commons."
+ },
+ "barolog": {
+  "kicker": "Part 1 game · Tap and log",
+  "title": "Read FitzRoy's barometer",
+  "intro": "A dial barometer's needle can stick a little. Sailors tapped the glass gently so the needle could swing to the true reading. Read this barometer every 6 hours for 3 days and log each reading.",
+  "job": [
+   "Press ⏩ 6 hours later. Tap the glass, then log the reading.",
+   "Log all 12 readings, then find FitzRoy's warning sign on your chart."
+  ],
+  "series": [
+   30.12,
+   30.1,
+   30.05,
+   29.98,
+   29.9,
+   29.78,
+   29.62,
+   29.45,
+   29.38,
+   29.42,
+   29.6,
+   29.8
+  ],
+  "times": [
+   "Mon 6 am",
+   "Mon noon",
+   "Mon 6 pm",
+   "Mon midnight",
+   "Tue 6 am",
+   "Tue noon",
+   "Tue 6 pm",
+   "Tue midnight",
+   "Wed 6 am",
+   "Wed noon",
+   "Wed 6 pm",
+   "Wed midnight"
+  ],
+  "nextLabel": "⏩ 6 hours later",
+  "tapLabel": "👆 Tap the glass",
+  "logLabel": "📝 Log it",
+  "stuckSay": "The needle is stuck at the old reading. Tap the glass first!",
+  "readSay": "{t}: {v} inches",
+  "needNext": "Press ⏩ 6 hours later first.",
+  "doneLog": "All 12 readings logged.",
+  "pickQ": "Tap the line between two readings where FitzRoy's warning sign shows: \"a rapid and considerable fall.\"",
+  "pickNo": "That part {d}. Look for the steepest drop down.",
+  "pickYes": "Yes! Tuesday 6 pm to midnight it fell 0.17 inches in only 6 hours. FitzRoy would warn: stormy weather and rain.",
+  "q": "Right after the lowest reading on Wednesday, the barometer started rising. What did FitzRoy say the FIRST rise after a very low reading often brings?",
+  "opts": [
+   {
+    "t": "Strong wind and heavy squalls, usually from the northwest, north or northeast.",
+    "ok": true
+   },
+   {
+    "t": "Calm, sunny weather right away.",
+    "hint": "FitzRoy warned that people are fooled by that idea. Look at lines 5 and 7 of his pages."
+   },
+   {
+    "t": "Nothing: only falling matters.",
+    "hint": "He wrote a whole rule about the first rise after a very low reading. Find line 5."
+   }
+  ],
+  "win": "Right. The worst gales often come just as the barometer starts climbing out of a deep low. Only a slow, steady rise means calmer weather.",
+  "wow": {
+   "k": "Wow",
+   "head": "FitzRoy invented the word \"forecast\" for a weather prediction.",
+   "line": "His Meteorological Office sent out the first public weather forecasts in 1861, and newspapers printed them."
+  },
+  "modelTag": "Model: the readings are made up to show FitzRoy's rules. Real sea-level readings are usually between about 29 and 31 inches.",
+  "doneNote": "Your barometer log is saved to your notebook.",
+  "againLabel": "↺ Read it again",
+  "line": "Barometer log (3 days): it fell from 30.12 to 29.38 inches. The fastest fall was Tuesday 6 pm to midnight (0.17 inches in 6 hours), FitzRoy's sign of stormy weather. The first rise after the low often brings strong wind.",
+  "credit": "Rules: FitzRoy, The Weather Book (1863), pages 16 and 17. \"Forecast\" and the first public forecast (The Times, August 1, 1861): Met Office history."
+ },
+ "station": {
+  "kicker": "Part 2 game · Build it",
+  "title": "Build a weather station",
+  "intro": "Each weather factor has its own tool. Drag each tool to the factor it measures, or tap a tool and then tap a slot. When a tool is in the right place, it shows a reading from a stormy Monday.",
+  "job": [
+   "Put all six tools in the right slots.",
+   "Then answer: which tool warns you first?"
+  ],
+  "tools": [
+   {
+    "k": "therm",
+    "name": "Thermometer",
+    "img": "images/nc/30-01-t-therm.jpg",
+    "alt": "A round outdoor thermometer stuck on a window, with a scale in degrees."
+   },
+   {
+    "k": "baro",
+    "name": "Barometer",
+    "img": "images/nc/30-01-t-baro.jpg",
+    "alt": "A round dial barometer on a brick wall, marked rain, change and fair."
+   },
+   {
+    "k": "hygro",
+    "name": "Hygrometer",
+    "img": "images/nc/30-01-t-hygro.jpg",
+    "alt": "A round yellow dial hygrometer with a scale from 0 to 100."
+   },
+   {
+    "k": "anemo",
+    "name": "Anemometer",
+    "img": "images/nc/30-01-t-anemo.jpg",
+    "alt": "A cup anemometer: three cups on a spinning top, on a pole."
+   },
+   {
+    "k": "vane",
+    "name": "Wind vane",
+    "img": "images/nc/30-01-t-vane.jpg",
+    "alt": "A rooster wind vane with the letters N, E, S and W."
+   },
+   {
+    "k": "gauge",
+    "name": "Rain gauge",
+    "img": "images/nc/30-01-t-gauge.jpg",
+    "alt": "A clear plastic rain gauge tube on a post."
+   }
+  ],
+  "slots": [
+   {
+    "k": "therm",
+    "icon": "🌡️",
+    "name": "Air temperature",
+    "reading": "84°F"
+   },
+   {
+    "k": "baro",
+    "icon": "⏲️",
+    "name": "Air pressure",
+    "reading": "29.62 in, falling fast"
+   },
+   {
+    "k": "hygro",
+    "icon": "💧",
+    "name": "Humidity",
+    "reading": "90%"
+   },
+   {
+    "k": "anemo",
+    "icon": "🌬️",
+    "name": "Wind speed",
+    "reading": "15 mph, gusts"
+   },
+   {
+    "k": "vane",
+    "icon": "🧭",
+    "name": "Wind direction",
+    "reading": "from the south"
+   },
+   {
+    "k": "gauge",
+    "icon": "🌧️",
+    "name": "Precipitation",
+    "reading": "1.2 inches"
+   }
+  ],
+  "pickSay": "Now tap the slot for the {n}.",
+  "noSay": "The {t} doesn't measure {f}. Try another slot.",
+  "rightSay": "✅ The {t} measures {f}: {r}.",
+  "allSay": "Your station is complete. Monday's readings: hot, falling pressure, sticky, gusty from the south, and 1.2 inches of rain.",
+  "q": "If you could keep only one tool to warn you that a storm is coming, which would it be?",
+  "opts": [
+   {
+    "t": "The rain gauge",
+    "hint": "A rain gauge only tells you after the rain has started. Which tool changes BEFORE the storm?"
+   },
+   {
+    "t": "The barometer",
+    "ok": true
+   },
+   {
+    "t": "The thermometer",
+    "hint": "Temperature helps, but FitzRoy's main storm sign came from another tool."
+   }
+  ],
+  "win": "Right. Pressure often starts falling hours before the storm arrives. That's why FitzRoy put barometers in harbors for sailors.",
+  "photoCredit": "Photos: Levin Holtkamp (CC BY-SA 4.0); public domain; Schekinov Alexey Victorovich (public domain); Stefan Kühn (CC BY 3.0); Nevit Dilmen (CC BY-SA 3.0); Famartin (CC BY-SA 3.0). All via Wikimedia Commons.",
+  "doneNote": "Your weather station is saved to your notebook.",
+  "againLabel": "↺ Build it again",
+  "line": "My weather station: thermometer (air temperature), barometer (air pressure), hygrometer (humidity), anemometer (wind speed), wind vane (wind direction), rain gauge (precipitation). The barometer warns first.",
+  "credit": "Tools for each factor: NOAA SciJinks and the lesson text."
+ },
+ "layers": {
+  "kicker": "Part 3 game · Shape the sky",
+  "title": "Layer the sky",
+  "intro": "Snow forms high in the cloud. What lands depends on the air it falls through. Tap each layer to make it warmer or colder than freezing (32°F), then drop a snowflake. Can you make all four: snow, sleet, freezing rain and rain?",
+  "job": [
+   "Tap a layer to switch it: ❄️ below freezing or 🔥 above freezing.",
+   "Press ❄ Drop a snowflake. Make all four kinds. Then try hail."
+  ],
+  "rows": [
+   {
+    "k": "mid",
+    "name": "Middle of the sky"
+   },
+   {
+    "k": "low",
+    "name": "Lower sky"
+   },
+   {
+    "k": "ground",
+    "name": "Near the ground"
+   }
+  ],
+  "dropLabel": "❄ Drop a snowflake",
+  "outcomes": {
+   "snow": {
+    "icon": "❄️",
+    "name": "Snow",
+    "why": "Cold all the way down, so the flake never melts."
+   },
+   "sleet": {
+    "icon": "🧊",
+    "name": "Sleet",
+    "why": "The flake melted in the warm middle layer, then refroze into an ice pellet in the deep cold air below."
+   },
+   "frz": {
+    "icon": "🌨️",
+    "name": "Freezing rain",
+    "why": "The flake melted, and the cold layer at the ground was too thin to refreeze it, so the drop freezes when it hits cold roads and branches."
+   },
+   "rain": {
+    "icon": "🌧️",
+    "name": "Rain",
+    "why": "The flake melted in warm air and stayed liquid all the way down."
+   }
+  },
+  "gotSay": "It landed as {n}! {w}",
+  "foundSay": "Found {n} of 4.",
+  "hail": {
+   "title": "Now make hail",
+   "intro": "Hail forms inside thunderstorms. Strong rising air (an updraft) tosses ice up and down, adding layers. Slide the updraft, then press Grow hail.",
+   "label": "Updraft",
+   "growLabel": "🧊 Grow hail",
+   "weak": "Too weak: the ice falls out as small pellets or rain.",
+   "med": "Pea- to golf-ball-sized hail. Strong updrafts hold ice up longer.",
+   "huge": "Huge hail! The National Weather Service thinks the Vivian, South Dakota storm had updrafts of 160 to 180 mph, strong enough to grow the record 8-inch hailstone."
+  },
+  "q": "Hail can fall on a hot summer day, but sleet only falls when it's cold near the ground. Why?",
+  "opts": [
+   {
+    "t": "Hail grows high inside a thunderstorm and falls too fast to melt; sleet needs freezing air near the ground to refreeze.",
+    "ok": true
+   },
+   {
+    "t": "Hail is made of snow and sleet is made of rain.",
+    "hint": "Both start as ice high up. What's different about where they finish growing or refreezing?"
+   },
+   {
+    "t": "Hail only falls in winter.",
+    "hint": "The record hailstone fell in Vivian, South Dakota on July 23, in summer."
+   }
+  ],
+  "win": "Right. Thunderstorms are tall and cold at the top even on hot days. Sleet needs a cold layer near the ground.",
+  "doneNote": "Your layered sky is saved to your notebook.",
+  "againLabel": "↺ Layer it again",
+  "line": "Layer the sky: snow (cold all the way down), sleet (warm middle, deep cold below), freezing rain (thin cold layer at the ground), rain (warm all the way down). Hail grows in strong thunderstorm updrafts.",
+  "credit": "Precipitation types: NOAA National Severe Storms Laboratory, Winter Weather; hail: National Weather Service Aberdeen, The Vivian Hailstone (updraft estimate 160 to 180 mph), checked December 2, 2026."
+ },
+ "forecast": {
+  "icon": "🚩",
+  "cardTitle": "Be the Forecaster",
+  "cardIntro": "FitzRoy hoisted a storm cone on harbor masts to warn ships. Now it's your turn: read five days of station cards and make the call.",
+  "kicker": "Part 5 game · Forecast",
+  "title": "Hoist the storm cone?",
+  "intro": "For each day, read the station card and pick a signal. Then flip the card to see what happened.",
+  "job": [
+   "Pick a signal for each day: ⚠️ storm cone, ❄️ snow, or ☀️ fine.",
+   "Flip each card to check. Then compare with your Warm-Up gauges."
+  ],
+  "days": [
+   {
+    "k": "1",
+    "label": "Day 1",
+    "temp": "68°F",
+    "pres": "30.10 in, rising slowly",
+    "hum": "45%",
+    "wind": "NW, 8 mph",
+    "sky": "a few high clouds",
+    "ans": "fine",
+    "what": "Fine and dry all day."
+   },
+   {
+    "k": "2",
+    "label": "Day 2",
+    "temp": "81°F",
+    "pres": "29.62 in, falling fast",
+    "hum": "88%",
+    "wind": "S, 18 mph, gusts",
+    "sky": "dark clouds building",
+    "ans": "storm",
+    "what": "A thunderstorm and 1.4 inches of rain that night."
+   },
+   {
+    "k": "3",
+    "label": "Day 3",
+    "temp": "70°F",
+    "pres": "29.38 in, just starting to rise",
+    "hum": "75%",
+    "wind": "shifting to NW, 22 mph",
+    "sky": "broken clouds",
+    "ans": "storm",
+    "what": "Strong northwest gales and squalls all afternoon."
+   },
+   {
+    "k": "4",
+    "label": "Day 4 (winter)",
+    "temp": "34°F",
+    "pres": "29.70 in, falling a lot",
+    "hum": "92%",
+    "wind": "NE, 12 mph",
+    "sky": "gray and low",
+    "ans": "snow",
+    "what": "4 inches of snow overnight."
+   },
+   {
+    "k": "5",
+    "label": "Day 5",
+    "temp": "45°F",
+    "pres": "30.20 in, steady",
+    "hum": "35%",
+    "wind": "calm",
+    "sky": "clear",
+    "ans": "fine",
+    "what": "Clear, calm and dry."
+   }
+  ],
+  "signals": [
+   {
+    "k": "storm",
+    "icon": "⚠️",
+    "name": "Hoist the storm cone"
+   },
+   {
+    "k": "snow",
+    "icon": "❄️",
+    "name": "Snow likely"
+   },
+   {
+    "k": "fine",
+    "icon": "☀️",
+    "name": "Fine weather"
+   }
+  ],
+  "flipLabel": "🔄 Flip to check",
+  "rightSay": "✅ Good call. {w}",
+  "wrongSay": "Not quite. What happened: {w} Look at the pressure and the temperature.",
+  "hints": {
+   "2": "The barometer is falling fast. FitzRoy: \"a rapid and considerable fall is a sign of stormy weather.\"",
+   "3": "Very low, and just starting to rise. FitzRoy's line 5: the first rise often brings strong wind and squalls.",
+   "4": "A big fall, and the thermometer is in the 30s in winter. FitzRoy's snow rule.",
+   "1": "Rising slowly with dry air: FitzRoy says a slow rise means calmer weather.",
+   "5": "A steady barometer with dry air: FitzRoy's sign of very fine weather."
+  },
+  "scoreSay": "Your score: {n} of 5 forecasts right.",
+  "needAll": "Make and check all five forecasts.",
+  "compare": {
+   "title": "Your Warm-Up gauges vs the station data",
+   "notSaved": "Save your gauges in the Warm-Up to compare them here."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "FitzRoy's forecasts were sometimes wrong, and people criticized him a lot. Why are forecasts still hard today?",
+   "opts": [
+    {
+     "t": "Weather depends on many factors changing at once over huge areas, so small changes can grow into big surprises.",
+     "ok": true
+    },
+    {
+     "t": "Scientists don't use barometers anymore.",
+     "hint": "Weather stations still measure pressure, along with satellites and radar. Why is it still hard?"
+    },
+    {
+     "t": "Weather is completely random.",
+     "hint": "If it were random, FitzRoy's rules wouldn't work at all. They often did. So why not always?"
+    }
+   ],
+   "win": "Yes. Today's forecasters use satellites, radar and computers, and forecasts are much better, but they still give chances, not promises."
+  },
+  "doneNote": "Your five-day forecasts are saved to your notebook.",
+  "againLabel": "↺ Forecast again",
+  "modelTag": "Station cards: made for this lesson, using FitzRoy's rules and typical weather patterns.",
+  "credit": "Rules: FitzRoy, The Weather Book (1863), pages 16 and 17."
+ }
+}

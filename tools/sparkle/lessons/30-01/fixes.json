@@ -1,0 +1,57 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.7.3, SC.5.E.7.4, SC.5.E.7.5, SC.5.E.7.6 · TEKS 5.10(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.7.3, SC.5.E.7.4, SC.5.E.7.5, SC.5.E.7.6</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (30.01: SC.5.E.7.3, SC.5.E.7.4, SC.5.E.7.5, SC.5.E.7.6)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 4</div>",
+  "replace": "<div class=\"card-head-label\">Part 4</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "Answer in complete sentences using the lesson and the data table.",
+  "replace": "Answer in complete sentences using the lesson and your forecast cards from Part 5.",
+  "why": "Data-table pointer (Porter ticked it): the Investigate tab with the data table is hidden in the lean shape; Part B now points to the Part 5 station cards."
+ },
+ {
+  "find": "Use evidence from the data table.</div>",
+  "replace": "Use evidence from the station cards in Part 5.</div>",
+  "why": "Same fix: the CER prompt."
+ },
+ {
+  "find": "📋 Cite at least two pieces of data from the weather station table. No starter.",
+  "replace": "📋 Cite at least two pieces of data from the station cards.",
+  "why": "Same fix, and \"No starter\" removed (standing fix)."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Name the factors you think matter most.",
+  "replace": "📋 Write your own claim. Name the factors you think matter most.",
+  "why": "\"No starter\" builder note removed (standing fix)."
+ },
+ {
+  "find": "📋 Explain how those factors cause precipitation and decide its type. No starter.",
+  "replace": "📋 Explain how those factors cause precipitation and decide its type.",
+  "why": "Same fix."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Revise wording: the Vocabulary tab is the Warm-Up now (Revise is hidden by the lean shape)."
+ }
+]

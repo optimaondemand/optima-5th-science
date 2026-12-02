@@ -1,0 +1,103 @@
+/* ───────────── 30.01: set the gauges, read FitzRoy's barometer, build a station, layer the sky, be the forecaster ───────────── */
+.nc-gz .nc-ph-tag, .nc-brm .nc-ph-tag, .nc-stn .nc-ph-tag, .nc-lay .nc-ph-tag, .nc-fc .nc-ph-tag { font: 700 12.5px/1.45 'Nunito', sans-serif; color: #7a6a58; text-align: left; margin: 6px 0 0; }
+
+/* Warm-Up: set the gauges */
+.nc-gz-days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.nc-gz-day { background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 8px; }
+.nc-gz-day figure { margin: 0 0 6px; }
+.nc-gz-day img { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: 8px; display: block; }
+.nc-gz-day figcaption { font: 900 15px 'Nunito', sans-serif; color: #0E1C42; margin-top: 4px; }
+.nc-gz-g { display: grid; grid-template-columns: 1fr auto; gap: 4px 6px; align-items: center; padding: 4px 0; border-top: 1px dashed #eadfce; font: 800 13px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-gz-sw { display: inline-flex; border: 1.5px solid #0E1C42; border-radius: 50px; overflow: hidden; }
+.nc-gz-b { border: 0; background: #fff; padding: 5px 10px; font: 800 12.5px 'Nunito', sans-serif; color: #0E1C42; cursor: pointer; }
+.nc-gz-b + .nc-gz-b { border-left: 1.5px solid #0E1C42; }
+.nc-gz-b.on { background: #ffc94d; }
+.nc-gz-b:disabled { cursor: default; }
+.nc-gz-real { grid-column: 1 / -1; font: 700 12px 'Nunito', sans-serif; color: #1a6b35; }
+.nc-gz-real:empty { display: none; }
+.nc-gz-read { text-align: center; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; margin-top: 8px; }
+.nc-gz-truth { margin-top: 10px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; }
+.nc-gz-truth[hidden], .nc-gz-save[hidden], .nc-gz-edit[hidden] { display: none; }
+@media (max-width: 560px) { .nc-gz-days { grid-template-columns: 1fr; } }
+
+/* Part 1: the barometer */
+.nc-brm-lab { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; margin-top: 8px; }
+.nc-brm-dial svg { width: 100%; height: auto; display: block; }
+.nc-brm-needle { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform-box: view-box; }
+.nc-brm-dial.tapped svg { animation: nc-brm-tap .35s; }
+@keyframes nc-brm-tap { 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, 0); } }
+.nc-brm-now { text-align: center; font: 900 14px 'Nunito', sans-serif; color: #0E1C42; margin-top: 4px; min-height: 20px; }
+.nc-brm-side { display: flex; flex-direction: column; gap: 8px; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-brm-side .nc-cup-edit { margin-top: 0; }
+.nc-brm-side button:disabled { opacity: .4; cursor: default; }
+.nc-brm-chart svg { width: 100%; height: auto; display: block; background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; margin-top: 8px; }
+.nc-brm-hit { cursor: pointer; }
+.nc-brm-pick[hidden], .nc-brm-ask[hidden], .nc-brm-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-brm-lab { grid-template-columns: 1fr; justify-items: center; } .nc-brm-dial { width: 200px; } .nc-brm-side { width: 100%; }
+  .nc-brm-chart { overflow-x: auto; -webkit-overflow-scrolling: touch; } .nc-brm-chart svg { width: 600px; max-width: none; } }
+
+/* Part 2: weather station */
+.nc-stn-tools { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; min-height: 20px; }
+.nc-stn-t { border: 2px solid #D9CDBE; background: #fff; border-radius: 10px; padding: 4px; cursor: grab; touch-action: none; font: 800 12px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-stn-t img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+.nc-stn-t.sel { border-color: #0E1C42; box-shadow: 0 0 0 3px #ffc94d; }
+.nc-dg-ghost.nc-stn-t { position: fixed; z-index: 9999; pointer-events: none; opacity: .9; }
+.nc-stn-mast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.nc-stn-slot { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; min-height: 86px; border: 2px dashed #9fb3cc; background: #f7fbff; border-radius: 12px; padding: 8px; cursor: pointer; font: 800 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-stn-slot.in { border-style: solid; border-color: #34B76F; background: #f3fbf5; cursor: default; }
+.nc-stn-slot.nc-dg-over { box-shadow: 0 0 0 4px #ffc94d; }
+.nc-stn-in { display: flex; align-items: center; gap: 6px; font: 700 12.5px 'Nunito', sans-serif; }
+.nc-stn-in img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; }
+.nc-stn-r { font: 900 14px 'Nunito', sans-serif; color: #0b4f9c; }
+.nc-stn-ask[hidden], .nc-stn-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-stn-tools { grid-template-columns: repeat(3, 1fr); } .nc-stn-mast { grid-template-columns: 1fr 1fr; } }
+
+/* Part 3: layer the sky */
+.nc-lay-lab { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 8px; }
+.nc-lay-sky { position: relative; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(#cfd8e6, #e8eef5); border: 2px solid #9fb3cc; border-radius: 12px; padding: 8px; }
+.nc-lay-cloud, .nc-lay-ground { font: 800 13px 'Nunito', sans-serif; color: #0E1C42; padding: 8px; border-radius: 8px; }
+.nc-lay-cloud { background: #fff; }
+.nc-lay-ground { background: #b9a07a; color: #fff; }
+.nc-lay-row { display: flex; justify-content: space-between; align-items: center; min-height: 54px; border: 2px solid #3f86d9; background: #dceafa; border-radius: 8px; padding: 6px 10px; font: 800 13.5px 'Nunito', sans-serif; color: #0E1C42; cursor: pointer; }
+.nc-lay-row.warm { border-color: #ff7a59; background: #ffe6dc; }
+.nc-lay-row:disabled { cursor: default; }
+.nc-lay-flake { position: absolute; right: 18px; top: 8%; font-size: 26px; font-style: normal; transition: top .25s linear; pointer-events: none; }
+.nc-lay-side { display: flex; flex-direction: column; gap: 8px; }
+.nc-lay-side .nc-btn:disabled { opacity: .5; }
+.nc-lay-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nc-lay-badge { border: 2px dashed #cdbfa6; border-radius: 10px; padding: 8px; font: 800 13px 'Nunito', sans-serif; color: #9a8e82; text-align: center; }
+.nc-lay-badge.on { border-style: solid; border-color: #34B76F; color: #0E1C42; background: #f3fbf5; }
+.nc-lay-found { font: 800 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-lay-hail { margin-top: 12px; background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 10px 12px; }
+.nc-lay-sl { display: flex; align-items: center; gap: 10px; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-lay-r { flex: 1; accent-color: #7d5fff; }
+.nc-lay-stone { margin: 8px 0 0 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #b8d3ea 60%, #8fb3d6); box-shadow: 0 0 0 3px rgba(143, 179, 214, .4); }
+.nc-lay-stone[hidden], .nc-lay-hail[hidden], .nc-lay-ask[hidden], .nc-lay-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-lay-lab { grid-template-columns: 1fr; } }
+
+/* Part 5: be the forecaster */
+.nc-fc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+.nc-fc-card { background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.nc-fc-card.right { border-color: #34B76F; background: #f3fbf5; }
+.nc-fc-card.wrong { border-color: #e2a23a; background: #fff8ec; }
+.nc-fc-h { font: 900 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-fc-data { list-style: none; margin: 0; padding: 0; font: 700 12.5px/1.45 'Nunito', sans-serif; color: #2B1D12; }
+.nc-fc-sigs { display: grid; gap: 4px; }
+.nc-fc-s { display: flex; align-items: center; gap: 4px; border: 1.5px solid #0E1C42; background: #fff; border-radius: 8px; padding: 4px 6px; font-size: 16px; cursor: pointer; text-align: left; }
+.nc-fc-s small { font: 800 11.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-fc-s.on { background: #ffc94d; }
+.nc-fc-s:disabled { cursor: default; opacity: .7; }
+.nc-fc-card .nc-cup-edit { margin-top: 0; }
+.nc-fc-card .nc-cup-edit:disabled { opacity: .4; cursor: default; }
+.nc-fc-out { font: 700 12.5px 'Nunito', sans-serif; color: #1a6b35; }
+.nc-fc-why { display: block; color: #5a4d3e; margin-top: 4px; }
+.nc-fc-score { margin-top: 10px; font: 900 15px 'Nunito', sans-serif; color: #0E1C42; text-align: center; }
+.nc-fc-tab { width: 100%; border-collapse: collapse; font: 700 12.5px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-fc-tab th, .nc-fc-tab td { border: 1.5px solid #e2d6c6; padding: 4px 6px; text-align: left; }
+.nc-fc-tab td.ok { background: #f3fbf5; }
+.nc-fc-rows { overflow-x: auto; }
+.nc-fc-twist { margin-top: 12px; background: #fff8e6; border: 2px solid #f2d27a; border-radius: 12px; padding: 10px 12px; }
+.nc-fc-twist .nc-wow-k { color: #8a5a00; }
+.nc-fc-flip[hidden], .nc-fc-cmp[hidden], .nc-fc-twist[hidden], .nc-fc-again[hidden] { display: none; }
+@media (max-width: 900px) { .nc-fc-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .nc-fc-cards { grid-template-columns: 1fr; } }
