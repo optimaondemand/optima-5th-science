@@ -1,0 +1,32 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 695,
+  "counter_before": 903182,
+  "takes": "one take per clip, no retries",
+  "spent": 695,
+  "counter_after": 903877
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Planets farther from the Sun take a longer trip around it. How long is their year? Earth is already on the graph. Draw a line from Earth out to the right to show your guess. Save it, and write why.",
+   "dur": 13.87
+  },
+  "k-part1": {
+   "text": "These are two real pages from 1783. Tap a yellow line to read it in plain English. Find how far away Herschel's planet is, and how many Earths wide. Then lay Earths across real planets to measure them yourself.",
+   "dur": 16.43
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, describe your planet graph and the two families of planets. Then tap evidence cards in the planner and build your C-E-R.",
+   "dur": 14.45
+  },
+  "k-words": {
+   "text": "Here are today's six words. Inner planets. Outer planets. Rocky. Gas giant. Diameter. Orbit.",
+   "dur": 10.03
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "K9X5rRxDJSVQy96Bc6BV"
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.5.2, SC.5.N.1.1 · TEKS 5.9(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.5.2, SC.5.N.1.1</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (27.02: SC.5.E.5.2, SC.5.N.1.1) and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix; the layer finds Part cards by label)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "The asteroid belt sits between the two groups. Scientists use NASA data, like the table on the Investigate tab, to compare them.</p>",
+  "replace": "The asteroid belt sits between the two groups. Below, you will use real NASA data to compare them.</p>",
+  "why": "Tab reference: the Investigate tab is hidden by the lean shape; the NASA table is now in the Part 2 game."
+ },
+ {
+  "find": "Not graded — just for you! See how much you understand.",
+  "replace": "Not graded, just for you! See how much you understand.",
+  "why": "Wording, same meaning: dash removed."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. State how the two groups compare.",
+  "replace": "📋 Write your own claim. State how the two groups compare.",
+  "why": "Porter ticked \"27.02 leftovers\": \"No starter\" builder notes removed."
+ },
+ {
+  "find": "📋 Use numbers from at least four planets. No starter.",
+  "replace": "📋 Use numbers from at least four planets.",
+  "why": "Same tick."
+ },
+ {
+  "find": "📋 Explain what the data shows about each group. No starter.",
+  "replace": "📋 Explain what the data shows about each group.",
+  "why": "Same tick."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Same tick (the tab is now Warm-Up; Revise is hidden by the lean shape)."
+ }
+]

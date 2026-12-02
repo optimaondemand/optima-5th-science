@@ -53,5 +53,10 @@
   "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
   "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
   "why": "Same tick (the tab is now Warm-Up; Revise is hidden by the lean shape)."
+ },
+ {
+  "find": "<span class=\"opt-letter\">A</span>It orbits Jupiter, not the Sun</div>",
+  "replace": "<span class=\"opt-letter\">A</span>It orbits Jupiter, and travels around the Sun with it</div>",
+  "why": "Porter ticked (Dec 1, 27.02 run): Ganymede also goes around the Sun along with Jupiter, so \"not the Sun\" was misleading. Same answer (A), same meaning for the key."
  }
 ]

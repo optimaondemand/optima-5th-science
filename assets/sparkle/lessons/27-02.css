@@ -1,0 +1,135 @@
+/* ───────────── 27.02: sketch a guess, Earths across, the dividing line, the orbit race, plot the planets ───────────── */
+/* shared graph frame (Warm-Up sketch and Part 4 plot) */
+.nc-gx-bg { fill: #0b1533; }
+.nc-gx-grid { stroke: rgba(159,176,216,.18); stroke-width: 1; }
+.nc-gx-axis { stroke: #9fb0d8; stroke-width: 2; }
+.nc-gx-t { fill: #c8d3f0; font: 700 12px 'Nunito', sans-serif; }
+.nc-gx-lab { fill: #ffd98a; font: 800 13px 'Nunito', sans-serif; }
+
+/* Warm-Up: sketch your guess */
+.nc-gs-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 4px 0 8px; }
+.nc-gs-stage { max-width: 680px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.nc-gs-stage svg { display: block; width: 100%; height: auto; cursor: crosshair; border-radius: 14px; }
+.nc-gs-locked .nc-gs-stage svg { cursor: default; }
+.nc-gs-line { fill: none; stroke: #ffc94d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.nc-gs-dots circle { fill: #ffc94d; }
+.nc-gs-earth circle { fill: #3f86d9; stroke: #fff; stroke-width: 2.5; }
+.nc-gs-earth text { fill: #fff; font: 800 13px 'Nunito', sans-serif; }
+.nc-gs-real circle { fill: #7fe0a6; stroke: #0b1533; stroke-width: 1.5; }
+.nc-gs-real text { fill: #c9f3d8; font: 800 11.5px 'Nunito', sans-serif; }
+.nc-gs-curve { fill: none; stroke: #7fe0a6; stroke-width: 2.5; stroke-dasharray: 2 5; }
+.nc-gs-read { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #1f6b3a; min-height: 20px; margin: 8px 0 0; }
+.nc-gs-truth { margin-top: 10px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; }
+.nc-gs-truth[hidden], .nc-gs-save[hidden], .nc-gs-clear[hidden], .nc-gs-edit[hidden] { display: none; }
+
+/* Part 1: how many Earths across? */
+.nc-ea-steps, .nc-dv-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.nc-ea-steps span { font: 800 12px 'Nunito', sans-serif; padding: 3px 10px; border-radius: 999px; background: #f2ece3; color: #7a6a58; }
+.nc-ea-steps span.me { background: #0E1C42; color: #fff; }
+.nc-ea-steps span.ok { background: #e2f5e8; color: #1f6b3a; }
+.nc-ea-steps span.ok.me { background: #1f6b3a; color: #fff; }
+.nc-ea-stage { position: relative; width: 100%; min-height: 120px; border-radius: 14px; overflow: hidden; background: #000; touch-action: manipulation; }
+.nc-ea-stage.nc-dg-over { box-shadow: 0 0 0 3px #ffc94d inset; }
+.nc-ea-pl { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.nc-ea-row { position: absolute; inset: 0; pointer-events: none; }
+.nc-ea-e { position: absolute; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); animation: nc-ea-in .25s ease; }
+.nc-ea-e img { display: block; max-width: none; }
+@keyframes nc-ea-in { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.nc-ea-edge { position: absolute; width: 0; border-left: 2px dashed #ffc94d; }
+.nc-ea-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.nc-ea-ctl .nc-cup-edit { margin-top: 0; }
+.nc-ea-tray { width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 2px dashed #0E1C42; background: #fff; cursor: grab; touch-action: none; display: flex; align-items: center; justify-content: center; }
+.nc-ea-tray:disabled { opacity: .4; cursor: default; }
+.nc-ea-disc { display: block; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; }
+.nc-ea-disc img { width: 46px; height: 46px; margin: -4px; max-width: none; pointer-events: none; }
+.nc-dg-ghost.nc-ea-tray { position: fixed; z-index: 9999; pointer-events: none; opacity: .9; }
+.nc-ea-count { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; margin: 8px 0 2px; }
+.nc-ea-ask[hidden], .nc-ea-next[hidden], .nc-ea-wow[hidden], .nc-ea-again[hidden] { display: none; }
+.nc-ea-ask { margin-top: 10px; }
+.nc-ea-next { margin-top: 10px; }
+
+/* Part 2: slide the dividing line */
+.nc-dv-table { border: 2px solid #ecdcbf; border-radius: 12px; overflow: hidden; background: #fffdf8; margin: 10px 0 6px; }
+.nc-dv-row { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr .9fr 1.35fr .55fr; gap: 6px; padding: 6px 10px; align-items: center; font: 600 13px 'Nunito', sans-serif; color: #2B1D12; border-top: 1px solid #f0e8dc; }
+.nc-dv-h { background: #0E1C42; color: #fff; font-weight: 800; font-size: 12px; border-top: 0; }
+.nc-dv-pn { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.nc-dv-pn img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; }
+.nc-dv-line { position: relative; height: 22px; margin: -3px 0; background: repeating-linear-gradient(90deg, #e2a23a 0 10px, transparent 10px 16px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 50%; cursor: ns-resize; touch-action: none; outline: none; z-index: 1; }
+.nc-dv-line b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #e2a23a; color: #fff; border-radius: 999px; padding: 0 12px; font: 900 13px/20px 'Nunito', sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.nc-dv-line:focus b, .nc-dv-line.drag b { box-shadow: 0 0 0 3px #0E1C42; }
+.nc-dv-line.set { cursor: default; background-image: repeating-linear-gradient(90deg, #1f6b3a 0 10px, transparent 10px 16px); }
+.nc-dv-line.set b { background: #1f6b3a; }
+.nc-dv-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nc-dv-ctl .nc-cup-edit { margin-top: 0; }
+.nc-dv-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 4px; }
+.nc-dv-grp { border-radius: 12px; padding: 8px 10px; font: 700 13px/1.4 'Nunito', sans-serif; color: #2B1D12; border: 2px solid #ecdcbf; background: #fffaf0; }
+.nc-dv-grp.pure { border-color: #bfe5c9; background: #f3fbf5; }
+.nc-dv-grp.mix { border-color: #f3c9a8; background: #fff5ec; }
+.nc-dv-grp b { display: block; font-weight: 900; color: #0E1C42; }
+.nc-dv-grp span { display: block; margin-top: 2px; font-weight: 600; color: #5a4d3e; }
+.nc-dv-gap, .nc-dv-all { margin-top: 12px; }
+.nc-dv-cards { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.nc-dv-c { background: #fff; border: 1.5px solid #D9CDBE; border-radius: 10px; padding: 9px 12px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; cursor: pointer; }
+.nc-dv-c.sel { border-color: #0E1C42; background: #eef3ff; box-shadow: 0 0 0 2px #0E1C42; }
+.nc-dv-c.sel::before { content: '✔ '; }
+.nc-dv-c.ok { border-color: #5fb47a; background: #e2f5e8; box-shadow: none; }
+.nc-dv-c:disabled { cursor: default; }
+.nc-dv-gap[hidden], .nc-dv-all[hidden], .nc-dv-again[hidden], .nc-dv-acheck[hidden] { display: none; }
+@media (max-width: 560px) {
+  .nc-dv-row { grid-template-columns: 1.3fr .95fr 1.15fr .75fr 1.3fr .5fr; gap: 4px; padding: 6px 6px; font-size: 11.5px; }
+  .nc-dv-h { font-size: 10.5px; }
+  .nc-dv-pn img { display: none; }
+  .nc-dv-groups { grid-template-columns: 1fr; }
+}
+
+/* Part 3: the orbit race */
+.nc-or-stage { max-width: 520px; margin: 10px auto 6px; }
+.nc-or-stage svg { display: block; width: 100%; height: auto; }
+.nc-or-bg { fill: #070d24; }
+.nc-or-track { fill: none; stroke: rgba(159,176,216,.35); stroke-width: 1.5; }
+.nc-or-start { stroke: #ffc94d; stroke-width: 2; stroke-dasharray: 6 5; }
+.nc-or-st { fill: #ffd98a; font: 800 13px 'Nunito', sans-serif; }
+.nc-or-sun { fill: #ffc94d; filter: drop-shadow(0 0 12px #ffb300); }
+.nc-or-ring { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+.nc-or-nm { fill: #dfe7ff; font: 800 12px 'Nunito', sans-serif; text-anchor: middle; paint-order: stroke; stroke: #070d24; stroke-width: 3px; }
+.nc-or-p.done .nc-or-ring { stroke: #7fe0a6; stroke-width: 2.5; }
+.nc-or-ctl { display: flex; gap: 10px; align-items: center; }
+.nc-or-range { flex: 1; accent-color: #0E1C42; }
+.nc-or-read { font: 700 14px 'Nunito', sans-serif; color: #0E1C42; margin: 6px 0; }
+.nc-or-pop { font: 700 14px 'Nunito', sans-serif; color: #1f6b3a; min-height: 20px; }
+.nc-or-fast, .nc-or-slow { margin-top: 8px; }
+.nc-or-table .nc-mt-r { grid-template-columns: 1.1fr 1fr 1.4fr; font-size: 13.5px; }
+.nc-or-table .nc-mt-r.me { background: #eef6ff; }
+.nc-or-run[hidden], .nc-or-ask[hidden], .nc-or-wow[hidden], .nc-or-again[hidden], .nc-or-fast[hidden], .nc-or-slow[hidden] { display: none; }
+
+/* Part 4: plot the planets */
+.nc-gp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.nc-gp-chip { display: grid; grid-template-columns: 26px auto; grid-template-rows: auto auto; column-gap: 6px; align-items: center; text-align: left; background: #fff; border: 1.5px solid #D9CDBE; border-radius: 10px; padding: 5px 9px 5px 6px; cursor: pointer; touch-action: none; user-select: none; }
+.nc-gp-chip img { grid-row: 1 / 3; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; pointer-events: none; }
+.nc-gp-chip b { font: 900 12.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-gp-chip span { font: 700 11.5px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-gp-chip.sel { border-color: #0E1C42; box-shadow: 0 0 0 2px #ffc94d; }
+.nc-gp-chip.done { opacity: .45; cursor: default; }
+.nc-gp-ghost { position: fixed; z-index: 9999; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #ffc94d; box-shadow: 0 0 0 3px rgba(14,28,66,.6); pointer-events: none; }
+.nc-gp-now { text-align: center; font: 700 14px 'Nunito', sans-serif; color: #0E1C42; min-height: 20px; margin: 4px 0 8px; }
+.nc-gp-stage { max-width: 680px; margin: 0 auto; }
+.nc-gp-stage svg { display: block; width: 100%; height: auto; cursor: crosshair; border-radius: 14px; touch-action: manipulation; }
+.nc-gp-dots circle { fill: #7fe0a6; stroke: #0b1533; stroke-width: 1.5; }
+.nc-gp-dots text, .nc-gp-pluto text { fill: #c9f3d8; font: 800 11.5px 'Nunito', sans-serif; }
+.nc-gp-curve { fill: none; stroke: #7fe0a6; stroke-width: 2.5; }
+.nc-gp-sketch { fill: none; stroke: #ffc94d; stroke-width: 3; stroke-dasharray: 8 6; opacity: .9; }
+.nc-gp-ext { fill: none; stroke: #c9a2ff; stroke-width: 2.5; stroke-dasharray: 4 5; }
+.nc-gp-pl { fill: #c9a2ff; stroke: #0b1533; stroke-width: 1.5; }
+.nc-gp-read { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; margin: 8px 0 0; }
+.nc-gp-cmp { margin-top: 10px; }
+.nc-gp-twist .nc-opts { margin-top: 10px; }
+.nc-gp-twist .nc-fb { color: #fff; }
+.nc-gp-twist .nc-ask-no { color: #ffd98a; }
+.nc-gp-cmp[hidden], .nc-gp-twist[hidden], .nc-gp-again[hidden] { display: none; }
+@media (max-width: 560px) {
+  .nc-gx-t { font-size: 20px; }
+  .nc-gx-lab { font-size: 19px; }
+  .nc-gs-earth text, .nc-gs-real text, .nc-gp-dots text, .nc-gp-pluto text { font-size: 19px; }
+  .nc-or-nm { font-size: 19px; }
+  .nc-or-st { font-size: 18px; }
+}
