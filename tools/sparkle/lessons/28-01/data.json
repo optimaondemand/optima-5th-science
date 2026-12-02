@@ -1,0 +1,1136 @@
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "camera": {
+  "missions": [
+   "Your 100 drops (Warm-Up)",
+   "The salt meter in the ocean (Part 1)",
+   "Your well in the aquifer (Part 2)",
+   "Your day of water (Part 3)",
+   "The river speck (Part 4)"
+  ]
+ },
+ "lesson": "28.01",
+ "prefix": "g5sci-28-1",
+ "page": 28,
+ "part": 1,
+ "title": "Where Is Most of Earth's Water?",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper",
+  "#tab-vocab .act-warmup .act-body > p"
+ ],
+ "leanHideText": [],
+ "opener": {
+  "kicker": "The Notebook Chain · Page 28",
+  "title": "Where Is Most of Earth's Water?",
+  "question": "Earth looks blue from space. So why do people ever run short of water to drink?",
+  "out": false,
+  "zoom": 6,
+  "step": 5.2,
+  "alt": "An opening film that follows the water from space down to a glass: the whole Earth, Florida's coast from the Space Station, ocean waves, an Antarctic iceberg, an Alaska glacier, a Florida spring, and a glass of tap water.",
+  "frames": [
+   {
+    "img": "images/nc/28-01-zoom-earth.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Earth",
+    "scale": "Apollo 17, December 7, 1972, about 18,300 miles away",
+    "line": "Earth looks blue. Water covers about 70% of its surface."
+   },
+   {
+    "img": "images/nc/28-01-zoom-coast.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Florida's Atlantic coast",
+    "scale": "International Space Station, October 16, 2024, 258 miles up",
+    "line": "The St. Johns River meets the Atlantic Ocean near Jacksonville."
+   },
+   {
+    "img": "images/nc/28-01-zoom-ocean.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Ocean waves, Palm Coast, Florida",
+    "scale": "a drone photo, 2017",
+    "line": "Ocean water is salty. You can't drink it."
+   },
+   {
+    "img": "images/nc/28-01-zoom-iceberg.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "An iceberg near Antarctica",
+    "scale": "NASA Operation IceBridge, October 16, 2018",
+    "line": "This ice floats in the salty sea, but it is fresh water."
+   },
+   {
+    "img": "images/nc/28-01-zoom-glacier.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Gates and Kennicott Glaciers, Alaska",
+    "scale": "National Park Service photo, July 27, 2015",
+    "line": "Most of Earth's fresh water is frozen in glaciers and ice sheets."
+   },
+   {
+    "img": "images/nc/28-01-zoom-spring.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Ichetucknee Springs, Florida",
+    "scale": "Ichetucknee Springs State Park, 2015",
+    "line": "Here fresh groundwater bubbles up out of the ground."
+   },
+   {
+    "img": "images/nc/28-01-zoom-glass.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "A glass of tap water",
+    "scale": "a kitchen sink",
+    "line": "Most people in Florida drink water pumped from underground."
+   }
+  ],
+  "credits": [
+   [
+    "The Blue Marble (remastered), AS17-148-22727",
+    "NASA/Apollo 17 crew",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg"
+   ],
+   [
+    "iss072e069319, St. Johns River and the Atlantic Ocean, Oct. 16, 2024, cropped",
+    "NASA",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Iss072e069319_(Oct_16,_2024)_---_St_John's_River_empties_into_the_Atlantic_Ocean_just_east_of_Jacksonville,_Florida,_in_this_photograph_from_the_International_Space_Station_as_it_orbited_258_miles_above.jpg"
+   ],
+   [
+    "Ocean waves drone view of Palm Coast beach, cropped",
+    "Lance Asper",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Ocean_waves_drone_view_of_Palm_Coast_beach.jpg"
+   ],
+   [
+    "Tabular Iceberg, cropped",
+    "NASA ICE/Jeremy Harbeck",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Tabular_Iceberg.jpg"
+   ],
+   [
+    "Gates Glacier and Kennicott Glacier, cropped",
+    "National Park Service, Alaska Region (Neal Herbert)",
+    "Public domain",
+    "https://commons.wikimedia.org/wiki/File:Gates_Glacier_(foreground),_Kennicott_Glacier_(background)_(39319538874).jpg"
+   ],
+   [
+    "Ichetucknee Springs, cropped",
+    "Florida Guidebook",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Ichetucknee_Springs_(48929003331).jpg"
+   ],
+   [
+    "Filling a glass with water in a kitchen sink, cropped",
+    "Shixart1985",
+    "CC BY 2.0",
+    "https://commons.wikimedia.org/wiki/File:Filling_a_glass_with_water_in_a_kitchen_sink_closeup.jpg"
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 13.64,
+    "text": "Pretend these one hundred drops are all the water on Earth. Tap plus or minus to put drops where you think Earth's water is. Use all one hundred. Then save your guess and write why.",
+    "cues": [
+     {
+      "at": "hundred drops",
+      "sel": ".nc-wd-left",
+      "fx": "glow"
+     },
+     {
+      "at": "Tap plus",
+      "sel": ".nc-wd-cup",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "save your guess",
+      "sel": ".nc-wd-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 15.23,
+    "text": "This page was printed in 1777. Tap a yellow line to read it in plain English. Find how much fresh water Captain Cook's crew got, and how it tasted. Then dip the salt meter into real water.",
+    "cues": [
+     {
+      "at": "printed in",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow line",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 0
+     },
+     {
+      "at": "plain English",
+      "sel": ".nc-src-en",
+      "fx": "point"
+     },
+     {
+      "at": "salt meter",
+      "sel": ".nc-pb-meter",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 13.71,
+    "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, compare your drops with the real Earth, and tell where your water comes from. Then build your C-E-R.",
+    "cues": [
+     {
+      "at": "chain",
+      "sel": ".nc-ribbon",
+      "fx": "glow"
+     },
+     {
+      "at": "Part B",
+      "sel": "#partb-1",
+      "fx": "point"
+     },
+     {
+      "at": "Part C",
+      "sel": ".nc-np",
+      "fx": "glow"
+     },
+     {
+      "at": "C-E-R",
+      "sel": ".nc-plan",
+      "fx": "point"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9.95,
+    "text": "Here are today's six words. Salt water. Fresh water. Glacier. Groundwater. Percent. Distribution."
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "salt water",
+    "icon": "🌊",
+    "def": "Water with a lot of salt in it, like ocean water. People can't drink it safely."
+   },
+   {
+    "w": "fresh water",
+    "icon": "🚰",
+    "def": "Water with very little salt. People, plants, and most animals need it to live."
+   },
+   {
+    "w": "glacier",
+    "icon": "🧊",
+    "def": "A huge, slow-moving body of ice on land. Glaciers hold most of Earth's fresh water."
+   },
+   {
+    "w": "groundwater",
+    "icon": "💧",
+    "def": "Fresh water stored underground in the spaces between soil and rock."
+   },
+   {
+    "w": "percent",
+    "icon": "📊",
+    "def": "A part out of 100. 97 percent means 97 out of every 100."
+   },
+   {
+    "w": "distribution",
+    "icon": "🗺️",
+    "def": "How something is spread out or divided up, like where Earth's water is found."
+   }
+  ]
+ },
+ "figure": {
+  "sel": "#tab-lesson .lesson-figure",
+  "label": "📷 Real photo · The blue planet",
+  "img": "images/nc/28-01-earth.jpg",
+  "alt": "A real photo of the whole Earth from space: blue ocean, white clouds, Africa and Antarctica.",
+  "caption": "Earth from space. Oceans cover about 70% of the surface, but almost all of that water is too salty to drink.",
+  "credit": "Photo: Apollo 17 crew, December 7, 1972 (NASA, public domain)."
+ },
+ "drops": {
+  "kicker": "Warm-Up game · Predict",
+  "title": "Share out 100 drops",
+  "intro": "Pretend these 100 drops are ALL the water on Earth. Put each drop where you think Earth's water really is.",
+  "job": [
+   "Tap + or − on each place. Use all 100 drops.",
+   "Save your guess, then write one reason."
+  ],
+  "cups": [
+   {
+    "k": "ocean",
+    "name": "Oceans",
+    "img": "images/nc/28-01-p-ocean.jpg",
+    "real": 97,
+    "realTxt": "97",
+    "alt": "Ocean waves on a Florida beach."
+   },
+   {
+    "k": "ice",
+    "name": "Ice and glaciers",
+    "img": "images/nc/28-01-p-iceberg.jpg",
+    "real": 2,
+    "realTxt": "2",
+    "alt": "Flat-topped icebergs in a dark sea."
+   },
+   {
+    "k": "ground",
+    "name": "Underground",
+    "img": "images/nc/28-01-p-spring.jpg",
+    "real": 1,
+    "realTxt": "1",
+    "alt": "Clear spring water bubbling up from a hole in the ground."
+   },
+   {
+    "k": "lakes",
+    "name": "Lakes and rivers",
+    "img": "images/nc/28-01-p-river.jpg",
+    "real": 0,
+    "realTxt": "less than 1",
+    "alt": "A clear, calm Florida river with plants under the water."
+   }
+  ],
+  "total": 100,
+  "leftSay": "💧 {n} drops left to place",
+  "fullSay": "💧 All 100 drops placed",
+  "needSay": "Place all 100 drops to save.",
+  "saveLabel": "🔒 Save my drops",
+  "editLabel": "✎ Change it",
+  "clearLabel": "↺ Start over",
+  "savedNote": "Saved. In Part 4 you will check your drops against the real Earth.",
+  "lockedNote": "Locked. The real numbers are under each place now.",
+  "realSay": "Real Earth: {r}",
+  "youSay": "You: {n}",
+  "truthSay": "Your closest guess: {p}. The ocean holds almost everything, and lakes and rivers get less than one drop.",
+  "reasonPrompt": "Why did you share out the drops that way? Write one reason.",
+  "lineSaved": "My 100 drops:",
+  "credit": "Photos: Lance Asper (CC0); NASA/John Sonntag (CC BY 2.0); Florida Guidebook (CC BY 2.0); Michael Rivera (CC BY-SA 4.0)."
+ },
+ "source": {
+  "kicker": "Part 1 game · A page from 1777",
+  "title": "Captain Cook: fresh water from the ice",
+  "intro": "In January 1773, Captain James Cook's two ships were sailing through the icy Southern Ocean near Antarctica, running low on drinking water, with salty sea all around. This is a real page from his book, printed in London in 1777. He called icebergs \"ice islands.\" Each yellow line has a plain English version.",
+  "img": "images/nc/28-01-cook.jpg",
+  "w": 1400,
+  "h": 2175,
+  "tag": "Real source from 1777",
+  "alt": "Two printed pages from 1777, pages 37 and 38 of A Voyage Towards the South Pole, in old type with tall s letters and dates in the margin.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     20,
+     405
+    ],
+    "en": "We kept sailing through snow and sleet. On January 8 we passed more ice islands than we had seen for days. There were so many that we stopped noticing them."
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     405,
+     620
+    ],
+    "en": "At nine at night we reached one with loose ice floating around it. The wind was calm, so we stayed close by, planning to take some ice on board when it got light."
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     620,
+     895
+    ],
+    "en": "At four in the morning we sailed to another ice island where pieces were breaking off. We stopped the ship and lowered three boats."
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     895,
+     1185
+    ],
+    "en": "In five or six hours, the boats picked up enough ice to make fifteen tons of good fresh water. The pieces were as hard as rock. Some were so big we broke them with pick-axes.",
+    "tag": "tons"
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     1185,
+     1352
+    ],
+    "en": "There was so little salt water stuck to the ice that we could not taste it, and it soon drained off the deck."
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     1352,
+     1520
+    ],
+    "en": "The water from the melted ice was perfectly sweet and tasted good. We broke some ice into pieces and packed it in barrels. Some we melted...",
+    "tag": "sweet"
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     1640,
+     1925
+    ],
+    "en": "...in big copper pots and poured into barrels, and some we kept on deck to use right away. Melting the ice is slow work, but it was the fastest way to get water I ever found."
+   },
+   {
+    "x": [
+     30,
+     1370
+    ],
+    "y": [
+     1925,
+     2172
+    ],
+    "en": "Now our ship had water, and the other ship, the Adventure, got about two-thirds as much. It needed it badly. Since we could break ice, I knew we could always get more."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line that tells how much fresh water the crew got from the ice.",
+    "tag": "tons",
+    "yes": "Found it. Fifteen tons of fresh water, from ice floating in a salty sea.",
+    "no": "Not that one. Look for a number of tons near the middle of page 37."
+   },
+   {
+    "q": "Hunt 2: Find the line that tells how the melted ice tasted.",
+    "tag": "sweet",
+    "yes": "Yes. \"Perfectly sweet\" meant fresh, with no salt taste. Now test real water below.",
+    "no": "Not that one. Look near the bottom of page 37."
+   }
+  ],
+  "credit": "Source: James Cook, A Voyage Towards the South Pole, and Round the World, volume 1 (London: Strahan and Cadell, 1777, second edition), pages 37 and 38, January 8 and 9, 1773. Scan via the Internet Archive (b30413953_0001, Wellcome Library), public domain. Plain English: our wording."
+ },
+ "saltprobe": {
+  "kicker": "Part 1 game · Test it",
+  "title": "Dip the salt meter",
+  "intro": "Cook's crew tasted their water. Scientists measure it. Drag the salt meter onto each real photo, or tap the photo, to read how much salt is in one liter of that water. Then decide: could people drink it?",
+  "job": [
+   "Dip the meter in all six waters.",
+   "For each one, pick Fresh or Too salty."
+  ],
+  "photo": {
+   "img": "images/nc/28-01-hodges.jpg",
+   "alt": "A painting from 1773: two tall sailing ships beside a huge floating iceberg, with small boats rowing between them.",
+   "cap": "Cook's ships taking ice on board for water, January 1773. Painted on the voyage by William Hodges.",
+   "credit": "William Hodges, watercolor, State Library of New South Wales (public domain)."
+  },
+  "max": 40,
+  "limit": 1,
+  "limitLabel": "fresh: less than 1 g",
+  "waters": [
+   {
+    "k": "ocean",
+    "name": "Ocean, Florida",
+    "img": "images/nc/28-01-p-ocean.jpg",
+    "g": 35,
+    "fresh": false,
+    "say": "About 35 grams of salt in every liter. That's about 2 tablespoons."
+   },
+   {
+    "k": "iceberg",
+    "name": "Melted iceberg",
+    "img": "images/nc/28-01-p-iceberg.jpg",
+    "g": 0.0,
+    "fresh": true,
+    "say": "Almost no salt. Icebergs break off glaciers made from snow, and snow is fresh."
+   },
+   {
+    "k": "meltwater",
+    "name": "Glacier meltwater, Canada",
+    "img": "images/nc/28-01-p-meltwater.jpg",
+    "g": 0.0,
+    "fresh": true,
+    "say": "Almost no salt. This stream is melted glacier ice."
+   },
+   {
+    "k": "river",
+    "name": "River, Florida",
+    "img": "images/nc/28-01-p-river.jpg",
+    "g": 0.2,
+    "fresh": true,
+    "say": "A tiny bit of salt from rocks, far under 1 gram. That is fresh water."
+   },
+   {
+    "k": "spring",
+    "name": "Spring, Florida",
+    "img": "images/nc/28-01-p-spring.jpg",
+    "g": 0.2,
+    "fresh": true,
+    "say": "Fresh groundwater from the aquifer, far under 1 gram of salt."
+   },
+   {
+    "k": "tap",
+    "name": "Tap water",
+    "img": "images/nc/28-01-p-tap.jpg",
+    "g": 0.3,
+    "fresh": true,
+    "say": "Fresh, with only a little salt. Most tap water in Florida starts underground."
+   }
+  ],
+  "readSay": "{n}: {g} grams of salt per liter",
+  "pickFresh": "🚰 Fresh",
+  "pickSalty": "🌊 Too salty",
+  "dipFirst": "Dip the meter in this water first.",
+  "wrongFresh": "Look at the meter: {g} grams is far above the 1-gram line. That is too salty to drink.",
+  "wrongSalty": "Look at the meter: {g} grams is under the 1-gram line. That counts as fresh.",
+  "countSay": "{n} of 6 tested",
+  "q": "Cook's ice floated in the salty ocean. Why was its water fresh?",
+  "opts": [
+   {
+    "t": "The cold froze the salt out of the seawater.",
+    "hint": "Icebergs are not frozen seawater. Look at what the meter said about glacier meltwater."
+   },
+   {
+    "t": "Icebergs break off glaciers, and glaciers are made of snow, which has no salt.",
+    "ok": true
+   },
+   {
+    "t": "The sailors washed the salt off with rain.",
+    "hint": "Cook said the salt on the ice was too little to taste. Where did the ice itself come from?"
+   }
+  ],
+  "win": "Right. Glaciers and ice sheets grow from snow, and snow is fresh. Icebergs are pieces that break off and float away.",
+  "wow": {
+   "k": "Wow",
+   "head": "Cook's crew got 15 tons of fresh water in about six hours.",
+   "line": "They chopped it from ice floating in a salty sea. Cook called it the fastest way to get water he had ever found."
+  },
+  "doneNote": "Salt meter results saved to your notebook.",
+  "againLabel": "↺ Test again",
+  "modelTag": "Model meter: it shows typical amounts (NOAA for the ocean; USGS: fresh water has less than 1 gram of salt per liter).",
+  "line": "Salt meter: ocean water has about 35 grams of salt per liter, too salty to drink. Melted iceberg, glacier meltwater, river, spring and tap water were all fresh (less than 1 gram). Icebergs are fresh because they come from snow.",
+  "credit": "Photos: Lance Asper (CC0); NASA/John Sonntag (CC BY 2.0); Dan Shugar/UW Tacoma (CC BY 2.0); Michael Rivera (CC BY-SA 4.0); Florida Guidebook (CC BY 2.0); Shixart1985 (CC BY 2.0)."
+ },
+ "aquifer": {
+  "kicker": "Part 2 game · Drill it",
+  "title": "Drill a Florida well",
+  "intro": "Most people in Florida drink groundwater. Where is it? This is a model slice of the ground in north Florida. Drill straight down and find the layer that gives a town plenty of clean water.",
+  "job": [
+   "Drag the drill down, or press ⬇ Drill.",
+   "Press 💧 Pump at the layer you think holds the water."
+  ],
+  "maxFt": 300,
+  "waterTable": 12,
+  "riseTo": 35,
+  "layers": [
+   {
+    "k": "sand",
+    "name": "Sand",
+    "top": 0,
+    "bot": 40,
+    "color": "#e3c98f",
+    "pump": "A little water comes up, but this sandy layer is thin and close to the surface. Whatever spills on the ground can soak right into it.",
+    "ok": false
+   },
+   {
+    "k": "clay",
+    "name": "Clay",
+    "top": 40,
+    "bot": 110,
+    "color": "#9c8a7a",
+    "pump": "Almost nothing comes out. Clay packs so tight that water barely moves through it.",
+    "ok": false
+   },
+   {
+    "k": "lime",
+    "name": "Limestone: the Floridan aquifer",
+    "top": 110,
+    "bot": 300,
+    "color": "#cfd6c4",
+    "pump": "Water! This limestone is full of holes, cracks and tunnels filled with fresh water. It is the Floridan aquifer.",
+    "ok": true
+   }
+  ],
+  "depthSay": "Drill depth: {d} feet · {l}",
+  "drillLabel": "⬇ Drill",
+  "upLabel": "⬆ Pull up",
+  "pumpLabel": "💧 Pump",
+  "riseSay": "Look! The water rises up the pipe to about {r} feet below the ground. The clay above was squeezing it.",
+  "q": "The clay layer sits on top of the aquifer. How does that help the water underneath?",
+  "opts": [
+   {
+    "t": "The clay adds salt to the water.",
+    "hint": "The water from the limestone was fresh. What does clay do to water trying to move through it?"
+   },
+   {
+    "t": "The clay slows down water, and pollution, soaking down from the surface.",
+    "ok": true
+   },
+   {
+    "t": "The clay makes the water warm.",
+    "hint": "Think about the pump test in the clay. Did water move through it easily?"
+   }
+  ],
+  "win": "Right. Clay is a slow, tight layer, so it helps protect the aquifer below. That is one reason to keep pollution off the ground.",
+  "wow": {
+   "k": "Wow",
+   "head": "In 2015, groundwater gave drinking water to about 18 million people in Florida.",
+   "line": "That was 92 out of every 100 Floridians. Most of it came from the Floridan aquifer."
+  },
+  "modelTag": "Model: layer depths are made up for this slice. In some parts of Florida the aquifer's limestone is right at the surface; in others it is hundreds of feet down.",
+  "doneNote": "Your well is saved to your notebook.",
+  "againLabel": "↺ Drill again",
+  "line": "I drilled a model Florida well. Sand gave a little water close to the surface, clay gave almost none, and the limestone of the Floridan aquifer gave plenty. The clay above helps protect the aquifer.",
+  "credit": "Facts: USGS, Floridan Aquifer System and Water Withdrawals, Uses, and Trends in Florida, 2015 (SIR 2019-5147), checked December 1, 2026."
+ },
+ "wateruse": {
+  "icon": "🚿",
+  "cardTitle": "A Day of Water at Home",
+  "cardIntro": "Fresh water is precious, and we use a lot of it every day. How much does one person use at home?",
+  "kicker": "Part 3 game · Fill the tank",
+  "title": "A day of water",
+  "intro": "Here is one person's day at home. Tap or drag each use into the tank to add its water. Then switch on the water savers.",
+  "job": [
+   "First, pick which use you think takes the most water.",
+   "Put every use in the tank, then try the savers."
+  ],
+  "guessQ": "Which use do you think takes the most water?",
+  "uses": [
+   {
+    "k": "shower",
+    "icon": "🚿",
+    "t": "An 8-minute shower",
+    "gal": 20,
+    "saver": 16,
+    "saverT": "WaterSense shower head",
+    "how": "standard shower head: 2.5 gallons a minute"
+   },
+   {
+    "k": "toilet",
+    "icon": "🚽",
+    "t": "Flush the toilet 5 times",
+    "gal": 8,
+    "saver": 6.4,
+    "saverT": "WaterSense toilet",
+    "how": "1.6 gallons a flush"
+   },
+   {
+    "k": "teeth",
+    "icon": "🪥",
+    "t": "Brush teeth twice with the tap running (2 minutes each)",
+    "gal": 8.8,
+    "saver": 0.5,
+    "saverT": "Turn the tap off (a little water to wet and rinse)",
+    "how": "a faucet runs about 2.2 gallons a minute"
+   },
+   {
+    "k": "dishes",
+    "icon": "🍽️",
+    "t": "Wash dishes with the tap running for 5 minutes",
+    "gal": 10,
+    "saver": 10,
+    "saverT": "",
+    "how": "EPA: about 10 gallons"
+   },
+   {
+    "k": "drink",
+    "icon": "🥤",
+    "t": "Drink 8 glasses of water",
+    "gal": 0.5,
+    "saver": 0.5,
+    "saverT": "",
+    "how": "8 glasses of 8 ounces"
+   }
+  ],
+  "tankMax": 100,
+  "avg": 82,
+  "avgSay": "US average at home: about 82 gallons per person per day (EPA)",
+  "totalSay": "In the tank: {g} gallons",
+  "savedSay": "With the savers: {g} gallons. You saved {s} gallons today.",
+  "saverLabel": "🔧 Switch on the water savers",
+  "pickedSay": "Your pick: {p}. Now fill the tank.",
+  "biggestSay": "The biggest use was the shower. Your pick was {p}.",
+  "q": "This person used much less than the 82-gallon average. Where could the rest of an average day's water go?",
+  "opts": [
+   {
+    "t": "Drinking water",
+    "hint": "Eight glasses is only half a gallon. Look for something much bigger."
+   },
+   {
+    "t": "Laundry, watering the yard and leaks",
+    "ok": true
+   },
+   {
+    "t": "Brushing teeth",
+    "hint": "Brushing is already in the tank. What other jobs use water at home?"
+   }
+  ],
+  "win": "Right. Washing clothes, watering yards (more than 30% of home water use, EPA) and leaky pipes all add up.",
+  "wow": {
+   "k": "Wow",
+   "head": "A leaky home can waste 180 gallons a week.",
+   "line": "EPA says that is about 9,400 gallons a year, from drips most people never notice."
+  },
+  "doneNote": "Your day of water is saved to your notebook.",
+  "againLabel": "↺ Start the day again",
+  "modelTag": "Model day: amounts are typical (EPA WaterSense), not measured at your home.",
+  "line": "My day of water: a shower, 5 flushes, brushing, dishes and drinking used {g} gallons. The shower used the most. Water savers cut it to {s} gallons. The US average at home is about 82 gallons per person per day.",
+  "credit": "Facts: EPA WaterSense (showerheads 2.5 and 2.0 gallons a minute; toilets 1.6 and 1.28 gallons a flush; faucets 2.2 gallons a minute; Statistics and Facts), checked December 1, 2026."
+ },
+ "beanzoom": {
+  "icon": "🫘",
+  "cardTitle": "Model Earth's Water",
+  "cardIntro": "Earth's water is hard to picture, so build a model. These 100 beans stand for ALL the water on Earth.",
+  "kicker": "Part 4 game · Model and zoom",
+  "title": "100 beans, then zoom in",
+  "intro": "Put the beans into three cups: OCEAN, ICE and EVERYTHING ELSE. Then zoom into the last bean to find the water in lakes and rivers.",
+  "job": [
+   "Fill the cups: 97 ocean, 2 ice, 1 everything else.",
+   "Zoom into the last bean, then zoom again."
+  ],
+  "cups": [
+   {
+    "k": "ocean",
+    "name": "🌊 Ocean",
+    "need": 97
+   },
+   {
+    "k": "ice",
+    "name": "🧊 Ice",
+    "need": 2
+   },
+   {
+    "k": "else",
+    "name": "💧 Everything else",
+    "need": 1
+   }
+  ],
+  "fillSay": "{n} beans left in the pile",
+  "wrongSay": "Check the numbers: 97 in OCEAN, 2 in ICE, 1 in EVERYTHING ELSE.",
+  "zoom1": {
+   "title": "Zoom 1: the last bean, cut into 100 crumbs",
+   "find": "groundwater",
+   "q": "Tap the crumbs that are NOT groundwater.",
+   "parts": [
+    {
+     "k": "groundwater",
+     "name": "Groundwater",
+     "n": 98,
+     "color": "#6fa8dc"
+    },
+    {
+     "k": "groundice",
+     "name": "Frozen ground",
+     "n": 1,
+     "color": "#d9eef7"
+    },
+    {
+     "k": "rest",
+     "name": "Lakes, rivers, air, soil and living things",
+     "n": 1,
+     "color": "#ffc94d",
+     "zoom": true
+    }
+   ],
+   "say": "98 of the 100 crumbs are groundwater. Lakes and rivers hide in ONE crumb. Tap that yellow crumb to zoom in again."
+  },
+  "zoom2": {
+   "title": "Zoom 2: that one crumb, cut into 100 specks",
+   "parts": [
+    {
+     "k": "lakes",
+     "name": "Lakes (some salty)",
+     "n": 81,
+     "color": "#5b8ed6"
+    },
+    {
+     "k": "soil",
+     "name": "Soil",
+     "n": 6,
+     "color": "#a07850"
+    },
+    {
+     "k": "air",
+     "name": "Air (water vapor)",
+     "n": 6,
+     "color": "#e6eef5"
+    },
+    {
+     "k": "swamp",
+     "name": "Swamps",
+     "n": 5,
+     "color": "#6b8f5a"
+    },
+    {
+     "k": "rivers",
+     "name": "Rivers",
+     "n": 1,
+     "color": "#ff7a59",
+     "goal": true
+    },
+    {
+     "k": "life",
+     "name": "Living things",
+     "n": 1,
+     "color": "#c86fd1"
+    }
+   ],
+   "q": "Find the one speck of river water and tap it.",
+   "miss": "That speck is {p}. Look for the orange one.",
+   "say": "Found it. All the rivers on Earth: one speck, of one crumb, of one bean, out of 100 beans."
+  },
+  "compare": {
+   "title": "Your Warm-Up drops vs the real Earth",
+   "row": "{p}: you {y}, real {r}",
+   "good": "Your drops were close to the real Earth.",
+   "notSaved": "Save your drops in the Warm-Up to compare them here."
+  },
+  "twist": {
+   "k": "Twist",
+   "head": "If ALL of Earth's water fit in a one-gallon jug, how much would the lakes and rivers be?",
+   "opts": [
+    {
+     "t": "About 5 drops",
+     "ok": true
+    },
+    {
+     "t": "About one cup",
+     "hint": "A cup is 1/16 of a gallon, about 6 out of 100. Lakes and rivers are much less than 1 out of 100."
+    },
+    {
+     "t": "About half the jug",
+     "hint": "The ocean alone is 97 out of 100. What is left for lakes and rivers?"
+    }
+   ],
+   "win": "Yes. Fresh lakes and rivers are about 0.007% of Earth's water: about 5 drops in a gallon. That tiny bit is what most living things use."
+  },
+  "doneNote": "Your bean model is saved to your notebook.",
+  "againLabel": "↺ Build it again",
+  "modelTag": "Model: beans, crumbs and specks are rounded from USGS numbers.",
+  "line": "Bean model: 97 beans ocean, 2 ice, 1 everything else. Zoomed in, 98 of 100 crumbs of that bean are groundwater, and all the rivers are one speck of one crumb. In a gallon of Earth's water, lakes and rivers would be about 5 drops.",
+  "credit": "Data: USGS Water Science School, Where Is Earth's Water? (oceans 96.5%, ice 1.7%, groundwater 1.7%, fresh lakes 0.007%, rivers 0.0002%), checked December 1, 2026."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-pb",
+   "title": "A giant iceberg on the move",
+   "src": "assets/video/28-01-iceberg-drift.mp4",
+   "poster": "images/nc/28-01-iceberg-poster.jpg",
+   "intro": "In January 2025 a new iceberg, named A-84, broke off an ice shelf in Antarctica. NASA satellites watched it drift for a month. It is about 19 miles long, almost as big as the city of Chicago. Here a month plays in 18 seconds.",
+   "look": [
+    "Find the big white berg moving away from the coast.",
+    "Black is open ocean; white is ice and snow.",
+    "Every bit of that berg is frozen fresh water."
+   ],
+   "credit": "Video: \"New Antarctic Iceberg Speeds Off,\" NASA Earth Observatory (Lauren Dauphin), MODIS and VIIRS images, January 15 to February 15, 2025, public domain. Slowed to half speed, no sound."
+  },
+  "data": {
+   "host": ".nc-bz",
+   "after": ".nc-bz-twist",
+   "title": "Where does Florida's public water come from?",
+   "intro": "Cities and towns in Florida pump water for homes and businesses. These bars show how much they took each day in 2015, in millions of gallons.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "Find the biggest source."
+   ],
+   "bars": [
+    {
+     "name": "Ground",
+     "v": 1909,
+     "color": "#3f86d9",
+     "full": "Fresh groundwater"
+    },
+    {
+     "name": "Surface",
+     "v": 306,
+     "color": "#5fb47a",
+     "full": "Fresh rivers and lakes"
+    },
+    {
+     "name": "Salty",
+     "v": 170,
+     "color": "#8a8f99",
+     "full": "Salty water, cleaned"
+    }
+   ],
+   "unit": "million gallons a day",
+   "step": 500,
+   "ylabel": "million gallons a day",
+   "ask": "Where does most of Florida's public water come from?",
+   "opts": [
+    {
+     "t": "Rivers and lakes",
+     "hint": "That bar is 306. Is there a taller one?"
+    },
+    {
+     "t": "Fresh groundwater",
+     "ok": true
+    },
+    {
+     "t": "Salty water",
+     "hint": "Only 170 million gallons a day came from salty water that was cleaned."
+    }
+   ],
+   "win": "Right. About 1.9 billion gallons a day came from fresh groundwater, mostly the aquifers under our feet.",
+   "alt": "A bar chart of Florida public water supply in 2015: fresh groundwater 1,909, fresh surface water 306, and treated salty water 170 million gallons a day.",
+   "credit": "Data: USGS, Water Withdrawals, Uses, and Trends in Florida, 2015 (public supply: 2,215 Mgal/d fresh, of which 1,909 groundwater; 170 Mgal/d saline), checked December 1, 2026."
+  },
+  "cabinet": {
+   "title": "A satellite that weighs water",
+   "model": "assets/models/28-01-grace.glb",
+   "viewer": "assets/sparkle/vendor/model-viewer-umd.min.js",
+   "alt": "NASA's 3D model of a GRACE satellite: a long, wedge-shaped spacecraft with solar panels on its sloped sides.",
+   "text": "This is NASA's 3D model of a GRACE satellite. Two of them launched on March 17, 2002, and flew one behind the other, about 137 miles apart. When they passed over heavy water, like a full aquifer, the pull of gravity changed the space between them a tiny bit. That let scientists track groundwater from space. Spin it and find its solar panels.",
+   "credit": "3D model: Gravity Recovery and Climate Experiment (GRACE) (B), NASA 3D Resources (github.com/nasa/NASA-3D-Resources), free to use under NASA media guidelines. Facts: NASA JPL and NASA Earth Observatory GRACE pages.",
+   "slot": 28
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-2"
+  ],
+  "renumber": {
+   "partb-1": "1",
+   "partb-3": "2"
+  },
+  "keep": [
+   "partb-1",
+   "partb-3"
+  ],
+  "partBSub": "Answer in complete sentences, using what you found in Parts 1 to 4.",
+  "hide": [
+   ".revise-block"
+  ]
+ },
+ "nextPage": {
+  "title": "Part C · Write the next page",
+  "intro": "Captain Cook found fresh water floating in a salty sea. Now add your page to the chain.",
+  "boxes": [
+   {
+    "id": "nc-p1",
+    "label": "My 100 drops vs the real Earth",
+    "prompt": "Compare your Warm-Up drops with the real Earth. Which place did you guess best, and which surprised you most? Use numbers.",
+    "min": 20
+   },
+   {
+    "id": "nc-p3",
+    "label": "Where my water comes from",
+    "prompt": "Tell where most of Florida's drinking water comes from, and one way people can protect it.",
+    "min": 15
+   }
+  ]
+ },
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus, Ch. 5",
+   "what": "How does Earth's spin move shadows and stars?"
+  },
+  {
+   "page": 27,
+   "who": "1781 · Herschel",
+   "what": "Comet or planet? What else shares our space?"
+  },
+  {
+   "page": 27,
+   "who": "1783 · Herschel, pp. 13–14",
+   "what": "How big is the new planet, and how do planets compare?"
+  },
+  {
+   "page": 28,
+   "who": "1777 · Cook",
+   "what": "Where is most of Earth's water?",
+   "you": true
+  },
+  {
+   "page": 28,
+   "who": "Next: Earth's water distribution",
+   "what": "Graph where all the water is."
+  }
+ ],
+ "planner": {
+  "title": "Plan before you write",
+  "intro": "Tap two or more pieces of evidence to add them to your Evidence box. Then write your claim and reasoning in your own words.",
+  "cards": [
+   "About 97% of Earth's water is salty ocean water. Ocean water has about 35 grams of salt in every liter.",
+   "About 2% of Earth's water is frozen in glaciers and ice. In 1773, Cook's crew melted iceberg ice into 15 tons of fresh water.",
+   "Most of the rest is groundwater. In 2015, groundwater gave drinking water to 92 out of every 100 Floridians.",
+   "All the lakes and rivers hold less than 1% of Earth's water: about 5 drops if Earth's water were a gallon.",
+   "One person can use about 82 gallons of water a day at home.",
+   "A clay layer above the Floridan aquifer slows down water and pollution soaking down from the surface."
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your 100 drops and one reason.",
+  "Part B: questions 1 and 2, in complete sentences.",
+  "Part C: your notebook page (your drops vs the real Earth, and where your water comes from).",
+  "C-E-R: a claim, at least two percentages or examples as evidence, and your reasoning."
+ ]
+}

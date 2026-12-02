@@ -1,0 +1,57 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.7.2 · TEKS 5.10(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.7.2</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (28.01: SC.5.E.7.2) and the footer."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "fill=\"#fff\" font-weight=\"800\">&lt; 0.001%</text>",
+  "replace": "fill=\"#fff\" font-weight=\"800\">about 0.001%</text>",
+  "why": "Porter ticked \"Atmosphere number\": USGS Where Is Earth's Water? gives the atmosphere 0.001% of all water (diagram hidden by the lean shape)."
+ },
+ {
+  "find": "Tiny amounts of water vapor in the air, plus clouds. Less than 0.001% of all Earth's water.",
+  "replace": "Tiny amounts of water vapor in the air, plus clouds. About 0.001% of all Earth's water.",
+  "why": "Same tick (the tap-box text)."
+ },
+ {
+  "find": "Not graded — just for you! See how much you understand.",
+  "replace": "Not graded, just for you! See how much you understand.",
+  "why": "Wording, same meaning: dash removed."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use the water distribution data.",
+  "replace": "📋 Write your own claim. Use the water distribution data.",
+  "why": "Porter ticked \"Leftovers\": \"No starter\" builder notes removed."
+ },
+ {
+  "find": "📋 Cite at least two pieces of evidence (percentages or examples). No starter.",
+  "replace": "📋 Cite at least two pieces of evidence (percentages or examples).",
+  "why": "Same tick."
+ },
+ {
+  "find": "📋 Explain why fresh water matters so much. No starter.",
+  "replace": "📋 Explain why fresh water matters so much.",
+  "why": "Same tick."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Same tick (Revise is hidden by the lean shape)."
+ }
+]

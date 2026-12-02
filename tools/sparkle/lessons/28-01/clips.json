@@ -1,0 +1,32 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 642,
+  "counter_before": 903877,
+  "takes": "one take per clip, no retries",
+  "spent": 642,
+  "counter_after": 904519
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "Pretend these one hundred drops are all the water on Earth. Tap plus or minus to put drops where you think Earth's water is. Use all one hundred. Then save your guess and write why.",
+   "dur": 13.64
+  },
+  "k-part1": {
+   "text": "This page was printed in 1777. Tap a yellow line to read it in plain English. Find how much fresh water Captain Cook's crew got, and how it tasted. Then dip the salt meter into real water.",
+   "dur": 15.23
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Answer the two Part B questions. In Part C, compare your drops with the real Earth, and tell where your water comes from. Then build your C-E-R.",
+   "dur": 13.71
+  },
+  "k-words": {
+   "text": "Here are today's six words. Salt water. Fresh water. Glacier. Groundwater. Percent. Distribution.",
+   "dur": 9.95
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "AoTaAosLwNhuDSCWI1dw"
+}

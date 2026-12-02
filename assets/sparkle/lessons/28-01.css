@@ -1,0 +1,117 @@
+/* ───────────── 28.01: 100 drops, salt meter, drill a Florida well, a day of water, bean zoom ───────────── */
+/* Warm-Up: share out 100 drops */
+.nc-wd-left { text-align: center; font: 800 15px 'Nunito', sans-serif; color: #0E1C42; margin: 6px 0 10px; }
+.nc-wd-cups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.nc-wd-cup { background: #fff; border: 2px solid #d6e6f2; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.nc-wd-cup img { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: 8px; }
+.nc-wd-cup b { font: 900 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-wd-n { font: 800 15px 'Nunito', sans-serif; color: #1f5f99; }
+.nc-wd-bar { width: 100%; height: 8px; border-radius: 4px; background: #e8eef4; overflow: hidden; }
+.nc-wd-bar i { display: block; height: 100%; background: #3f86d9; transition: width .2s; }
+.nc-wd-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; width: 100%; }
+.nc-wd-b { border: 1.5px solid #0E1C42; background: #fff; color: #0E1C42; border-radius: 8px; padding: 5px 0; font: 900 13px 'Nunito', sans-serif; cursor: pointer; }
+.nc-wd-b:disabled { opacity: .35; cursor: default; }
+.nc-wd-real { font: 800 13px 'Nunito', sans-serif; color: #1f6b3a; background: #e2f5e8; border-radius: 8px; padding: 3px 8px; }
+.nc-wd-truth { margin-top: 10px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; }
+.nc-wd-truth[hidden], .nc-wd-real[hidden], .nc-wd-save[hidden], .nc-wd-clear[hidden], .nc-wd-edit[hidden] { display: none; }
+@media (max-width: 640px) { .nc-wd-cups { grid-template-columns: repeat(2, 1fr); } }
+
+/* Part 1: salt meter */
+.nc-pb-photo { margin: 6px 0 12px; }
+.nc-pb-photo img { width: 100%; border-radius: 12px; display: block; }
+.nc-pb-photo figcaption { font: 600 13px 'Nunito', sans-serif; color: #5a4d3e; margin-top: 4px; }
+.nc-pb-lab { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start; margin-top: 8px; }
+.nc-pb-meter { position: sticky; top: 120px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nc-pb-scale { position: relative; width: 44px; height: 260px; border-radius: 22px; background: linear-gradient(#f4f7fa, #e3ebf2); border: 2px solid #0E1C42; overflow: visible; }
+.nc-pb-scale span { position: absolute; left: 52px; transform: translateY(50%); font: 800 11px 'Nunito', sans-serif; color: #0E1C42; white-space: nowrap; }
+.nc-pb-limit { position: absolute; left: -6px; right: -6px; height: 0; border-top: 3px dashed #1f6b3a; z-index: 2; }
+.nc-pb-limit em { position: absolute; left: -2px; top: 4px; transform: translateX(-100%); font: 800 10px/1.1 'Nunito', sans-serif; color: #1f6b3a; width: 54px; text-align: right; font-style: normal; }
+.nc-pb-fill { position: absolute; left: 3px; right: 3px; bottom: 3px; height: 0; border-radius: 18px; background: #5fb4e8; transition: height .5s ease; }
+.nc-pb-fill.salty { background: #e8845f; }
+.nc-pb-tip { width: 64px; height: 64px; border-radius: 50%; border: 2px dashed #0E1C42; background: #fff; font-size: 26px; cursor: grab; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.nc-pb-tip small { font: 800 9px 'Nunito', sans-serif; color: #7a6a58; margin-top: 2px; }
+.nc-dg-ghost.nc-pb-tip { position: fixed; z-index: 9999; pointer-events: none; }
+.nc-pb-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nc-pb-card { background: #fff; border: 2px solid #d6e6f2; border-radius: 12px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.nc-pb-card.cur { border-color: #0E1C42; }
+.nc-pb-card.ok { border-color: #5fb47a; background: #f3fbf5; }
+.nc-pb-card.nc-dg-over { box-shadow: 0 0 0 3px #ffc94d; }
+.nc-pb-dip { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
+.nc-pb-dip img { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: 8px; display: block; pointer-events: none; }
+.nc-pb-dip span { display: block; font: 800 12.5px 'Nunito', sans-serif; color: #0E1C42; margin-top: 3px; }
+.nc-pb-read { font: 900 14px 'Nunito', sans-serif; color: #1f5f99; min-height: 18px; }
+.nc-pb-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.nc-pb-p { border: 1.5px solid #D9CDBE; background: #fff; border-radius: 8px; padding: 5px 2px; font: 800 12px 'Nunito', sans-serif; color: #2B1D12; cursor: pointer; }
+.nc-pb-p.sel { border-color: #5fb47a; background: #e2f5e8; color: #1f6b3a; }
+.nc-pb-p:disabled { cursor: default; }
+.nc-pb-now { font: 800 15px 'Nunito', sans-serif; color: #0E1C42; margin: 10px 0 2px; min-height: 20px; }
+.nc-pb-count { font: 700 13px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-pb-ask[hidden], .nc-pb-wow[hidden], .nc-pb-again[hidden] { display: none; }
+@media (max-width: 640px) { .nc-pb-limit em { display: none; } .nc-pb-lab { grid-template-columns: 84px 1fr; } .nc-pb-cards { grid-template-columns: repeat(2, 1fr); } .nc-pb-scale { height: 220px; } .nc-pb-meter { top: 150px; } }
+
+/* Part 2: drill a Florida well */
+.nc-aq-stage { max-width: 640px; margin: 8px auto; touch-action: none; user-select: none; }
+.nc-aq-stage svg { display: block; width: 100%; height: auto; cursor: ns-resize; border-radius: 14px; }
+.nc-aq-hole { fill: #9fc9e6; opacity: .75; }
+.nc-aq-wt { stroke: #2f7fc1; stroke-width: 2; stroke-dasharray: 6 5; }
+.nc-aq-wtl { fill: #1f5f99; font: 800 11px 'Nunito', sans-serif; }
+.nc-aq-lab { fill: #0E1C42; font: 900 14px 'Nunito', sans-serif; }
+.nc-aq-tick { fill: #3a2e22; font: 700 10.5px 'Nunito', sans-serif; }
+.nc-aq-pipe { fill: #8b95a3; stroke: #4b5563; stroke-width: 1.5; }
+.nc-aq-water { fill: #3f86d9; }
+.nc-aq-bit { fill: #374151; }
+.nc-aq-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nc-aq-ctl .nc-cup-edit { margin-top: 0; }
+.nc-aq-range { flex: 1 1 160px; accent-color: #0E1C42; }
+.nc-aq-read { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; margin: 8px 0 2px; }
+.nc-aq-ask[hidden], .nc-aq-wow[hidden], .nc-aq-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-aq-lab { font-size: 18px; } .nc-aq-tick { font-size: 15px; } .nc-aq-wtl { font-size: 15px; } }
+
+/* Part 3: a day of water */
+.nc-wu-row { display: grid; grid-template-columns: 1fr 120px; gap: 14px; align-items: end; margin-top: 10px; }
+.nc-wu-uses { display: grid; gap: 6px; }
+.nc-wu-u { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; text-align: left; background: #fff; border: 1.5px solid #D9CDBE; border-radius: 10px; padding: 8px 10px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; cursor: grab; touch-action: none; }
+.nc-wu-u.in { background: #eaf4fc; border-color: #9fc9e6; cursor: default; }
+.nc-wu-u b { font: 900 14px 'Nunito', sans-serif; color: #1f5f99; }
+.nc-wu-ic { font-size: 20px; }
+.nc-dg-ghost.nc-wu-u { position: fixed; z-index: 9999; pointer-events: none; opacity: .9; }
+.nc-wu-tank { position: relative; height: 280px; border: 3px solid #0E1C42; border-top: 0; border-radius: 0 0 16px 16px; background: #f6f9fc; overflow: visible; }
+.nc-wu-tank.nc-dg-over { box-shadow: 0 0 0 3px #ffc94d; }
+.nc-wu-water { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#7cc0ef, #3f86d9); border-radius: 0 0 12px 12px; transition: height .5s ease; }
+.nc-wu-avg { position: absolute; left: -6px; right: -6px; height: 0; border-top: 3px dashed #c0392b; }
+.nc-wu-avg em { position: absolute; right: 2px; top: -18px; font: 900 11px 'Nunito', sans-serif; color: #c0392b; font-style: normal; }
+.nc-wu-t100 { position: absolute; top: -18px; left: 0; font: 800 11px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-wu-t0 { position: absolute; bottom: 2px; left: 4px; font: 800 11px 'Nunito', sans-serif; color: #fff; }
+.nc-wu-total { font: 900 15px 'Nunito', sans-serif; color: #0E1C42; margin: 10px 0 2px; }
+.nc-wu-avgsay { font: 700 13px 'Nunito', sans-serif; color: #c0392b; }
+.nc-wu-saver { margin-top: 10px; }
+.nc-wu-play[hidden], .nc-wu-ask[hidden], .nc-wu-wow[hidden], .nc-wu-again[hidden], .nc-wu-saver[hidden] { display: none; }
+@media (max-width: 560px) { .nc-wu-row { grid-template-columns: 1fr 80px; } .nc-wu-u { font-size: 13px; } }
+
+/* Part 4: 100 beans, then zoom */
+.nc-bz-pile { font: 800 15px 'Nunito', sans-serif; color: #0E1C42; margin: 6px 0; }
+.nc-bz-cups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nc-bz-cup { background: #fffaf0; border: 2px solid #ecdcbf; border-radius: 12px; padding: 8px; text-align: center; }
+.nc-bz-cup b { font: 900 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-bz-beans { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; min-height: 40px; margin: 6px 0; }
+.nc-bz-beans i { width: 9px; height: 6px; border-radius: 50%; background: #8a4b2a; box-shadow: inset -1px -1px 0 rgba(0,0,0,.25); }
+.nc-bz-n { font: 800 13px 'Nunito', sans-serif; color: #5a4d3e; }
+.nc-bz-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px; }
+.nc-bz-b { border: 1.5px solid #0E1C42; background: #fff; color: #0E1C42; border-radius: 8px; padding: 5px 0; font: 900 13px 'Nunito', sans-serif; cursor: pointer; }
+.nc-bz-b:disabled { opacity: .35; cursor: default; }
+.nc-bz-z1go { margin-top: 10px; }
+.nc-bz-zt { font: 900 14px 'Nunito', sans-serif; color: #b0762a; text-transform: uppercase; letter-spacing: .4px; margin: 14px 0 6px; }
+.nc-bz-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 360px; }
+.nc-bz-cell { aspect-ratio: 1; border: 0; border-radius: 4px; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.nc-bz-cell.zoom, .nc-bz-cell.found { outline: 2px solid #0E1C42; }
+.nc-bz-cell.found { animation: nc-bz-pulse 1.2s ease 2; }
+.nc-bz-cell.s { border-radius: 50%; }
+@keyframes nc-bz-pulse { 50% { transform: scale(1.35); } }
+.nc-bz-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0; font: 700 12.5px 'Nunito', sans-serif; color: #3a2e22; }
+.nc-bz-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.nc-bz-cmp { margin-top: 12px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-bz-twist .nc-opts { margin-top: 10px; }
+.nc-bz-twist .nc-fb { color: #fff; }
+.nc-bz-twist .nc-ask-no { color: #ffd98a; }
+.nc-bz-z1[hidden], .nc-bz-z2[hidden], .nc-bz-cmp[hidden], .nc-bz-twist[hidden], .nc-bz-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-bz-cups { grid-template-columns: 1fr; } }
