@@ -1,0 +1,112 @@
+/* ───────────── 29.01: puddle pins, Halley's pan, dim the Sun, the ocean's books, the drop's journey ───────────── */
+/* Warm-Up: drop three pins on real photos */
+.nc-pz-pins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.nc-pz-pin { display: grid; grid-template-columns: 22px 1fr; grid-template-rows: auto auto; column-gap: 6px; align-items: center; text-align: left; background: #fff; border: 2px solid var(--pc); border-radius: 12px; padding: 8px 10px; cursor: grab; touch-action: none; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-pz-pin i { grid-row: span 2; font-style: normal; font-size: 20px; }
+.nc-pz-pin small { font: 700 12.5px 'Nunito', sans-serif; color: #5a4d3e; }
+.nc-pz-pin.sel { box-shadow: 0 0 0 3px #ffc94d; background: #fffaf0; }
+.nc-pz-pin.set { background: color-mix(in srgb, var(--pc) 14%, #fff); }
+.nc-pz-pin:disabled { cursor: default; }
+.nc-dg-ghost.nc-pz-pin { position: fixed; z-index: 9999; pointer-events: none; opacity: .9; }
+.nc-pz-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nc-pz-tile { position: relative; padding: 0; border: 2px solid #D9CDBE; border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; text-align: left; }
+.nc-pz-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.nc-pz-tile.nc-dg-over { box-shadow: 0 0 0 4px #ffc94d; }
+.nc-pz-tile:disabled { cursor: default; }
+.nc-pz-nm { display: block; padding: 6px 8px; font: 800 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-pz-marks, .nc-pz-real { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 6px 6px; }
+.nc-pz-marks i, .nc-pz-real i { font-style: normal; font: 800 11.5px 'Nunito', sans-serif; color: #0E1C42; background: color-mix(in srgb, var(--pc) 30%, #fff); border: 1.5px solid var(--pc); border-radius: 50px; padding: 1px 7px; }
+.nc-pz-real i { background: #0E1C42; color: #fff; }
+.nc-pz-truth { margin-top: 10px; background: #f3fbf5; border: 2px solid #bfe5c9; border-radius: 12px; padding: 10px 12px; }
+.nc-pz-tl { margin: 4px 0 0 18px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-pz-truth[hidden], .nc-pz-save[hidden], .nc-pz-edit[hidden] { display: none; }
+@media (max-width: 560px) { .nc-pz-tiles { grid-template-columns: repeat(2, 1fr); } .nc-pz-pins { grid-template-columns: 1fr; } }
+
+/* Part 1: tend Halley's pan */
+.nc-hp-lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: start; margin-top: 8px; }
+.nc-hp-svg { width: 100%; height: auto; background: #f7f2ea; border: 2px solid #e2d6c6; border-radius: 12px; }
+.nc-hp-beam { transition: transform .4s; }
+.nc-hp-vap { transition: opacity .4s; }
+.nc-hp-side { display: flex; flex-direction: column; gap: 8px; }
+.nc-hp-therm { display: flex; align-items: center; gap: 10px; }
+.nc-hp-tube { position: relative; width: 26px; height: 130px; border: 2px solid #555; border-radius: 13px; background: #fff; overflow: hidden; }
+.nc-hp-band { position: absolute; left: 0; right: 0; background: rgba(255, 201, 77, .65); }
+.nc-hp-fill { position: absolute; left: 7px; right: 7px; bottom: 0; background: #e0453a; border-radius: 6px; transition: height .25s; }
+.nc-hp-fill.ok { background: #34B76F; }
+.nc-hp-tread { font: 900 18px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-hp-clock { font: 900 15px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-hp-lost { font: 800 14px 'Nunito', sans-serif; color: #0b4f9c; }
+.nc-hp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nc-hp-btns .nc-cup-edit { margin-top: 0; }
+.nc-hp-btns .nc-cup-edit:disabled { opacity: .4; cursor: default; }
+.nc-hp-lvl { font: 800 14px 'Nunito', sans-serif; color: #7a3a10; letter-spacing: 1px; }
+.nc-hp-start[hidden], .nc-hp-ask[hidden], .nc-hp-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-hp-lab { grid-template-columns: 1fr; } }
+
+/* Part 2: dim the Sun */
+.nc-sun-pb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.nc-sun-p { text-align: center; }
+.nc-sun-stage svg { width: 100%; max-width: 620px; margin-left: auto; margin-right: auto; height: auto; border: 2px solid #d4e4f1; border-radius: 12px; margin-top: 10px; display: block; }
+.nc-sun-a, .nc-sun-l { transition: opacity .15s, stroke-width .15s; }
+.nc-sun-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.nc-sun-sl { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; font: 800 14px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-sun-r { flex: 1; accent-color: #ffb400; }
+.nc-sun-v { min-width: 70px; }
+.nc-sun-stops { margin: 8px 0 0 18px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-sun-stops[hidden], .nc-sun-watch[hidden], .nc-sun-ask[hidden], .nc-sun-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-sun-pb { grid-template-columns: 1fr 1fr; } }
+
+/* Part 3: the ocean's books */
+.nc-ocb-lab { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: stretch; margin-top: 8px; }
+.nc-ocb-book { background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.nc-ocb-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-ocb-row b { font: 900 17px 'Nunito', sans-serif; }
+.nc-ocb-row em { font-style: normal; }
+.nc-ocb-row.out { background: #fff0ea; } .nc-ocb-row.out b { color: #c2410c; }
+.nc-ocb-row.in { background: #eef2ff; } .nc-ocb-row.in b { color: #3b3bb3; }
+.nc-ocb-row.back { background: #eaf7ef; grid-template-columns: 1fr auto auto; } .nc-ocb-row.back b { color: #1a6b35; }
+.nc-ocb-bb { display: flex; gap: 4px; }
+.nc-ocb-m { width: 34px; height: 30px; border: 1.5px solid #0E1C42; background: #fff; border-radius: 8px; font: 900 16px 'Nunito', sans-serif; cursor: pointer; }
+.nc-ocb-m:disabled { opacity: .35; cursor: default; }
+.nc-ocb-sum { font: 800 14px 'Nunito', sans-serif; color: #0E1C42; text-align: center; }
+.nc-ocb-gauge { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nc-ocb-sea { position: relative; width: 70px; flex: 1; min-height: 140px; border: 2px solid #0E1C42; border-radius: 10px; background: #eaf4fc; overflow: hidden; }
+.nc-ocb-lvl { position: absolute; left: 0; right: 0; bottom: 0; background: #3f86d9; transition: height .8s; }
+.nc-ocb-mark { position: absolute; left: -2px; right: -2px; bottom: 60%; border-top: 2px dashed #0E1C42; }
+.nc-ocb-needle { font: 900 14px 'Nunito', sans-serif; color: #0E1C42; text-align: center; }
+.nc-ocb-gauge.ok .nc-ocb-sea { border-color: #34B76F; box-shadow: 0 0 0 3px rgba(52, 183, 111, .25); }
+.nc-ocb-quote { margin-top: 10px; background: #fbf7f0; border: 2px solid #e2d6c6; border-radius: 12px; padding: 10px; }
+.nc-ocb-quote img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.nc-ocb-en { font-weight: 800; color: #0E1C42; }
+.nc-ocb-quote[hidden], .nc-ocb-run[hidden], .nc-ocb-ask[hidden], .nc-ocb-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-ocb-lab { grid-template-columns: 1fr; } .nc-ocb-sea { min-height: 90px; width: 100%; } }
+
+/* Part 4: the drop's journey */
+.nc-jy-lab { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; margin-top: 8px; }
+.nc-jy-at { background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.nc-jy-now { font: 800 15px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-jy-die { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.nc-jy-f { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: #f3f6fb; border: 1.5px solid #cdd8e6; border-radius: 8px; font-size: 20px; }
+.nc-jy-f.hit { background: #ffc94d; border-color: #0E1C42; transform: scale(1.08); }
+.nc-jy-key { grid-column: 1 / -1; font: 700 12px 'Nunito', sans-serif; color: #5a4d3e; }
+.nc-jy-cnt { font: 800 13px 'Nunito', sans-serif; color: #7a6a58; }
+.nc-jy-trailbox { background: #f7fbff; border: 2px solid #d4e4f1; border-radius: 12px; padding: 10px; min-height: 120px; }
+.nc-jy-trail { display: flex; flex-wrap: wrap; gap: 4px; }
+.nc-jy-c { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--jc, #ddd) 30%, #fff); border: 2px solid var(--jc, #bbb); font-size: 18px; }
+.nc-jy-c small { position: absolute; right: -3px; bottom: -3px; font: 900 9.5px 'Nunito', sans-serif; background: #0E1C42; color: #fff; border-radius: 50px; padding: 0 4px; }
+.nc-jy-time { margin-top: 8px; font: 800 13.5px 'Nunito', sans-serif; color: #0E1C42; }
+.nc-jy-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nc-jy-col { background: #fff; border: 2px solid #e2d6c6; border-radius: 12px; padding: 8px 10px; font: 700 13px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-jy-col > b { display: block; margin-bottom: 4px; color: #0E1C42; }
+.nc-jy-bar { display: grid; grid-template-columns: 1fr 50px 24px; gap: 6px; align-items: center; margin: 3px 0; }
+.nc-jy-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nc-jy-bar i { display: block; height: 10px; border-radius: 5px; max-width: 50px; }
+.nc-jy-bar em { font-style: normal; font-weight: 900; text-align: right; }
+.nc-jy-rows { margin: 4px 0 0 18px; font: 700 14px 'Nunito', sans-serif; color: #2B1D12; }
+.nc-jy-twist { margin-top: 12px; background: #fff8e6; border: 2px solid #f2d27a; border-radius: 12px; padding: 10px 12px; }
+.nc-jy-twist .nc-wow-k { color: #8a5a00; }
+.nc-jy-roll[hidden], .nc-jy-run[hidden], .nc-jy-tally[hidden], .nc-jy-twist[hidden], .nc-jy-again[hidden] { display: none; }
+@media (max-width: 560px) { .nc-jy-lab, .nc-jy-cols { grid-template-columns: 1fr; } .nc-jy-bar { grid-template-columns: 1fr 90px 26px; } .nc-jy-bar i { max-width: 90px; } }
+
+/* model tags stay small inside the lesson cards */
+.nc-pz .nc-ph-tag, .nc-hp .nc-ph-tag, .nc-sun .nc-ph-tag, .nc-ocb .nc-ph-tag, .nc-jy .nc-ph-tag { font: 700 12.5px/1.45 'Nunito', sans-serif; color: #7a6a58; text-align: left; margin: 6px 0 0; }

@@ -1,0 +1,37 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 637,
+  "takes": "one take per clip, no retries",
+  "counter_before": 908407,
+  "spent": 637,
+  "prices": {
+   "k-warmup": 150,
+   "k-part1": 204,
+   "k-assign": 182,
+   "k-words": 101
+  }
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "A puddle dries up after a storm. Where does its water go? Pick a pin, then tap a photo to drop it. Place all three pins, then save them and write why.",
+   "dur": 11.65
+  },
+  "k-part1": {
+   "text": "This page was printed for the Royal Society in London. Tap a yellow line to read it in plain English. Find how big Halley's pan was, and how much water went off as vapor. Then keep his pan at summer heat.",
+   "dur": 15.23
+  },
+  "k-assign": {
+   "text": "Now add your page to the chain. Draw your water cycle in Part A, and answer the two Part B questions. In Part C, follow your drop and explain the ocean's role. Then build your C-E-R.",
+   "dur": 14.68
+  },
+  "k-words": {
+   "text": "Here are today's six words. Water cycle. Evaporation. Condensation. Precipitation. Runoff. Reservoir.",
+   "dur": 9.87
+  }
+ },
+ "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",
+ "flow": "N0MQ1uSa0QDrSkpRDqMl"
+}

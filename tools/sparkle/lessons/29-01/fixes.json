@@ -1,0 +1,72 @@
+[
+ {
+  "find": "<div class=\"info-value\">SC.5.E.7.1, SC.5.E.7.2 · TEKS 5.10(A)</div>",
+  "replace": "<div class=\"info-value\">SC.5.E.7.1, SC.5.E.7.2</div>",
+  "why": "Standards label: CPALMS only, TEKS removed (standing approval). Matches the plan row (29.01: SC.5.E.7.1, SC.5.E.7.2)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 1</div>",
+  "replace": "<div class=\"card-head-label\">Part 1</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 2</div>",
+  "replace": "<div class=\"card-head-label\">Part 2</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "<div class=\"card-head-label\">Section 3</div>",
+  "replace": "<div class=\"card-head-label\">Part 3</div>",
+  "why": "Section → Part (standing fix)."
+ },
+ {
+  "find": "        <img\n          src=\"images/29-01-rain-and-clouds.png\"\n          alt=\"Gray rain clouds pour rain onto green mountains while a river winds through a valley toward the ocean. Sunlight shines on the ocean and mist rises from the water.\"\n          onerror=\"this.style.display='none'; this.nextElementSibling.style.display='block'; this.parentElement.querySelector('.lesson-figure-label').style.display='none';\"\n        />\n        <div class=\"image-suggestion\" style=\"display:none;\">\n          <div class=\"image-suggestion-icon\">🖼️</div>\n          <div class=\"image-suggestion-label\">Suggested Image — Generate This</div>\n          <div class=\"image-suggestion-desc\">\n            Photorealistic landscape: rain falling from dark clouds onto green mountains, a river winding through a valley to the ocean, sunlight on the sea with mist rising. No people, no text, no cartoons.\n          </div>\n          <div class=\"image-suggestion-file\">Save as: images/29-01-rain-and-clouds.png</div>\n        </div>\n        ",
+  "replace": "        <img\n          src=\"images/nc/29-01-toklat.jpg\"\n          alt=\"Dark rain clouds over mountains in Denali National Park, Alaska, with rain falling on the far slopes and a wide river valley below.\"\n        />\n        ",
+  "why": "Porter ticked the fixes (round 2): the AI placeholder image (images/29-01-rain-and-clouds.png, which does not exist) and its hidden \"Suggested Image — Generate This\" box are replaced by a local copy of a real NPS photo (Rainy Weather over Toklat, Denali, public domain)."
+ },
+ {
+  "find": "<div class=\"lesson-figure-label\">📷 Nature · Rain, River, and Ocean</div>",
+  "replace": "<div class=\"lesson-figure-label\">📷 Nature · Rain Over a River Valley</div>",
+  "why": "Same fix: the label matches the real photo."
+ },
+ {
+  "find": "          Find three steps of the water cycle in this one picture: rain falling, a river running downhill, and mist rising off the ocean.",
+  "replace": "          Find two steps of the water cycle in this real photo from Denali National Park, Alaska: rain falling from the clouds (precipitation), and a river valley where the water will run downhill toward the sea (runoff). Photo: National Park Service, public domain.",
+  "why": "Same fix: the caption describes the real photo (there is no ocean in it) and credits it."
+ },
+ {
+  "find": "❌ Not quite. Match each step to the description: water in lake = evaporation point, vapor rising = evaporation, cloud forming = condensation, rain = precipitation, river = runoff. Put those in order.",
+  "replace": "❌ Not quite. Follow the drop: vapor rising from the lake is evaporation, the cloud forming is condensation, the rain is precipitation, and the river is runoff. Put those in order.",
+  "why": "Self-Check Q2 wrong-answer note: \"water in lake = evaporation point\" was muddled; now it names each step once."
+ },
+ {
+  "find": "Preview vocabulary: evaporation, condensation, precipitation, collection, water cycle, groundwater.",
+  "replace": "Preview vocabulary: water cycle, evaporation, condensation, precipitation, runoff, reservoir.",
+  "why": "Intro-video teacher note: \"collection\" is not a lesson word; the note now lists the six Word Wall words."
+ },
+ {
+  "find": "📋 Write your own claim — no starter. Use what you know about the water cycle.",
+  "replace": "📋 Write your own claim. Use what you know about the water cycle.",
+  "why": "\"No starter\" builder notes removed (standing fix)."
+ },
+ {
+  "find": "📋 Cite at least two steps of the water cycle as evidence. No starter.",
+  "replace": "📋 Cite at least two steps of the water cycle as evidence.",
+  "why": "Same fix."
+ },
+ {
+  "find": "📋 Explain how the Sun connects to every step. No starter.",
+  "replace": "📋 Explain how the Sun connects to every step.",
+  "why": "Same fix."
+ },
+ {
+  "find": "<div class=\"revise-question\">Look back at your prediction from the Vocabulary tab.</div>",
+  "replace": "<div class=\"revise-question\">Look back at your Warm-Up prediction.</div>",
+  "why": "Revise wording: the Vocabulary tab is the Warm-Up now (Revise is hidden by the lean shape)."
+ },
+ {
+  "find": "Add \"Lesson 29.01 — The Water Cycle\" to your notebook. Open to a clean page.",
+  "replace": "Add \"Lesson 29.01 — The Water Cycle\" to your notebook. Use Halley's pan (Part 1) and your drop's trail (Part 4) for ideas. Open to a clean page.",
+  "why": "Part A pointer: points to the Part 1 and Part 4 games."
+ }
+]
