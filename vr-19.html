@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Optima Academy Online – 19.01 VR · Plate 19</title>
+<!--
+  WEEK 19 VR ACTIVITY · NOTEBOOK CHAIN "FIELD PLATE" · Plate 19
+  Optima Academy Online · 5th Grade Science · Week 19 · extends Lesson 19.01
+  Skill: g5-sci-vr-activity + Porter's 2 Dec 2026 rules. Canvas assignment "19.01 VR · Plate 19".
+  Hook: Harvey, De motu cordis (1628), page 3 and Figures 1 and 2 (arm veins and valves).
+  🥽 Field Plate (VR, default) → OptimaED Science Lab. ONE photo (or one video of 30 s or less) straight to Canvas.
+  🖥️ Desk Plate (no headset) → Stairs team or lunch team? Two-way sort + reason, Recheck pile, model notes, 2 sentences, evidence card,
+     reflection, Copy button → Canvas Text Entry. Text only (audio budget 0). No Listen cards.
+  Teacher video slot: assets/video/teacher/g5sci-vr-19.mp4 (+ .jpg, .vtt), hidden until it exists.
+  Built from the shared week template (Claude outputs/g5-vr-context/engine).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900&family=Cormorant+Garamond:wght@500;600;700&display=swap" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --navy:#0E1C42; --navy2:#1A2D5A; --green:#34B76F; --mint:#7fe0a8; --ink:#2B1D12; --soft:#5A4D3E;
+  --paper:#FFFDF8; --page:#FAF7F3; --edge:#D9CDBE; --gold:#C9A54A; --gold2:#F2D58E; --red:#C8553D; --blue:#2F6FB5; }
+html { scroll-behavior: smooth; }
+body { font-family:'Nunito','Century Gothic','Arial Rounded MT Bold',Verdana,sans-serif; background:#F4F0EB; color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:920px; margin:0 auto; background:var(--page); min-height:100vh; box-shadow:0 0 40px rgba(0,0,0,.07); overflow:hidden; }
+img { max-width:100%; }
+button { font-family:inherit; }
+.serif { font-family:'Cormorant Garamond',Georgia,serif; }
+
+/* original OAO header */
+.header { background:linear-gradient(135deg,#0E1C42 0%,#1A2D5A 60%,#243868 100%); border-bottom:6px solid #34B76F; padding:22px 28px 24px; position:relative; overflow:hidden; }
+.header-brand { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.header-logo { width:52px; height:52px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+.header-logo img { width:48px; height:38px; }
+.header-org { font-size:22px; color:#fff; font-weight:800; line-height:1.15; }
+.header-sub { font-size:11px; color:#55C8E8; letter-spacing:.5px; }
+.header-title { font-size:30px; color:#fff; font-weight:900; line-height:1.15; margin-bottom:10px; text-shadow:0 2px 12px rgba(52,183,111,.3); }
+.header-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(52,183,111,.15); border:1.5px solid rgba(52,183,111,.35); border-radius:28px; padding:6px 16px; color:#fff; font-weight:800; font-size:14px; }
+
+main { padding:22px 22px 40px; }
+.card { background:var(--paper); border:2px solid #E8DDD2; border-radius:18px; box-shadow:0 2px 12px rgba(43,29,18,.06); margin:0 0 22px; position:relative; }
+.card-pad { padding:18px 22px; }
+.kicker { font-size:11px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; color:#1F7A4A; }
+h2 { font-size:22px; color:var(--navy); line-height:1.25; margin:2px 0 8px; font-weight:900; }
+h3 { font-size:18px; color:var(--navy); margin:0 0 6px; font-weight:900; }
+p { font-size:17px; color:var(--soft); line-height:1.7; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.what { background:#EEF4FB; border-left:4px solid #55C8E8; border-radius:8px; padding:7px 12px; font-size:15.5px; color:var(--navy); margin:0 0 12px; line-height:1.55; }
+.what b { font-weight:900; }
+
+/* Listen card (Emma) */
+.nc-k { display:flex; gap:12px; align-items:flex-start; background:#0E1C42; color:#fff; border-radius:14px; padding:12px 14px; margin:12px 0; box-shadow:0 6px 18px rgba(14,28,66,.18); }
+.nc-k[hidden] { display:none; }
+.nc-k-face { flex:0 0 46px; height:46px; border-radius:50%; box-shadow:0 0 0 3px rgba(127,224,168,.35); }
+.nc-k-face svg { width:46px; height:46px; display:block; }
+.nc-k-on .nc-k-face { animation:nc-talk 1.1s ease-in-out infinite; }
+@keyframes nc-talk { 0%,100%{box-shadow:0 0 0 3px rgba(127,224,168,.35)} 50%{box-shadow:0 0 0 8px rgba(127,224,168,.12)} }
+.nc-k-body { flex:1; min-width:0; }
+.nc-k-name { font:900 14px 'Nunito',sans-serif; }
+.nc-k-row { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+.nc-k-play { background:#7fe0a8; color:#0E1C42; border:0; border-radius:999px; padding:6px 14px; font:900 13px 'Nunito',sans-serif; cursor:pointer; }
+.nc-k-read { background:transparent; color:#cfe8ff; border:1px solid rgba(207,232,255,.4); border-radius:999px; padding:5px 12px; font:800 12px 'Nunito',sans-serif; cursor:pointer; }
+.nc-k-bar { flex:1; min-width:60px; height:4px; background:rgba(255,255,255,.15); border-radius:4px; overflow:hidden; }
+.nc-k-bar i { display:block; height:100%; width:0; background:#7fe0a8; transition:width .25s linear; }
+.nc-k-text { margin:8px 0 0; font-size:14px; line-height:1.55; color:#e6eef8; }
+
+/* teacher video */
+.media { margin:0 0 22px; }
+.media video { width:100%; display:block; border-radius:12px; background:#000; }
+.cc-btn { margin-top:6px; background:#fff; border:1.5px solid var(--edge); color:var(--navy); font-weight:800; font-size:13px; border-radius:999px; padding:4px 12px; cursor:pointer; }
+.cc-btn[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+.vslot-ph { display:none; border:2px dashed #C9B489; border-radius:12px; padding:10px 14px; font-size:14px; color:#7A5F2C; margin-bottom:12px; }
+html.review .vslot-ph.on { display:block; }
+
+/* hook: the old plate and the empty plate */
+.hook { background:#FBF6EA; border:2px solid #D8C7A2; }
+.hook-grid { display:grid; grid-template-columns: 300px 1fr; gap:20px; align-items:start; }
+.plates { display:grid; grid-template-columns:1fr; gap:10px; }
+.oldplate { margin:0; background:#F3EBD7; border:1px solid #CDBB93; border-radius:6px; padding:8px; box-shadow:0 8px 20px rgba(43,29,18,.16); transform:rotate(-1.2deg); }
+.oldplate img { display:block; width:100%; border-radius:3px; }
+.oldplate figcaption { font-size:12px; color:#6B5B45; padding:5px 2px 0; line-height:1.4; }
+.myplate { border:2.5px dashed #B9A57E; border-radius:6px; background:#FFFDF6; padding:10px 12px; text-align:center; transform:rotate(1deg); }
+.myplate b { font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; color:var(--navy); display:block; line-height:1.1; }
+.myplate small { font-size:13px; color:#7A6A55; }
+.facts { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px; }
+.facts span { font-weight:800; font-size:13.5px; padding:4px 10px; border-radius:999px; background:#EFE6D3; color:var(--navy); }
+.bq { margin-top:12px; background:#0E1C42; color:#fff; border-radius:12px; padding:10px 14px; font-size:16px; }
+.bq b { color:var(--mint); font-size:11px; letter-spacing:1.4px; text-transform:uppercase; display:block; }
+
+/* path chooser */
+.pathbar { display:flex; gap:12px; margin:0 0 16px; align-items:stretch; }
+.pb { display:flex; align-items:center; gap:12px; text-align:left; border-radius:16px; padding:12px 16px; cursor:pointer; border:2.5px solid var(--edge); background:#fff; color:var(--navy); transition:transform .15s, box-shadow .15s, background .2s; }
+.pb:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(43,29,18,.12); }
+.pb:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.pb-ic { font-size:30px; line-height:1; flex-shrink:0; }
+.pb-t b { display:block; font-size:17px; font-weight:900; line-height:1.2; }
+.pb-t small { display:block; font-size:13.5px; color:#6B5B45; line-height:1.35; margin-top:2px; }
+.pb-vr { flex:1.35; } .pb-alt { flex:1; }
+.pb[aria-pressed="true"] { cursor:default; }
+.pb-vr[aria-pressed="true"] { background:linear-gradient(135deg,#0E1C42,#1A2D5A); border-color:var(--gold); color:#fff; box-shadow:0 0 0 3px rgba(201,165,74,.35), 0 6px 16px rgba(14,28,66,.25); }
+.pb-vr[aria-pressed="true"] small { color:#F5D58A; }
+.pb-alt[aria-pressed="true"] { background:#F3EBD7; border-color:#7A5F2C; }
+.pb-vr[aria-pressed="false"] { border-color:var(--gold); background:#FFF8E6; }
+@media (max-width:480px) { .pathbar { flex-direction:column; } }
+
+/* VR mission */
+.mission { border:3px solid var(--navy); overflow:hidden; }
+.mission-top { background:#0E1C42; padding:16px 22px 14px; color:#fff; display:flex; gap:16px; align-items:center; }
+.mission-top .kicker { color:var(--mint); }
+.mission-top h2 { color:#fff; margin:0; font-size:26px; }
+.mission-top p { color:#C9D2EE; font-size:15px; margin:2px 0 0; }
+.gplate { margin-left:auto; flex-shrink:0; width:74px; height:92px; border:4px solid #C9A54A; outline:2px solid #F2D58E; outline-offset:-8px; background:#FFFDF6; border-radius:3px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--navy); font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; line-height:1; text-align:center; box-shadow:0 0 18px rgba(242,213,142,.45); }
+.gplate span { font-size:13px; } .gplate b { font-size:30px; }
+.mission-body { padding:18px 22px 20px; }
+.jobline { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; background:#FFF8E6; border:2px solid var(--gold2); border-radius:14px; padding:10px 14px; margin:0 0 14px; }
+.job-k { font-size:11px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; color:#7A5F2C; margin-right:4px; }
+.job-s { display:inline-flex; align-items:center; gap:6px; font-weight:900; font-size:15.5px; color:var(--navy); }
+.job-s i { font-style:normal; width:22px; height:22px; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; }
+.job-a { color:var(--gold); font-weight:900; }
+@media (max-width:480px) { .job-a { display:none; } .jobline { flex-direction:column; align-items:flex-start; } }
+.meter { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.meter-bar { flex:1; height:12px; background:#E8DDD2; border-radius:99px; overflow:hidden; }
+.meter-bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#55C8E8,#34B76F); border-radius:99px; transition:width .4s; }
+.meter b { font-size:14px; color:var(--navy); white-space:nowrap; }
+.steps { list-style:none; }
+.phase { list-style:none; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:900; letter-spacing:1.3px; text-transform:uppercase; color:var(--navy); margin:16px 0 8px; padding-bottom:4px; border-bottom:2px solid #E8DDD2; }
+.phase:first-child { margin-top:2px; }
+.step { display:flex; gap:12px; align-items:flex-start; padding:12px; border:2px solid #EFE6DA; border-radius:14px; margin-bottom:10px; background:#fff; transition:background .2s, border-color .2s; }
+.step.done { background:#F1F8F2; border-color:#B8E8CF; }
+.step .chk { width:34px; height:34px; border-radius:10px; border:2.5px solid #9BA8C4; background:#fff; flex-shrink:0; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:20px; color:#fff; font-weight:900; }
+.step.done .chk { background:#34B76F; border-color:#34B76F; }
+.step .chk:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.step > div { min-width:0; flex:1; }
+.step-n { font-size:12px; font-weight:900; letter-spacing:1px; color:#8D7A5C; text-transform:uppercase; }
+.step-t { font-size:17px; color:var(--ink); line-height:1.55; }
+.step-t b { color:var(--navy); }
+.extra-tag { display:inline-block; background:var(--gold2); color:var(--navy); font-weight:900; font-size:11px; letter-spacing:1px; padding:1px 8px; border-radius:999px; text-transform:uppercase; margin-right:4px; }
+.howto { margin-top:8px; background:#F4F7FD; border:1.5px solid #CBD6EE; border-radius:10px; padding:6px 10px; font-size:15px; color:var(--navy); line-height:1.5; }
+.groups { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+.grp { background:#fff; border:2px solid #E2D6C4; border-radius:12px; overflow:hidden; }
+.grp img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.grp .gb { padding:8px 10px 10px; font-size:14px; line-height:1.4; color:var(--ink); }
+.grp .gk { display:block; font-size:11.5px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; margin-bottom:3px; }
+.grp ul { list-style:none; margin:0; }
+.grp li { margin:3px 0; }
+.grp .sw { display:inline-block; font-size:12px; color:#7A7A7A; font-weight:700; margin-left:2px; }
+.grp .cr { display:block; font-size:10.5px; color:#8D7A5C; padding:0 10px 6px; }
+.points { margin-top:14px; background:#F4F7FD; border:1.5px solid #CBD6EE; border-radius:12px; padding:10px 14px; font-size:15px; color:var(--navy); }
+.points ul { margin:4px 0 0 20px; } .points li { margin:2px 0; }
+.done-box { display:none; margin-top:14px; border:3px solid var(--gold); background:#FFF8E6; border-radius:16px; padding:16px; text-align:center; }
+.done-box.show { display:block; }
+.done-box h3 { font-size:22px; }
+.done-box.show .bplate { animation:stampIn .7s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stampIn { from { transform:scale(2) rotate(-18deg); opacity:0; } to { transform:none; opacity:1; } }
+.bplate { width:120px; margin:0 auto 8px; border:3px solid #B9A57E; background:#FFFDF6; padding:8px; border-radius:3px; box-shadow:0 6px 14px rgba(43,29,18,.18); }
+.bplate.gilt { border:6px solid #C9A54A; outline:2px solid #F2D58E; outline-offset:-10px; box-shadow:0 0 22px rgba(242,213,142,.7), 0 6px 14px rgba(43,29,18,.18); }
+.bplate img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; filter:sepia(.25); }
+.bplate b { display:block; font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; color:var(--navy); margin-top:4px; }
+
+/* help drawer */
+.helpdrawer { margin:14px 0 0; border:2px solid #CBD6EE; border-radius:14px; background:#F8FAFE; overflow:hidden; }
+.helpdrawer summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px 16px; }
+.helpdrawer summary::-webkit-details-marker { display:none; }
+.helpdrawer summary:focus-visible { outline:3px solid var(--gold); outline-offset:-3px; }
+.hd-ic { font-size:26px; }
+.helpdrawer summary b { display:block; color:var(--navy); font-size:16px; }
+.helpdrawer summary small { display:block; color:#5A6B8C; font-size:13.5px; }
+.hd-chev { margin-left:auto; font-size:18px; color:var(--navy); transition:transform .2s; }
+.helpdrawer[open] .hd-chev { transform:rotate(180deg); }
+.hd-body { padding:0 16px 16px; }
+.hd-video { margin-bottom:12px; }
+.hd-frame { position:relative; width:100%; aspect-ratio:16/9; background:#0E1C42; border-radius:12px; overflow:hidden; }
+.hd-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.hd-cap { font-size:13px; color:#5A6B8C; margin-top:4px; }
+.hd-note { font-size:15px; background:#FFF8E6; border:1.5px solid var(--gold2); border-radius:10px; padding:6px 10px; margin-bottom:12px; }
+.hd-steps { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hd-step { background:#fff; border:1.5px solid #E2E8F4; border-radius:12px; overflow:hidden; }
+.hd-step img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#0b0f18; }
+.hd-step > div { padding:8px 10px 10px; }
+.hd-step b { color:var(--navy); font-size:15px; }
+.hd-step p { font-size:14.5px; line-height:1.5; margin:2px 0 0; color:var(--soft); }
+.hd-n { display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; font-weight:900; align-items:center; justify-content:center; margin-right:6px; }
+.hd-group { margin:16px 0 8px; font-size:15px; color:var(--navy); font-weight:900; }
+.hd-alt { font-size:14.5px; color:var(--soft); margin-top:10px; }
+.hd-step a { color:var(--navy); font-weight:800; }
+@media (max-width:600px) { .hd-steps { grid-template-columns:1fr; } }
+
+/* Desk Plate */
+.alt { display:none; }
+body.path-alt .alt { display:block; }
+body.path-alt .vr-only { display:none; }
+.alt-head { border:2px solid #D8C7A2; }
+.routes-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px; }
+.rt { border:2px solid var(--edge); background:#fff; color:var(--navy); border-radius:999px; padding:7px 14px; font:900 15px 'Nunito',sans-serif; cursor:pointer; }
+.rt[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+.rt .ok { color:#34B76F; }
+.rt[aria-pressed="true"] .ok { color:var(--mint); }
+.trail { display:flex; align-items:center; gap:4px; flex-wrap:wrap; background:#F3EBD7; border:1.5px solid #D8C7A2; border-radius:12px; padding:8px 10px; margin-bottom:12px; min-height:56px; }
+.trail .tk { font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:#7A5F2C; margin-right:6px; }
+.stop { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1.5px solid #CDBB93; border-radius:999px; padding:3px 10px 3px 3px; font-size:13.5px; font-weight:800; color:var(--navy); }
+.stop img { width:30px; height:30px; border-radius:50%; object-fit:cover; }
+.stop.next { border-style:dashed; color:#9A8E82; background:transparent; padding:6px 12px; }
+.arr { color:#B9A57E; font-weight:900; }
+.fork { display:grid; grid-template-columns: .8fr 1.2fr; gap:14px; align-items:start; }
+.here { background:#fff; border:2px solid #E2D6C4; border-radius:14px; overflow:hidden; }
+.here img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.here .hb { padding:8px 12px 10px; font-size:15px; color:var(--soft); line-height:1.5; }
+.here .hb b { color:var(--navy); }
+.here .cr { display:block; font-size:10.5px; color:#8D7A5C; margin-top:3px; }
+.token-row { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
+.token { width:62px; height:62px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font:900 15px 'Nunito',sans-serif; color:#fff; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; border:3px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.25); }
+.token.c { background:radial-gradient(circle at 35% 30%,#6b6b6b,#1f1f1f); }
+.token.w { background:radial-gradient(circle at 35% 30%,#7cc0f5,#1F6FB5); }
+.token.drag { position:fixed; z-index:60; pointer-events:none; cursor:grabbing; }
+.token.ghost { opacity:.3; }
+.q { font:900 17px 'Nunito',sans-serif; color:var(--navy); line-height:1.35; }
+.qs { font-size:14px; color:var(--soft); }
+.ways { display:grid; grid-template-columns:1fr; gap:8px; }
+.way { display:flex; gap:10px; align-items:center; text-align:left; border:2.5px solid #D9CBB3; background:#FFFDF8; border-radius:14px; padding:8px; cursor:pointer; font:800 15px 'Nunito',sans-serif; color:var(--ink); transition:transform .15s, box-shadow .15s, border-color .15s; }
+.way img { width:64px; height:64px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+.way:hover, .way.hot { border-color:var(--navy); box-shadow:0 0 0 3px rgba(85,200,232,.35); transform:translateY(-1px); }
+.way.no { border-color:#e2a23a; background:#FFF6E6; animation:shake .45s; }
+@keyframes shake { 20%,60% { transform:translateX(-6px); } 40%,80% { transform:translateX(6px); } }
+.fb { display:none; margin-top:10px; border-radius:12px; padding:9px 12px; font-size:15px; line-height:1.5; }
+.fb.show { display:block; }
+.fb.ok { background:#EEF8F0; border:1.5px solid #B8E8CF; color:#1a5a32; }
+.fb.no { background:#FFF8E6; border:1.5px solid var(--gold2); color:#5a4310; }
+.fb b { color:inherit; }
+.rbtns { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.btn { background:var(--navy); color:#fff; border:none; border-radius:12px; padding:10px 18px; font-weight:900; font-size:15px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
+.btn:hover { background:#1F6F78; }
+.btn.green { background:#34B76F; } .btn.green:hover { background:#2A9A5C; }
+.btn.ghost { background:#fff; color:var(--navy); border:2px solid var(--navy); }
+.btn.small { padding:6px 12px; font-size:13.5px; border-radius:10px; }
+.finish { display:none; text-align:center; padding:14px 6px 4px; }
+.finish.show { display:block; }
+.finish h3 { font-family:'Cormorant Garamond',Georgia,serif; font-size:26px; }
+.mapcard { margin-top:16px; border:2px solid #CDBB93; border-radius:14px; background:#FFFDF6; padding:12px 14px; }
+.mapcard h4 { font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; color:var(--navy); margin-bottom:4px; }
+.mapline { font-size:15px; color:var(--ink); margin:4px 0; line-height:1.5; }
+.mapline b { color:var(--navy); }
+.mapline.todo { color:#9A8E82; }
+.hdata { margin-top:10px; display:grid; grid-template-columns: 90px 1fr; gap:12px; align-items:center; background:#F3EBD7; border-radius:10px; padding:8px 10px; }
+.hdata img { width:90px; border-radius:4px; }
+.hdata table { border-collapse:collapse; width:100%; font-size:14px; }
+.hdata td { padding:3px 6px; border-bottom:1px solid #E2D3B2; color:var(--ink); }
+.hdata td:last-child { font-weight:900; color:var(--navy); text-align:right; white-space:nowrap; }
+.hdata caption { text-align:left; font-weight:900; color:#7A5F2C; font-size:12px; letter-spacing:1px; text-transform:uppercase; padding-bottom:3px; }
+@media (max-width:700px) { .hook-grid { grid-template-columns:1fr; } .plates { grid-template-columns: 1.4fr 1fr; align-items:center; } .groups { grid-template-columns:1fr 1fr; } .fork { grid-template-columns:1fr; } .header-title { font-size:24px; } .mission-top h2 { font-size:22px; } }
+@media (max-width:480px) { main { padding:16px 14px 30px; } .card-pad, .mission-body { padding:14px; } .groups { grid-template-columns:1fr; } .header { padding:18px 16px 18px; } .gplate { display:none; } .hdata { grid-template-columns:1fr; } .hdata img { width:120px; } }
+
+/* CER */
+.cer-q { font-size:17px; color:var(--ink); font-weight:800; margin-bottom:8px; }
+.cer-box { margin-top:12px; }
+.cer-box label { display:flex; align-items:baseline; gap:8px; font:900 15px 'Nunito',sans-serif; color:var(--navy); margin-bottom:4px; }
+.cer-box label span { font-weight:700; font-size:13.5px; color:var(--soft); }
+.cer-l { display:inline-flex; width:24px; height:24px; border-radius:6px; background:var(--navy); color:#fff; font-size:13px; align-items:center; justify-content:center; flex-shrink:0; }
+textarea.answer { width:100%; min-height:80px; padding:10px 12px; border:2px solid #D0C8BE; border-radius:12px; font:16px/1.6 'Nunito',sans-serif; color:var(--ink); background:#FAFAF6; resize:vertical; }
+textarea.answer.lg { min-height:110px; }
+textarea.answer:focus { outline:none; border-color:#55C8E8; background:#fff; }
+.counter { font-size:13.5px; font-weight:800; color:#8D7A5C; margin-top:3px; }
+.counter.met { color:#1a6b35; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center; }
+.chips .lbl { font-size:12.5px; font-weight:900; color:#7A5F2C; text-transform:uppercase; letter-spacing:.8px; margin-right:2px; }
+.chip { font-size:13.5px; font-weight:800; padding:3px 10px; border-radius:999px; background:#EFE9DF; color:#8D7A5C; border:1.5px solid #E0D6C6; }
+.chip.on { background:#E6F6EC; color:#1a6b35; border-color:#9ED8B4; }
+.total { margin-top:10px; font-weight:900; color:var(--navy); font-size:15px; }
+.locked { opacity:.5; pointer-events:none; }
+.lock-note { font-size:14.5px; color:#7A5F2C; background:#FFF8E6; border:1.5px dashed var(--gold2); border-radius:10px; padding:6px 10px; margin-bottom:8px; }
+.desk-done { display:none; margin-top:14px; border:3px solid #B9A57E; background:#FFFDF6; border-radius:16px; padding:14px; text-align:center; }
+.desk-done.show { display:block; }
+.alt-note { display:flex; gap:10px; align-items:center; background:#F4EFE4; border-radius:12px; padding:10px 14px; margin-top:12px; font-size:15px; color:var(--soft); }
+
+.gathered-card { background:#fff; border:2px solid #E8DDD2; border-radius:18px; overflow:hidden; box-shadow:0 2px 12px rgba(43,29,18,.06); margin-bottom:22px; }
+.gathered-header { background:linear-gradient(135deg,#0E1C42,#1A2D5A); padding:14px 20px; display:flex; align-items:center; gap:12px; }
+.gathered-header .ic { font-size:24px; }
+.gathered-header .k { font-size:10px; color:#55C8E8; text-transform:uppercase; letter-spacing:1.5px; font-weight:800; }
+.gathered-header .t { font-size:18px; color:#fff; font-weight:800; line-height:1.2; }
+.gathered-body { padding:16px 20px 18px; }
+.name-row { display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap; }
+.name-row label { font-size:14px; color:var(--navy); font-weight:900; }
+.name-row input { flex:1; min-width:160px; padding:8px 12px; border:1.5px solid #D0C8BE; border-radius:8px; font:16px 'Nunito',sans-serif; background:#FAFAF6; }
+.name-msg { font-size:14px; font-weight:700; color:#B03A2E; min-height:20px; margin-bottom:8px; }
+.g-out { background:#F4F0EB; border:1.5px solid #D0C8BE; border-radius:10px; padding:12px 14px; font-size:15px; line-height:1.6; white-space:pre-wrap; color:var(--ink); min-height:120px; }
+.turnin { margin-top:12px; font-size:16px; color:var(--soft); }
+.turnin b { color:var(--navy); }
+footer { text-align:center; font-size:12px; color:#8D7A5C; padding:0 22px 26px; line-height:1.5; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+@media print { .no-print { display:none !important; } }
+
+/* week 18 additions */
+.today { background:#FFF8E6; border:2.5px solid var(--gold); border-radius:14px; padding:12px 16px; margin:0 0 14px; }
+.today-line { font-size:18px; color:var(--navy); line-height:1.5; margin-bottom:8px; }
+.today-line b { color:var(--navy); }
+.turnin-row { display:flex; gap:10px; align-items:baseline; font-size:15.5px; color:var(--ink); line-height:1.5; margin-top:4px; }
+.ti-k { flex:0 0 108px; font-size:12px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:#7A5F2C; }
+@media (max-width:480px) { .turnin-row { flex-direction:column; gap:0; } .ti-k { flex:none; } }
+.small-p { font-size:15.5px; }
+.deck-wrap { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; align-items:start; margin-top:8px; }
+@media (max-width:700px) { .deck-wrap { grid-template-columns:1fr; } }
+.dcard { background:#fff; border:2.5px solid #D9CBB3; border-radius:16px; overflow:hidden; }
+.dcard.re { border-color:#e2a23a; }
+.dhead { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; background:#F3EBD7; font-size:12.5px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; color:#7A5F2C; }
+.dhead .pile { background:#fff; border:1.5px solid #e2a23a; color:#8a5a10; border-radius:999px; padding:1px 9px; letter-spacing:0; text-transform:none; font-size:13px; }
+.dcard img { display:block; width:100%; height:170px; object-fit:cover; }
+.dbody { padding:10px 12px 12px; }
+.choices { display:grid; grid-template-columns:1fr; gap:7px; margin-top:8px; }
+.choice { text-align:left; border:2.5px solid #D9CBB3; background:#FFFDF8; border-radius:12px; padding:9px 12px; cursor:pointer; font:800 15.5px 'Nunito',sans-serif; color:var(--ink); }
+.choice:hover:not([disabled]) { border-color:var(--navy); box-shadow:0 0 0 3px rgba(85,200,232,.35); }
+.choice[disabled] { cursor:default; opacity:.75; }
+.choice.picked-ok { border-color:#34B76F; background:#EEF8F0; opacity:1; }
+.choice.picked-no { border-color:#e2a23a; background:#FFF6E6; opacity:1; animation:shake .45s; }
+.dnext { margin-top:10px; }
+.ledger { background:#FFFDF6; border:2px solid #CDBB93; border-radius:14px; padding:10px 12px; }
+.ledger h4 { font-family:'Cormorant Garamond',Georgia,serif; font-size:21px; color:var(--navy); margin-bottom:4px; }
+.ledger table { border-collapse:collapse; width:100%; font-size:14.5px; }
+.ledger th { text-align:left; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#7A5F2C; padding:3px 4px; }
+.ledger td { padding:5px 4px; border-top:1px solid #E2D3B2; color:var(--ink); vertical-align:middle; }
+.ledger td img { width:34px; height:34px; border-radius:50%; object-fit:cover; vertical-align:middle; margin-right:6px; }
+.ledger td.u { font-weight:900; color:var(--navy); text-align:right; white-space:nowrap; }
+.ledger .q { color:#B7AA96; font-weight:800; }
+.ledger .facts2 { list-style:none; margin-top:8px; font-size:14px; }
+.ledger .facts2 li { margin:3px 0; color:#9A8E82; }
+.ledger .facts2 li.on { color:#1a5a32; font-weight:800; }
+.note { border:2px solid #EFE6DA; border-radius:14px; padding:10px 12px; margin-top:10px; background:#fff; }
+.note.ok { border-color:#B8E8CF; background:#F6FBF7; }
+.note label { display:block; font:900 16px 'Nunito',sans-serif; color:var(--navy); margin-bottom:4px; }
+textarea.answer.sm { min-height:64px; }
+.pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
+.pill { font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:#EFE9DF; color:#8D7A5C; border:1.5px solid #E0D6C6; }
+.pill.on { background:#E6F6EC; color:#1a6b35; border-color:#9ED8B4; }
+.sent { margin-top:10px; }
+.sent label { font:900 15px 'Nunito',sans-serif; color:var(--navy); }
+.ev-pick { width:100%; padding:9px 10px; border:2px solid #D0C8BE; border-radius:12px; font:15px 'Nunito',sans-serif; background:#FAFAF6; margin:4px 0 8px; color:var(--ink); }
+.ref-list { margin:4px 0 8px 22px; font-size:15.5px; color:var(--soft); }
+.starters { margin:8px 0; background:#F4F7FD; border:1.5px solid #CBD6EE; border-radius:10px; padding:6px 10px; font-size:15px; color:var(--navy); }
+.starters[hidden] { display:none; }
+#ref-text { margin-top:8px; }
+.checklist { list-style:none; margin:0 0 12px; }
+.checklist li { display:flex; gap:8px; align-items:flex-start; font-size:15.5px; color:var(--soft); padding:4px 0; }
+.checklist li i { font-style:normal; flex:0 0 24px; height:24px; border-radius:7px; border:2px solid #9BA8C4; display:inline-flex; align-items:center; justify-content:center; font-weight:900; color:#fff; font-size:14px; }
+.checklist li.on { color:#1a5a32; font-weight:800; }
+.checklist li.on i { background:#34B76F; border-color:#34B76F; }
+.copy-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+.btn[disabled] { background:#B9B2A7; cursor:not-allowed; }
+.copy-why { font-size:14.5px; font-weight:800; color:#7A5F2C; }
+.copy-why.ok { color:#1a6b35; }
+.copy-fallback { margin-top:10px; }
+.copy-fallback[hidden] { display:none; }
+.copy-msg { font-size:15px; font-weight:800; color:#5a4310; background:#FFF8E6; border:1.5px solid var(--gold2); border-radius:10px; padding:6px 10px; }
+#copy-box { width:100%; min-height:160px; margin-top:6px; font:14px/1.5 'Nunito',sans-serif; border:2px solid #55C8E8; border-radius:10px; padding:8px; }
+.submit-steps { margin:12px 0 0 22px; font-size:15.5px; color:var(--soft); }
+.submit-steps li { margin:3px 0; }
+.submit-steps b { color:var(--navy); }
+.g-out { max-height:260px; overflow:auto; }
+.pill.warn { background:#FFF6E6; color:#8a5a10; border-color:#e2a23a; }
+#desk-done { margin:0 0 14px; }
+/* engine additions (weeks 19+) */
+.choices.tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.choices.tiles .choice, .otile { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:6px; text-align:center; }
+.choices.tiles .choice img, .otile img { width:100%; height:92px; object-fit:cover; border-radius:8px; }
+.choices.otiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.choices.bins { grid-template-columns:1fr 1fr; }
+.choice.bin { text-align:center; font-size:16px; }
+.qs { font-size:14px; color:var(--soft); margin-top:2px; }
+.q2 { font:900 15.5px 'Nunito',sans-serif; color:var(--navy); margin-top:12px; }
+.runline { margin:8px 0 4px 22px; font-size:15px; color:#1a5a32; font-weight:800; min-height:4px; }
+.memgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:8px; }
+@media (max-width:520px) { .memgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.mcard { position:relative; min-height:96px; border:2.5px solid #D9CBB3; border-radius:12px; background:#0E1C42; color:#fff; cursor:pointer; padding:4px; font:800 13px 'Nunito',sans-serif; }
+.mcard .mface { display:none; flex-direction:column; gap:4px; align-items:center; color:var(--ink); }
+.mcard .mface img { width:100%; height:56px; object-fit:cover; border-radius:7px; }
+.mcard .mback { font-size:26px; color:var(--gold2); }
+.mcard.up, .mcard.found { background:#FFFDF8; }
+.mcard.up .mface, .mcard.found .mface { display:flex; }
+.mcard.up .mback, .mcard.found .mback { display:none; }
+.mcard.found { border-color:#34B76F; background:#EEF8F0; cursor:default; }
+.pairshow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; font-weight:900; color:var(--navy); }
+.pairshow span { display:inline-flex; align-items:center; gap:6px; background:#F3EBD7; border-radius:999px; padding:3px 10px 3px 3px; }
+.pairshow img { width:34px; height:34px; border-radius:50%; object-fit:cover; }
+.ledger td.u { white-space:normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" /></div>
+    <div><div class="header-org">Optima Academy Online</div><div class="header-sub">An Education Experience Company</div></div>
+  </div>
+  <div class="header-title">Plate 19: The Body Team on the Stairs</div>
+  <div class="header-badge"><span>🥽</span><span>19.01 VR · 5th Grade Science</span></div>
+</div>
+
+<main>
+
+  <section class="media" id="media-top">
+    <div class="vslot-ph" data-ph="vr">🎥 Teacher video slot: <b>g5sci-vr-19</b> (assets/video/teacher/g5sci-vr-19.mp4 + .jpg + .vtt). Hidden from students until the file exists.</div>
+    <div id="vslot-vr"></div>
+  </section>
+
+  <section class="card hook" id="hook">
+    <div class="card-pad">
+      <div class="hook-grid">
+        <div class="plates">
+          <figure class="oldplate"><img src="images/nc/19-01-harvey.jpg" alt="Two printed pages from 1628. The left page is Latin text with a fancy border. The right page shows two drawings of a man’s arm with a cloth band tied above the elbow." /><figcaption>Page 3 and Figures 1 and 2 from William Harvey’s book (1628)</figcaption></figure>
+          <div class="myplate"><b>Plate 19</b><small>yours to make this week</small></div>
+        </div>
+        <div>
+          <div class="kicker">Notebook Chain · Field Plate</div>
+          <h2>Harvey’s arm and the chief of the body</h2>
+          <p>William Harvey was a doctor in London, England. He was also the doctor of King Charles I. In 1628 he printed a short book in Latin.</p><p>It showed that the heart pumps blood out to the body, and the blood comes back to the heart. His drawings show a band tied around an arm. The veins swell, and small knots appear. Each knot is a valve, a tiny flap inside the vein.</p>
+          <div class="facts"><span>📜 1628, in Latin</span><span>🫀 “the chief of all their parts”</span></div>
+          <p>Harvey called the heart the chief. Your plate will show the heart’s team.</p>
+          <div class="bq"><b>Big Question</b>Your body has dozens of organs, each with its own job. How do they work together to keep one body alive?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pathbar no-print" role="group" aria-label="Choose how you will make your plate">
+    <button type="button" class="pb pb-vr" id="pb-vr"><span class="pb-ic">🥽</span><span class="pb-t"><b>Field Plate (VR)</b><small>Build it in your headset. About 15 minutes.</small></span></button>
+    <button type="button" class="pb pb-alt" id="pb-alt"><span class="pb-ic">🖥️</span><span class="pb-t"><b>No headset today?</b><small>Make the Desk Plate on your computer</small></span></button>
+  </div>
+
+  <section class="card mission vr-only" id="vr">
+    <div class="mission-top">
+      <div>
+        <div class="kicker">Field Plate · about 15 minutes</div>
+        <h2>Build Plate 19 in VR</h2>
+      </div>
+      <div class="gplate" aria-hidden="true"><span>Plate</span><b>19</b></div>
+    </div>
+    <div class="mission-body">
+      <div class="today" id="vr-today">
+        <p class="today-line"><b>Today you will</b> build the organ team that carries you up the stairs, then take one photo that shows how each organ helps.</p>
+        <div class="turnin-row"><span class="ti-k">📸 Turn in</span><span><b>ONE photo.</b> Or ONE video, 30 seconds or less, where you say 2 sentences about your organ team.</span></div>
+        <div class="turnin-row"><span class="ti-k">✅ Done when</span><span>your photo shows <b>1 brain, 1 pair of lungs, 1 heart, 1 red blood cell, 1 muscle body, 1 skeleton and 3 red arrows</b>. You also see the green <b>Submitted</b> tag.</span></div>
+      </div>
+      <div class="jobline" aria-label="Your whole job"><span class="job-k">Your job</span><span class="job-s"><i>1</i>Build the team in VR</span><span class="job-a" aria-hidden="true">→</span><span class="job-s"><i>2</i>Take a photo</span><span class="job-a" aria-hidden="true">→</span><span class="job-s"><i>3</i>Submit it to Canvas</span></div>
+      <div class="meter"><div class="meter-bar"><i id="vr-bar"></i></div><b id="vr-count">0 of 7 steps</b></div>
+      <p style="font-size:15px">Tap the box next to each step when you finish it.</p>
+      <ol class="steps" id="vr-steps">
+        <li class="phase"><span>🖥️</span>Before you put on your headset</li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 1 done"></button><div><div class="step-n">Step 1 · Learn the 7 models you will use</div><div class="step-t">Type the gray word in the <b>Filter models</b> box. This list is also in VR: open your menu, click the <b>Canvas</b> tab, then pick our assignment.
+          <div class="groups"><div class="grp"><img src="images/nc/19-01-organ-lungs.jpg" alt="A drawn model of a pair of pink lungs." /><div class="gb"><span class="gk" style="color:#B5476B">🫁 Breathe and pump</span><ul><li>Human Body - Lungs <span class="sw">Lungs</span></li><li>Human Body - Heart <span class="sw">Heart</span></li><li>Red Blood Cell (with Oxygen) <span class="sw">Red Blood Cell</span></li></ul></div><span class="cr">Drawing: Servier Medical Art, CC BY-SA 3.0</span></div><div class="grp"><img src="images/nc/19-01-organ-muscle.jpg" alt="A drawn model of a red muscle." /><div class="gb"><span class="gk" style="color:#2F7A3A">🏃 Think and move</span><ul><li>Human Body - Brain <span class="sw">Brain</span></li><li>Muscular System - Full Muscle Structure <span class="sw">Muscle</span></li><li>Human Body - Skeletal System <span class="sw">Skeletal</span></li></ul></div><span class="cr">Drawing: Servier Medical Art, CC BY-SA 3.0</span></div><div class="grp"><img src="images/nc/19-01-harvey-fig2.jpg" alt="Harvey’s drawing of a forearm with a band tied around it." /><div class="gb"><span class="gk" style="color:#2F6FB5">➡️ Arrows</span><ul><li>Red Ray × 3 <span class="sw">Red Ray</span></li></ul></div><span class="cr">Drawing: Harvey (1628), public domain in the U.S.</span></div></div>
+          <div class="howto"><b>New words:</b> an <b>organ</b> is a body part that does a specific job. Its <b>function</b> is that job. A <b>red blood cell</b> carries oxygen in your blood.</div></div></div></li>
+        <li class="phase"><span>🥽</span>In VR</li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 2 done"></button><div><div class="step-n">Step 2 · Open the science lab</div><div class="step-t"><div class="howto" style="margin:0 0 8px">🔗 <b>First time only:</b> connect Canvas at <a href="https://xr.optimaed.com" target="_blank" rel="noopener">xr.optimaed.com</a> before you go in. The steps are in <b>Having trouble in VR?</b> below.</div>Put on your headset and open the <b>On-Demand</b> app. Click the <b>Explore</b> tab. Type <b>Science Lab</b> in the <b>Filter environments</b> box. Click <b>OptimaED Science Lab</b>, then click <b>Begin Solo</b>.</div></div></li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 3 done"></button><div><div class="step-n">Step 3 · Build the team, from air to legs</div><div class="step-t">Press the <b>top button on your right controller</b> to open your menu. Click the <b>Models</b> tab.
+          <ul style="margin:6px 0 0 20px"><li>Stand the <b>Skeletal System</b> up, with the <b>Muscle</b> body beside it.</li><li>Float the <b>Lungs</b>, the <b>Red Blood Cell</b> and the <b>Heart</b> in a row at chest height.</li><li>Hang the <b>Brain</b> up high, above the muscles.</li><li>Aim 3 <b>Red Rays</b>: lungs to blood cell, heart to muscles, brain to muscles.</li></ul>
+          <div class="howto">✋ <b>To move a model:</b> grab it with the <b>palm trigger</b> (the button under your middle finger). Turn and move it with the thumbstick. Grab it with <b>both</b> palm triggers to make it bigger or smaller.</div></div></div></li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 4 done"></button><div><div class="step-n">Step 4 · Say what each organ does</div><div class="step-t">Walk around your team. Point and say:
+          <ul style="margin:6px 0 0 20px"><li>Where the oxygen comes in, and what carries it.</li><li>Why the heart has to pump harder on the stairs.</li><li>What the brain and the skeleton do for the muscles.</li></ul></div></div></li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 5 done"></button><div><div class="step-n">Step 5 · Extra: the organ that rests</div><div class="step-t"><span class="extra-tag">VR only</span>Bring out <b>Human Body - Stomach</b> <span style="color:#7A7A7A;font-weight:700">Stomach</span> and set it off to one side. During hard exercise, digestion slows down. Skip this if you run out of time.</div></div></li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 6 done"></button><div><div class="step-n">Step 6 · Take your one photo and submit it</div><div class="step-t">Stand back so you can see every organ and every arrow. Open your menu, click <b>Library</b>, then <b>Camera</b>. Move the tablet until it all fits, then click <b>Take photo</b>. Now click the <b>Canvas</b> tab and pick <b>19.01 VR · Plate 19</b>. Click <b>Choose from My Files</b>, pick your photo, click <b>Use this file</b>, then <b>Submit to Canvas</b>. Look for the green <b>Submitted</b> tag.<div class="howto">🔁 Want to fix something? Move the models, take a new photo and submit again.</div></div></div></li>
+        <li class="phase"><span>✅</span>After</li>
+        <li class="step"><button class="chk" type="button" aria-label="Mark step 7 done"></button><div><div class="step-n">Step 7 · Check that it arrived, then leave</div><div class="step-t">Press the <b>Meta button</b> on your right controller, then click <b>Quit</b>. Take off your headset and open the Canvas assignment. Your photo should be there. Not there? Open <b>Having trouble in VR?</b> below for two other ways to turn it in.</div></div></li>
+      </ol>
+      <details class="helpdrawer" id="vr-help">
+        <summary><span class="hd-ic">🛟</span><span><b>Having trouble in VR?</b><small>Steps with pictures, and a how-to video</small></span><span class="hd-chev" aria-hidden="true">▾</span></summary>
+        <div class="hd-body">
+          <div class="hd-video"><div class="hd-frame" data-src="https://www.youtube-nocookie.com/embed/slDH-WN4scY?rel=0"></div><p class="hd-cap">How-to video: Optima On-Demand and Canvas</p></div>
+          <p class="hd-note">These pictures come from other maps. Your map will be <b>OptimaED Science Lab</b>, but the buttons are the same.</p>
+          <h4 class="hd-group">🖥️ First time only: connect Canvas (on your computer)</h4><ol class="hd-steps"><li class="hd-step"><img src="images/vr-canvas-help-01-login.jpg" alt="The Optima On Demand login page, with the Sign In button circled."><div><span class="hd-n">1</span><b>Log in</b><p>Go to <a href="https://xr.optimaed.com" target="_blank" rel="noopener">xr.optimaed.com</a> on your computer. Log in with the same login you use in VR.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-02-authorize.jpg" alt="The Canvas box that asks to connect, with the Authorize button circled."><div><span class="hd-n">2</span><b>Connect to Canvas</b><p>Click <b>Connect to Canvas</b>. Log in with your usual Canvas username and password, then click <b>Authorize</b>. You will see <b>Canvas connection completed</b>.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-03-connected.jpg" alt="The Canvas page on the website, with the Canvas button and the list of assignments circled."><div><span class="hd-n">3</span><b>Find our class</b><p>Click <b>Canvas</b> on the left and pick our class. Our assignments show up. You only do this part one time.</p></div></li></ol><h4 class="hd-group">🥽 In the headset</h4><ol class="hd-steps"><li class="hd-step"><img src="images/vr-canvas-help-05-explore.jpg" alt="The Explore tab in the headset, with the tab and the filter box circled."><div><span class="hd-n">4</span><b>Explore tab</b><p>Put on your headset. Click the <b>Explore</b> tab and type the map’s name in <b>Filter environments</b>.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-06-begin-solo.jpg" alt="A map is picked and the Begin Solo button is circled."><div><span class="hd-n">5</span><b>Begin Solo</b><p>Click the map, then click <b>Begin Solo</b>.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-07-canvas.jpg" alt="The Canvas tab in the headset, with the tab and the assignment box circled."><div><span class="hd-n">6</span><b>Read the assignment</b><p>Press the <b>top button on your right controller</b> to open your menu. Click the <b>Canvas</b> tab and pick our assignment to read the directions. Tip: point at a mint side grip and squeeze to pull the tablet to your hand.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-08-models.jpg" alt="The Models tab open in an ocean map, with a list of models."><div><span class="hd-n">7</span><b>Bring out the models</b><p>Click <b>Models</b>. Type the exact name in the search box, or scroll with your thumbstick. Click a model to bring it out.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-08b-move.jpg" alt="A controller moving a fish model in an ocean map."><div><span class="hd-n">8</span><b>Move and resize</b><p>Grab a model with the <b>palm trigger</b>. Turn and move it with the thumbstick. Use <b>both</b> palm triggers to make it bigger or smaller.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-10-camera.jpg" alt="The Library camera, with the Height slider and the Take photo button circled."><div><span class="hd-n">9</span><b>Take a photo</b><p>Click <b>Library</b>, then <b>Camera</b>. Move the tablet until your whole model fits. Slide <b>Height</b> or the zoom bar if you need to. Click <b>Take photo</b>.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-11-choose.jpg" alt="The My Files list in the headset, with the newest file circled."><div><span class="hd-n">10</span><b>Pick your photo</b><p>Click the <b>Canvas</b> tab and pick our assignment. Click <b>Choose from My Files</b>, pick your newest photo, then click <b>Use this file</b>.</p></div></li><li class="hd-step"><img src="images/vr-canvas-help-12-submitted.jpg" alt="The Canvas tab after submitting, with the green Submitted tag circled."><div><span class="hd-n">11</span><b>Submit to Canvas</b><p>Click <b>Submit to Canvas</b> and look for the green <b>Submitted</b> tag. To leave VR, press the <b>Meta button</b> on your right controller, then click <b>Quit</b>.</p></div></li></ol><h4 class="hd-group">🔁 Didn’t work in VR? Two other ways</h4><ol class="hd-steps"><li class="hd-step"><img src="images/vr-canvas-help-13-portal-submit.jpg" alt="The Canvas page on the website, with the Choose from My Files button circled."><div><span class="hd-n">12</span><b>Use the website</b><p>Go to <a href="https://xr.optimaed.com" target="_blank" rel="noopener">xr.optimaed.com</a> and click <b>Canvas</b>. Pick our assignment, click <b>Choose from My Files</b>, pick your photo and submit it.</p></div></li></ol><p class="hd-alt">Your photos save to <b>My Files</b> at xr.optimaed.com on their own. You can also download your photo there and upload it to the Canvas assignment yourself.</p>
+        </div>
+      </details>
+      <div class="points">⭐ <b>Full points:</b><ul><li>Your photo shows all 6 organ models and the red blood cell, with 3 red arrows.</li><li>The arrows go from the lungs to the blood cell, from the heart to the muscles, and from the brain to the muscles.</li></ul></div>
+      <div class="done-box" id="vr-done">
+        <div class="bplate gilt"><img src="images/nc/19-01-zoom-runner.jpg" alt="" /><b>Plate 19</b></div>
+        <h3>Photo submitted!</h3>
+        <p style="font-size:15px">Plate 19 is bound into your Notebook Chain, with a gold frame.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="alt">
+    <div class="card alt-head">
+      <div class="card-pad">
+        <div class="kicker">Desk Plate · no headset · about 20 minutes</div>
+        <h2>Stairs team or lunch team?</h2>
+        <div class="what"><b>What is this?</b> Organs work in teams. You will sort 8 organs into two moments from the lesson: running up the stairs, and eating lunch.</div>
+        <p class="small-p">Pick a team, then pick the reason. Missed one? It returns in the <b>Recheck</b> round until you get it right on the first try.</p>
+        <div class="deck-wrap">
+          <div id="deck" aria-live="polite"></div>
+          <div class="ledger" id="ledger"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="notes-card">
+      <div class="card-pad">
+        <div class="kicker">Step 2 · Build it in words</div>
+        <h3>Your plate, model by model</h3>
+        <div class="what"><b>What is this?</b> In VR, students build Plate 19 from these 8 models. For each, write where it goes and what it stands for. Use <b>because</b> or <b>stands for</b>.</div>
+        <div id="notes"></div>
+      </div>
+    </div>
+
+    <div class="card" id="sent-card">
+      <div class="card-pad">
+        <div class="kicker">Step 3 · Two sentences</div>
+        <h3>How does your body team work together on the stairs?</h3>
+        <div class="sent"><label for="s1">Sentence 1</label><textarea class="answer sm" id="s1" placeholder="Type sentence 1 here..."></textarea><div class="pills" data-pills="s1"></div></div>
+        <div class="sent"><label for="s2">Sentence 2</label><textarea class="answer sm" id="s2" placeholder="Type sentence 2 here..."></textarea><div class="pills" data-pills="s2"></div></div>
+        <div class="total" id="s-total"></div>
+      </div>
+    </div>
+
+    <div class="card" id="ev-card">
+      <div class="card-pad">
+        <div class="kicker">Step 4 · Explain your evidence</div>
+        <h3>Which lesson fact proves it?</h3>
+        <p class="small-p">Pick a game answer. Then write 1 or 2 sentences: which lesson fact proves it?</p>
+        <select id="ev-pick" class="ev-pick"><option value="">Pick a game answer...</option></select>
+        <textarea class="answer sm" id="ev-text" placeholder="This is right because the lesson showed..."></textarea>
+        <div class="pills" data-pills="ev"></div>
+      </div>
+    </div>
+
+    <div class="card" id="ref-card">
+      <div class="card-pad">
+        <div class="kicker">Step 5 · Reflect</div>
+        <h3>Three sentences about your work</h3>
+        <ol class="ref-list"><li>Something I noticed.</li><li>The hardest part, and why (use <b>because</b>).</li><li>What I will watch for next time.</li></ol>
+        <button type="button" class="btn ghost small" id="ref-help" aria-expanded="false">Need help starting?</button>
+        <div class="starters" id="starters" hidden>I noticed that... · The hardest part was ... because ... · Next time I will watch for ...</div>
+        <textarea class="answer" id="ref-text" placeholder="Type your 3 sentences here..."></textarea>
+        <div class="pills" data-pills="ref"></div>
+      </div>
+    </div>
+
+    <div class="gathered-card" id="turnin">
+      <div class="gathered-header"><span class="ic">📓</span><div><div class="k">Turn it in</div><div class="t">My team sheet</div></div></div>
+      <div class="gathered-body">
+        <ul class="checklist" id="checklist"></ul>
+        <div class="desk-done" id="desk-done">
+          <div class="bplate"><img src="images/nc/19-01-zoom-runner.jpg" alt="" /><b>Plate 19</b></div>
+          <h3>Plate 19 is in your notebook!</h3>
+        </div>
+        <div class="name-row"><label for="g-name">First name:</label><input id="g-name" autocomplete="off" maxlength="30" placeholder="Your first name" /></div>
+        <div class="name-msg" id="name-msg" role="status"></div>
+        <div class="g-out" id="g-out"></div>
+        <div class="copy-row"><button class="btn green" type="button" id="copy-btn" disabled>📋 Copy my team sheet</button><span class="copy-why" id="copy-why" role="status"></span></div>
+        <div class="copy-fallback" id="copy-fb" hidden><p class="copy-msg" id="copy-msg"></p><textarea id="copy-box" readonly aria-label="Your answers, ready to copy"></textarea></div>
+        <ol class="submit-steps">
+          <li>Click <b>Copy my team sheet</b>.</li>
+          <li>Open the Canvas assignment <b>19.01 VR · Plate 19</b> and click <b>Start Assignment</b>.</li>
+          <li>Click <b>Text Entry</b>, then paste (Ctrl+V, or Cmd+V on a Mac).</li>
+          <li>Click <b>Submit Assignment</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>Page 3 and Figures 1 and 2 from William Harvey, <i>De motu cordis</i> (Frankfurt, 1628), from the 1928 facsimile: Internet Archive, public domain in the U.S. Organ drawings: Servier Medical Art, Laboratoires Servier (CC BY-SA 3.0), drawn models of real organs. Runners: Sgt. Jennifer Spradlin, U.S. Army (public domain). All via Wikimedia Commons.</footer>
+</div>
+<script>
+window.WEEK_CFG = {"week": 19, "assign": "19.01 VR · Plate 19", "plateTitle": "Plate 19: the body team on the stairs", "game": {"type": "sort", "cardWord": "Organ", "ask": "Which team is it on?", "checkLabel": "Sort done, Recheck pile empty", "bins": ["Stairs team", "Lunch team"], "reasons": ["It helps bring oxygen to the legs or move them.", "It helps break food down into nutrients.", "It stores urine until you go to the bathroom."], "why": {"Stairs team": "It helps bring oxygen to the legs or move them.", "Lunch team": "It helps break food down into nutrients."}, "reasonHint": "Think about what this organ does on its team.", "doneHead": "Sort finished", "doneLine": "All 8 organs are on their teams.", "items": [{"id": "lungs", "img": "images/nc/19-01-organ-lungs.jpg", "alt": "Lungs", "t": "Lungs", "bin": "Stairs team", "hint": "Where does the extra oxygen come in?"}, {"id": "stomach", "img": "images/nc/19-01-organ-stomach.jpg", "alt": "Stomach", "t": "Stomach", "bin": "Lunch team", "hint": "What mashes food and mixes it with juices?"}, {"id": "muscles", "img": "images/nc/19-01-organ-muscle.jpg", "alt": "Muscles", "t": "Muscles", "bin": "Stairs team", "hint": "What actually lifts your legs up each step?"}, {"id": "intestines", "img": "images/nc/19-01-organ-intestine.jpg", "alt": "Intestines", "t": "Intestines", "bin": "Lunch team", "hint": "Where do nutrients pass into the blood?"}, {"id": "brain", "img": "images/nc/19-01-organ-brain.jpg", "alt": "Brain", "t": "Brain", "bin": "Stairs team", "hint": "What tells your legs when to move?"}, {"id": "pancreas", "img": "images/nc/19-01-organ-pancreas.jpg", "alt": "Pancreas", "t": "Pancreas", "bin": "Lunch team", "hint": "It makes digestive juices."}, {"id": "skeleton", "img": "images/nc/19-01-organ-skeleton.jpg", "alt": "Skeleton", "t": "Skeleton", "bin": "Stairs team", "hint": "What do the muscles pull on?"}, {"id": "liver", "img": "images/nc/19-01-organ-liver.jpg", "alt": "Liver", "t": "Liver", "bin": "Lunch team", "hint": "It makes bile that helps digest fat."}]}, "record": {"title": "Plate 19 · My team sheet", "cols": ["Organ", "Team"], "rows": [{"img": "images/nc/19-01-organ-lungs.jpg", "label": "Lungs", "a": "stairs", "b": "", "needs": ["lungs"]}, {"img": "images/nc/19-01-organ-muscle.jpg", "label": "Muscles", "a": "stairs", "b": "", "needs": ["muscles"]}, {"img": "images/nc/19-01-organ-brain.jpg", "label": "Brain", "a": "stairs", "b": "", "needs": ["brain"]}, {"img": "images/nc/19-01-organ-skeleton.jpg", "label": "Skeleton", "a": "stairs", "b": "", "needs": ["skeleton"]}, {"img": "images/nc/19-01-organ-stomach.jpg", "label": "Stomach", "a": "lunch", "b": "", "needs": ["stomach"]}, {"img": "images/nc/19-01-organ-intestine.jpg", "label": "Intestines", "a": "lunch", "b": "", "needs": ["intestines"]}, {"img": "images/nc/19-01-organ-pancreas.jpg", "label": "Pancreas", "a": "lunch", "b": "", "needs": ["pancreas"]}, {"img": "images/nc/19-01-organ-liver.jpg", "label": "Liver", "a": "lunch", "b": "", "needs": ["liver"]}], "facts": [{"t": "The heart pumps for both teams.", "needs": ["lungs", "stomach", "muscles", "intestines", "brain", "pancreas", "skeleton", "liver"]}]}, "models": ["Human Body - Lungs", "Human Body - Heart", "Red Blood Cell (with Oxygen)", "Human Body - Brain", "Muscular System - Full Muscle Structure", "Human Body - Skeletal System", "Red Ray", "Human Body - Stomach"], "lessonWords": ["arrow", "arrows", "blood", "bone", "bones", "brain", "breathe", "breathing", "carbon", "cell", "cells", "chest", "climb", "digest", "digestion", "dioxide", "energy", "food", "function", "harvey", "heart", "heat", "intestines", "juices", "legs", "light", "liver", "lung", "lungs", "model", "models", "move", "moves", "muscle", "muscles", "nutrients", "organ", "organs", "oxygen", "pancreas", "pulse", "pump", "pumping", "pumps", "skeleton", "stairs", "stomach", "sun", "sunlight", "system", "systems", "team", "valve", "vein", "veins"]};
+</script>
+<script>
+(function () {
+  'use strict';
+  var W = window.WEEK_CFG;
+  var PRE = 'g5sci-' + W.week + '-vr', WEEK = W.week, VIDEO = 'assets/video/teacher/', ASSIGN = W.assign;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem('oao.nc.' + PRE) || '{}') || {}; } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem('oao.nc.' + PRE, JSON.stringify(store)); } catch (e) {} }
+  if (/[?&]review\b/.test(location.search)) document.documentElement.classList.add('review');
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function shuffleNew(a, prev) { var s; for (var k = 0; k < 6; k++) { s = shuffle(a); if (!prev || s.join('|') !== prev.join('|')) break; } return s; }
+
+  /* sounds (WebAudio, only after a tap) */
+  var AC = null;
+  function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} return AC; }
+  function tone(f, t0, d, type, vol) { var c = ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, c.currentTime + t0); g.gain.exponentialRampToValueAtTime(vol || 0.08, c.currentTime + t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + d);
+    o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + d + 0.05); }
+  function ding() { tone(784, 0, 0.2); tone(1175, 0.09, 0.3); }
+  function bonk() { tone(220, 0, 0.2, 'triangle', 0.05); tone(196, 0.09, 0.25, 'triangle', 0.05); }
+  function fanfare() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.3, 'triangle', 0.07); }); }
+
+  /* the year-long notebook */
+  var BOOK = 'oao.nc.g5sci.notebook';
+  function bindPlate(path) {
+    try {
+      var b = JSON.parse(localStorage.getItem(BOOK) || '{}') || {};
+      var p = b[WEEK] = b[WEEK] || { page: WEEK };
+      var gilt = path === 'vr' || !!(p.plate && p.plate.gilt);
+      p.plate = { title: W.plateTitle, path: path, gilt: gilt, at: Date.now() };
+      localStorage.setItem(BOOK, JSON.stringify(b));
+    } catch (e) {}
+  }
+
+  /* teacher video slot (invisible until the file exists) */
+  (function () {
+    var file = VIDEO + 'g5sci-vr-' + WEEK + '.mp4', host = $('#vslot-vr'), ph = $('[data-ph="vr"]');
+    fetch(file, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok && !/text\/html/.test(r.headers.get('content-type') || ''); }).catch(function () { return false; }).then(function (ok) {
+      if (!ok) { ph.classList.add('on'); return; }
+      host.innerHTML = '<video controls playsinline preload="metadata" poster="' + file.replace('.mp4', '.jpg') + '" src="' + file + '"><track kind="captions" srclang="en" label="English" src="' + file.replace('.mp4', '.vtt') + '"></video><button class="cc-btn" type="button" aria-pressed="false">CC Captions</button>';
+      var v = $('video', host), cc = $('.cc-btn', host);
+      function setCC(on) { if (v.textTracks[0]) v.textTracks[0].mode = on ? 'showing' : 'hidden'; cc.setAttribute('aria-pressed', on ? 'true' : 'false'); store.cc = on; save(); }
+      v.addEventListener('loadedmetadata', function () { setCC(!!store.cc); });
+      cc.addEventListener('click', function () { setCC(cc.getAttribute('aria-pressed') !== 'true'); });
+    });
+  })();
+
+  /* help drawer: the how-to loads only when opened */
+  (function () { var d = $('#vr-help'); if (!d) return; d.addEventListener('toggle', function () { var f = $('.hd-frame', d); if (d.open && f && !f.firstChild) { var i = document.createElement('iframe'); i.src = f.dataset.src; i.title = 'How-to: Optima On-Demand and Canvas'; i.allow = 'encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; f.appendChild(i); } }); })();
+
+  /* path toggle (VR is the default) */
+  function setPath(p) {
+    document.body.classList.toggle('path-alt', p === 'alt'); store.path = p; save();
+    $('#pb-vr').setAttribute('aria-pressed', p === 'alt' ? 'false' : 'true'); $('#pb-alt').setAttribute('aria-pressed', p === 'alt' ? 'true' : 'false');
+  }
+  $('#pb-alt').addEventListener('click', function () { setPath('alt'); });
+  $('#pb-vr').addEventListener('click', function () { setPath('vr'); });
+  setPath(store.path || 'vr');
+
+  /* VR checklist (step 5 is the VR-only extra) */
+  var steps = $$('#vr-steps .step'); store.steps = store.steps || [];
+  function vrUpd(celebrate) {
+    var n = 0; steps.forEach(function (s, i) { var on = store.steps.indexOf(i) >= 0; s.classList.toggle('done', on); $('.chk', s).textContent = on ? '✓' : ''; $('.chk', s).setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) n++; });
+    $('#vr-bar').style.width = (n / steps.length * 100) + '%'; $('#vr-count').textContent = n + ' of ' + steps.length + ' steps';
+    var req = [0, 1, 2, 3, 5, 6].every(function (i) { return store.steps.indexOf(i) >= 0; });
+    var box = $('#vr-done'), was = box.classList.contains('show');
+    box.classList.toggle('show', req);
+    if (req) bindPlate('vr');
+    if (req && !was && celebrate) { fanfare(); setTimeout(function () { box.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, 200); }
+  }
+  steps.forEach(function (s, i) { $('.chk', s).addEventListener('click', function () { var k = store.steps.indexOf(i); if (k >= 0) store.steps.splice(k, 1); else { store.steps.push(i); ding(); } save(); vrUpd(true); }); });
+  vrUpd(false);
+
+  /* ══ Desk Plate game engine ══
+     Every item is answered in turns. Main pass first; any item missed on its first try goes to the
+     Recheck pile and stays there until it is right on the first try (a miss sends it to the back). */
+  var G = W.game, T = G.type;
+  var S = store.g = store.g || { phase: T === 'flip' ? 'memory' : 'main', pos: 0, pile: [], right: {}, miss: {}, order: {}, mem: null };
+  var ITEMS = [];
+  if (T === 'deck' || T === 'odd') ITEMS = G.items;
+  if (T === 'sort') ITEMS = G.items;
+  if (T === 'order') ITEMS = G.sets;
+  if (T === 'flip') ITEMS = G.pairs;
+  var BYID = {}; ITEMS.forEach(function (x) { BYID[x.id] = x; });
+  var last = null, lastOrders = {};
+  var deckEl = $('#deck');
+  function R(id) { return !!S.right[id]; }
+  function done() { return S.phase === 'done'; }
+  function curId() { return S.phase === 'main' ? ITEMS[S.pos] && ITEMS[S.pos].id : S.pile[0]; }
+  function missTotal() { var m = 0; for (var k in S.miss) m += S.miss[k]; return m; }
+  function head(label) { return '<div class="dhead"><span>' + label + '</span><span class="pile">Recheck pile: ' + S.pile.length + '</span></div>'; }
+  function img(src, alt) { return src ? '<img src="' + src + '" alt="' + esc(alt || '') + '">' : ''; }
+
+  function advance(ok, id) {
+    var re = S.phase === 'recheck';
+    if (ok) { S.right[id] = true; if (re) S.pile.shift(); else S.pos++; }
+    else { S.miss[id] = (S.miss[id] || 0) + 1; if (re) S.pile.push(S.pile.shift()); else { if (S.pile.indexOf(id) < 0) S.pile.push(id); S.pos++; } }
+    return re;
+  }
+  function normalize() {
+    if (S.phase === 'main' && S.pos >= ITEMS.length) S.phase = S.pile.length ? 'recheck' : 'done';
+    if (S.phase === 'recheck' && !S.pile.length) S.phase = 'done';
+  }
+  function renderDone() {
+    deckEl.innerHTML = '<div class="dcard"><div class="dhead"><span>' + esc(G.doneHead || 'Game finished') + '</span><span class="pile">Recheck pile: 0</span></div><div class="dbody"><h3>' + esc(G.doneLine) + '</h3><p class="small-p">Missed tries: ' + missTotal() + '. Your record is full.</p></div></div>';
+  }
+  function feedback(ok, hint, re, extraOk) {
+    var fb = $('#fb', deckEl); fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = ok ? '✓ Right. ' + (extraOk ? esc(extraOk) + ' ' : '') + 'Your record filled in.' : 'Not yet. ' + esc(hint) + (re ? ' It goes to the back of the pile.' : ' It comes back in the Recheck round.');
+    var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn dnext'; nb.id = 'next-card'; nb.textContent = 'Next →';
+    nb.addEventListener('click', function () { last = null; renderGame(); if (done()) fanfare(); });
+    fb.appendChild(document.createElement('br')); fb.appendChild(nb);
+  }
+
+  /* deck + odd one out: one question, 4+ choices */
+  function renderChoiceItem(c, re) {
+    var opts = shuffleNew([c.a].concat(c.no), lastOrders[c.id]); lastOrders[c.id] = opts;
+    var label = re ? 'Recheck round' : (G.cardWord || 'Card') + ' ' + (S.pos + 1) + ' of ' + ITEMS.length;
+    var tiles = T === 'odd' && G.pics;
+    deckEl.innerHTML = '<div class="dcard' + (re ? ' re' : '') + '">' + head(label) + (c.img && !tiles ? img(c.img, c.alt) : '') +
+      '<div class="dbody"><div class="q">' + esc(c.q) + '</div><div class="choices' + (tiles ? ' tiles' : '') + '">' +
+      opts.map(function (o) { var pic = tiles && G.pics[o]; return '<button type="button" class="choice" data-o="' + esc(o) + '">' + (pic ? '<img src="' + pic + '" alt="">' : '') + '<span>' + esc(o) + '</span></button>'; }).join('') +
+      '</div><div class="fb" id="fb" role="status"></div></div></div>';
+    $$('.choice', deckEl).forEach(function (b) { b.addEventListener('click', function () {
+      var ok = b.dataset.o === c.a; $$('.choice', deckEl).forEach(function (x) { x.disabled = true; }); b.classList.add(ok ? 'picked-ok' : 'picked-no');
+      if (ok) ding(); else bonk();
+      var r = advance(ok, c.id); last = 1; save(); feedback(ok, c.hint, r); refreshAll();
+    }); });
+  }
+  /* two-way sort + reason */
+  function renderSortItem(c, re) {
+    var label = re ? 'Recheck round' : (G.cardWord || 'Card') + ' ' + (S.pos + 1) + ' of ' + ITEMS.length;
+    deckEl.innerHTML = '<div class="dcard' + (re ? ' re' : '') + '">' + head(label) + img(c.img, c.alt) +
+      '<div class="dbody"><div class="q">' + esc(c.t) + '</div><div class="qs">' + esc(G.ask) + '</div><div class="choices bins">' +
+      shuffleNew(G.bins.slice(), lastOrders[c.id + 'b']).map(function (b) { return '<button type="button" class="choice bin" data-o="' + esc(b) + '">' + esc(b) + '</button>'; }).join('') +
+      '</div><div class="why" id="why" hidden></div><div class="fb" id="fb" role="status"></div></div></div>';
+    $$('.bin', deckEl).forEach(function (b) { b.addEventListener('click', function () {
+      $$('.bin', deckEl).forEach(function (x) { x.disabled = true; });
+      if (b.dataset.o !== c.bin) { b.classList.add('picked-no'); bonk(); var r = advance(false, c.id); last = 1; save(); feedback(false, c.hint, r); refreshAll(); return; }
+      b.classList.add('picked-ok');
+      var reasons = shuffleNew(G.reasons.slice(), lastOrders[c.id + 'r']); lastOrders[c.id + 'r'] = reasons;
+      var w = $('#why', deckEl); w.hidden = false;
+      w.innerHTML = '<div class="q2">Step 2: pick the reason it belongs.</div><div class="choices">' + reasons.map(function (o) { return '<button type="button" class="choice rsn" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+      $$('.rsn', w).forEach(function (rb) { rb.addEventListener('click', function () {
+        var ok = rb.dataset.o === G.why[c.bin]; $$('.rsn', w).forEach(function (x) { x.disabled = true; }); rb.classList.add(ok ? 'picked-ok' : 'picked-no');
+        if (ok) ding(); else bonk();
+        var r = advance(ok, c.id); last = 1; save(); feedback(ok, ok ? '' : G.reasonHint, r); refreshAll();
+      }); });
+    }); });
+  }
+  /* order: tap in order; a run with a wrong tap must be redone as a clean run */
+  function renderOrderItem(c, re) {
+    var label = re ? 'Recheck round' : (G.cardWord || 'Set') + ' ' + (S.pos + 1) + ' of ' + ITEMS.length;
+    var cards = shuffleNew(c.steps.map(function (s) { return s.t; }), lastOrders[c.id]); lastOrders[c.id] = cards;
+    var run = [], bad = false;
+    deckEl.innerHTML = '<div class="dcard' + (re ? ' re' : '') + '">' + head(label) +
+      '<div class="dbody"><div class="q">' + esc(c.q) + '</div><ol class="runline" id="runline"></ol><div class="choices otiles">' +
+      cards.map(function (t) { var s = c.steps.filter(function (x) { return x.t === t; })[0]; return '<button type="button" class="choice otile" data-o="' + esc(t) + '">' + (s.img ? '<img src="' + s.img + '" alt="">' : '') + '<span>' + esc(t) + '</span></button>'; }).join('') +
+      '</div><div class="fb" id="fb" role="status"></div></div></div>';
+    $$('.otile', deckEl).forEach(function (b) { b.addEventListener('click', function () {
+      var want = c.steps[run.length].t;
+      if (b.dataset.o !== want) {
+        bad = true; bonk(); $$('.otile', deckEl).forEach(function (x) { x.disabled = true; }); b.classList.add('picked-no');
+        var r = advance(false, c.id); last = 1; save(); feedback(false, c.hint + ' That run had a wrong tap, so it needs a clean run.', r); refreshAll(); return;
+      }
+      ding(); run.push(want); b.disabled = true; b.classList.add('picked-ok');
+      $('#runline', deckEl).innerHTML = run.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      if (run.length === c.steps.length && !bad) { var r2 = advance(true, c.id); last = 1; save(); feedback(true, '', r2, 'A clean run.'); refreshAll(); }
+    }); });
+  }
+  /* flip: memory pairs, then every pair goes through the Recheck round */
+  function renderMemory() {
+    var M = S.mem;
+    if (!M) {
+      var cards = []; G.pairs.forEach(function (p) { cards.push({ p: p.id, side: 'a' }); cards.push({ p: p.id, side: 'b' }); });
+      M = S.mem = { cards: shuffle(cards), found: [], tries: 0 }; save();
+    }
+    deckEl.innerHTML = '<div class="dcard">' + '<div class="dhead"><span>Memory flip</span><span class="pile">Pairs found: ' + M.found.length + ' of ' + G.pairs.length + '</span></div>' +
+      '<div class="dbody"><div class="q">' + esc(G.memQ) + '</div><div class="memgrid">' + M.cards.map(function (c, i) {
+        var p = BYID[c.p], f = M.found.indexOf(c.p) >= 0, side = p[c.side];
+        return '<button type="button" class="mcard' + (f ? ' found' : '') + '" data-i="' + i + '"' + (f ? ' disabled' : '') + '><span class="mback">?</span><span class="mface">' + (side.img ? '<img src="' + side.img + '" alt="">' : '') + '<span>' + esc(side.t) + '</span></span></button>';
+      }).join('') + '</div><div class="fb" id="fb" role="status"></div></div></div>';
+    var open = [];
+    $$('.mcard', deckEl).forEach(function (b) { b.addEventListener('click', function () {
+      if (open.length === 2 || b.classList.contains('up') || b.classList.contains('found')) return;
+      b.classList.add('up'); open.push(b);
+      if (open.length < 2) return;
+      M.tries++;
+      var c1 = M.cards[+open[0].dataset.i], c2 = M.cards[+open[1].dataset.i];
+      if (c1.p === c2.p) { ding(); M.found.push(c1.p); open.forEach(function (x) { x.classList.add('found'); x.disabled = true; }); open = []; save();
+        if (M.found.length === G.pairs.length) { S.phase = 'recheck'; S.pile = shuffle(G.pairs.map(function (p) { return p.id; })); save(); setTimeout(function () { renderGame(); }, RM ? 0 : 500); }
+        else $('.dhead .pile', deckEl).textContent = 'Pairs found: ' + M.found.length + ' of ' + G.pairs.length;
+      } else { setTimeout(function () { open.forEach(function (x) { x.classList.remove('up'); }); open = []; }, RM ? 300 : 900); save(); }
+    }); });
+  }
+  function renderPairCheck(p) {
+    var opts = shuffleNew([p.a2].concat(p.no), lastOrders[p.id]); lastOrders[p.id] = opts;
+    deckEl.innerHTML = '<div class="dcard re">' + head('Recheck round · every pair') +
+      '<div class="dbody"><div class="pairshow"><span>' + (p.a.img ? '<img src="' + p.a.img + '" alt="">' : '') + esc(p.a.t) + '</span><b>+</b><span>' + (p.b.img ? '<img src="' + p.b.img + '" alt="">' : '') + esc(p.b.t) + '</span></div>' +
+      '<div class="q">' + esc(p.q) + '</div><div class="choices">' + opts.map(function (o) { return '<button type="button" class="choice" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') +
+      '</div><div class="fb" id="fb" role="status"></div></div></div>';
+    $$('.choice', deckEl).forEach(function (b) { b.addEventListener('click', function () {
+      var ok = b.dataset.o === p.a2; $$('.choice', deckEl).forEach(function (x) { x.disabled = true; }); b.classList.add(ok ? 'picked-ok' : 'picked-no');
+      if (ok) { ding(); S.right[p.id] = true; S.pile.shift(); } else { bonk(); S.miss[p.id] = (S.miss[p.id] || 0) + 1; S.pile.push(S.pile.shift()); }
+      last = 1; save(); feedback(ok, p.hint, true); refreshAll();
+    }); });
+  }
+  function renderGame() {
+    if (last) return;
+    if (T === 'flip' && S.phase === 'memory') { renderMemory(); renderRecord(); return; }
+    if (T !== 'flip') normalize(); else if (S.phase === 'recheck' && !S.pile.length) S.phase = 'done';
+    save();
+    if (done()) { renderDone(); renderRecord(); refreshAll(); return; }
+    var c = BYID[curId()], re = S.phase === 'recheck';
+    if (T === 'deck' || T === 'odd') renderChoiceItem(c, re);
+    else if (T === 'sort') renderSortItem(c, re);
+    else if (T === 'order') renderOrderItem(c, re);
+    else if (T === 'flip') renderPairCheck(c);
+    renderRecord();
+  }
+
+  /* the record panel (fills in as items are right) */
+  var REC = W.record;
+  function recRows() { return REC.rows.map(function (r) { var ok = (r.needs || []).every(R); return { img: r.img, label: r.label, a: (r.needsA || r.needs || []).every(R) ? r.a : '?', b: ok ? r.b : '?' }; }); }
+  function renderRecord() {
+    var rows = recRows();
+    $('#ledger').innerHTML = '<h4>' + esc(REC.title) + '</h4><table><tr>' + REC.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr><td>' + (r.img ? '<img src="' + r.img + '" alt="">' : '') + esc(r.label) + '</td><td' + (r.a === '?' ? ' class="q"' : '') + '>' + esc(r.a) + '</td>' + (REC.cols.length > 2 ? '<td class="u' + (r.b === '?' ? ' q' : '') + '">' + esc(r.b) + '</td>' : '') + '</tr>'; }).join('') +
+      '</table>' + (REC.facts && REC.facts.length ? '<ul class="facts2">' + REC.facts.map(function (f) { var on = (f.needs || []).every(R); return '<li class="' + (on ? 'on' : '') + '">' + (on ? '✓ ' : '○ ') + esc(f.t) + '</li>'; }).join('') + '</ul>' : '');
+  }
+  function recText() {
+    return recRows().map(function (r) { return '  ' + r.label + ': ' + r.a + (REC.cols.length > 2 ? ', ' + r.b : ''); }).join('\n') +
+      (REC.facts ? '\n' + REC.facts.map(function (f) { return '  ' + ((f.needs || []).every(R) ? '[x] ' : '[ ] ') + f.t; }).join('\n') : '');
+  }
+  function evLabel(x) {
+    if (T === 'deck' || T === 'odd') return x.q + ' → ' + x.a;
+    if (T === 'sort') return x.t + ' → ' + x.bin + ' (' + G.why[x.bin] + ')';
+    if (T === 'order') return x.q + ' → ' + x.steps.map(function (s) { return s.t; }).join(' → ');
+    if (T === 'flip') return x.a.t + ' + ' + x.b.t + ' → ' + x.a2;
+  }
+
+  /* word helpers */
+  function words(t) { return (String(t).trim().match(/[A-Za-z0-9'’,.]+/g) || []).map(function (w) { return w.replace(/[,.]/g, ''); }).filter(Boolean); }
+  function wc(t) { return words(t).length; }
+  var LESSON = W.lessonWords;
+  function low(w) { return w.toLowerCase().replace(/[’']/g, ''); }
+  function lessonHit(t, skip) {
+    var sk = {}; (skip || []).forEach(function (w) { w = low(w); sk[w] = 1; sk[w + 's'] = 1; sk[w + 'es'] = 1; sk[w.replace(/s$/, '')] = 1; sk[w.replace(/es$/, '')] = 1; });
+    return words(t).some(function (w) { w = low(w); return !sk[w] && LESSON.indexOf(w) >= 0; });
+  }
+
+  /* notes: one per VR model, names only */
+  var MODELS = W.models;
+  store.notes = store.notes || {};
+  $('#notes').innerHTML = MODELS.map(function (m, i) {
+    return '<div class="note" data-m="' + i + '"><label for="n-' + i + '">' + esc(m) + '</label><textarea class="answer sm" id="n-' + i + '" data-m="' + i + '" placeholder="Where does it go, and what does it stand for?"></textarea><div class="pills" data-pills="n-' + i + '"></div></div>';
+  }).join('');
+  function sig(t) { var s = {}; words(t).forEach(function (w) { s[low(w)] = 1; }); return s; }
+  function sameAs(a, b) { var A = sig(a), B = sig(b), n = 0, u = 0, k; for (k in A) { u++; if (B[k]) n++; } for (k in B) if (!A[k]) u++; return u ? n / u : 0; }
+  function noteChecks(i) {
+    var t = store.notes[i] || '', skip = words(MODELS[i]);
+    var own = MODELS.every(function (o, j) { return j === i || !(store.notes[j] || '').trim() || sameAs(t, store.notes[j]) < 0.7; });
+    return [['10+ words', wc(t) >= 10], ['detail', lessonHit(t, skip)], ['because', /\bbecause\b|\bstands? for\b/i.test(t)], ['own', own, 'hideOk']];
+  }
+  function pills(host, list) { host.innerHTML = list.map(function (p) { if (p[2] === 'hideOk') return p[1] ? '' : '<span class="pill warn">Make it your own: too close to another note</span>'; return '<span class="pill' + (p[1] ? ' on' : '') + '">' + (p[1] ? '✓ ' : '') + p[0] + '</span>'; }).join(''); return list.every(function (p) { return p[1]; }); }
+  function notesOK() { return MODELS.every(function (m, i) { return noteChecks(i).every(function (p) { return p[1]; }); }); }
+  function updNotes() { MODELS.forEach(function (m, i) { var ok = pills($('[data-pills="n-' + i + '"]'), noteChecks(i)); $('.note[data-m="' + i + '"]').classList.toggle('ok', ok); }); }
+  $$('#notes textarea').forEach(function (t) { t.value = store.notes[t.dataset.m] || ''; t.addEventListener('input', function () { store.notes[t.dataset.m] = t.value; save(); refreshAll(); }); });
+
+  /* two sentences */
+  function sentChecks(t) { t = String(t || '').trim(); return [['8+ words', wc(t) >= 8], ['capital', /^["“']?[A-Z]/.test(t)], ['end mark', /[.!?]["”']?$/.test(t)], ['lesson word', lessonHit(t)]]; }
+  function sentOK() { return sentChecks(store.s1).every(function (p) { return p[1]; }) && sentChecks(store.s2).every(function (p) { return p[1]; }) && wc(store.s1 || '') + wc(store.s2 || '') >= 20; }
+  function updSent() {
+    pills($('[data-pills="s1"]'), sentChecks(store.s1)); pills($('[data-pills="s2"]'), sentChecks(store.s2));
+    var tot = wc(store.s1 || '') + wc(store.s2 || ''); var el = $('#s-total'); el.textContent = 'Total: ' + tot + ' of 20 words' + (tot >= 20 ? ' ✓' : '');
+  }
+  ['s1', 's2'].forEach(function (k) { var t = $('#' + k); t.value = store[k] || ''; t.addEventListener('input', function () { store[k] = t.value; save(); refreshAll(); }); });
+
+  /* explain your evidence */
+  var evPick = $('#ev-pick'), evText = $('#ev-text');
+  function fillPick() {
+    var keep = store.evPick || '';
+    evPick.innerHTML = '<option value="">Pick a game answer...</option>' + ITEMS.filter(function (c) { return R(c.id); }).map(function (c) { return '<option value="' + c.id + '"' + (keep === c.id ? ' selected' : '') + '>' + esc(evLabel(c)) + '</option>'; }).join('');
+    if (!R(keep)) store.evPick = '';
+  }
+  function evChecks() { var t = store.evText || ''; var n = (t.match(/[.!?]+(\s|$)/g) || []).length; return [['answer picked', !!store.evPick && R(store.evPick)], ['15+ words', wc(t) >= 15], ['1 or 2 sentences', n >= 1 && n <= 2], ['lesson word', lessonHit(t)]]; }
+  function evOK() { return evChecks().every(function (p) { return p[1]; }); }
+  evPick.addEventListener('change', function () { store.evPick = evPick.value; save(); refreshAll(); });
+  evText.value = store.evText || ''; evText.addEventListener('input', function () { store.evText = evText.value; save(); refreshAll(); });
+
+  /* reflection */
+  var refText = $('#ref-text');
+  function sentences(t) { return String(t || '').split(/[.!?]+(?:\s|$)/).filter(function (s) { return wc(s) >= 3; }).length; }
+  function refChecks() { var t = store.ref || ''; return [['3 sentences', sentences(t) >= 3], ['20+ words', wc(t) >= 20], ['because', /\bbecause\b/i.test(t)]]; }
+  function refOK() { return refChecks().every(function (p) { return p[1]; }); }
+  refText.value = store.ref || ''; refText.addEventListener('input', function () { store.ref = refText.value; save(); refreshAll(); });
+  $('#ref-help').addEventListener('click', function () { var s = $('#starters'); s.hidden = !s.hidden; this.setAttribute('aria-expanded', String(!s.hidden)); });
+
+  /* name box (kind names only) */
+  var NAME_WORDS = ['ass','arse','butt','butts','booty','bum','poo','poop','poopy','pee','peepee','wee','weewee','piss','pp',
+    'dick','cock','tit','tits','titty','boob','boobs','balls','nut','nuts','weiner','wiener','sex','crap','damn','hell',
+    'turd','doodoo','dookie','fart','farts','puke','barf','booger','boogers','snot','toilet','diaper','suck','sucks',
+    'shit','shits','shitty','stupid','dumb','idiot','loser','ugly','fat','kill','die','dead','hate','kys','noob','sus'];
+  var NAME_START = ['butt','poop','fart','boob','crap','piss'];
+  var NAME_ANY = ['fuck','fuk','fck','bitch','biatch','cunt','nigg','niga','faggot','slut','whore','penis','vagina','pussy',
+    'porn','dildo','asshole','dumbass','jackass','badass','retard','nazi','hitler','sexy','poophead','butthead','buttface',
+    'fartface','poopface','shithead','shitface','dickhead','wtf','stfu','bastard','motherf','kkk'];
+  var LEET = { '0': 'o', '1': 'i', '!': 'i', '|': 'i', '3': 'e', '4': 'a', '@': 'a', '5': 's', '$': 's', '7': 't', '8': 'b', '9': 'g', '+': 't' };
+  function wordRe(w, how) { var r = w.split('').map(function (c) { return c + '+'; }).join(''); return new RegExp(how === 'any' ? r : how === 'start' ? '^' + r : '^' + r + '$'); }
+  var NAME_RES = NAME_WORDS.map(function (w) { return wordRe(w, 'word'); }), NAME_RES_S = NAME_START.map(function (w) { return wordRe(w, 'start'); }),
+      NAME_RES_A = NAME_ANY.map(function (w) { return wordRe(w, 'any'); });
+  function unkind(n) {
+    var l = String(n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[0-9!|@$+]/g, function (c) { return LEET[c] || c; });
+    var toks = l.split(/[^a-z]+/).filter(Boolean), squash = toks.join('');
+    if (NAME_RES_A.some(function (r) { return r.test(squash); })) return true;
+    var all = toks.concat(toks.length > 1 ? [squash] : []);
+    return all.some(function (t) { return NAME_RES.some(function (r) { return r.test(t); }) || NAME_RES_S.some(function (r) { return r.test(t); }); });
+  }
+  function nameProblem(n) {
+    if (!n) return ''; if (n.length < 2) return 'Type your first name (at least 2 letters).';
+    if (!/^[A-Za-zÀ-ÿ' -]+$/.test(n)) return 'Use letters only, please.';
+    if (unkind(n)) return 'Let’s keep it kind. Please type your real first name.'; return '';
+  }
+  var nameIn = $('#g-name');
+  try { nameIn.value = localStorage.getItem('fs-name') || store.name || ''; } catch (e) { nameIn.value = store.name || ''; }
+  function goodName() { var n = nameIn.value.trim(); return nameProblem(n) ? '' : n; }
+  nameIn.addEventListener('input', function () { var n = nameIn.value.trim(), p = nameProblem(n); $('#name-msg').textContent = p; if (!p) { store.name = n; save(); } refreshAll(); });
+
+  /* checklist, stamp, copy */
+  function checks() {
+    return [[G.checkLabel || 'Game done, Recheck pile empty', done()], [MODELS.length + ' model notes', notesOK()], ['2 sentences', sentOK()], ['Evidence card', evOK()], ['Reflection', refOK()]];
+  }
+  function allDone() { return checks().every(function (c) { return c[1]; }); }
+  function copyText() {
+    var ev = store.evPick && BYID[store.evPick];
+    return ASSIGN + ' (Desk Plate)\nName: ' + (goodName() || '(add your name)') + '\n\n' +
+      REC.title.toUpperCase() + '\n' + recText() + '\n  Game: ' + Object.keys(S.right).length + ' of ' + ITEMS.length + ' right. Missed tries: ' + missTotal() + ' (each one rechecked).\n\n' +
+      'MY PLATE IN WORDS\n' + MODELS.map(function (x, i) { return '  ' + x + ': ' + ((store.notes[i] || '').trim() || '(not written yet)'); }).join('\n') + '\n\n' +
+      'MY 2 SENTENCES\n  1. ' + ((store.s1 || '').trim() || '(not written yet)') + '\n  2. ' + ((store.s2 || '').trim() || '(not written yet)') + '\n\n' +
+      'EXPLAIN MY EVIDENCE\n  Game answer: ' + (ev ? evLabel(ev) : '(not picked yet)') + '\n  Why: ' + ((store.evText || '').trim() || '(not written yet)') + '\n\n' +
+      'MY REFLECTION\n  ' + ((store.ref || '').trim() || '(not written yet)');
+  }
+  var booted = false;
+  function refreshAll() {
+    updNotes(); updSent(); fillPick(); pills($('[data-pills="ev"]'), evChecks()); pills($('[data-pills="ref"]'), refChecks());
+    var c = checks(), n = c.filter(function (x) { return x[1]; }).length;
+    $('#checklist').innerHTML = c.map(function (x) { return '<li class="' + (x[1] ? 'on' : '') + '"><i>' + (x[1] ? '✓' : '') + '</i>' + esc(x[0]) + '</li>'; }).join('');
+    var ok = n === c.length, box = $('#desk-done'), was = box.classList.contains('show');
+    box.classList.toggle('show', ok);
+    if (ok) { bindPlate('desk'); if (!was && booted) fanfare(); }
+    var btn = $('#copy-btn'), why = $('#copy-why');
+    btn.disabled = !ok;
+    if (!ok) { why.className = 'copy-why'; why.textContent = 'Locked until every checklist item is done (' + n + ' of 5).'; }
+    else if (!/Copied|yourself/.test(why.textContent)) { why.className = 'copy-why ok'; why.textContent = 'Ready to copy.'; }
+    $('#g-out').textContent = copyText();
+  }
+  $('#copy-btn').addEventListener('click', function () {
+    if (!allDone()) return;
+    var txt = copyText(), why = $('#copy-why');
+    function blocked() {
+      var fb = $('#copy-fb'), box = $('#copy-box'); fb.hidden = false; box.value = txt;
+      $('#copy-msg').textContent = 'Your browser blocked the copy. The text below is selected: press Ctrl+C (Cmd+C on a Mac), then paste it into Canvas.';
+      box.focus(); box.select(); try { box.setSelectionRange(0, txt.length); } catch (e) {}
+      why.className = 'copy-why'; why.textContent = 'Copy it yourself from the box below.';
+    }
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { blocked(); return; }
+      navigator.clipboard.writeText(txt).then(function () { ding(); $('#copy-fb').hidden = true; why.className = 'copy-why ok'; why.textContent = 'Copied! Now follow the 4 steps below.'; }, blocked);
+    } catch (e) { blocked(); }
+  });
+
+  renderGame(); refreshAll();
+  booted = true;
+  /* test hook: lets the automated playtest see the answer key; students never see it */
+  window.__vr = {
+    type: T, cfg: W, state: function () { return store; },
+    peek: function () {
+      if (done()) return { done: true };
+      if (T === 'flip' && S.phase === 'memory') return { memory: S.mem.cards.map(function (c) { return c.p; }), found: S.mem.found };
+      var c = BYID[curId()];
+      if (T === 'deck' || T === 'odd') return { right: c.a, wrong: c.no[0] };
+      if (T === 'sort') return { right: c.bin, wrong: G.bins.filter(function (b) { return b !== c.bin; })[0], reason: G.why[c.bin], badReason: G.reasons.filter(function (r) { return r !== G.why[c.bin]; })[0] };
+      if (T === 'order') return { seq: c.steps.map(function (s) { return s.t; }) };
+      if (T === 'flip') return { right: c.a2, wrong: c.no[0] };
+    }
+  };
+})();
+</script>
+</body>
+</html>
