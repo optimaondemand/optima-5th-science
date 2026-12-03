@@ -52,7 +52,9 @@
     "fy": 0.45,
     "label": "A backyard at dusk",
     "scale": "what your eyes can see",
-    "line": "Look up from a backyard. A bright planet, a bright star, and many fainter dots."
+    "line": "Look up from a backyard. A bright planet, a bright star, and many fainter dots.",
+    "clip": "op-0",
+    "dur": 6.96
    },
    {
     "img": "images/nc/24-01-dunes.jpg",
@@ -62,7 +64,9 @@
     "fy": 0.4,
     "label": "A dark sky, far from cities",
     "scale": "Great Sand Dunes, Colorado",
-    "line": "Far from city lights, a pale band of light stretches across the sky."
+    "line": "Far from city lights, a pale band of light stretches across the sky.",
+    "clip": "op-1",
+    "dur": 4.8
    },
    {
     "img": "images/nc/23-01-zoom-earth.jpg",
@@ -73,7 +77,9 @@
     "fy": 0.5,
     "label": "Planet Earth",
     "scale": "about 7,900 miles across",
-    "line": "Pull back. Every star you saw is far outside our planet."
+    "line": "Pull back. Every star you saw is far outside our planet.",
+    "clip": "op-2",
+    "dur": 4.48
    },
    {
     "img": "images/nc/24-01-zoom-solsys.jpg",
@@ -84,7 +90,9 @@
     "fy": 0.5,
     "label": "Our solar system (a montage, not to scale)",
     "scale": "Neptune's path: about 5.6 billion miles across",
-    "line": "The Sun and its eight planets. The Sun is our closest star."
+    "line": "The Sun and its eight planets. The Sun is our closest star.",
+    "clip": "op-3",
+    "dur": 4.56
    },
    {
     "img": "images/nc/24-01-mw-map.jpg",
@@ -95,7 +103,9 @@
     "fy": 0.5,
     "label": "Model: an artist's map of the Milky Way",
     "scale": "about 100,000 light-years across",
-    "line": "Our whole solar system is one tiny dot in this spiral of hundreds of billions of stars."
+    "line": "Our whole solar system is one tiny dot in this spiral of hundreds of billions of stars.",
+    "clip": "op-4",
+    "dur": 6.84
    },
    {
     "img": "images/nc/24-01-zoom-hudf.jpg",
@@ -105,7 +115,9 @@
     "fy": 0.5,
     "label": "A tiny patch of sky, seen by Hubble",
     "scale": "nearly 10,000 galaxies",
-    "line": "Almost every speck here is a whole galaxy, far beyond our own."
+    "line": "Almost every speck here is a whole galaxy, far beyond our own.",
+    "clip": "op-5",
+    "dur": 4.92
    }
   ],
   "credits": [
@@ -144,8 +156,15 @@
     "NASA and ESA",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

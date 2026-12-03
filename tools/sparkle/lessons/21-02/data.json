@@ -46,7 +46,9 @@
     "fy": 0.5,
     "label": "Dry, spiky fruits of puncture vine",
     "scale": "each piece is about 1 cm across",
-    "line": "Each spiky piece holds a few seeds, locked inside a hard, woody case."
+    "line": "Each spiky piece holds a few seeds, locked inside a hard, woody case.",
+    "clip": "op-0",
+    "dur": 6.0
    },
    {
     "img": "images/nc/21-02-zoom-vine.jpg",
@@ -56,7 +58,9 @@
     "fy": 0.75,
     "label": "Puncture vine, a low plant of dry, rocky ground",
     "scale": "about 50 cm across",
-    "line": "They grow on a low plant called puncture vine. It can live where almost nothing else grows."
+    "line": "They grow on a low plant called puncture vine. It can live where almost nothing else grows.",
+    "clip": "op-1",
+    "dur": 6.4
    },
    {
     "img": "images/nc/21-02-zoom-finch.jpg",
@@ -66,7 +70,9 @@
     "fy": 0.75,
     "label": "A medium ground finch on dry ground in the Galápagos",
     "scale": "the bird is about 13 cm long",
-    "line": "Medium ground finches eat seeds. A bigger, deeper beak can crack harder seeds."
+    "line": "Medium ground finches eat seeds. A bigger, deeper beak can crack harder seeds.",
+    "clip": "op-2",
+    "dur": 6.32
    },
    {
     "img": "images/nc/21-02-zoom-daphne.jpg",
@@ -76,7 +82,9 @@
     "fy": 0.52,
     "label": "Daphne Major, a tiny volcano island",
     "scale": "less than 1 km across",
-    "line": "This is Daphne Major. In 1977, less than one inch of rain fell in its whole rainy season."
+    "line": "This is Daphne Major. In 1977, less than one inch of rain fell in its whole rainy season.",
+    "clip": "op-3",
+    "dur": 8.08
    },
    {
     "img": "images/nc/21-02-zoom-galapagos.jpg",
@@ -86,7 +94,9 @@
     "fy": 0.43,
     "label": "The Galápagos Islands, seen by a NASA satellite",
     "scale": "about 300 km across",
-    "line": "It is one of the Galápagos Islands, almost exactly on the equator."
+    "line": "It is one of the Galápagos Islands, almost exactly on the equator.",
+    "clip": "op-4",
+    "dur": 4.72
    },
    {
     "img": "images/nc/21-02-zoom-elnino.jpg",
@@ -96,7 +106,9 @@
     "fy": 0.465,
     "label": "Warm water across the Pacific Ocean (red), December 1997",
     "scale": "about 15,000 km across",
-    "line": "The islands' rain depends on the ocean. Some years warm water brings floods of rain. Some years, almost none."
+    "line": "The islands' rain depends on the ocean. Some years warm water brings floods of rain. Some years, almost none.",
+    "clip": "op-5",
+    "dur": 8.48
    }
   ],
   "credits": [
@@ -159,8 +171,15 @@
     "NASA SVS / SeaWiFS (public domain); Bumpus 1899 measurements",
     "",
     ""
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

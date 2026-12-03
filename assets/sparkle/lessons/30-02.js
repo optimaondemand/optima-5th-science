@@ -380,7 +380,7 @@
     function nDone() { return deck() ? CR.filter(function (c, i) { return slideOk(i); }).length : 0; }
     var root = mk('div', 'ys');
     var wrap = mk('section', 'nc-ys-card');
-    wrap.innerHTML = '<div class="nc-ys-head"><div class="nc-ys-k">📓 The Notebook Chain · Page 30 · The last page</div><h3>Final assignment: My Year as a Scientist</h3><p>Make a short slide show about your year. Pick your favorite scientist from your chain, build six strong slides, practice them out loud, and download your PowerPoint (or a video) to turn in on Canvas.</p></div>';
+    wrap.innerHTML = '<div class="nc-ys-head"><div class="nc-ys-k">📓 The Notebook Chain · Page 30 · The last page</div><h3>Final assignment: My Year as a Scientist</h3><p>Make a 3 minute slide show about <b>one scientist from your Notebook Chain</b> and what you learned from them. Your six slides tell one story: who they were and what they asked, what they found, what YOU found when you tried it, how your thinking changed, and what you still wonder. Then practice it out loud and download your PowerPoint (or a video) to turn in on Canvas.</p></div>';
     wrap.appendChild(root);
     var gold = mk('div', 'nc-ys-gold'); gold.hidden = true; wrap.appendChild(gold);
     var gc = $('.gathered-card', tab); if (gc) gc.parentNode.insertBefore(wrap, gc); else tab.appendChild(wrap);
@@ -418,16 +418,18 @@
       var rail = '<div class="ys-rail" role="tablist" aria-label="My slides">' + CR.map(function (x, i) { return '<button type="button" role="tab" class="ys-th' + (i === cur ? ' cur' : '') + (slideOk(i) ? ' ok' : '') + '" data-i="' + i + '" aria-selected="' + (i === cur) + '"><span>' + (i + 1) + '</span>' + x.icon + '<small>' + esc(x.short) + '</small></button>'; }).join('') + '</div>';
       var count = '<div class="ys-count' + (w > MAXW ? ' over' : w >= MINW ? ' good' : '') + '">' + w + ' of ' + MAXW + ' words' + (w > MAXW ? ' · too many! Cut ' + (w - MAXW) + '.' : w < MINW ? ' · write at least ' + MINW : ' ✓') + '</div>';
       var checks = '<ul class="ys-checks" aria-label="Strong slide checklist"><li class="' + (ck[0] ? 'ok' : '') + '">' + MINW + ' to ' + MAXW + ' words</li><li class="' + (ck[1] ? 'ok' : '') + '">A picture</li><li class="' + (ck[2] ? 'ok' : '') + '">' + esc(ck[3]) + '</li></ul>';
-      var notes = [];
-      if (c.k === 'ev' || c.k === 'sci') notes = p.notes.slice();
-      if (c.k === 'me') { var bp = bookAll()[p.page] || {}, np = Object.assign({}, bp.np || {}, ((bp.part1 || {}).np) || {}, ((bp.part2 || {}).np) || {}); Object.keys(np).forEach(function (k) { if ((np[k] || '').trim()) notes.push('From your own notebook page ' + p.page + ': "' + np[k].trim().slice(0, 220) + '"'); }); if (!notes.length) notes.push('Think back to the games on page ' + p.page + ' (' + p.title + '). What did you try, and what happened?'); }
-      var fnotes = notes.length ? '<details class="ys-notes" open><summary>' + esc(fill(ST.notesLead, p)) + '</summary><ul>' + notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p>' + esc(ST.notesTip) + '</p></details>' : '';
+      var notes = [], lead = '';
+      if (c.k === 'sci') { notes = (p.facts || []).slice(); lead = ST.notesLead.sci; }
+      if (c.k === 'ev') { notes = (p.quotes || []).slice(); lead = ST.notesLead.ev; }
+      if (c.k === 'me') { lead = ST.notesLead.me; var bp = bookAll()[p.page] || {}, np = Object.assign({}, bp.np || {}, ((bp.part1 || {}).np) || {}, ((bp.part2 || {}).np) || {}); Object.keys(np).forEach(function (k) { if ((np[k] || '').trim()) notes.push('You wrote: "' + np[k].trim().slice(0, 220) + '"'); }); if (!notes.length) notes.push('Think back to the games on page ' + p.page + ' (' + p.title + '). What did you try, and what happened?'); }
+      var fnotes = notes.length ? '<details class="ys-notes" open><summary>' + esc(fill(lead, p)) + '</summary><ul>' + notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p>' + esc(ST.notesTip) + '</p></details>' : '';
       var starter = !s.text.trim() && c.starter ? '<button type="button" class="ys-mini ys-start">✏️ Use a sentence starter</button>' : '';
-      var bank = c.k === 'sci' || c.k === 'ev' || c.k === 'me' ? p.photos : p.photos.concat(SCI.filter(function (x) { return x.k !== p.k; }).map(function (x) { return x.photos[0]; }));
+      var bank = p.photos;
+      function short(x) { return x.tag === 'sci' ? 'The real page' : x.cap.split(':')[0]; }
       var tools = fnotes + '<label class="ys-lab" for="ys-text">' + c.icon + ' Slide ' + (cur + 1) + ': ' + esc(fill(c.ask, p)) + '</label><textarea id="ys-text" rows="3" placeholder="' + esc(fill(c.hint, p)) + '">' + esc(s.text) + '</textarea>' + starter + count + checks +
         (c.k === 'title' ? '<label class="ys-lab" for="ys-name">Presenter (your first name)</label><input id="ys-name" class="ys-name" maxlength="20" autocomplete="off" value="' + esc(S.name || '') + '">' : '') +
-        '<p class="ys-lab">📷 Pick a picture from your chain (all free to use), or upload your own.</p><div class="ys-bank" role="listbox" aria-label="Picture bank">' +
-        bank.map(function (x) { return '<button type="button" role="option" class="ys-ph' + (s.img === x.img && !s.up ? ' on' : '') + '" data-k="' + esc(x.img) + '" aria-selected="' + (s.img === x.img && !s.up) + '" title="' + esc(x.cap) + '"><img loading="lazy" src="' + esc(x.thumb) + '" alt="' + esc(x.cap) + '"></button>'; }).join('') + '</div>' +
+        '<p class="ys-lab">📷 Pick a picture from page ' + p.page + ' (' + esc(p.name) + '\'s lesson), or upload your own. Pick one that shows what this slide says.</p><div class="ys-bank" role="listbox" aria-label="Picture bank">' +
+        bank.map(function (x) { return '<button type="button" role="option" class="ys-ph' + (s.img === x.img && !s.up ? ' on' : '') + '" data-k="' + esc(x.img) + '" aria-selected="' + (s.img === x.img && !s.up) + '" title="' + esc(x.cap) + '"><img loading="lazy" src="' + esc(x.thumb) + '" alt="' + esc(x.cap) + '"><small>' + esc(short(x)) + '</small></button>'; }).join('') + '</div>' +
         '<div class="ys-uprow"><label class="ys-mini ys-up">⬆️ Upload my own picture<input type="file" accept="image/*" class="ys-file" hidden></label>' + (s.up ? '<button type="button" class="ys-mini ys-unup">✕ Remove my picture</button>' : '') + '</div>';
       var r0 = (REC[p.k] || {})[cur];
       tools += '<div class="ys-rec"><p class="ys-lab">🎙️ Your voice (optional)</p>' + (recNow ? '<button type="button" class="ys-mini ys-recon ys-recstop">⏹ Stop recording <span class="ys-rect">0</span>s</button>' :

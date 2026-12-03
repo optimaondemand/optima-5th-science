@@ -25,6 +25,42 @@
   "k-words": {
    "text": "Here are today's six words. Inner planets. Outer planets. Rocky. Gas giant. Diameter. Orbit.",
    "dur": 10.03
+  },
+  "op-0": {
+   "text": "Ground you can stand on. Earth is a rocky planet.",
+   "dur": 4.08
+  },
+  "op-1": {
+   "text": "Mars has rocky ground too. A rover drives across it.",
+   "dur": 4.12
+  },
+  "op-2": {
+   "text": "Thick clouds hide Venus. Radar shows rock and old lava underneath.",
+   "dur": 5.44
+  },
+  "op-3": {
+   "text": "Mercury is rocky and full of craters. That makes four rocky worlds.",
+   "dur": 4.88
+  },
+  "op-4": {
+   "text": "Now try to land on Jupiter. There is no ground, only clouds.",
+   "dur": 4.56
+  },
+  "op-5": {
+   "text": "Saturn is made mostly of gas too. Its clouds swirl in a six-sided shape at the pole.",
+   "dur": 6.48
+  },
+  "op-6": {
+   "text": "Uranus is a giant made of gas and ice. Herschel found it in 1781.",
+   "dur": 6.56
+  },
+  "op-7": {
+   "text": "Neptune is the farthest planet. Two families of planets, one Sun.",
+   "dur": 5.04
+  },
+  "op-8": {
+   "text": "What do all planets have in common, and why are the inner and outer planets so different?",
+   "dur": 5.92
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

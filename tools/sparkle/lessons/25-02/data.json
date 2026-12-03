@@ -63,7 +63,9 @@
     "fy": 0.25,
     "label": "One street lamp",
     "scale": "a few steps away",
-    "line": "Up close, one street lamp is bright."
+    "line": "Up close, one street lamp is bright.",
+    "clip": "op-0",
+    "dur": 2.72
    },
    {
     "img": "images/nc/25-02-zoom-road.jpg",
@@ -73,7 +75,9 @@
     "fy": 0.174,
     "label": "A row of street lamps",
     "scale": "the same lamps, farther and farther away",
-    "line": "The farther lamps look dimmer, but we can still see them."
+    "line": "The farther lamps look dimmer, but we can still see them.",
+    "clip": "op-1",
+    "dur": 4.0
    },
    {
     "img": "images/nc/25-02-zoom-street.jpg",
@@ -83,7 +87,9 @@
     "fy": 0.17,
     "label": "A street in a town at night",
     "scale": "Esztergom, Hungary",
-    "line": "A whole street of lamps."
+    "line": "A whole street of lamps.",
+    "clip": "op-2",
+    "dur": 2.28
    },
    {
     "img": "images/nc/25-02-zoom-city.jpg",
@@ -93,7 +99,9 @@
     "fy": 0.55,
     "label": "A city at night from the Space Station",
     "scale": "about 250 miles up",
-    "line": "From space, a whole city of lamps is one patch of light."
+    "line": "From space, a whole city of lamps is one patch of light.",
+    "clip": "op-3",
+    "dur": 4.64
    },
    {
     "img": "images/nc/25-02-zoom-europe.jpg",
@@ -103,7 +111,9 @@
     "fy": 0.75,
     "label": "Europe at night",
     "scale": "ISS, 2021",
-    "line": "Whole countries glow."
+    "line": "Whole countries glow.",
+    "clip": "op-4",
+    "dur": 1.92
    },
    {
     "img": "images/nc/25-02-zoom-limb.jpg",
@@ -113,7 +123,9 @@
     "fy": 0.62,
     "label": "Earth's night side, with stars above",
     "scale": "Expedition 29, 2011",
-    "line": "And above them, the stars: lights that are much, much farther away."
+    "line": "And above them, the stars: lights that are much, much farther away.",
+    "clip": "op-5",
+    "dur": 5.44
    }
   ],
   "credits": [
@@ -152,8 +164,15 @@
     "NASA Johnson Space Center",
     "Public domain",
     ""
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

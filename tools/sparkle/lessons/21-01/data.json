@@ -53,7 +53,9 @@
     "fy": 0.38,
     "label": "A winter storm, seen by a NOAA satellite",
     "scale": "the storm is more than 1,000 km across",
-    "line": "Some winters, a storm rolls up the East Coast of the United States."
+    "line": "Some winters, a storm rolls up the East Coast of the United States.",
+    "clip": "op-0",
+    "dur": 5.12
    },
    {
     "img": "images/nc/21-01-zoom-newengland.jpg",
@@ -63,7 +65,9 @@
     "fy": 0.42,
     "label": "New England under snow, seen by a NASA satellite",
     "scale": "about 500 km across",
-    "line": "When it passes, whole states are buried in snow and ice."
+    "line": "When it passes, whole states are buried in snow and ice.",
+    "clip": "op-1",
+    "dur": 4.96
    },
    {
     "img": "images/nc/21-01-zoom-street.jpg",
@@ -73,7 +77,9 @@
     "fy": 0.6,
     "label": "A street after the great blizzard of 1888",
     "scale": "a street about 20 m wide",
-    "line": "People can shovel out. Wild animals cannot."
+    "line": "People can shovel out. Wild animals cannot.",
+    "clip": "op-2",
+    "dur": 3.6
    },
    {
     "img": "images/nc/21-01-zoom-flock.jpg",
@@ -83,7 +89,9 @@
     "fy": 0.45,
     "label": "House sparrows on a snowy ledge",
     "scale": "each bird is about 15 cm long",
-    "line": "For a sparrow, one icy night can decide everything."
+    "line": "For a sparrow, one icy night can decide everything.",
+    "clip": "op-3",
+    "dur": 4.56
    },
    {
     "img": "images/nc/21-01-zoom-sparrow.jpg",
@@ -93,7 +101,9 @@
     "fy": 0.44,
     "label": "House sparrows, feathers puffed to trap warm air",
     "scale": "each bird weighs about 25 grams",
-    "line": "Look closely. They are the same kind of bird, but no two are exactly alike."
+    "line": "Look closely. They are the same kind of bird, but no two are exactly alike.",
+    "clip": "op-4",
+    "dur": 6.12
    },
    {
     "img": "images/nc/21-01-zoom-feather.jpg",
@@ -103,7 +113,9 @@
     "fy": 0.42,
     "label": "A bird's feather, up close",
     "scale": "the shaft is about 2 mm wide",
-    "line": "Tonight, a life can hang on differences this small."
+    "line": "Tonight, a life can hang on differences this small.",
+    "clip": "op-5",
+    "dur": 4.4
    }
   ],
   "credits": [
@@ -142,8 +154,15 @@
     "Franz van Duns",
     "CC BY-SA 4.0",
     "https://commons.wikimedia.org/wiki/File:Detail_of_pale_white_dove_feather_-_horizontal_rhachis_with_gap_between_barbs_-_DSG2033-1_-_2021-04-04_(HiRes).jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

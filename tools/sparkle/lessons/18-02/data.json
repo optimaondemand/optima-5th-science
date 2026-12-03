@@ -43,7 +43,9 @@
     "fy": 0.56,
     "label": "The top of the world, seen from space",
     "scale": "Earth is about 12,700 km across",
-    "line": "This is the Arctic, the icy top of our planet."
+    "line": "This is the Arctic, the icy top of our planet.",
+    "clip": "op-0",
+    "dur": 4.0
    },
    {
     "img": "images/nc/18-02-zoom-barents.jpg",
@@ -53,7 +55,9 @@
     "fy": 0.5,
     "label": "The Barents Sea, seen by a NASA satellite",
     "scale": "hundreds of kilometers across",
-    "line": "In summer this sea swirls with tiny living things that use sunlight to make food."
+    "line": "In summer this sea swirls with tiny living things that use sunlight to make food.",
+    "clip": "op-1",
+    "dur": 6.08
    },
    {
     "img": "images/nc/18-02-zoom-island.jpg",
@@ -63,7 +67,9 @@
     "fy": 0.42,
     "label": "Bear Island, seen from the sea",
     "scale": "about 20 km long",
-    "line": "Out in that sea sits Bear Island, cold, rocky, and nearly treeless."
+    "line": "Out in that sea sits Bear Island, cold, rocky, and nearly treeless.",
+    "clip": "op-2",
+    "dur": 5.68
    },
    {
     "img": "images/nc/18-02-zoom-cliff.jpg",
@@ -73,7 +79,9 @@
     "fy": 0.35,
     "label": "Seabird cliffs on Bear Island",
     "scale": "cliffs up to 400 m tall",
-    "line": "Thousands of seabirds nest on its cliffs. They fish in the sea and fly home to the rocks."
+    "line": "Thousands of seabirds nest on its cliffs. They fish in the sea and fly home to the rocks.",
+    "clip": "op-3",
+    "dur": 6.0
    },
    {
     "img": "images/nc/18-02-zoom-puffins.jpg",
@@ -83,7 +91,9 @@
     "fy": 0.36,
     "label": "Atlantic puffins on Bear Island",
     "scale": "each about 30 cm tall",
-    "line": "Puffins dive for small fish, carrying food from the sea up onto the land."
+    "line": "Puffins dive for small fish, carrying food from the sea up onto the land.",
+    "clip": "op-4",
+    "dur": 5.12
    },
    {
     "img": "images/nc/18-02-zoom-fox.jpg",
@@ -93,7 +103,9 @@
     "fy": 0.45,
     "label": "An arctic fox in Svalbard",
     "scale": "about 55 cm long, plus its tail",
-    "line": "Arctic foxes hunt seabirds and eat their eggs. In 1921, a young scientist came here to draw who eats whom."
+    "line": "Arctic foxes hunt seabirds and eat their eggs. In 1921, a young scientist came here to draw who eats whom.",
+    "clip": "op-5",
+    "dur": 8.8
    }
   ],
   "credits": [
@@ -132,8 +144,15 @@
     "Joxean Koret",
     "CC BY-SA 2.0",
     "https://commons.wikimedia.org/wiki/File:Arctic_Fox_in_Svalbard.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

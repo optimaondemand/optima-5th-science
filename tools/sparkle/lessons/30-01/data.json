@@ -53,7 +53,9 @@
     "fy": 0.5,
     "label": "A storm from space",
     "scale": "GOES East weather satellite, October 6, 2019",
-    "line": "Low air pressure makes the clouds swirl over a whole continent."
+    "line": "Low air pressure makes the clouds swirl over a whole continent.",
+    "clip": "op-0",
+    "dur": 4.8
    },
    {
     "img": "images/nc/30-01-zoom-storm.jpg",
@@ -63,7 +65,9 @@
     "fy": 0.5,
     "label": "A thunderstorm over Kansas",
     "scale": "NOAA storm scientists, May 27, 2019",
-    "line": "Warm, wet air rises fast and builds a giant thundercloud."
+    "line": "Warm, wet air rises fast and builds a giant thundercloud.",
+    "clip": "op-1",
+    "dur": 5.36
    },
    {
     "img": "images/nc/30-01-zoom-hail.jpg",
@@ -73,7 +77,9 @@
     "fy": 0.5,
     "label": "Hail on the ground",
     "scale": "after a summer storm, June 17, 2023",
-    "line": "Inside the storm, ice grew into hailstones and fell."
+    "line": "Inside the storm, ice grew into hailstones and fell.",
+    "clip": "op-2",
+    "dur": 4.24
    },
    {
     "img": "images/nc/30-01-zoom-clear.jpg",
@@ -83,7 +89,9 @@
     "fy": 0.5,
     "label": "The next day",
     "scale": "a clear sky over Wisconsin fields",
-    "line": "The pressure rose, the air dried out, and the sky cleared."
+    "line": "The pressure rose, the air dried out, and the sky cleared.",
+    "clip": "op-3",
+    "dur": 4.72
    }
   ],
   "credits": [
@@ -110,8 +118,15 @@
     "Yinan Chen",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:Gfp-wisconsin-governor-dodge-state-park-blue-sky-over-fields.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-4"
  },
  "keeper": {
   "name": "Listen",

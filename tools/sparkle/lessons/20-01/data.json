@@ -51,7 +51,9 @@
     "fy": 0.52,
     "label": "Earth, seen from space",
     "scale": "about 12,700 km across",
-    "line": "Every living thing on Earth has to hold itself up against gravity."
+    "line": "Every living thing on Earth has to hold itself up against gravity.",
+    "clip": "op-0",
+    "dur": 4.64
    },
    {
     "img": "images/nc/20-01-zoom-florida.jpg",
@@ -61,7 +63,9 @@
     "fy": 0.14,
     "label": "Florida, seen by a NASA satellite",
     "scale": "this picture is about 550 km across",
-    "line": "In Florida's woods, pine trees and deer solve that problem in very different ways."
+    "line": "In Florida's woods, pine trees and deer solve that problem in very different ways.",
+    "clip": "op-1",
+    "dur": 5.84
    },
    {
     "img": "images/nc/20-01-zoom-deer.jpg",
@@ -71,7 +75,9 @@
     "fy": 0.51,
     "label": "A white-tailed deer near Gainesville, Florida",
     "scale": "the deer is about 1 meter tall at the shoulder",
-    "line": "The pines stand on woody stems. The deer stands on four legs."
+    "line": "The pines stand on woody stems. The deer stands on four legs.",
+    "clip": "op-2",
+    "dur": 5.12
    },
    {
     "img": "images/nc/20-01-zoom-skeleton.jpg",
@@ -81,7 +87,9 @@
     "fy": 0.72,
     "label": "A deer skeleton in a museum",
     "scale": "about 1.2 meters tall at the shoulder",
-    "line": "Inside the deer, a frame of bones holds it up, protects its heart and lungs, and lets it run."
+    "line": "Inside the deer, a frame of bones holds it up, protects its heart and lungs, and lets it run.",
+    "clip": "op-3",
+    "dur": 6.56
    },
    {
     "img": "images/nc/20-01-zoom-bone.jpg",
@@ -91,7 +99,9 @@
     "fy": 0.62,
     "label": "A thigh bone, cut across",
     "scale": "about 3 cm across (a human bone in a university collection)",
-    "line": "Cut a leg bone and you find a surprise: it is a hard tube with a hollow middle."
+    "line": "Cut a leg bone and you find a surprise: it is a hard tube with a hollow middle.",
+    "clip": "op-4",
+    "dur": 5.48
    },
    {
     "img": "images/nc/20-01-zoom-spongy.jpg",
@@ -101,7 +111,9 @@
     "fy": 0.5,
     "label": "Spongy bone under a microscope (stained purple)",
     "scale": "each purple strut is about 0.1 to 0.2 mm thick",
-    "line": "In some places, bone is a web of tiny struts. It is strong, but light."
+    "line": "In some places, bone is a web of tiny struts. It is strong, but light.",
+    "clip": "op-5",
+    "dur": 5.92
    }
   ],
   "credits": [
@@ -140,8 +152,15 @@
     "Nataliia Maryenko",
     "CC BY-SA 4.0",
     "https://commons.wikimedia.org/wiki/File:Spongy_bone_in_polarized_light.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

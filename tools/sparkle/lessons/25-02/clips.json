@@ -21,6 +21,34 @@
   "k-words": {
    "text": "Here are today's six words. Data table. Distance. Brightness. Trillion. Giant star. Red dwarf.",
    "dur": 10.03
+  },
+  "op-0": {
+   "text": "Up close, one street lamp is bright.",
+   "dur": 2.72
+  },
+  "op-1": {
+   "text": "The farther lamps look dimmer, but we can still see them.",
+   "dur": 4.0
+  },
+  "op-2": {
+   "text": "A whole street of lamps.",
+   "dur": 2.28
+  },
+  "op-3": {
+   "text": "From space, a whole city of lamps is one patch of light.",
+   "dur": 4.64
+  },
+  "op-4": {
+   "text": "Whole countries glow.",
+   "dur": 1.92
+  },
+  "op-5": {
+   "text": "And above them, the stars: lights that are much, much farther away.",
+   "dur": 5.44
+  },
+  "op-6": {
+   "text": "Is the brightest-looking star always the closest one? What else could make a star look bright or dim?",
+   "dur": 6.56
   }
  },
  "flow": "gEpN0XTe8NYtN3x0Lk7s",

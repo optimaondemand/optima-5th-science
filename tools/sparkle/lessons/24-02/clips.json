@@ -21,6 +21,34 @@
   "k-words": {
    "text": "Here are today's six words. Model. Galaxy. Spiral arm. Galactic center. Location. Limit.",
    "dur": 9.72
+  },
+  "op-0": {
+   "text": "This is a real photo of another galaxy. We can photograph it because we are outside it.",
+   "dur": 6.24
+  },
+  "op-1": {
+   "text": "No camera has ever left our galaxy, so this top view is a model built from measurements.",
+   "dur": 6.56
+  },
+  "op-2": {
+   "text": "Clouds like this one lie in the same small arm of the galaxy as our Sun.",
+   "dur": 5.08
+  },
+  "op-3": {
+   "text": "One ordinary star among hundreds of billions.",
+   "dur": 3.84
+  },
+  "op-4": {
+   "text": "Earth circles the Sun, and the Sun circles the center of the galaxy.",
+   "dur": 4.64
+  },
+  "op-5": {
+   "text": "Your address starts here and reaches all the way out to the galaxy.",
+   "dur": 4.8
+  },
+  "op-6": {
+   "text": "No camera has ever left the Milky Way. How can we make a model that shows where we live inside it?",
+   "dur": 6.64
   }
  },
  "flow": "pdvi03dVUT6ZYL9ty5iE",

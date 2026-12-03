@@ -4,5 +4,12 @@
  "k-words": "365aLFbX9EpiHbVuuMZo",
  "k-part1": "51fHubhhe5yCU3gcMJFj",
  "k-assign": "QnDj1kilWzP9OqPD0Xeg",
- "k-quiz": "reused g5sci-19-1-k-quiz.mp3 (same words, same voice)"
+ "k-quiz": "reused g5sci-19-1-k-quiz.mp3 (same words, same voice)",
+ "opener": {
+  "flow": "LBaj1n7CuWO4TrD7VgwB",
+  "node": "qhelswT8NAQ8grLEaLvW",
+  "generation": "J1hBGp93SMe2OAlLY3vH",
+  "credits": 604.0,
+  "note": "one take of all frame lines plus the Big Question, split into op-0..op-6"
+ }
 }

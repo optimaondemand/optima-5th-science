@@ -30,6 +30,26 @@
   "k-words": {
    "text": "Here are today's six words. Model. Reservoir. Groundwater. Water vapor. Glacier. Limitation.",
    "dur": 10.03
+  },
+  "op-0": {
+   "text": "The Rhône starts here, as ice on a mountain.",
+   "dur": 3.52
+  },
+  "op-1": {
+   "text": "Meltwater flows into a lake, a reservoir that holds it for a while.",
+   "dur": 4.48
+  },
+  "op-2": {
+   "text": "The river leaves the lake and keeps flowing downhill.",
+   "dur": 3.12
+  },
+  "op-3": {
+   "text": "After a long trip, the water is back in the sea.",
+   "dur": 3.28
+  },
+  "op-4": {
+   "text": "How is every drop of water on Earth connected to the ocean?",
+   "dur": 3.84
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

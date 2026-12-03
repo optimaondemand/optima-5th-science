@@ -61,7 +61,9 @@
     "fy": 0.5,
     "label": "Sunspots on the Sun",
     "scale": "one group is wider than four Earths",
-    "line": "Dark sunspots on the surface of our star, photographed by a NASA spacecraft."
+    "line": "Dark sunspots on the surface of our star, photographed by a NASA spacecraft.",
+    "clip": "op-0",
+    "dur": 5.52
    },
    {
     "img": "images/nc/25-01-zoom-sun.jpg",
@@ -72,7 +74,9 @@
     "fy": 0.626,
     "label": "Our star, the Sun",
     "scale": "about 865,000 miles across",
-    "line": "Up close, the Sun is a giant glowing ball."
+    "line": "Up close, the Sun is a giant glowing ball.",
+    "clip": "op-1",
+    "dur": 4.08
    },
    {
     "img": "images/nc/25-01-zoom-sunset.jpg",
@@ -82,7 +86,9 @@
     "fy": 0.74,
     "label": "The Sun from Earth",
     "scale": "about 93 million miles away",
-    "line": "From here, it is the biggest and brightest thing in our sky."
+    "line": "From here, it is the biggest and brightest thing in our sky.",
+    "clip": "op-2",
+    "dur": 4.44
    },
    {
     "img": "images/nc/25-01-zoom-mars.jpg",
@@ -92,7 +98,9 @@
     "fy": 0.59,
     "label": "The Sun from Mars",
     "scale": "Mars is about 142 million miles from the Sun",
-    "line": "A rover on Mars took this photo. From Mars, the Sun looks smaller."
+    "line": "A rover on Mars took this photo. From Mars, the Sun looks smaller.",
+    "clip": "op-3",
+    "dur": 5.44
    },
    {
     "img": "images/nc/25-01-zoom-voyager.jpg",
@@ -102,7 +110,9 @@
     "fy": 0.7,
     "label": "The Sun from about 4 billion miles away",
     "scale": "Voyager 1, February 14, 1990",
-    "line": "From this far away, our Sun is a bright dot."
+    "line": "From this far away, our Sun is a bright dot.",
+    "clip": "op-4",
+    "dur": 3.56
    },
    {
     "img": "images/nc/24-01-sky.jpg",
@@ -112,7 +122,9 @@
     "fy": 0.518,
     "label": "A star in our evening sky",
     "scale": "Sirius, about 8.6 light-years away",
-    "line": "From far enough away, our Sun would look like one of these dots."
+    "line": "From far enough away, our Sun would look like one of these dots.",
+    "clip": "op-5",
+    "dur": 4.52
    }
   ],
   "credits": [
@@ -145,8 +157,15 @@
     "Uroš Novina",
     "CC BY 2.0",
     "https://commons.wikimedia.org/wiki/File:Sirius,_Orion_and_Venus_(49788085662).jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

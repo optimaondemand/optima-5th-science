@@ -52,7 +52,9 @@
     "fy": 0.5,
     "label": "The Philippine Sea",
     "scale": "International Space Station, June 25, 2016",
-    "line": "Almost all of Earth's water is out here, and it is salty."
+    "line": "Almost all of Earth's water is out here, and it is salty.",
+    "clip": "op-0",
+    "dur": 4.56
    },
    {
     "img": "images/nc/28-02-zoom-ice.jpg",
@@ -62,7 +64,9 @@
     "fy": 0.5,
     "label": "Antarctica's ice sheet",
     "scale": "from a plane flying to the South Pole, December 2012",
-    "line": "Most of the fresh water is frozen, like this."
+    "line": "Most of the fresh water is frozen, like this.",
+    "clip": "op-1",
+    "dur": 3.12
    },
    {
     "img": "images/nc/28-02-zoom-spring.jpg",
@@ -72,7 +76,9 @@
     "fy": 0.5,
     "label": "Alexander Springs, Florida",
     "scale": "Ocala National Forest",
-    "line": "Here fresh water from the Floridan aquifer boils up out of the ground."
+    "line": "Here fresh water from the Floridan aquifer boils up out of the ground.",
+    "clip": "op-2",
+    "dur": 4.96
    },
    {
     "img": "images/nc/28-02-zoom-tap.jpg",
@@ -82,7 +88,9 @@
     "fy": 0.5,
     "label": "A kitchen tap",
     "scale": "a home sink",
-    "line": "The water we drink is a tiny part of all of Earth's water."
+    "line": "The water we drink is a tiny part of all of Earth's water.",
+    "clip": "op-3",
+    "dur": 4.0
    }
   ],
   "credits": [
@@ -109,8 +117,15 @@
     "Fourteenzerozero",
     "CC0",
     "https://commons.wikimedia.org/wiki/File:Water_running_from_kitchen_tap.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-4"
  },
  "keeper": {
   "name": "Listen",

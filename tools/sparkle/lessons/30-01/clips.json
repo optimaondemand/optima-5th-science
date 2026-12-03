@@ -30,6 +30,26 @@
   "k-words": {
    "text": "Here are today's six words. Weather. Air temperature. Air pressure. Humidity. Wind. Sleet.",
    "dur": 9.04
+  },
+  "op-0": {
+   "text": "Low air pressure makes the clouds swirl over a whole continent.",
+   "dur": 4.8
+  },
+  "op-1": {
+   "text": "Warm, wet air rises fast and builds a giant thundercloud.",
+   "dur": 5.36
+  },
+  "op-2": {
+   "text": "Inside the storm, ice grew into hailstones and fell.",
+   "dur": 4.24
+  },
+  "op-3": {
+   "text": "The pressure rose, the air dried out, and the sky cleared.",
+   "dur": 4.72
+  },
+  "op-4": {
+   "text": "What makes today's weather different from yesterday's?",
+   "dur": 3.08
   }
  }
 }

@@ -30,6 +30,70 @@
   "k-words": {
    "text": "Here are today's six words. Data. Pattern. Forecast. Air pressure. Humidity. Sleet.",
    "dur": 8.8
+  },
+  "op-0": {
+   "text": "Van Helmont asked: Where does a tree come from?",
+   "dur": 3.24
+  },
+  "op-1": {
+   "text": "Ingenhousz asked: Does a plant need light?",
+   "dur": 2.96
+  },
+  "op-2": {
+   "text": "Harvey asked: What does the heart do?",
+   "dur": 2.66
+  },
+  "op-3": {
+   "text": "Galileo asked: Why does a giant need fat bones?",
+   "dur": 3.96
+  },
+  "op-4": {
+   "text": "Bumpus asked: Who survives when the storm comes?",
+   "dur": 3.5
+  },
+  "op-5": {
+   "text": "Merian asked: How does a caterpillar become a butterfly?",
+   "dur": 3.68
+  },
+  "op-6": {
+   "text": "Darwin asked: Where does dead matter go?",
+   "dur": 3.0
+  },
+  "op-7": {
+   "text": "Galileo asked: What is the Milky Way made of?",
+   "dur": 3.26
+  },
+  "op-8": {
+   "text": "Huygens asked: Why does the Sun look brighter than other stars?",
+   "dur": 4.06
+  },
+  "op-9": {
+   "text": "Copernicus asked: Who is really moving, the Sun or us?",
+   "dur": 4.47
+  },
+  "op-10": {
+   "text": "Herschel asked: Comet or planet? What else shares our space?",
+   "dur": 4.55
+  },
+  "op-11": {
+   "text": "Cook asked: Where is most of Earth's water?",
+   "dur": 3.02
+  },
+  "op-12": {
+   "text": "Halley asked: How does water move through Earth's systems?",
+   "dur": 3.83
+  },
+  "op-13": {
+   "text": "FitzRoy asked: how do we warn the sailors before the storm comes?",
+   "dur": 4.44
+  },
+  "op-14": {
+   "text": "Fourteen pages, fifteen scientists, one chain. The last page is yours.",
+   "dur": 5.75
+  },
+  "op-15": {
+   "text": "Can a week of weather data tell you when precipitation is coming, and what kind?",
+   "dur": 4.96
   }
  }
 }

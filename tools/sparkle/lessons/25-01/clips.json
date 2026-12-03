@@ -21,6 +21,34 @@
   "k-words": {
    "text": "Here are today's six words. Sun. Distance. Star. Brightness. Apparent size. Light-year.",
    "dur": 9.48
+  },
+  "op-0": {
+   "text": "Dark sunspots on the surface of our star, photographed by a NASA spacecraft.",
+   "dur": 5.52
+  },
+  "op-1": {
+   "text": "Up close, the Sun is a giant glowing ball.",
+   "dur": 4.08
+  },
+  "op-2": {
+   "text": "From here, it is the biggest and brightest thing in our sky.",
+   "dur": 4.44
+  },
+  "op-3": {
+   "text": "A rover on Mars took this photo. From Mars, the Sun looks smaller.",
+   "dur": 5.44
+  },
+  "op-4": {
+   "text": "From this far away, our Sun is a bright dot.",
+   "dur": 3.56
+  },
+  "op-5": {
+   "text": "From far enough away, our Sun would look like one of these dots.",
+   "dur": 4.52
+  },
+  "op-6": {
+   "text": "If many stars are bigger than the Sun, why does the Sun look like the biggest, brightest thing in the sky?",
+   "dur": 6.64
   }
  },
  "flow": "M4OyviSKz7ygh8bItfzq",

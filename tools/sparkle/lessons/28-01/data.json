@@ -54,7 +54,9 @@
     "fy": 0.5,
     "label": "Earth",
     "scale": "Apollo 17, December 7, 1972, about 18,300 miles away",
-    "line": "Earth looks blue. Water covers about 70% of its surface."
+    "line": "Earth looks blue. Water covers about 70% of its surface.",
+    "clip": "op-0",
+    "dur": 5.12
    },
    {
     "img": "images/nc/28-01-zoom-coast.jpg",
@@ -64,7 +66,9 @@
     "fy": 0.5,
     "label": "Florida's Atlantic coast",
     "scale": "International Space Station, October 16, 2024, 258 miles up",
-    "line": "The St. Johns River meets the Atlantic Ocean near Jacksonville."
+    "line": "The St. Johns River meets the Atlantic Ocean near Jacksonville.",
+    "clip": "op-1",
+    "dur": 3.84
    },
    {
     "img": "images/nc/28-01-zoom-ocean.jpg",
@@ -74,7 +78,9 @@
     "fy": 0.5,
     "label": "Ocean waves, Palm Coast, Florida",
     "scale": "a drone photo, 2017",
-    "line": "Ocean water is salty. You can't drink it."
+    "line": "Ocean water is salty. You can't drink it.",
+    "clip": "op-2",
+    "dur": 3.04
    },
    {
     "img": "images/nc/28-01-zoom-iceberg.jpg",
@@ -84,7 +90,9 @@
     "fy": 0.5,
     "label": "An iceberg near Antarctica",
     "scale": "NASA Operation IceBridge, October 16, 2018",
-    "line": "This ice floats in the salty sea, but it is fresh water."
+    "line": "This ice floats in the salty sea, but it is fresh water.",
+    "clip": "op-3",
+    "dur": 3.76
    },
    {
     "img": "images/nc/28-01-zoom-glacier.jpg",
@@ -94,7 +102,9 @@
     "fy": 0.5,
     "label": "Gates and Kennicott Glaciers, Alaska",
     "scale": "National Park Service photo, July 27, 2015",
-    "line": "Most of Earth's fresh water is frozen in glaciers and ice sheets."
+    "line": "Most of Earth's fresh water is frozen in glaciers and ice sheets.",
+    "clip": "op-4",
+    "dur": 4.24
    },
    {
     "img": "images/nc/28-01-zoom-spring.jpg",
@@ -104,7 +114,9 @@
     "fy": 0.5,
     "label": "Ichetucknee Springs, Florida",
     "scale": "Ichetucknee Springs State Park, 2015",
-    "line": "Here fresh groundwater bubbles up out of the ground."
+    "line": "Here fresh groundwater bubbles up out of the ground.",
+    "clip": "op-5",
+    "dur": 3.28
    },
    {
     "img": "images/nc/28-01-zoom-glass.jpg",
@@ -114,7 +126,9 @@
     "fy": 0.5,
     "label": "A glass of tap water",
     "scale": "a kitchen sink",
-    "line": "Most people in Florida drink water pumped from underground."
+    "line": "Most people in Florida drink water pumped from underground.",
+    "clip": "op-6",
+    "dur": 3.6
    }
   ],
   "credits": [
@@ -159,8 +173,15 @@
     "Shixart1985",
     "CC BY 2.0",
     "https://commons.wikimedia.org/wiki/File:Filling_a_glass_with_water_in_a_kitchen_sink_closeup.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-7"
  },
  "keeper": {
   "name": "Listen",

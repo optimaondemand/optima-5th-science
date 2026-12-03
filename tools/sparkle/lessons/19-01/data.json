@@ -42,7 +42,9 @@
     "fy": 0.45,
     "label": "Earth, from a million miles away",
     "scale": "about 12,700 km across",
-    "line": "More than eight billion people live on this planet."
+    "line": "More than eight billion people live on this planet.",
+    "clip": "op-0",
+    "dur": 3.76
    },
    {
     "img": "images/nc/18-01-zoom-florida.jpg",
@@ -52,7 +54,9 @@
     "fy": 0.55,
     "label": "Florida, seen from space",
     "scale": "about 700 km long",
-    "line": "Right now, millions of them are walking, eating, sleeping, or running."
+    "line": "Right now, millions of them are walking, eating, sleeping, or running.",
+    "clip": "op-1",
+    "dur": 5.72
    },
    {
     "img": "images/nc/19-01-zoom-runner.jpg",
@@ -62,7 +66,9 @@
     "fy": 0.2,
     "label": "A runner on a track",
     "scale": "about 1.8 meters tall",
-    "line": "Take one runner. Every step needs dozens of organs working at once."
+    "line": "Take one runner. Every step needs dozens of organs working at once.",
+    "clip": "op-2",
+    "dur": 5.6
    },
    {
     "img": "images/nc/19-01-xray.jpg",
@@ -72,7 +78,9 @@
     "fy": 0.64,
     "label": "Inside the chest, on an X-ray",
     "scale": "about 30 cm across",
-    "line": "An X-ray shows ribs, lungs full of air, and a heart in the middle."
+    "line": "An X-ray shows ribs, lungs full of air, and a heart in the middle.",
+    "clip": "op-3",
+    "dur": 5.2
    },
    {
     "img": "images/nc/19-01-zoom-heart.jpg",
@@ -82,7 +90,9 @@
     "fy": 0.56,
     "label": "The heart (a model)",
     "scale": "about the size of a fist",
-    "line": "The heart is a pump made of muscle. It never takes a day off."
+    "line": "The heart is a pump made of muscle. It never takes a day off.",
+    "clip": "op-4",
+    "dur": 4.96
    },
    {
     "img": "images/nc/19-01-zoom-cells.jpg",
@@ -92,7 +102,9 @@
     "fy": 0.5,
     "label": "Heart muscle cells under a microscope",
     "scale": "each cell less than 0.2 mm long",
-    "line": "Zoom in, and the heart is made of cells. Together they squeeze about 100,000 times a day."
+    "line": "Zoom in, and the heart is made of cells. Together they squeeze about 100,000 times a day.",
+    "clip": "op-5",
+    "dur": 7.92
    }
   ],
   "credits": [
@@ -131,8 +143,15 @@
     "Berkshire Community College Bioscience Image Library",
     "CC0",
     "https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Cardiac_Muscle_(27187637147).jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

@@ -54,7 +54,9 @@
     "fy": 0.5,
     "label": "Page 17 · Van Helmont, 1648",
     "scale": "Van Helmont's own words",
-    "line": "Van Helmont asked: Where does a tree come from?"
+    "line": "Van Helmont asked: Where does a tree come from?",
+    "clip": "op-0",
+    "dur": 3.24
    },
    {
     "img": "images/nc/30-02-yr-18.jpg",
@@ -64,7 +66,9 @@
     "fy": 0.5,
     "label": "Page 18 · Ingenhousz, 1779",
     "scale": "Jan Ingenhousz's own words",
-    "line": "Ingenhousz asked: Does a plant need light?"
+    "line": "Ingenhousz asked: Does a plant need light?",
+    "clip": "op-1",
+    "dur": 2.96
    },
    {
     "img": "images/nc/30-02-yr-19.jpg",
@@ -74,7 +78,9 @@
     "fy": 0.5,
     "label": "Page 19 · Harvey, 1628",
     "scale": "William Harvey's own words",
-    "line": "Harvey asked: What does the heart do?"
+    "line": "Harvey asked: What does the heart do?",
+    "clip": "op-2",
+    "dur": 2.66
    },
    {
     "img": "images/nc/30-02-yr-20.jpg",
@@ -84,7 +90,9 @@
     "fy": 0.5,
     "label": "Page 20 · Galileo, 1638",
     "scale": "Galileo's giant bone",
-    "line": "Galileo asked: Why does a giant need fat bones?"
+    "line": "Galileo asked: Why does a giant need fat bones?",
+    "clip": "op-3",
+    "dur": 3.96
    },
    {
     "img": "images/nc/30-02-yr-21.jpg",
@@ -94,7 +102,9 @@
     "fy": 0.5,
     "label": "Page 21 · Bumpus, 1899",
     "scale": "The scientist who measured every bird",
-    "line": "Bumpus asked: Who survives when the storm comes?"
+    "line": "Bumpus asked: Who survives when the storm comes?",
+    "clip": "op-4",
+    "dur": 3.5
    },
    {
     "img": "images/nc/30-02-yr-22.jpg",
@@ -104,7 +114,9 @@
     "fy": 0.5,
     "label": "Page 22 · Merian, 1705",
     "scale": "The painter who watched insects change",
-    "line": "Merian asked: How does a caterpillar become a butterfly?"
+    "line": "Merian asked: How does a caterpillar become a butterfly?",
+    "clip": "op-5",
+    "dur": 3.68
    },
    {
     "img": "images/nc/30-02-yr-23.jpg",
@@ -114,7 +126,9 @@
     "fy": 0.5,
     "label": "Page 23 · Darwin, 1881",
     "scale": "Darwin's own words",
-    "line": "Darwin asked: Where does dead matter go?"
+    "line": "Darwin asked: Where does dead matter go?",
+    "clip": "op-6",
+    "dur": 3.0
    },
    {
     "img": "images/nc/30-02-yr-24.jpg",
@@ -124,7 +138,9 @@
     "fy": 0.5,
     "label": "Page 24 · Galileo, 1610",
     "scale": "Galileo looks at the Milky Way",
-    "line": "Galileo asked: What is the Milky Way made of?"
+    "line": "Galileo asked: What is the Milky Way made of?",
+    "clip": "op-7",
+    "dur": 3.26
    },
    {
     "img": "images/nc/30-02-yr-25.jpg",
@@ -134,7 +150,9 @@
     "fy": 0.5,
     "label": "Page 25 · Huygens, 1698",
     "scale": "Huygens dims the Sun",
-    "line": "Huygens asked: Why does the Sun look brighter than other stars?"
+    "line": "Huygens asked: Why does the Sun look brighter than other stars?",
+    "clip": "op-8",
+    "dur": 4.06
    },
    {
     "img": "images/nc/30-02-yr-26.jpg",
@@ -144,7 +162,9 @@
     "fy": 0.5,
     "label": "Page 26 · Copernicus, 1543",
     "scale": "Copernicus and the ship",
-    "line": "Copernicus asked: Who is really moving, the Sun or us?"
+    "line": "Copernicus asked: Who is really moving, the Sun or us?",
+    "clip": "op-9",
+    "dur": 4.47
    },
    {
     "img": "images/nc/30-02-yr-27.jpg",
@@ -154,7 +174,9 @@
     "fy": 0.5,
     "label": "Page 27 · Herschel, 1781",
     "scale": "Herschel: what is that new light?",
-    "line": "Herschel asked: Comet or planet? What else shares our space?"
+    "line": "Herschel asked: Comet or planet? What else shares our space?",
+    "clip": "op-10",
+    "dur": 4.55
    },
    {
     "img": "images/nc/30-02-yr-28.jpg",
@@ -164,7 +186,9 @@
     "fy": 0.5,
     "label": "Page 28 · Cook, 1777",
     "scale": "Captain Cook: fresh water from the ice",
-    "line": "Cook asked: Where is most of Earth's water?"
+    "line": "Cook asked: Where is most of Earth's water?",
+    "clip": "op-11",
+    "dur": 3.02
    },
    {
     "img": "images/nc/30-02-yr-29.jpg",
@@ -174,7 +198,9 @@
     "fy": 0.5,
     "label": "Page 29 · Halley, 1687",
     "scale": "Halley: how much water rises from the sea?",
-    "line": "Halley asked: How does water move through Earth's systems?"
+    "line": "Halley asked: How does water move through Earth's systems?",
+    "clip": "op-12",
+    "dur": 3.83
    },
    {
     "img": "images/nc/30-02-yr-30.jpg",
@@ -184,7 +210,9 @@
     "fy": 0.5,
     "label": "Page 30 · FitzRoy, 1863",
     "scale": "The Weather Book, page 347 and the signals plate",
-    "line": "FitzRoy asked: how do we warn the sailors before the storm comes?"
+    "line": "FitzRoy asked: how do we warn the sailors before the storm comes?",
+    "clip": "op-13",
+    "dur": 4.44
    },
    {
     "img": "images/nc/30-02-yr-you.jpg",
@@ -194,7 +222,9 @@
     "fy": 0.5,
     "label": "Your page",
     "scale": "the last page of the chain",
-    "line": "Fourteen pages, fifteen scientists, one chain. The last page is yours."
+    "line": "Fourteen pages, fifteen scientists, one chain. The last page is yours.",
+    "clip": "op-14",
+    "dur": 5.75
    }
   ],
   "credits": [
@@ -287,8 +317,15 @@
     "Drawn for this lesson",
     "",
     ""
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-15"
  },
  "keeper": {
   "name": "Listen",
@@ -1547,12 +1584,17 @@
    "Practice",
    "Download"
   ],
-  "pickLead": "Step 1: Pick your favorite scientist from your Notebook Chain. Your slides will tell the story of your year through them.",
-  "notesLead": "📒 Field notes from page {page}",
-  "notesTip": "Pick a fact, then say it in your own words.",
+  "pickLead": "Step 1: Pick one scientist from your Notebook Chain. All six slides will be about this scientist and what you learned from them.",
+  "notesLead": {
+   "sci": "📒 Facts about {name} (from page {page})",
+   "ev": "📒 What {name} wrote (page {page}, in plain English)",
+   "me": "📒 What you did on page {page}"
+  },
+  "notesTip": "Use these to write this slide. Pick one, then say it in your own words in the box below. Do not copy it word for word.",
   "intro": {
    "title": "Your final assignment: a slide show",
    "points": [
+    "Your slides are about <b>one scientist</b> from your chain and what you learned from them.",
     "A <b>presentation</b> is a few slides you show while you talk.",
     "Each slide has <b>one big idea</b>, <b>one picture</b>, and <b>a few words</b>.",
     "You have <b>3 minutes</b>, so every word has to count.",
@@ -1656,14 +1698,50 @@
       "thumb": "images/nc/30-02-st-17-01.jpg",
       "cap": "Real page: Van Helmont, 1648 (public domain scan)",
       "tag": "sci"
+     },
+     {
+      "img": "images/nc/17-01-zoom-brussels.jpg",
+      "thumb": "images/nc/30-02-st-17-01-2.jpg",
+      "cap": "Near Brussels, Belgium: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-01-zoom-willow.jpg",
+      "thumb": "images/nc/30-02-st-17-01-3.jpg",
+      "cap": "A willow tree: Hans-Jürgen Neubert, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-01-zoom-leaf.jpg",
+      "thumb": "images/nc/30-02-st-17-01-4.jpg",
+      "cap": "Willow leaves: Callum1234, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-01-zoom-stoma.jpg",
+      "thumb": "images/nc/30-02-st-17-01-5.jpg",
+      "cap": "A stoma (on a tomato leaf): Photohound, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-01-zoom-cells.jpg",
+      "thumb": "images/nc/30-02-st-17-01-6.jpg",
+      "cap": "Inside a leaf: cells: Juan Carlos Fonseca Mata, CC BY-SA 4.0",
+      "tag": "me"
      }
-    ],
-    "notes": [
-     "Yes. He never weighed the leaves that fell each autumn. The tree made those leaves too, so it really built even MORE than 164 pounds. Good scientists write down what they did not measure.",
-     "Yes. He decided the tree came from water alone. Hold on to that idea. You'll check it in Part 4."
     ],
     "names": [
      "helmont"
+    ],
+    "facts": [
+     "Who: Van Helmont, 1648.",
+     "Their question: Where does a tree come from?",
+     "What you read on page 17: Van Helmont's own words.",
+     "This is the real page where Jan Baptist van Helmont wrote up his willow experiment. It is in Latin, the language scientists used then."
+    ],
+    "quotes": [
+     "“I did not count the weight of the leaves that fell off in the four autumns.”",
+     "“So 164 pounds of wood, bark, and roots had come from water alone.”"
     ]
    },
    {
@@ -1682,11 +1760,44 @@
       "thumb": "images/nc/30-02-st-17-02.jpg",
       "cap": "Real page: Priestley, 1772 (public domain scan)",
       "tag": "sci"
+     },
+     {
+      "img": "images/nc/17-02-zoom-cells.jpg",
+      "thumb": "images/nc/30-02-st-17-02-0.jpg",
+      "cap": "Leaf cells, under a microscope: Andrei Savitsky, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-02-zoom-leaf.jpg",
+      "thumb": "images/nc/30-02-st-17-02-1.jpg",
+      "cap": "A lettuce leaf: Leon Brooks, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-02-lettuce-roots.jpg",
+      "thumb": "images/nc/30-02-st-17-02-2.jpg",
+      "cap": "Lettuce grown in water, with no soil: Preston Keres, USDA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/17-02-zoom-farm.jpg",
+      "thumb": "images/nc/30-02-st-17-02-3.jpg",
+      "cap": "A farm that grows lettuce in pipes of water: USDA (Preston Keres), Public domain",
+      "tag": "me"
      }
     ],
-    "notes": [],
     "names": [
      "priestley"
+    ],
+    "facts": [
+     "Who: Priestley, 1772.",
+     "Their question: Can a plant fix the air?",
+     "What you read on page 17: Joseph Priestley's own words.",
+     "Joseph Priestley was an English scientist. He read this report to the Royal Society, a group of scientists in London, in 1772."
+    ],
+    "quotes": [
+     "“I found that candles burn very well in air where plants have grown for a long time. So I wondered if plants could also fix air that a burning candle had spoiled.”",
+     "“So on August seventeenth, seventeen seventy-one, I put a sprig of mint into air in which a wax candle had burned out.”"
     ]
    },
    {
@@ -1705,14 +1816,44 @@
       "thumb": "images/nc/30-02-st-18-01.jpg",
       "cap": "Real page: Ingenhousz, 1779 (public domain scan)",
       "tag": "sci"
+     },
+     {
+      "img": "images/nc/18-01-zoom-sun.jpg",
+      "thumb": "images/nc/30-02-st-18-01-0.jpg",
+      "cap": "The Sun, seen by a NASA spacecraft: NASA/SDO (AIA), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-01-zoom-lawn.jpg",
+      "thumb": "images/nc/30-02-st-18-01-3.jpg",
+      "cap": "A sunny lawn: Forest and Kim Starr, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-01-zoom-grass.jpg",
+      "thumb": "images/nc/30-02-st-18-01-4.jpg",
+      "cap": "St. Augustine grass, up close: Forest and Kim Starr, CC BY 3.0 US",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-01-zoom-cells.jpg",
+      "thumb": "images/nc/30-02-st-18-01-5.jpg",
+      "cap": "Inside a leaf, under a microscope: Kelvinsong, CC BY 3.0",
+      "tag": "me"
      }
-    ],
-    "notes": [
-     "Yes. In the sunshine, or outdoors in the daytime.",
-     "Yes. Leaves made bubbles even in very cold water, so warmth is not the cause."
     ],
     "names": [
      "ingenhousz"
+    ],
+    "facts": [
+     "Who: Ingenhousz, 1779.",
+     "Their question: Does a plant need light?",
+     "What you read on page 18: Jan Ingenhousz's own words.",
+     "In the summer of 1779, Jan Ingenhousz, a doctor born in the Netherlands, put leaves into jars of water near London and watched them closely. His book came out that same year."
+    ],
+    "quotes": [
+     "“Most leaves gather these bubbles on their surface when you put them under water in the sunshine, or outdoors in the daytime.”",
+     "“The bubbles are not made by the warm sun. Many leaves make them almost as soon as they go under water, even when the water is very cold.”"
     ]
    },
    {
@@ -1731,18 +1872,6 @@
       "thumb": "images/nc/30-02-st-18-02.jpg",
       "cap": "Real page: Elton, 1927 (public domain scan)",
       "tag": "sci"
-     },
-     {
-      "img": "images/nc/18-02-zoom-arctic.jpg",
-      "thumb": "images/nc/30-02-st-18-02-0.jpg",
-      "cap": "The top of the world, seen from space: NASA, Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/18-02-zoom-barents.jpg",
-      "thumb": "images/nc/30-02-st-18-02-1.jpg",
-      "cap": "The Barents Sea, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
-      "tag": "me"
      },
      {
       "img": "images/nc/18-02-zoom-island.jpg",
@@ -1769,12 +1898,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes. Elton is one of the scientists who made the words food chain famous.",
-     "Yes. From plants, which turn sunlight into food."
-    ],
     "names": [
      "elton"
+    ],
+    "facts": [
+     "Who: Elton, 1927.",
+     "Their question: How do we draw the path of energy?",
+     "What you read on page 18: Charles Elton's own words.",
+     "In the summer of 1921, Charles Elton, a 21-year-old student from Oxford University in England, sailed to Bear Island in the Arctic. He wrote down which animals ate which."
+    ],
+    "quotes": [
+     "“In the end, every animal depends on plants for its energy. Only plants can turn sunlight and simple chemicals into food that animals can eat.”",
+     "“So animals are linked in chains by food, and every chain leads back to plants. We call these food-chains.”"
     ]
    },
    {
@@ -1793,18 +1928,6 @@
       "thumb": "images/nc/30-02-st-19-01.jpg",
       "cap": "Real page: Harvey, 1628 (public domain scan)",
       "tag": "sci"
-     },
-     {
-      "img": "images/nc/18-01-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-19-01-0.jpg",
-      "cap": "Earth, from a million miles away: NASA, Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/18-01-zoom-florida.jpg",
-      "thumb": "images/nc/30-02-st-19-01-1.jpg",
-      "cap": "Florida, seen from space: NASA, Public domain",
-      "tag": "me"
      },
      {
       "img": "images/nc/19-01-zoom-runner.jpg",
@@ -1831,12 +1954,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes. Harvey thought the heart was the boss. Keep that in mind for Part 2.",
-     "Yes. Figure 2. Now try it yourself, just below."
-    ],
     "names": [
      "harvey"
+    ],
+    "facts": [
+     "Who: Harvey, 1628.",
+     "Their question: What does the heart do?",
+     "What you read on page 19: William Harvey's own words.",
+     "William Harvey was a doctor in London, England. He was also the doctor of King Charles I."
+    ],
+    "quotes": [
+     "“Most serene King: the heart of animals is the foundation of their life, the chief of all their parts,”",
+     "“Figure 2. A finger presses the vein and pushes the blood along, toward the heart, past a knot.”"
     ]
    },
    {
@@ -1893,12 +2022,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes. More than a thousand beats in half an hour. You will use that number in the clock below.",
-     "Yes. More blood than the whole body! Now run the clock and see it for yourself."
-    ],
     "names": [
      "harvey"
+    ],
+    "facts": [
+     "Who: Harvey, 1628.",
+     "Their question: Where does all that blood go?",
+     "What you read on page 19: Harvey does the math.",
+     "These are pages 43 and 44 of Harvey's 1628 book, the same book as in the last lesson. In Chapter 9 he tried something new for his time: he used numbers to test an idea about the body."
+    ],
+    "quotes": [
+     "“In half an hour, the heart beats more than a thousand times. In some people, and at some times, two, three, or even four thousand.”",
+     "“Multiply, and you will see that in half an hour, a thousand times three drams, or two drams, or five hundred ounces of blood pass through the heart into the arteries. That is always more blood than the whole body holds.”"
     ]
    },
    {
@@ -1917,18 +2052,6 @@
       "thumb": "images/nc/30-02-st-20-01.jpg",
       "cap": "Real page: Galileo, 1638 (public domain scan)",
       "tag": "sci"
-     },
-     {
-      "img": "images/nc/20-01-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-20-01-0.jpg",
-      "cap": "Earth, seen from space: NASA, Reto Stöckli, Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/20-01-zoom-florida.jpg",
-      "thumb": "images/nc/30-02-st-20-01-1.jpg",
-      "cap": "Florida, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
-      "tag": "me"
      },
      {
       "img": "images/nc/20-01-zoom-deer.jpg",
@@ -1955,12 +2078,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes! A small dog could carry two or three dogs, but a horse could not carry even one horse. Bigger bodies get heavy fast.",
-     "Yes! Bird bones and reeds are hollow, light, and hard to bend. A plant and an animal use the same trick."
-    ],
     "names": [
      "galileo"
+    ],
+    "facts": [
+     "Who: Galileo, 1638.",
+     "Their question: Why does a giant need fat bones?",
+     "What you read on page 20: Galileo's giant bone.",
+     "Galileo is famous for studying the stars, but he also studied how things break. In his last book, from 1638, he asked: what happens to bones when an animal gets much bigger?"
+    ],
+    "quotes": [
+     "“That is why I believe a small dog could carry two or three dogs its own size on its back, but a horse could not carry even one horse its own size.”",
+     "“Nature uses hollow shapes in a thousand ways. They make a thing much stronger without making it heavier.”"
     ]
    },
    {
@@ -1981,21 +2110,15 @@
       "tag": "sci"
      },
      {
-      "img": "images/nc/20-02-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-20-02-0.jpg",
-      "cap": "Earth, seen from a NASA camera far out in space: NASA, Public domain",
+      "img": "images/nc/20-02-zoom-daphne.jpg",
+      "thumb": "images/nc/30-02-st-20-02-2.jpg",
+      "cap": "Daphne Major, a tiny Galápagos island: Mike Weston, CC BY 2.0",
       "tag": "me"
      },
      {
       "img": "images/nc/20-02-zoom-galapagos.jpg",
       "thumb": "images/nc/30-02-st-20-02-1.jpg",
       "cap": "The Galápagos Islands, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/20-02-zoom-daphne.jpg",
-      "thumb": "images/nc/30-02-st-20-02-2.jpg",
-      "cap": "Daphne Major, a tiny Galápagos island: Mike Weston, CC BY 2.0",
       "tag": "me"
      },
      {
@@ -2017,12 +2140,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes! From big to small, in tiny steps. That is why you will measure them next.",
-     "Yes! Darwin wondered if one kind of finch arrived long ago and its beaks changed to fit different foods. That idea grew into his famous theory."
-    ],
     "names": [
      "darwin"
+    ],
+    "facts": [
+     "Who: Darwin, 1845.",
+     "Their question: Why do finches have different beaks?",
+     "What you read on page 20: Darwin's finches.",
+     "In 1835, a 26-year-old scientist named Charles Darwin visited the Galápagos Islands on a ship called the Beagle. He collected birds, including many finches."
+    ],
+    "quotes": [
+     "“The strangest fact is that the beak sizes change in perfect steps, from a beak as big as a hawfinch's to one as small as a chaffinch's.”",
+     "“Seeing these step-by-step beaks in one small group of closely related birds, you might really imagine this: long ago, when very few birds lived on these islands, one kind of bird arrived, and it was changed over time for different jobs.”"
     ]
    },
    {
@@ -2079,12 +2208,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes: 72 revived, 64 perished. Keep your Warm-Up guess in mind. Part 4 compares it.",
-     "Yes. That one sentence is the whole lecture: who lived and who died was decided by the birds' bodies, not by chance. Next you'll see what decided it in a pond."
-    ],
     "names": [
      "bumpus"
+    ],
+    "facts": [
+     "Who: Bumpus, 1899.",
+     "Their question: Who survives when the storm comes?",
+     "What you read on page 21: The scientist who measured every bird.",
+     "The sparrows were carried into Brown University, where a scientist named Hermon Bumpus worked. Bumpus saw a once-in-a-lifetime chance: he measured every one of the 136 birds, the living and the dead, and asked the storm a question no one had asked it before."
+    ],
+    "quotes": [
+     "“Seventy-two of these birds revived. Sixty-four perished.”",
+     "“The purpose of this lecture is to show that the birds which perished, perished not through accident, but because they were physically disqualified. And the birds which survived, survived because of their physical characters.”",
+     "“Of the 136 birds, five even had albino feathers: white feathers where brown ones should be. Variation shows up everywhere, even in color.”"
     ]
    },
    {
@@ -2103,14 +2239,50 @@
       "thumb": "images/nc/30-02-st-21-02.jpg",
       "cap": "Real page: Bumpus, 1899 (public domain scan)",
       "tag": "sci"
+     },
+     {
+      "img": "images/nc/21-02-zoom-fruit.jpg",
+      "thumb": "images/nc/30-02-st-21-02-0.jpg",
+      "cap": "Dry, spiky fruits of puncture vine: Forest and Kim Starr, CC BY 3.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-02-zoom-vine.jpg",
+      "thumb": "images/nc/30-02-st-21-02-1.jpg",
+      "cap": "Puncture vine, a low plant of dry, rocky ground: Forest and Kim Starr, CC BY 3.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-02-zoom-finch.jpg",
+      "thumb": "images/nc/30-02-st-21-02-2.jpg",
+      "cap": "A medium ground finch on dry ground in the Galápagos: Andrew Katsis, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-02-zoom-daphne.jpg",
+      "thumb": "images/nc/30-02-st-21-02-3.jpg",
+      "cap": "Daphne Major, a tiny volcano island: Sam L., CC BY-SA 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-02-zoom-elnino.jpg",
+      "thumb": "images/nc/30-02-st-21-02-5.jpg",
+      "cap": "Warm water across the Pacific Ocean (red), December 1997: NASA Scientific Visualization Studio / JPL (Charles Thompson), Public domain",
+      "tag": "me"
      }
-    ],
-    "notes": [
-     "Yes: 28% of the survivors were females, but 43% of the dead birds were. A percent lets you compare two groups of different sizes (72 lived, 64 died). You will do the same with finches in Part 4.",
-     "Yes. The storm did not pick birds at random: a trait (body length) changed the odds. Next you will watch a drought do the same thing to finches."
     ],
     "names": [
      "bumpus"
+    ],
+    "facts": [
+     "Who: Bumpus, 1899.",
+     "Their question: What do the survival numbers say?",
+     "What you read on page 21: Bumpus counted, then he used percents.",
+     "Remember Hermon Bumpus and the 136 sparrows from the 1898 storm? On the next two pages of his report, he compared the birds that lived with the birds that died, one test at a time."
+    ],
+    "quotes": [
+     "“Only 28 percent of the survivors are females, but females make up 43 percent of the birds that died. (Check his math: 21 out of 72 is closer to 29 percent.”",
+     "“His conclusion: the birds that died were longer, males or females, adult or young. When a winter storm like this one does the choosing, sparrows that are a little shorter have a better chance of surviving.”"
     ]
    },
    {
@@ -2131,12 +2303,18 @@
       "tag": "sci"
      }
     ],
-    "notes": [
-     "Yes. The collectors had the insects, but not how they changed from caterpillar to pupa to adult. The missing piece was the life cycle.",
-     "Yes: across the ocean to Suriname, for two whole years. One of the plates she brought back is right below."
-    ],
     "names": [
      "merian"
+    ],
+    "facts": [
+     "Who: Merian, 1705.",
+     "Their question: How does a caterpillar become a butterfly?",
+     "What you read on page 22: The painter who watched insects change.",
+     "Three hundred years ago, many people believed insects just appeared out of mud or rotting things. Maria Sibylla Merian didn't believe it."
+    ],
+    "quotes": [
+     "“In Holland I saw collectors' cabinets full of beautiful insects from faraway lands. But one thing was missing: where they came from, and how they change from caterpillars into pupae.”",
+     "“That made me take a long and costly journey to Suriname, in America, a land that is hot and wet. I sailed in June 1699 and stayed until June 1701.”"
     ]
    },
    {
@@ -2157,21 +2335,15 @@
       "tag": "sci"
      },
      {
-      "img": "images/nc/22-02-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-22-02-0.jpg",
-      "cap": "Earth, from a million miles away: NASA / DSCOVR EPIC, Public domain",
+      "img": "images/nc/22-02-zoom-dunes.jpg",
+      "thumb": "images/nc/30-02-st-22-02-2.jpg",
+      "cap": "A field of sand dunes: Vyacheslav Argenberg, CC BY 4.0",
       "tag": "me"
      },
      {
       "img": "images/nc/22-02-zoom-sahara.jpg",
       "thumb": "images/nc/30-02-st-22-02-1.jpg",
       "cap": "The Sahara, from space: NASA / MODIS (Aqua), Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/22-02-zoom-dunes.jpg",
-      "thumb": "images/nc/30-02-st-22-02-2.jpg",
-      "cap": "A field of sand dunes: Vyacheslav Argenberg, CC BY 4.0",
       "tag": "me"
      },
      {
@@ -2193,12 +2365,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes. The spiders mostly eat ants — and sometimes even small birds. A spider built to hunt like this fits this forest.",
-     "Yes: a living bridge, each ant holding the next. That's a behavior, built into the ants."
-    ],
     "names": [
      "merian"
+    ],
+    "facts": [
+     "Who: Merian, 1705.",
+     "Their question: How do adaptations compare, side by side?",
+     "What you read on page 22: The ants that build a bridge.",
+     "Yesterday you read the start of Maria Sibylla Merian's book about the insects of Suriname. Today, turn to plate 18."
+    ],
+    "quotes": [
+     "“Their usual food is ants, which cannot escape them when they run up the tree.”",
+     "“Where there is no way across, the ants make a bridge: the first one takes hold, the next fastens to it, and so on.”"
     ]
    },
    {
@@ -2217,12 +2395,6 @@
       "thumb": "images/nc/30-02-st-23-01.jpg",
       "cap": "Real page: Darwin, 1881 (public domain scan)",
       "tag": "sci"
-     },
-     {
-      "img": "images/nc/23-01-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-23-01-0.jpg",
-      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
-      "tag": "me"
      },
      {
       "img": "images/nc/23-01-zoom-forest.jpg",
@@ -2261,12 +2433,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Yes. Earthworms made it. Darwin showed that worms pull dead leaves underground and pass the earth through their bodies, building the dark soil over many years. Worms are decomposers too.",
-     "Yes. Tiny, even particles. Worms grind soil and dead leaves into fine crumbs — that is what makes the dark mould that new plants grow in."
-    ],
     "names": [
      "darwin"
+    ],
+    "facts": [
+     "Who: Darwin, 1881.",
+     "Their question: Where does dead matter go?",
+     "What you read on page 23: Darwin's own words.",
+     "This is the first page of the last book Charles Darwin ever wrote. He spent more than forty years watching earthworms."
+    ],
+    "quotes": [
+     "“Worms have had a big share in making the layer of dark soil.”",
+     "“It is made of tiny, even particles — the worms grind the earth and dead leaves that fine.”"
     ]
    },
    {
@@ -2309,23 +2487,20 @@
       "thumb": "images/nc/30-02-st-23-02-3.jpg",
       "cap": "A sealed bottle by a window: Beeblebrox, CC BY-SA 4.0",
       "tag": "me"
-     },
-     {
-      "img": "images/nc/23-02-zoom-florida.jpg",
-      "thumb": "images/nc/30-02-st-23-02-4.jpg",
-      "cap": "Florida, seen from space: NASA GSFC, MODIS Land Rapid Response Team, Public domain",
-      "tag": "me"
-     },
-     {
-      "img": "images/nc/23-01-zoom-earth.jpg",
-      "thumb": "images/nc/30-02-st-23-02-5.jpg",
-      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
-      "tag": "me"
      }
     ],
-    "notes": [],
     "names": [
      "darwin"
+    ],
+    "facts": [
+     "Who: Darwin, 1881.",
+     "Their question: How does a sealed world stay alive?",
+     "What you read on page 23: Darwin's worms at work.",
+     "Here are two more pages from the same 1881 book. Darwin wrote down exactly what worms do with fallen leaves."
+    ],
+    "quotes": [
+     "“Worms grab leaves and other things for two reasons: to eat them, and to plug the tops of their tunnels.”",
+     "“Leaf stems, flower stalks, rotting twigs, bits of paper, feathers, wool and horse hairs all get dragged down into their tunnels.”"
     ]
    },
    {
@@ -2382,12 +2557,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. “The Galaxy is nothing else but a crowd of countless stars.” The milky glow is stars.",
-     "Yes. A fuzzy patch became a group of stars: 21 in Orion's Head and 36 in the Beehive. He drew them both on this page."
-    ],
     "names": [
      "galileo"
+    ],
+    "facts": [
+     "Who: Galileo, 1610.",
+     "Their question: What is the Milky Way made of?",
+     "What you read on page 24: Galileo looks at the Milky Way.",
+     "In 1610, Galileo Galilei pointed one of the first telescopes at the night sky and wrote a short book about what he saw. Here are two real pages from it, in Latin."
+    ],
+    "quotes": [
+     "“For the Galaxy is nothing else but a crowd of countless stars, planted together in clusters.”",
+     "“The first is the cloudy patch called Orion's Head. In it I counted twenty-one stars.”",
+     "“The second, called the Beehive, is not one star but a crowd of more than forty small stars. I marked thirty-six of them.”"
     ]
    },
    {
@@ -2444,12 +2626,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. The little stars are moving around Jupiter, the way Venus and Mercury move around the Sun. They are moons.",
-     "Yes. Not three, but four. Today we call them Io, Europa, Ganymede, and Callisto."
-    ],
     "names": [
      "galileo"
+    ],
+    "facts": [
+     "Who: Galileo, 1610.",
+     "Their question: Where do we live in the Milky Way?",
+     "What you read on page 24: Galileo watches Jupiter.",
+     "After the Milky Way, Galileo pointed his telescope at the planet Jupiter. Night after night he drew what he saw: Jupiter as a circle, and some little stars beside it."
+    ],
+    "quotes": [
+     "“So I decided, with no doubt left, that there are three stars in the sky moving around Jupiter, the way Venus and Mercury move around the Sun.”",
+     "“Later I saw that there are not three but four of these wandering stars, each making its own circle around Jupiter.”"
     ]
    },
    {
@@ -2470,12 +2658,18 @@
       "tag": "sci"
      }
     ],
-    "notes": [
-     "Found it. With the tiny hole and the little glass, the piece of Sun looked about as bright as Sirius.",
-     "Yes. Everything he figured out depends on this guess. Keep it in mind for Part 4."
-    ],
     "names": [
      "huygens"
+    ],
+    "facts": [
+     "Who: Huygens, 1698.",
+     "Their question: Why does the Sun look brighter than other stars?",
+     "What you read on page 25: Huygens dims the Sun.",
+     "Christiaan Huygens, a scientist from the Netherlands, wanted to know how far away the stars are. He made the Sun look dimmer and dimmer through tiny holes until it matched Sirius."
+    ],
+    "quotes": [
+     "“I looked at the Sun again, keeping all other light away from my eye. Now it looked about as bright as Sirius.”",
+     "“Since I am supposing that Sirius is just like the Sun, Sirius must be 27,664 times farther from us than the Sun is.”"
     ]
    },
    {
@@ -2532,12 +2726,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. Kepler forgot that a light can be seen from very far away, even when it looks tiny.",
-     "Yes. Street lamps. Now try his idea yourself, just below."
-    ],
     "names": [
      "huygens"
+    ],
+    "facts": [
+     "Who: Huygens, 1698.",
+     "Their question: Why can we see such faraway stars?",
+     "What you read on page 25: Huygens and the street lamps.",
+     "Christiaan Huygens, a scientist from the Netherlands, wondered how we can see stars that are so far away. In these two real pages from his book (London, 1698), he answers Kepler, another astronomer."
+    ],
+    "quotes": [
+     "“Kepler's mistake: he forgot about fire. A light can be seen from very far away.”",
+     "“We need look no farther than the lamps along a street. They stand 100 feet apart.”"
     ]
    },
    {
@@ -2588,12 +2788,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. The sky only seems to turn. Next he says what really turns.",
-     "Yes. As a ship sails away, the land seems to slip away. Now sort some pictures like that, just below."
-    ],
     "names": [
      "copernicus"
+    ],
+    "facts": [
+     "Who: Copernicus, 1543.",
+     "Their question: Who is really moving, the Sun or us?",
+     "What you read on page 26: Copernicus and the ship.",
+     "Nicolaus Copernicus, an astronomer from Poland, asked a bold question: what if the sky is not turning around us each day, and Earth is spinning instead? These are two real pages from his book, printed in 1543."
+    ],
+    "quotes": [
+     "“So why do we still hold back from letting Earth move, when moving suits its round shape, instead of saying that the whole universe, whose edge no one knows, is turning? Why not admit that the daily turning only seems to happen in the sky,”",
+     "“instead of saying that the whole universe, whose edge no one knows, is turning? Why not admit that the daily turning only seems to happen in the sky, but really happens on Earth?”"
     ]
    },
    {
@@ -2656,12 +2862,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. A change of place can come from the thing you watch, from you, or from both. Now test the rule just below.",
-     "Yes. Thinkers long ago said the stars set when Earth turns in front of them. Earth turns; the stars only seem to."
-    ],
     "names": [
      "copernicus"
+    ],
+    "facts": [
+     "Who: Copernicus, 1543.",
+     "Their question: How does Earth's spin move shadows and stars?",
+     "What you read on page 26: Copernicus: who is moving?.",
+     "This is the same book by Nicolaus Copernicus, printed in 1543, a little earlier in Book 1. In Chapter 5 he gives a rule for any motion we see."
+    ],
+    "quotes": [
+     "“Every change of place that we see comes from the motion of the thing we watch, or of the one watching, or of both moving by different amounts.”",
+     "“They thought the stars set because Earth turns in front of them, and rise when Earth turns away.”"
     ]
    },
    {
@@ -2730,12 +2942,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. He suspected it was a comet. Keep reading to see how he tested it.",
-     "Yes. Stars stay tiny points, but planets look bigger. Now use his clues below."
-    ],
     "names": [
      "herschel"
+    ],
+    "facts": [
+     "Who: Herschel, 1781.",
+     "Their question: Comet or planet? What else shares our space?",
+     "What you read on page 27: Herschel: what is that new light?.",
+     "This is a real page printed in 1781 by the Royal Society in London. William Herschel was looking through a telescope he built himself when he saw something new."
+    ],
+    "quotes": [
+     "“On Tuesday, March 13, between ten and eleven at night, I was looking at the small stars near a star called H Geminorum. I noticed one that looked bigger than the rest.”",
+     "“It looked so big that I compared it with H Geminorum and another small star nearby. It was much bigger than both, so I suspected it was a comet.”",
+     "“I knew that a stronger magnifier does not make stars look bigger. But it does make planets look bigger.”"
     ]
    },
    {
@@ -2804,12 +3023,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. 18.913 times as far as Earth. NASA today says about 19.2. Very close!",
-     "Yes. He said 4.454 times wider than Earth. Now measure it yourself below."
-    ],
     "names": [
      "herschel"
+    ],
+    "facts": [
+     "Who: Herschel, 1783.",
+     "Their question: How big is the new planet, and how do planets compare?",
+     "What you read on page 27: Herschel: how big is the new planet?.",
+     "Two years after he found the new planet, William Herschel measured how big it is. These are two real pages printed in 1783 by the Royal Society in London."
+    ],
+    "quotes": [
+     "“I hung a row of cardboard circles in front of a sheet of oiled paper with a light behind it. I let the planet pass by them in my telescope again and again, and picked the circle that looked the same size.”",
+     "“I plan to keep measuring, so I won't decide yet. With something this hard to measure, you can never have too many facts.”",
+     "“Mr. de La Lande wrote me a letter with his math.”"
     ]
    },
    {
@@ -2872,12 +3098,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. Fifteen tons of fresh water, from ice floating in a salty sea.",
-     "Yes. \"Perfectly sweet\" meant fresh, with no salt taste. Now test real water below."
-    ],
     "names": [
      "cook"
+    ],
+    "facts": [
+     "Who: Cook, 1777.",
+     "Their question: Where is most of Earth's water?",
+     "What you read on page 28: Captain Cook: fresh water from the ice.",
+     "In January 1773, Captain James Cook's two ships were sailing through the icy Southern Ocean near Antarctica, running low on drinking water, with salty sea all around. This is a real page from his book, printed in London in 1777."
+    ],
+    "quotes": [
+     "“In five or six hours, the boats picked up enough ice to make fifteen tons of good fresh water. The pieces were as hard as rock.”",
+     "“The water from the melted ice was perfectly sweet and tasted good. We broke some ice into pieces and packed it in barrels.”"
     ]
    },
    {
@@ -2922,12 +3154,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. Half a mile around and 200 feet high: taller than a 15-story building, and all of it frozen fresh water.",
-     "Yes. Nine or ten tons of ice: a lot for one ship, but a tiny crumb of all the ice on Earth."
-    ],
     "names": [
      "cook"
+    ],
+    "facts": [
+     "Who: Cook, 1777.",
+     "Their question: How much of Earth's water can we use?",
+     "What you read on page 28: Captain Cook: an island of ice.",
+     "Six weeks after the page in Part 28.01, Captain James Cook was still sailing the icy Southern Ocean. His ship, the Resolution, needed drinking water again."
+    ],
+    "quotes": [
+     "“At nine in the morning we sailed toward an ice island and reached it by noon. It was a full half mile around and at least 200 feet high, but very little loose ice floated near it.”",
+     "“Even so, by eight o'clock we got about nine or ten tons of ice on board. Then we pulled in the boats and sailed east and south.”"
     ]
    },
    {
@@ -2972,12 +3210,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. About 4 inches deep and almost 8 inches across: about the size of a big cooking pot.",
-     "Yes. 233 grains is about half an ounce, a little more than a tablespoon of water, gone into the air without boiling."
-    ],
     "names": [
      "halley"
+    ],
+    "facts": [
+     "Who: Halley, 1687.",
+     "Their question: How does water move through Earth's systems?",
+     "What you read on page 29: Halley: how much water rises from the sea?.",
+     "Edmond Halley (the scientist the famous comet is named after) wanted to know if the Sun lifts enough water out of the sea to make all the rain. In London, he tried an experiment in front of the Royal Society."
+    ],
+    "quotes": [
+     "“We took a pan of water about 4 inches deep and almost 8 inches across, with a thermometer in it. Using a pan of hot coals, we warmed the water to the temperature of the air on the hottest summer days.”",
+     "“The water slowly got lighter. After two hours, 233 grains of water, about half an ounce, had gone off into the air as vapor.”"
     ]
    },
    {
@@ -3022,12 +3266,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. In Halley's model, water trickles into caves, fills stone basins, and spills out as springs.",
-     "Yes. \"Each Particle of the Water is at length returned to the Sea from whence it came.\" Every path leads back to the ocean."
-    ],
     "names": [
      "halley"
+    ],
+    "facts": [
+     "Who: Halley, 1691.",
+     "Their question: How is every drop connected to the ocean?",
+     "What you read on page 29: Halley's model: from the sea to the mountains and back.",
+     "Four years after his pan experiment, Edmond Halley wrote out his whole idea of how water travels. He had no diagram, so he built his model in words."
+    ],
+    "quotes": [
+     "“The air on mountain tops is cold and thin, so it can hold only a little water vapor. The vapor rising from the sea is blown by the wind over low land to the mountains and pushed up to their tops, where the water falls out of the air, trickling down cracks in the rock.”",
+     "“which I gained living on the island of Saint Helena. At night on the hilltops, about 800 yards above the sea, so much water came out of the air that it got in the way of my star-watching, because in the clear sky the dew covered my telescope glasses with little drops every 7 or 8 minutes.”",
+     "“A third part falls on low land and feeds plants. It doesn't stay there: the Sun lifts it again as vapor, and the wind carries it to the sea or to the mountains.”"
     ]
    },
    {
@@ -3072,12 +3323,18 @@
       "tag": "me"
      }
     ],
-    "notes": [
-     "Found it. \"A rapid and considerable fall is a sign of stormy weather.\" Watch the barometer fall fast in the game below.",
-     "Yes. In winter, a big fall with the thermometer at 30° to 40° means snow. Two tools together make a better forecast than one."
-    ],
     "names": [
      "fitzroy"
+    ],
+    "facts": [
+     "Who: FitzRoy, 1863.",
+     "Their question: What factors determine weather?",
+     "What you read on page 30: FitzRoy: reading the barometer.",
+     "Robert FitzRoy was a sea captain who wanted to save sailors from storms. In 1861 he started sending out the first public weather forecasts."
+    ],
+    "quotes": [
+     "“In winter, a big drop in the barometer while the thermometer is low (30° to 40°) means snow is coming.”",
+     "“A rapid and big fall is a sign of stormy weather and rain (or snow). A barometer that keeps going up and down means unsettled, unpleasant weather.”"
     ]
    },
    {
@@ -3104,13 +3361,19 @@
       "tag": "me"
      }
     ],
-    "notes": [
+    "names": [
+     "fitzroy"
+    ],
+    "facts": [
+     "Who: FitzRoy, 1863.",
+     "Their question: How do we warn sailors before a storm comes?",
+     "What you read on page 30: FitzRoy's storm signals.",
+     "FitzRoy ran Britain's first weather office. He sent storm warnings by telegraph and raised signals over the harbors."
+    ],
+    "quotes": [
      "A cone with its point up warns of a gale, at first from the north. Point down: from the south.",
      "A cone and a drum together mean dangerous winds.",
      "Today: falling pressure plus high humidity came before every wet day in the data."
-    ],
-    "names": [
-     "fitzroy"
     ]
    }
   ],

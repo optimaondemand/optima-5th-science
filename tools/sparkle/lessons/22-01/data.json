@@ -53,7 +53,9 @@
     "fy": 0.5,
     "label": "A monarch's wing, up close",
     "scale": "each white spot is about 2 mm across",
-    "line": "Up close, a monarch's wing is a pattern of tiny colored scales."
+    "line": "Up close, a monarch's wing is a pattern of tiny colored scales.",
+    "clip": "op-0",
+    "dur": 4.88
    },
    {
     "img": "images/nc/22-01-zoom-wing.jpg",
@@ -63,7 +65,9 @@
     "fy": 0.46,
     "label": "A monarch's wing",
     "scale": "about 5 cm long",
-    "line": "Orange and black. To a bird, those colors say: I taste terrible."
+    "line": "Orange and black. To a bird, those colors say: I taste terrible.",
+    "clip": "op-1",
+    "dur": 5.68
    },
    {
     "img": "images/nc/22-01-zoom-milkweed.jpg",
@@ -73,7 +77,9 @@
     "fy": 0.42,
     "label": "A monarch on milkweed",
     "scale": "about 10 cm from wingtip to wingtip",
-    "line": "A monarch lays its eggs on just one kind of plant: milkweed."
+    "line": "A monarch lays its eggs on just one kind of plant: milkweed.",
+    "clip": "op-2",
+    "dur": 4.48
    },
    {
     "img": "images/nc/22-01-zoom-cluster.jpg",
@@ -83,7 +89,9 @@
     "fy": 0.45,
     "label": "Monarchs spending the winter on fir trees in Mexico",
     "scale": "one cluster can hold thousands",
-    "line": "Every fall, millions of them fly south to the same mountain forests."
+    "line": "Every fall, millions of them fly south to the same mountain forests.",
+    "clip": "op-3",
+    "dur": 4.8
    },
    {
     "img": "images/nc/22-01-zoom-forest.jpg",
@@ -93,7 +101,9 @@
     "fy": 0.5,
     "label": "The fir forests high in the mountains of central Mexico",
     "scale": "the trees are about 30 m tall",
-    "line": "Some fly more than 4,000 kilometers to get here. None of them has ever been here before."
+    "line": "Some fly more than 4,000 kilometers to get here. None of them has ever been here before.",
+    "clip": "op-4",
+    "dur": 6.48
    },
    {
     "img": "images/nc/22-01-zoom-earth.jpg",
@@ -103,7 +113,9 @@
     "fy": 0.57,
     "label": "North America, seen from space",
     "scale": "about 5,000 km across",
-    "line": "One small animal, built for a whole continent."
+    "line": "One small animal, built for a whole continent.",
+    "clip": "op-5",
+    "dur": 3.52
    }
   ],
   "credits": [
@@ -136,8 +148,15 @@
     "NASA / NOAA / Norman Kuring",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:North_America_from_low_orbiting_satellite_Suomi_NPP.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

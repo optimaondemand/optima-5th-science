@@ -43,7 +43,9 @@
     "fy": 0.08,
     "label": "The Sun, seen by a NASA spacecraft",
     "scale": "about 1,390,000 km across",
-    "line": "The Sun sends out light in every direction, every second of every day."
+    "line": "The Sun sends out light in every direction, every second of every day.",
+    "clip": "op-0",
+    "dur": 5.28
    },
    {
     "img": "images/nc/18-01-zoom-earth.jpg",
@@ -53,7 +55,9 @@
     "fy": 0.45,
     "label": "Earth, from a million miles away",
     "scale": "about 12,700 km across",
-    "line": "About eight minutes later, a tiny part of that light reaches Earth."
+    "line": "About eight minutes later, a tiny part of that light reaches Earth.",
+    "clip": "op-1",
+    "dur": 4.56
    },
    {
     "img": "images/nc/18-01-zoom-florida.jpg",
@@ -63,7 +67,9 @@
     "fy": 0.55,
     "label": "Florida, seen from space",
     "scale": "about 700 km long",
-    "line": "It lands on oceans, cities, and forests."
+    "line": "It lands on oceans, cities, and forests.",
+    "clip": "op-2",
+    "dur": 3.24
    },
    {
     "img": "images/nc/18-01-zoom-lawn.jpg",
@@ -73,7 +79,9 @@
     "fy": 0.72,
     "label": "A sunny lawn",
     "scale": "about 30 m across",
-    "line": "It lands on a lawn."
+    "line": "It lands on a lawn.",
+    "clip": "op-3",
+    "dur": 1.2
    },
    {
     "img": "images/nc/18-01-zoom-grass.jpg",
@@ -83,7 +91,9 @@
     "fy": 0.5,
     "label": "St. Augustine grass, up close",
     "scale": "about 30 cm across",
-    "line": "Every blade of grass is catching it."
+    "line": "Every blade of grass is catching it.",
+    "clip": "op-4",
+    "dur": 2.24
    },
    {
     "img": "images/nc/18-01-zoom-cells.jpg",
@@ -93,7 +103,9 @@
     "fy": 0.5,
     "label": "Inside a leaf, under a microscope",
     "scale": "less than a millimeter across",
-    "line": "These green dots, called chloroplasts, catch the light and use its energy to make food."
+    "line": "These green dots, called chloroplasts, catch the light and use its energy to make food.",
+    "clip": "op-5",
+    "dur": 5.76
    }
   ],
   "credits": [
@@ -150,8 +162,15 @@
     "Listed under each game",
     "",
     ""
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

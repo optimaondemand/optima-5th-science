@@ -54,7 +54,9 @@
     "fy": 0.62,
     "label": "Earth: the Florida Everglades",
     "scale": "Everglades National Park, National Park Service photo, 2008",
-    "line": "Ground you can stand on. Earth is a rocky planet."
+    "line": "Ground you can stand on. Earth is a rocky planet.",
+    "clip": "op-0",
+    "dur": 4.08
    },
    {
     "img": "images/nc/27-02-zoom-mars.jpg",
@@ -64,7 +66,9 @@
     "fy": 0.1,
     "label": "Mars: rocks and hills",
     "scale": "Curiosity rover, September 17, 2014",
-    "line": "Mars has rocky ground too. A rover drives across it."
+    "line": "Mars has rocky ground too. A rover drives across it.",
+    "clip": "op-1",
+    "dur": 4.12
    },
    {
     "img": "images/nc/27-02-zoom-venus.jpg",
@@ -74,7 +78,9 @@
     "fy": 0.1,
     "label": "Venus: lava plains and a volcano",
     "scale": "a computer view made from Magellan radar; heights stretched, colors added",
-    "line": "Thick clouds hide Venus. Radar shows rock and old lava underneath."
+    "line": "Thick clouds hide Venus. Radar shows rock and old lava underneath.",
+    "clip": "op-2",
+    "dur": 5.44
    },
    {
     "img": "images/nc/27-02-zoom-mercury.jpg",
@@ -84,7 +90,9 @@
     "fy": 0.16,
     "label": "Mercury: inside a crater",
     "scale": "MESSENGER spacecraft; the crater is 72 miles wide",
-    "line": "Mercury is rocky and full of craters. That makes four rocky worlds."
+    "line": "Mercury is rocky and full of craters. That makes four rocky worlds.",
+    "clip": "op-3",
+    "dur": 4.88
    },
    {
     "img": "images/nc/27-02-zoom-jupiter.jpg",
@@ -94,7 +102,9 @@
     "fy": 0.18,
     "label": "Jupiter: the Great Red Spot",
     "scale": "Juno spacecraft, July 11, 2017",
-    "line": "Now try to land on Jupiter. There is no ground, only clouds."
+    "line": "Now try to land on Jupiter. There is no ground, only clouds.",
+    "clip": "op-4",
+    "dur": 4.56
    },
    {
     "img": "images/nc/27-02-zoom-saturn.jpg",
@@ -104,7 +114,9 @@
     "fy": 0.18,
     "label": "Saturn: its north pole",
     "scale": "Cassini spacecraft, October 10, 2013",
-    "line": "Saturn is made mostly of gas too. Its clouds swirl in a six-sided shape at the pole."
+    "line": "Saturn is made mostly of gas too. Its clouds swirl in a six-sided shape at the pole.",
+    "clip": "op-5",
+    "dur": 6.48
    },
    {
     "img": "images/nc/27-02-zoom-uranus.jpg",
@@ -114,7 +126,9 @@
     "fy": 0.16,
     "label": "Uranus",
     "scale": "Voyager 2, January 1986",
-    "line": "Uranus is a giant made of gas and ice. Herschel found it in 1781."
+    "line": "Uranus is a giant made of gas and ice. Herschel found it in 1781.",
+    "clip": "op-6",
+    "dur": 6.56
    },
    {
     "img": "images/nc/27-02-zoom-neptune.jpg",
@@ -124,7 +138,9 @@
     "fy": 0.2,
     "label": "Neptune and its Great Dark Spot",
     "scale": "Voyager 2, August 1989",
-    "line": "Neptune is the farthest planet. Two families of planets, one Sun."
+    "line": "Neptune is the farthest planet. Two families of planets, one Sun.",
+    "clip": "op-7",
+    "dur": 5.04
    }
   ],
   "credits": [
@@ -175,8 +191,15 @@
     "NASA/JPL",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-8"
  },
  "keeper": {
   "name": "Listen",

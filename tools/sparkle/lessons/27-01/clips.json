@@ -25,6 +25,42 @@
   "k-words": {
    "text": "Here are today's six words. Sun. Planet. Moon. Asteroid. Comet. Orbit.",
    "dur": 8.59
+  },
+  "op-0": {
+   "text": "Start close to home. The Moon travels around Earth.",
+   "dur": 3.84
+  },
+  "op-1": {
+   "text": "Earth and its Moon travel around the Sun together.",
+   "dur": 2.96
+  },
+  "op-2": {
+   "text": "Farther out is Mars, the fourth planet.",
+   "dur": 2.84
+  },
+  "op-3": {
+   "text": "Past Mars is the asteroid belt. Vesta is one of its biggest rocks.",
+   "dur": 5.04
+  },
+  "op-4": {
+   "text": "Jupiter is the biggest planet. Its moon Ganymede travels around it.",
+   "dur": 5.04
+  },
+  "op-5": {
+   "text": "Saturn and its rings, far out where it is cold.",
+   "dur": 3.68
+  },
+  "op-6": {
+   "text": "A comet swings in from far away and grows a tail.",
+   "dur": 3.68
+  },
+  "op-7": {
+   "text": "Look back. Earth is one tiny dot in a ray of sunlight.",
+   "dur": 4.48
+  },
+  "op-8": {
+   "text": "What else shares our corner of space besides the Sun and Earth?",
+   "dur": 4.08
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

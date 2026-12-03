@@ -25,6 +25,38 @@
   "k-words": {
    "text": "Here are today's six words. Salt water. Fresh water. Glacier. Groundwater. Percent. Distribution.",
    "dur": 9.95
+  },
+  "op-0": {
+   "text": "Earth looks blue. Water covers about 70% of its surface.",
+   "dur": 5.12
+  },
+  "op-1": {
+   "text": "The St. Johns River meets the Atlantic Ocean near Jacksonville.",
+   "dur": 3.84
+  },
+  "op-2": {
+   "text": "Ocean water is salty. You can't drink it.",
+   "dur": 3.04
+  },
+  "op-3": {
+   "text": "This ice floats in the salty sea, but it is fresh water.",
+   "dur": 3.76
+  },
+  "op-4": {
+   "text": "Most of Earth's fresh water is frozen in glaciers and ice sheets.",
+   "dur": 4.24
+  },
+  "op-5": {
+   "text": "Here fresh groundwater bubbles up out of the ground.",
+   "dur": 3.28
+  },
+  "op-6": {
+   "text": "Most people in Florida drink water pumped from underground.",
+   "dur": 3.6
+  },
+  "op-7": {
+   "text": "Earth looks blue from space. So why do people ever run short of water to drink?",
+   "dur": 6.16
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

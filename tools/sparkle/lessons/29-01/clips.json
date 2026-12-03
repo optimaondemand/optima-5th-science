@@ -30,6 +30,26 @@
   "k-words": {
    "text": "Here are today's six words. Water cycle. Evaporation. Condensation. Precipitation. Runoff. Reservoir.",
    "dur": 9.87
+  },
+  "op-0": {
+   "text": "Sunlight warms the ocean, and water rises as invisible vapor.",
+   "dur": 5.12
+  },
+  "op-1": {
+   "text": "High up, the vapor cools and turns into clouds.",
+   "dur": 3.52
+  },
+  "op-2": {
+   "text": "The drops grow heavy and fall as rain.",
+   "dur": 2.88
+  },
+  "op-3": {
+   "text": "Rivers carry the water back to the ocean, and the loop starts again.",
+   "dur": 4.24
+  },
+  "op-4": {
+   "text": "Where does rain come from, and where does it go after it lands?",
+   "dur": 4.32
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

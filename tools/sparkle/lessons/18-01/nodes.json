@@ -20,5 +20,12 @@
   "8cts7Qh7h6rjUCuM8PQW",
   "wuHI1lnCwHrZwshsb1AU"
  ],
- "credits": 876
+ "credits": 876,
+ "opener": {
+  "flow": "LBaj1n7CuWO4TrD7VgwB",
+  "node": "SBD5BHZk0SEETo1VfZpA",
+  "generation": "ef9utzh3tNcaA4IRtvry",
+  "credits": 436.0,
+  "note": "one take of all frame lines plus the Big Question, split into op-0..op-6"
+ }
 }

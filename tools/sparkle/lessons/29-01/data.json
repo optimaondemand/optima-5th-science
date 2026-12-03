@@ -52,7 +52,9 @@
     "fy": 0.5,
     "label": "The Pacific Ocean",
     "scale": "International Space Station, July 20, 2018",
-    "line": "Sunlight warms the ocean, and water rises as invisible vapor."
+    "line": "Sunlight warms the ocean, and water rises as invisible vapor.",
+    "clip": "op-0",
+    "dur": 5.12
    },
    {
     "img": "images/nc/29-01-zoom-clouds.jpg",
@@ -62,7 +64,9 @@
     "fy": 0.5,
     "label": "Clouds over the Atlantic",
     "scale": "International Space Station, July 4, 2013",
-    "line": "High up, the vapor cools and turns into clouds."
+    "line": "High up, the vapor cools and turns into clouds.",
+    "clip": "op-1",
+    "dur": 3.52
    },
    {
     "img": "images/nc/29-01-zoom-rain.jpg",
@@ -72,7 +76,9 @@
     "fy": 0.5,
     "label": "A rain shower in Alaska",
     "scale": "Noatak National Preserve, July 7, 2011",
-    "line": "The drops grow heavy and fall as rain."
+    "line": "The drops grow heavy and fall as rain.",
+    "clip": "op-2",
+    "dur": 2.88
    },
    {
     "img": "images/nc/29-01-zoom-delta.jpg",
@@ -82,7 +88,9 @@
     "fy": 0.5,
     "label": "The Zambezi River meets the sea",
     "scale": "Landsat 8 satellite, August 29, 2013",
-    "line": "Rivers carry the water back to the ocean, and the loop starts again."
+    "line": "Rivers carry the water back to the ocean, and the loop starts again.",
+    "clip": "op-3",
+    "dur": 4.24
    }
   ],
   "credits": [
@@ -109,8 +117,15 @@
     "NASA",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:Zambezi_River_Delta_(Landsat_8,_2013-08-29).jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-4"
  },
  "keeper": {
   "name": "Listen",

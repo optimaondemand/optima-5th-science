@@ -52,7 +52,9 @@
     "fy": 0.78,
     "label": "Our neighbor, the Andromeda Galaxy",
     "scale": "about 2.5 million light-years away",
-    "line": "This is a real photo of another galaxy. We can photograph it because we are outside it."
+    "line": "This is a real photo of another galaxy. We can photograph it because we are outside it.",
+    "clip": "op-0",
+    "dur": 6.24
    },
    {
     "img": "images/nc/24-02-map.jpg",
@@ -63,7 +65,9 @@
     "fy": 0.69,
     "label": "Model: an artist's map of our own galaxy",
     "scale": "about 100,000 light-years across",
-    "line": "No camera has ever left our galaxy, so this top view is a model built from measurements."
+    "line": "No camera has ever left our galaxy, so this top view is a model built from measurements.",
+    "clip": "op-1",
+    "dur": 6.56
    },
    {
     "img": "images/nc/24-02-zoom-orion.jpg",
@@ -73,7 +77,9 @@
     "fy": 0.5,
     "label": "The Orion Nebula, a cloud where stars are born",
     "scale": "about 1,500 light-years away",
-    "line": "Clouds like this one lie in the same small arm of the galaxy as our Sun."
+    "line": "Clouds like this one lie in the same small arm of the galaxy as our Sun.",
+    "clip": "op-2",
+    "dur": 5.08
    },
    {
     "img": "images/nc/18-01-zoom-sun.jpg",
@@ -84,7 +90,9 @@
     "fy": 0.5,
     "label": "Our star, the Sun",
     "scale": "about 865,000 miles across",
-    "line": "One ordinary star among hundreds of billions."
+    "line": "One ordinary star among hundreds of billions.",
+    "clip": "op-3",
+    "dur": 3.84
    },
    {
     "img": "images/nc/23-01-zoom-earth.jpg",
@@ -95,7 +103,9 @@
     "fy": 0.5,
     "label": "Planet Earth",
     "scale": "about 7,900 miles across",
-    "line": "Earth circles the Sun, and the Sun circles the center of the galaxy."
+    "line": "Earth circles the Sun, and the Sun circles the center of the galaxy.",
+    "clip": "op-4",
+    "dur": 4.64
    },
    {
     "img": "images/nc/23-02-zoom-florida.jpg",
@@ -105,7 +115,9 @@
     "fy": 0.5,
     "label": "Florida, seen from space",
     "scale": "about 800 km across",
-    "line": "Your address starts here and reaches all the way out to the galaxy."
+    "line": "Your address starts here and reaches all the way out to the galaxy.",
+    "clip": "op-5",
+    "dur": 4.8
    }
   ],
   "credits": [
@@ -144,8 +156,15 @@
     "NASA GSFC, MODIS Land Rapid Response Team",
     "Public domain",
     "https://commons.wikimedia.org/wiki/File:Florida_(MODIS_2020-03-18).jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-6"
  },
  "keeper": {
   "name": "Listen",

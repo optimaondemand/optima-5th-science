@@ -25,6 +25,26 @@
   "k-words": {
    "text": "Here are today's six words. Data. Percent. Scale. Bar graph. Aquifer. Conserve.",
    "dur": 8.8
+  },
+  "op-0": {
+   "text": "Almost all of Earth's water is out here, and it is salty.",
+   "dur": 4.56
+  },
+  "op-1": {
+   "text": "Most of the fresh water is frozen, like this.",
+   "dur": 3.12
+  },
+  "op-2": {
+   "text": "Here fresh water from the Floridan aquifer boils up out of the ground.",
+   "dur": 4.96
+  },
+  "op-3": {
+   "text": "The water we drink is a tiny part of all of Earth's water.",
+   "dur": 4.0
+  },
+  "op-4": {
+   "text": "If you could hold all of Earth's water in one cup, how much of it could you actually drink?",
+   "dur": 5.84
   }
  },
  "k-quiz-reused-from": "assets/audio/keeper/g5sci-21-2-k-quiz.mp3",

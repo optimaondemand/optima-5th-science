@@ -21,6 +21,34 @@
   "k-words": {
    "text": "Here are today's six words. Galaxy. Milky Way. Star. Solar system. Planet. Orbit.",
    "dur": 9.4
+  },
+  "op-0": {
+   "text": "Look up from a backyard. A bright planet, a bright star, and many fainter dots.",
+   "dur": 6.96
+  },
+  "op-1": {
+   "text": "Far from city lights, a pale band of light stretches across the sky.",
+   "dur": 4.8
+  },
+  "op-2": {
+   "text": "Pull back. Every star you saw is far outside our planet.",
+   "dur": 4.48
+  },
+  "op-3": {
+   "text": "The Sun and its eight planets. The Sun is our closest star.",
+   "dur": 4.56
+  },
+  "op-4": {
+   "text": "Our whole solar system is one tiny dot in this spiral of hundreds of billions of stars.",
+   "dur": 6.84
+  },
+  "op-5": {
+   "text": "Almost every speck here is a whole galaxy, far beyond our own.",
+   "dur": 4.92
+  },
+  "op-6": {
+   "text": "On a dark night, a pale band of light stretches across the sky. What is it, and why do we see it from inside?",
+   "dur": 8.16
   }
  }
 }

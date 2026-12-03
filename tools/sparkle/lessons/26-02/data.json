@@ -56,7 +56,9 @@
     "fy": 0.5,
     "label": "Stars streak past the Space Station",
     "scale": "a stacked photo taken in orbit, 2012",
-    "line": "From space, the stars smear into long streaks."
+    "line": "From space, the stars smear into long streaks.",
+    "clip": "op-0",
+    "dur": 4.12
    },
    {
     "img": "images/nc/26-02-zoom-flnight.jpg",
@@ -66,7 +68,9 @@
     "fy": 0.55,
     "label": "Florida at night",
     "scale": "seen from the Space Station, October 13, 2014",
-    "line": "Below, Florida turns through the night."
+    "line": "Below, Florida turns through the night.",
+    "clip": "op-1",
+    "dur": 2.72
    },
    {
     "img": "images/nc/23-02-zoom-florida.jpg",
@@ -76,7 +80,9 @@
     "fy": 0.5,
     "label": "Florida by day",
     "scale": "MODIS satellite, March 18, 2020",
-    "line": "Then Earth's spin carries it back into sunlight."
+    "line": "Then Earth's spin carries it back into sunlight.",
+    "clip": "op-2",
+    "dur": 3.2
    },
    {
     "img": "images/nc/26-02-zoom-park.jpg",
@@ -86,7 +92,9 @@
     "fy": 0.9,
     "label": "A sunny park in Florida",
     "scale": "St. Johns County, November 2024",
-    "line": "On the ground, everything in the sun throws a shadow."
+    "line": "On the ground, everything in the sun throws a shadow.",
+    "clip": "op-3",
+    "dur": 3.28
    },
    {
     "img": "images/nc/26-02-zoom-dial.jpg",
@@ -96,7 +104,9 @@
     "fy": 0.55,
     "label": "A sundial you stand on",
     "scale": "Bok Tower Gardens, Lake Wales, Florida",
-    "line": "Here, your own shadow tells the time."
+    "line": "Here, your own shadow tells the time.",
+    "clip": "op-4",
+    "dur": 2.64
    },
    {
     "img": "images/nc/26-02-zoom-shadow.jpg",
@@ -106,7 +116,9 @@
     "fy": 0.62,
     "label": "One long morning shadow",
     "scale": "7:11 a.m., Mallorca, Spain",
-    "line": "Early in the day, shadows stretch out long."
+    "line": "Early in the day, shadows stretch out long.",
+    "clip": "op-5",
+    "dur": 2.88
    },
    {
     "img": "images/nc/26-02-zoom-sundial.jpg",
@@ -116,7 +128,9 @@
     "fy": 0.28,
     "label": "A sundial in Florida",
     "scale": "Stranahan House, Fort Lauderdale",
-    "line": "As Earth turns, the shadow moves."
+    "line": "As Earth turns, the shadow moves.",
+    "clip": "op-6",
+    "dur": 2.48
    }
   ],
   "credits": [
@@ -161,8 +175,15 @@
     "MrBill3",
     "CC0",
     "https://commons.wikimedia.org/wiki/File:Stranahan_House_Fort_Lauderdale_Florida_sundial_.jpg"
+   ],
+   [
+    "Narration",
+    "an ElevenLabs voice (Emma)",
+    "",
+    ""
    ]
-  ]
+  ],
+  "titleClip": "op-7"
  },
  "keeper": {
   "name": "Listen",
