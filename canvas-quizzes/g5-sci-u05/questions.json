@@ -1,0 +1,311 @@
+{
+ "id": "g5sci_u05_check",
+ "unit": 5,
+ "title": "Unit 5 Check: Earth, Space, Water and Weather",
+ "description": "18 questions on Unit 5 (lessons 25.01 to 30.02): why the Sun looks brighter than other stars, day and night, shadows, objects in the solar system, planet patterns, Earth's water, the water cycle, weather tools and data, and being ready for dangerous weather. Read each question carefully. Some questions have a small data table.",
+ "group": "Summative Assessments",
+ "lessons": [
+  "25.01",
+  "25.02",
+  "26.01",
+  "26.02",
+  "27.01",
+  "27.02",
+  "28.01",
+  "28.02",
+  "29.01",
+  "29.02",
+  "30.01",
+  "30.02"
+ ],
+ "questions": [
+  {
+   "type": "mc",
+   "from": "25.01, Parts 1 to 3 (Huygens and the Sun)",
+   "cov": "25.01-a",
+   "q": "Why does the Sun look so much bigger and brighter than every other star in our sky?",
+   "opts": [
+    "It is much closer to Earth than any other star",
+    "It is the biggest star in the galaxy",
+    "Other stars do not give off their own light",
+    "It is the only star that is hot"
+   ],
+   "ans": 0,
+   "why": "The Sun is an ordinary star. It looks big and bright because it is so close; Huygens showed Sirius would look like our Sun if it were much nearer.",
+   "look": "25.01, Parts 1 and 3"
+  },
+  {
+   "type": "mc",
+   "from": "25.02, Parts 2 and 4 (brightness depends on distance and power)",
+   "cov": "25.02-a",
+   "q": "<p>A class made up this example about two stars.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th>Star</th><th>Distance from Earth</th><th>How bright it looks</th></tr><tr><td>Star A</td><td>10 light-years</td><td>Looks medium bright</td></tr><tr><td>Star B</td><td>100 light-years</td><td>Looks medium bright</td></tr></table><p>Both stars look the same from Earth. What must be true?</p>",
+   "opts": [
+    "Star B gives off more light than Star A",
+    "Star A gives off more light than Star B",
+    "The two stars give off the same amount of light",
+    "Star B must be closer than the table says"
+   ],
+   "ans": 0,
+   "why": "How bright a star looks depends on its distance and how much light it gives off. Star B is farther away but looks just as bright, so it must give off more light.",
+   "look": "25.02, Parts 2 and 4"
+  },
+  {
+   "type": "mc",
+   "from": "26.01, Parts 1 to 3 (Copernicus: Earth turns)",
+   "cov": "26.01-a",
+   "q": "What causes day and night on Earth?",
+   "opts": [
+    "Earth spins on its axis about once every 24 hours",
+    "Earth travels around the Sun once a year",
+    "The Sun travels around Earth every day",
+    "The Moon blocks the Sun every evening"
+   ],
+   "ans": 0,
+   "why": "One spin gives one day and one night. One trip around the Sun takes a whole year.",
+   "look": "26.01, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "26.01, Part 4 (the sunrise race)",
+   "cov": "26.01-b",
+   "q": "On the same morning, the Sun rises in Jacksonville, Florida, before it rises in San Diego, California. Why?",
+   "opts": [
+    "Earth spins from west to east, so places farther east turn into the sunlight first",
+    "Jacksonville is closer to the Sun",
+    "The Sun moves from Florida to California during the night",
+    "San Diego has more clouds in the morning"
+   ],
+   "ans": 0,
+   "why": "Earth spins west to east, so eastern places turn into the sunlight first and each city waits its turn.",
+   "look": "26.01, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "26.02, Parts 3 and 4 (shadows across the day)",
+   "cov": "26.02-a",
+   "q": "A stick stands in the sun all day. When is its shadow the shortest?",
+   "opts": [
+    "Near midday, when the Sun is highest in the sky",
+    "Early in the morning, when the Sun is low",
+    "Late in the afternoon",
+    "It stays the same length all day"
+   ],
+   "ans": 0,
+   "why": "The higher the Sun, the shorter the shadow. Earth's spin moves the Sun across our sky, so the shadow changes all day.",
+   "look": "26.02, Part 3"
+  },
+  {
+   "type": "match",
+   "from": "27.01, Parts 1, 3 and 4 (Herschel's clues and comet tails)",
+   "cov": "27.01-a",
+   "q": "Match each object in the night sky to the clue that identifies it.",
+   "pairs": [
+    [
+     "Looks like a small round disk in a telescope and moves in a nearly round path around the Sun",
+     "Planet"
+    ],
+    [
+     "Has a long tail that always points away from the Sun",
+     "Comet"
+    ],
+    [
+     "Stays a tiny point of light, even in a strong telescope",
+     "Star"
+    ]
+   ],
+   "extra": [
+    "Cloud"
+   ],
+   "why": "Herschel used these clues in 1781: sharp edges, no tail and a round path showed his object was a planet (Uranus), not a comet.",
+   "look": "27.01, Parts 1 and 3"
+  },
+  {
+   "type": "mc",
+   "from": "27.02, Parts 3 and 4 (orbit race and plot)",
+   "cov": "27.02-a",
+   "q": "<p>Here is data about four planets.</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th>Planet</th><th>Distance from the Sun (Earth = 1)</th><th>Length of one year</th></tr><tr><td>Mercury</td><td>0.39</td><td>88 days</td></tr><tr><td>Earth</td><td>1</td><td>365 days</td></tr><tr><td>Jupiter</td><td>5.2</td><td>about 12 years</td></tr><tr><td>Neptune</td><td>about 30</td><td>about 165 years</td></tr></table><p>What pattern does the data show?</p>",
+   "opts": [
+    "The farther a planet is from the Sun, the longer its year",
+    "The bigger a planet is, the shorter its year",
+    "Every planet takes about one Earth year to go around the Sun",
+    "The closer a planet is to the Sun, the longer its year"
+   ],
+   "ans": 0,
+   "why": "Farther planets have longer paths and move more slowly, so their years are longer.",
+   "look": "27.02, Parts 3 and 4"
+  },
+  {
+   "type": "mc",
+   "from": "27.02, Part 2 (the dividing line)",
+   "cov": "27.02-b",
+   "q": "Which statement is true about the four inner planets (Mercury, Venus, Earth and Mars)?",
+   "opts": [
+    "They are rocky and have no rings",
+    "They are gas giants with rings",
+    "They are the four largest planets",
+    "They are farther from the Sun than the asteroid belt"
+   ],
+   "ans": 0,
+   "why": "The asteroid belt divides the rocky inner planets from the gas and ice giants with rings.",
+   "look": "27.02, Part 2"
+  },
+  {
+   "type": "mc",
+   "from": "28.01, Parts 1 and 2 (Cook's iceberg water)",
+   "cov": "28.01-a",
+   "q": "In 1773 Captain Cook's crew melted ice from icebergs floating in the salty ocean, and the water was fresh. Why?",
+   "opts": [
+    "Icebergs break off glaciers, and glaciers are made from snow, which is fresh",
+    "Freezing removes the salt from ocean water as it floats",
+    "The crew boiled the salt out of it",
+    "Icebergs are made of rainwater that fell on the ocean"
+   ],
+   "ans": 0,
+   "why": "Glaciers and ice sheets grow from snow, and snow is fresh. Icebergs are pieces that break off and float away.",
+   "look": "28.01, Part 2"
+  },
+  {
+   "type": "mc",
+   "from": "28.02, Parts 1 and 2 (scaling the table to 1,000 drops)",
+   "cov": "28.02-a",
+   "q": "If all of Earth's water were 1,000 drops, about how many drops would be in the oceans?",
+   "opts": [
+    "About 970",
+    "About 500",
+    "About 200",
+    "About 30"
+   ],
+   "ans": 0,
+   "why": "About 97% of Earth's water is in the oceans. 97 out of 100 is the same as 970 out of 1,000.",
+   "look": "28.02, Part 1"
+  },
+  {
+   "type": "mc",
+   "from": "29.01, Part 1 (Halley's pan)",
+   "cov": "29.01-a",
+   "q": "Halley heated a pan of water to summer heat, but never boiled it. After 2 hours, some of the water was gone into the air. What is this called?",
+   "opts": [
+    "Evaporation",
+    "Condensation",
+    "Precipitation",
+    "Runoff"
+   ],
+   "ans": 0,
+   "why": "Liquid water turned into water vapor at the surface without boiling. That is evaporation.",
+   "look": "29.01, Part 1"
+  },
+  {
+   "type": "tf",
+   "from": "29.01, Part 2 (dim the Sun)",
+   "cov": "29.01-b",
+   "q": "True or false: The Sun's energy is what lifts water up into the air in the water cycle. Gravity pulls it back down.",
+   "ans": true,
+   "why": "Without the Sun, evaporation stops first. Gravity keeps pulling water downhill, but nothing lifts it back up.",
+   "look": "29.01, Part 2"
+  },
+  {
+   "type": "mc",
+   "from": "29.02, Part 3 (route a drop)",
+   "cov": "29.02-a",
+   "q": "Which place usually holds a drop of water for the SHORTEST time before it moves on?",
+   "opts": [
+    "The air (about 9 days)",
+    "A glacier (about 50 years)",
+    "Groundwater deep in rock (about 150 years)",
+    "The ocean (thousands of years)"
+   ],
+   "ans": 0,
+   "why": "Water vapor stays in the air only about 9 days. Slow paths run through ice, rock and the deep ocean.",
+   "look": "29.02, Part 3"
+  },
+  {
+   "type": "mc",
+   "from": "30.01, Parts 1 and 5 (FitzRoy's barometer rule)",
+   "cov": "30.01-a",
+   "q": "Robert FitzRoy wrote that \"a rapid and considerable fall\" of the barometer is a sign of what?",
+   "opts": [
+    "Stormy weather and rain (or snow)",
+    "Calm, sunny weather",
+    "Colder nights with clear skies",
+    "Nothing: only rising matters"
+   ],
+   "ans": 0,
+   "why": "Falling air pressure often comes before clouds, wind and precipitation.",
+   "look": "30.01, Part 1"
+  },
+  {
+   "type": "match",
+   "from": "30.01, Part 2 (build a weather station)",
+   "cov": "30.01-b",
+   "q": "Match each weather tool to the factor it measures.",
+   "pairs": [
+    [
+     "Thermometer",
+     "Air temperature"
+    ],
+    [
+     "Barometer",
+     "Air pressure"
+    ],
+    [
+     "Anemometer",
+     "Wind speed"
+    ],
+    [
+     "Rain gauge",
+     "Precipitation"
+    ]
+   ],
+   "extra": [
+    "Moon phase"
+   ],
+   "why": "Each weather factor has its own tool at a weather station.",
+   "look": "30.01, Part 2"
+  },
+  {
+   "type": "mc",
+   "from": "30.02, Part 4 (tune the rule)",
+   "cov": "30.02-a",
+   "q": "<p>Here is part of a week of weather data (sample data made for the lesson).</p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\"><tr><th>Day</th><th>Air pressure</th><th>Humidity</th><th>Precipitation</th></tr><tr><td>Mon</td><td>steady</td><td>45%</td><td>none</td></tr><tr><td>Wed</td><td>falling</td><td>94%</td><td>rain</td></tr><tr><td>Fri</td><td>rising</td><td>50%</td><td>none, sunny</td></tr><tr><td>Sat</td><td>falling</td><td>92%</td><td>ice pellets</td></tr></table><p>Which pair of clues came with precipitation?</p>",
+   "opts": [
+    "Falling pressure and high humidity",
+    "Rising pressure and low humidity",
+    "Steady pressure and low humidity",
+    "Rising pressure and high humidity"
+   ],
+   "ans": 0,
+   "why": "Falling pressure is the early warning and high humidity means water vapor is ready to condense.",
+   "look": "30.02, Part 4"
+  },
+  {
+   "type": "mc",
+   "from": "30.02, Part 2 (read the weather balloon)",
+   "cov": "30.02-b",
+   "q": "Snow falls from a cloud, melts in a warm layer of air, then falls through a deep layer of below-freezing air near the ground. What lands?",
+   "opts": [
+    "Sleet (ice pellets)",
+    "Rain",
+    "Snow",
+    "Hail"
+   ],
+   "ans": 0,
+   "why": "The melted drops refreeze in the deep cold air before they land, so they hit the ground as ice pellets.",
+   "look": "30.02, Part 2"
+  },
+  {
+   "type": "mc",
+   "from": "30.02, Part 3 (pack the kit, make the plan)",
+   "cov": "30.02-c",
+   "q": "A hurricane may reach your town in three days. Which item belongs in your family's emergency kit?",
+   "opts": [
+    "A hand-crank or battery radio",
+    "A toaster",
+    "A video game console",
+    "A large TV"
+   ],
+   "ans": 0,
+   "why": "When the power is out, a hand-crank or battery radio still brings you warnings. Ready.gov lists it in a basic disaster supplies kit.",
+   "look": "30.02, Part 3"
+  }
+ ]
+}

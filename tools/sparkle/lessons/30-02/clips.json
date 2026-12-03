@@ -1,0 +1,35 @@
+{
+ "voice": "Gdj2QBsAjgQnu3rwg2ZN",
+ "model": "eleven_v4",
+ "budget": {
+  "limit": 1100,
+  "planned_chars": 587,
+  "counter_before": 984156,
+  "takes": "one take per clip, no retries",
+  "spent": 587,
+  "prices": {
+   "k-warmup": 160,
+   "k-part1": 161,
+   "k-assign": 183,
+   "k-words": 83
+  }
+ },
+ "clips": {
+  "k-warmup": {
+   "text": "This is the last page of your Notebook Chain. First, be the forecaster. Which clue changes most before rain? Drag the four clues into order, save, and tell why.",
+   "dur": 12.56
+  },
+  "k-part1": {
+   "text": "FitzRoy hung big black shapes on a pole to warn sailors. Tap the yellow lines to learn what each shape means. Then read each telegram and hoist the right signal.",
+   "dur": 12.08
+  },
+  "k-assign": {
+   "text": "Your final assignment is a slide show: My Year as a Scientist. Pick your favorite scientist from the chain, build six strong slides, practice, and download your PowerPoint for Canvas.",
+   "dur": 12.56
+  },
+  "k-words": {
+   "text": "Here are today's six words. Data. Pattern. Forecast. Air pressure. Humidity. Sleet.",
+   "dur": 8.8
+  }
+ }
+}

@@ -403,6 +403,10 @@ em { color: #5A4D3E; }
 }
 </style>
 <script src="assets/tab-quiet.js?v=e721bcc8"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/sparkle/nc-sparkle.css?v=703d0804">
+<link rel="stylesheet" href="assets/sparkle/lessons/30-02.css?v=a196eacd">
+<script src="assets/tab-quiet.js?v=c1d463de"></script>
 </head>
 <body>
 <a id="pageTop"></a>
@@ -698,7 +702,7 @@ em { color: #5A4D3E; }
     <div class="info-icon" style="background:#F0EDF6;">🌎</div>
     <div>
       <div class="info-label">Standards</div>
-      <div class="info-value">SC.5.E.7.3, SC.5.E.7.4, SC.5.E.7.7, SC.5.N.1.1 · TEKS 5.10(A)</div>
+      <div class="info-value">SC.5.E.7.3, SC.5.E.7.4, SC.5.E.7.7, SC.5.N.1.1</div>
       <div class="info-detail">Weather Data Task</div>
     </div>
   </div>
@@ -905,7 +909,7 @@ em { color: #5A4D3E; }
         <div class="card-head">
           <div class="card-head-icon">🔍</div>
           <div>
-            <div class="card-head-label">Section 1</div>
+            <div class="card-head-label">Part 1</div>
             <div class="card-head-title">Look for What Comes Before</div>
           </div>
         </div>
@@ -926,7 +930,7 @@ em { color: #5A4D3E; }
         <div class="card-head">
           <div class="card-head-icon">🌡️</div>
           <div>
-            <div class="card-head-label">Section 2</div>
+            <div class="card-head-label">Part 2</div>
             <div class="card-head-title">Temperature Picks the Type</div>
           </div>
         </div>
@@ -947,7 +951,7 @@ em { color: #5A4D3E; }
         <div class="card-head">
           <div class="card-head-icon">🧰</div>
           <div>
-            <div class="card-head-label">Section 3</div>
+            <div class="card-head-label">Part 3</div>
             <div class="card-head-title">Be Ready: A Family Preparedness Plan</div>
           </div>
         </div>
@@ -2138,5 +2142,3132 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
+<script type="application/json" id="nc-data">
+{
+ "onestep": true,
+ "pages": 30,
+ "audio": "assets/audio/keeper/",
+ "h2c": "assets/sparkle/vendor/html2canvas.min.js",
+ "tabs": {
+  "hide": [
+   "explore"
+  ],
+  "redirect": {
+   "explore": "lesson"
+  },
+  "labels": {
+   "vocab": "🌅 Warm-Up",
+   "lesson": "📖 The Lesson",
+   "quiz": "🧠 Self-Check",
+   "assignment": "✍️ Assignment"
+  }
+ },
+ "lesson": "30.02",
+ "prefix": "g5sci-30-2",
+ "page": 30,
+ "part": 2,
+ "title": "Data Task: Weather and Precipitation Evidence",
+ "leanHide": [
+  "#tab-lesson .diagram-wrap",
+  "#tab-lesson .go-deeper"
+ ],
+ "leanHideText": [],
+ "camera": {
+  "missions": [
+   "Your clue ranking (Warm-Up)",
+   "Your hoisted signal (Part 1)",
+   "A balloon you read (Part 2)",
+   "Your packed kit (Part 3)",
+   "Your rule that worked (Part 4)",
+   "Your title slide (Assignment)"
+  ]
+ },
+ "opener": {
+  "kicker": "The Notebook Chain · Page 30 · The last page",
+  "title": "Data Task: Weather and Precipitation Evidence",
+  "question": "Can a week of weather data tell you when precipitation is coming, and what kind?",
+  "out": false,
+  "zoom": 3,
+  "step": 3.4,
+  "alt": "An opening film that turns through every real page in the Notebook Chain this year, from Van Helmont in 1648 to FitzRoy in 1863, and ends on a fresh notebook page titled My Year as a Scientist.",
+  "frames": [
+   {
+    "img": "images/nc/30-02-yr-17.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 17 · Van Helmont, 1648",
+    "scale": "Van Helmont's own words",
+    "line": "Van Helmont asked: Where does a tree come from?"
+   },
+   {
+    "img": "images/nc/30-02-yr-18.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 18 · Ingenhousz, 1779",
+    "scale": "Jan Ingenhousz's own words",
+    "line": "Ingenhousz asked: Does a plant need light?"
+   },
+   {
+    "img": "images/nc/30-02-yr-19.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 19 · Harvey, 1628",
+    "scale": "William Harvey's own words",
+    "line": "Harvey asked: What does the heart do?"
+   },
+   {
+    "img": "images/nc/30-02-yr-20.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 20 · Galileo, 1638",
+    "scale": "Galileo's giant bone",
+    "line": "Galileo asked: Why does a giant need fat bones?"
+   },
+   {
+    "img": "images/nc/30-02-yr-21.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 21 · Bumpus, 1899",
+    "scale": "The scientist who measured every bird",
+    "line": "Bumpus asked: Who survives when the storm comes?"
+   },
+   {
+    "img": "images/nc/30-02-yr-22.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 22 · Merian, 1705",
+    "scale": "The painter who watched insects change",
+    "line": "Merian asked: How does a caterpillar become a butterfly?"
+   },
+   {
+    "img": "images/nc/30-02-yr-23.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 23 · Darwin, 1881",
+    "scale": "Darwin's own words",
+    "line": "Darwin asked: Where does dead matter go?"
+   },
+   {
+    "img": "images/nc/30-02-yr-24.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 24 · Galileo, 1610",
+    "scale": "Galileo looks at the Milky Way",
+    "line": "Galileo asked: What is the Milky Way made of?"
+   },
+   {
+    "img": "images/nc/30-02-yr-25.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 25 · Huygens, 1698",
+    "scale": "Huygens dims the Sun",
+    "line": "Huygens asked: Why does the Sun look brighter than other stars?"
+   },
+   {
+    "img": "images/nc/30-02-yr-26.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 26 · Copernicus, 1543",
+    "scale": "Copernicus and the ship",
+    "line": "Copernicus asked: Who is really moving, the Sun or us?"
+   },
+   {
+    "img": "images/nc/30-02-yr-27.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 27 · Herschel, 1781",
+    "scale": "Herschel: what is that new light?",
+    "line": "Herschel asked: Comet or planet? What else shares our space?"
+   },
+   {
+    "img": "images/nc/30-02-yr-28.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 28 · Cook, 1777",
+    "scale": "Captain Cook: fresh water from the ice",
+    "line": "Cook asked: Where is most of Earth's water?"
+   },
+   {
+    "img": "images/nc/30-02-yr-29.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 29 · Halley, 1687",
+    "scale": "Halley: how much water rises from the sea?",
+    "line": "Halley asked: How does water move through Earth's systems?"
+   },
+   {
+    "img": "images/nc/30-02-yr-30.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Page 30 · FitzRoy, 1863",
+    "scale": "The Weather Book, page 347 and the signals plate",
+    "line": "FitzRoy asked: how do we warn the sailors before the storm comes?"
+   },
+   {
+    "img": "images/nc/30-02-yr-you.jpg",
+    "w": 1600,
+    "h": 1000,
+    "fx": 0.5,
+    "fy": 0.5,
+    "label": "Your page",
+    "scale": "the last page of the chain",
+    "line": "Fourteen pages, fifteen scientists, one chain. The last page is yours."
+   }
+  ],
+  "credits": [
+   [
+    "Page 17: Van Helmont, 1648",
+    "Jan Baptist van Helmont, Ortus Medicinae (Amsterdam: Elzevier, 1648), page 109. Wellcome Collection, via Internet Archive. Public domain. English: a plain-language translation written for this lesson.",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 18: Ingenhousz, 1779",
+    "Jan Ingenhousz, Experiments upon Vegetables (London, 1779), pages 5 and 6. Scan of the Smithsonian Libraries copy, Internet Archive (public domain). Plain-English version written for this lesson.",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 19: Harvey, 1628",
+    "William Harvey, Exercitatio anatomica de motu cordis et sanguinis in animalibus (Frankfurt, 1628), page 3 and Figures 1 and 2. Scan of the 1628 pages from the 1928 facsimile edition (Internet Archive, public domain in th",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 20: Galileo, 1638",
+    "Galileo Galilei, Discorsi e dimostrazioni matematiche intorno à due nuove scienze (Leiden, 1638), pages 129 and 147, scan from Google Books via Wikimedia Commons (public domain). Plain-English version written for this le",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 21: Bumpus, 1899",
+    "Hermon C. Bumpus, 'The Elimination of the Unfit as Illustrated by the Introduced Sparrow', Biological Lectures from the Marine Biological Laboratory, Wood's Hole, 1898 session (Boston: Ginn & Company, 1899), pages 209 an",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 22: Merian, 1705",
+    "Maria Sibylla Merian, Metamorphosis insectorum Surinamensium, the edition printed in Amsterdam in 1705: the first page of her letter 'Aan den Leezer' (To the Reader) and plate 9. Scan: Smithsonian Libraries, via the Inte",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 23: Darwin, 1881",
+    "Charles Darwin, The Formation of Vegetable Mould, through the Action of Worms (London: John Murray, 1881), p. 1. Internet Archive. Public domain. Plain-English notes written for this lesson.",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 24: Galileo, 1610",
+    "Galileo Galilei, Sidereus Nuncius (Venice, 1610), unnumbered leaves [16a] verso and [16b] recto. Smithsonian Libraries copy, via the Internet Archive; not in copyright. Plain English: our wording, checked against the 188",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 25: Huygens, 1698",
+    "Christiaan Huygens, The Celestial Worlds Discover'd (London, 1698), pages 153 and 154. Scan via the Internet Archive; not in copyright. Plain English: our wording.",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 26: Copernicus, 1543",
+    "Nicolaus Copernicus, De revolutionibus orbium coelestium (Nuremberg, 1543), Book 1, Chapter 8, the back of leaf 5 and the front of leaf 6. Scan via the Internet Archive; not in copyright. Plain English: our wording.",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 27: Herschel, 1781",
+    "William Herschel, \"Account of a Comet,\" Philosophical Transactions of the Royal Society, volume 71 (1781), page 492, read April 26, 1781. Scan via the Internet Archive (philtrans06874267); not in copyright. Plain English",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 28: Cook, 1777",
+    "James Cook, A Voyage Towards the South Pole, and Round the World, volume 1 (London: Strahan and Cadell, 1777, second edition), pages 37 and 38, January 8 and 9, 1773. Scan via the Internet Archive (b30413953_0001, Wellco",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 29: Halley, 1687",
+    "Edmond Halley, \"An Estimate of the Quantity of Vapour Raised out of the Sea by the Warmth of the Sun,\" Philosophical Transactions of the Royal Society, volume 16 (1687), pages 366 and 367. Scan via the Internet Archive (",
+    "Public domain scan",
+    ""
+   ],
+   [
+    "Page 30: FitzRoy, 1863",
+    "Robert FitzRoy, The Weather Book (London, 1863), p. 347 and the Cautionary Signals plate. Internet Archive (weatherbookmanua00fitz), public domain.",
+    "Public domain scan",
+    "https://archive.org/details/weatherbookmanua00fitz"
+   ],
+   [
+    "Your page",
+    "Drawn for this lesson",
+    "",
+    ""
+   ]
+  ]
+ },
+ "keeper": {
+  "name": "Listen",
+  "role": "",
+  "clips": {
+   "k-warmup": {
+    "dur": 13,
+    "text": "This is the last page of your Notebook Chain. First, be the forecaster. Which clue changes most before rain? Drag the four clues into order, save, and tell why.",
+    "cues": [
+     {
+      "at": "last page",
+      "sel": ".nc-op",
+      "fx": "glow"
+     },
+     {
+      "at": "four clues",
+      "sel": ".nc-rk-list",
+      "fx": "glow"
+     },
+     {
+      "at": "save",
+      "sel": ".nc-rk-save",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-part1": {
+    "dur": 12,
+    "text": "FitzRoy hung big black shapes on a pole to warn sailors. Tap the yellow lines to learn what each shape means. Then read each telegram and hoist the right signal.",
+    "cues": [
+     {
+      "at": "black shapes",
+      "sel": ".nc-src-paper",
+      "fx": "glow"
+     },
+     {
+      "at": "yellow lines",
+      "sel": ".nc-src-hl",
+      "fx": "pop",
+      "i": 4
+     },
+     {
+      "at": "telegram",
+      "sel": ".nc-ms-tg",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-assign": {
+    "dur": 13,
+    "text": "Your final assignment is a slide show: My Year as a Scientist. Pick your favorite scientist from the chain, build six strong slides, practice, and download your PowerPoint for Canvas.",
+    "cues": [
+     {
+      "at": "slide show",
+      "sel": ".ys",
+      "fx": "glow"
+     },
+     {
+      "at": "favorite scientist",
+      "sel": ".ys-pick, .ys-rail",
+      "fx": "point"
+     },
+     {
+      "at": "download",
+      "sel": ".ys-acts",
+      "fx": "glow"
+     }
+    ]
+   },
+   "k-words": {
+    "dur": 9,
+    "text": "Here are today's six words. Data. Pattern. Forecast. Air pressure. Humidity. Sleet."
+   },
+   "k-quiz": {
+    "dur": 7.0,
+    "text": "Three quick questions, just for you. They are not graded. Tap an answer and read the note under it.",
+    "cues": [
+     {
+      "at": "questions",
+      "sel": ".quiz-question",
+      "fx": "glow",
+      "i": 0
+     }
+    ]
+   }
+  }
+ },
+ "wordlens": {
+  "intro": "Tap a word to see what it means. Try to tap all six. You'll use them today.",
+  "words": [
+   {
+    "w": "data",
+    "icon": "📊",
+    "def": "Facts and measurements collected to answer a question. Weather data comes from tools at weather stations."
+   },
+   {
+    "w": "pattern",
+    "icon": "🔁",
+    "def": "Something that happens again and again in the same way. Patterns help us predict."
+   },
+   {
+    "w": "forecast",
+    "icon": "🔮",
+    "def": "A prediction of future weather, based on patterns in weather data."
+   },
+   {
+    "w": "air pressure",
+    "icon": "⏲️",
+    "def": "The weight of the air pushing down. Falling pressure often comes before clouds and precipitation."
+   },
+   {
+    "w": "humidity",
+    "icon": "💧",
+    "def": "How much water vapor is in the air. High humidity means water is ready to condense."
+   },
+   {
+    "w": "sleet",
+    "icon": "🧊",
+    "def": "Ice pellets that form when falling snow partly melts, then refreezes before it lands."
+   }
+  ]
+ },
+ "source": {
+  "kicker": "Part 1 game · Pages from 1863",
+  "title": "FitzRoy's storm signals",
+  "intro": "A forecast only helps if people hear it in time. In 1861 there was no radio. FitzRoy telegraphed his warnings to the ports, and each port hung a big black shape on a pole that sailors could see from far away. This is the real page from his Weather Book (1863) that explains the shapes, with his own picture of them below. Each yellow line has a plain English version.",
+  "img": "images/nc/30-02-fitzroy.jpg",
+  "w": 1320,
+  "h": 2420,
+  "tag": "Real source from 1863",
+  "alt": "A printed page from 1863, page 347 of FitzRoy's Weather Book, titled Storm-Warning Signals, and below it his plate of Cautionary Signals: a North Cone, a South Cone, a Drum, and cone-and-drum signals for a heavy gale or storm.",
+  "job": [
+   "Tap each yellow line to read it in plain English.",
+   "Hunt 1, then Hunt 2: find the line each hunt asks for."
+  ],
+  "lines": [
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     0,
+     81
+    ],
+    "en": "Storm-warning signals."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     97,
+     264
+    ],
+    "en": "With a pole and two shapes made of canvas, a port can send these signals. They might be needed once or twice a month, on average."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     270,
+     399
+    ],
+    "en": "One shape is a drum (a cylinder). Hung up, it looks like a black square at least three feet wide, from any direction."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     406,
+     503
+    ],
+    "en": "The other shape is a cone at least three feet tall. Hung up, it looks like a triangle from any direction."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     509,
+     612
+    ],
+    "en": "A cone with its point up means a gale is likely, at first from the north. This is the North Cone.",
+    "tag": "north"
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     614,
+     720
+    ],
+    "en": "A cone with its point down means a gale is likely, at first from the south. This is the South Cone."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     724,
+     832
+    ],
+    "en": "A drum alone means stormy winds are expected from more than one direction, one after another."
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     836,
+     1113
+    ],
+    "en": "A cone and a drum together warn of dangerous winds. The cone shows where the wind will come from first: point up and above the drum for north winds; point down and below the drum for south winds.",
+    "tag": "danger"
+   },
+   {
+    "x": [
+     10,
+     1310
+    ],
+    "y": [
+     1121,
+     1367
+    ],
+    "en": "Hang the signal where everyone can see it, near the telegraph office, so other places can copy it. If possible, sailors at sea should be able to see it too."
+   },
+   {
+    "x": [
+     68,
+     307
+    ],
+    "y": [
+     1427,
+     2420
+    ],
+    "en": "North Cone: a gale probably from the north."
+   },
+   {
+    "x": [
+     313,
+     576
+    ],
+    "y": [
+     1427,
+     2420
+    ],
+    "en": "South Cone: a gale probably from the south."
+   },
+   {
+    "x": [
+     580,
+     832
+    ],
+    "y": [
+     1427,
+     2420
+    ],
+    "en": "Drum: gales one after another."
+   },
+   {
+    "x": [
+     839,
+     1319
+    ],
+    "y": [
+     1427,
+     2420
+    ],
+    "en": "A probable heavy gale or storm. Cone above drum: dangerous winds, probably first from the north. Drum above cone: dangerous winds, probably first from the south."
+   }
+  ],
+  "asks": [
+   {
+    "q": "Hunt 1: Find the line that tells the signal for a gale from the north.",
+    "tag": "north",
+    "yes": "Found it. A cone with its point up warns of a gale, at first from the north.",
+    "no": "Not that one. Look for the words \"point upwards.\""
+   },
+   {
+    "q": "Hunt 2: Find FitzRoy's most serious warning. What two shapes does it use?",
+    "tag": "danger",
+    "yes": "Yes. A cone and a drum together mean dangerous winds, and where the cone hangs shows the first wind direction. Now hoist some signals yourself, just below.",
+    "no": "Look on the page (not the picture) for the word \"dangerous.\""
+   }
+  ],
+  "credit": "Source: Robert FitzRoy, The Weather Book: A Manual of Practical Meteorology (London, 1863), page 347 and the Cautionary Signals plate. Internet Archive (weatherbookmanua00fitz), public domain. Plain English: our wording."
+ },
+ "rank": {
+  "kicker": "Warm-Up · Be the forecaster",
+  "title": "Which clue changes most before rain?",
+  "intro": "Yesterday you met the five weather factors. A forecaster uses four of them as clues to predict the fifth: precipitation. Drag the clues into order, from the best clue to the weakest. (On a phone, tap a clue, then tap where it goes.)",
+  "job": [
+   "Put all four clues in order, best clue first.",
+   "Save, then write why you put your top clue first."
+  ],
+  "items": [
+   {
+    "k": "temp",
+    "icon": "🌡️",
+    "name": "Air temperature"
+   },
+   {
+    "k": "pres",
+    "icon": "⏲️",
+    "name": "Air pressure"
+   },
+   {
+    "k": "hum",
+    "icon": "💧",
+    "name": "Humidity"
+   },
+   {
+    "k": "wind",
+    "icon": "🌬️",
+    "name": "Wind"
+   }
+  ],
+  "start": [
+   "wind",
+   "temp",
+   "hum",
+   "pres"
+  ],
+  "saveLabel": "💾 Save my ranking",
+  "editLabel": "✎ Change it",
+  "savedNote": "Saved. In Part 4 you'll test your clues on a real-style week of data.",
+  "lockedNote": "Locked. See how your ranking did in Part 4.",
+  "reasonPrompt": "Why did you put your top clue first? Write one or two sentences.",
+  "lineHead": "--- WARM-UP: MY BEST CLUES FOR PRECIPITATION ---",
+  "best": [
+   "hum",
+   "pres"
+  ],
+  "reveal": "In the week of data, humidity was the clue that matched every wet day: it was 88% or more on all three, and never that high on a dry day. Falling air pressure was the early warning: it fell on the day of, or the day before, every wet day. Temperature didn't say WHEN. It said WHAT KIND: rain, snow, or sleet."
+ },
+ "mast": {
+  "kicker": "Part 1 game · Hoist the signal",
+  "title": "Telegrams from London",
+  "intro": "You keep the signal pole at a harbor in 1861. A telegram arrives from FitzRoy's office in London. Hoist the right shapes so the sailors can see the warning. Tap a shape to put it on the pole. Tap a cone on the pole to flip it. Then press Hoist.",
+  "job": [
+   "Read the telegram.",
+   "Build the signal on the pole: top spot first, then the bottom spot if you need it.",
+   "Hoist it. Get all five right."
+  ],
+  "tgs": [
+   {
+    "t": "Gale probable. At first from the southward.",
+    "ans": [
+     "S"
+    ],
+    "say": "South Cone: a cone with its point down."
+   },
+   {
+    "t": "Stormy winds expected, from more than one quarter, one after another.",
+    "ans": [
+     "D"
+    ],
+    "say": "Drum alone: gales one after another."
+   },
+   {
+    "t": "Gale probable. At first from the northward.",
+    "ans": [
+     "N"
+    ],
+    "say": "North Cone: a cone with its point up."
+   },
+   {
+    "t": "Dangerous winds. Probably at first from the northward.",
+    "ans": [
+     "N",
+     "D"
+    ],
+    "say": "Cone point up, ABOVE the drum."
+   },
+   {
+    "t": "Dangerous winds. Probably at first from the southward.",
+    "ans": [
+     "D",
+     "S"
+    ],
+    "say": "Drum on top, cone point down BELOW it."
+   }
+  ],
+  "hints": {
+   "none": "The pole is empty. Tap a shape to hang it.",
+   "dir": "Check which way the cone points. FitzRoy: point up for wind from the north, point down for wind from the south.",
+   "drum": "A drum alone means gales from changing directions. Does this telegram say that?",
+   "need2": "This warning is \"dangerous\": FitzRoy used TWO shapes for that.",
+   "one": "This is a plain gale, not \"dangerous\": one shape is enough.",
+   "order": "Right shapes, wrong order. For north winds the cone goes above the drum; for south winds, below it."
+  },
+  "q": "Why did FitzRoy use giant black shapes on a pole, instead of a written notice?",
+  "opts": [
+   {
+    "t": "Sailors out on the water could see them from far away.",
+    "ok": true
+   },
+   {
+    "t": "Shapes are easier to print than words.",
+    "hint": "He wanted the pole \"in view of seafaring persons.\" Where are the sailors?"
+   },
+   {
+    "t": "The shapes changed the wind direction.",
+    "hint": "The shapes only warned people. They could not change the weather."
+   }
+  ],
+  "win": "Right. A sailor at sea could not read a notice, but could see a three-foot black cone. FitzRoy wrote that the pole should be \"in view of seafaring persons.\"",
+  "wow": {
+   "k": "Mind-blow",
+   "head": "In 1861 a warning could reach the coast by telegraph faster than the storm itself.",
+   "line": "FitzRoy's office started sending storm warnings in February 1861, and in August 1861 The Times printed the first public weather forecast. Today a forecast reaches your phone in seconds."
+  },
+  "againLabel": "↺ Clear the pole and try again",
+  "doneNote": "Part 1 done: you hoisted all five signals.",
+  "line": "I hoisted the right signal for all five telegrams: South Cone, Drum, North Cone, North Cone above the Drum, and the Drum above the South Cone.",
+  "credit": "Signals from FitzRoy's Weather Book (1863), p. 347 and the plate. Dates: Met Office, \"Robert FitzRoy and the first weather forecasts.\""
+ },
+ "snd": {
+  "kicker": "Part 2 game · Read the weather balloon",
+  "title": "What will land?",
+  "intro": "Twice a day, weather stations send up a balloon that measures the air temperature as it rises. The line shows the temperature at each height. First tap every band of air that is ABOVE freezing (to the right of the 32°F line). Then say what will land on the ground.",
+  "job": [
+   "Tap each band of air that is above freezing.",
+   "Pick what lands: rain, snow, sleet, or freezing rain.",
+   "Read all five balloons."
+  ],
+  "h": [
+   0,
+   0.5,
+   1,
+   1.5,
+   2,
+   2.5,
+   3
+  ],
+  "balloons": [
+   {
+    "k": "a",
+    "name": "Balloon A",
+    "t": [
+     28,
+     26,
+     24,
+     22,
+     20,
+     18,
+     16
+    ],
+    "ans": "snow",
+    "why": "Every band is below freezing, so the snow never melts."
+   },
+   {
+    "k": "b",
+    "name": "Balloon B",
+    "t": [
+     45,
+     42,
+     38,
+     34,
+     30,
+     26,
+     22
+    ],
+    "ans": "rain",
+    "why": "The snow melts in the warm air near the ground and lands as rain."
+   },
+   {
+    "k": "c",
+    "name": "Balloon C",
+    "t": [
+     28,
+     29,
+     35,
+     39,
+     35,
+     28,
+     22
+    ],
+    "ans": "sleet",
+    "why": "The snow melts in the warm layer up high, then refreezes into ice pellets in the deep cold air near the ground."
+   },
+   {
+    "k": "d",
+    "name": "Balloon D",
+    "t": [
+     31,
+     33,
+     40,
+     38,
+     33,
+     28,
+     22
+    ],
+    "ans": "frz",
+    "why": "The snow melts in a thick warm layer. The cold air at the ground is too thin to refreeze it, so it freezes the moment it touches the cold ground: freezing rain."
+   },
+   {
+    "k": "e",
+    "name": "Saturday's balloon (from your data)",
+    "t": [
+     30,
+     30,
+     34,
+     38,
+     34,
+     28,
+     22
+    ],
+    "ans": "sleet",
+    "why": "Just like Saturday in the data: 30°F at the ground, 38°F higher up. Melted, then refroze: ice pellets."
+   }
+  ],
+  "types": [
+   {
+    "k": "rain",
+    "icon": "🌧️",
+    "name": "Rain"
+   },
+   {
+    "k": "snow",
+    "icon": "❄️",
+    "name": "Snow"
+   },
+   {
+    "k": "sleet",
+    "icon": "🧊",
+    "name": "Sleet"
+   },
+   {
+    "k": "frz",
+    "icon": "🥶",
+    "name": "Freezing rain"
+   }
+  ],
+  "q": "It is 50°F at the ground. Which two kinds of precipitation are still possible?",
+  "opts": [
+   {
+    "t": "Rain or hail",
+    "ok": true
+   },
+   {
+    "t": "Snow or sleet",
+    "hint": "At 50°F, snow and ice pellets melt before they land. What forms inside tall thunderstorms, even on warm days?"
+   },
+   {
+    "t": "Only rain",
+    "hint": "Think about thunderstorms: what falls from them, even in summer?"
+   }
+  ],
+  "win": "Right. Warm air near the ground melts snow and sleet. Hail still falls, because it grows inside tall thunderstorm clouds and falls too fast to melt.",
+  "againLabel": "↺ Read the balloons again",
+  "doneNote": "Part 2 done: you read five weather balloons.",
+  "line": "Balloon A: snow (all below freezing). Balloon B: rain (warm near the ground). Balloon C: sleet (melted up high, refroze in deep cold air). Balloon D: freezing rain (only a thin cold layer at the ground). Saturday: sleet.",
+  "credit": "The five soundings are models made for this lesson, based on how the National Weather Service explains rain, snow, sleet and freezing rain. Balloon facts: NWS Upper Air Observations fact sheet."
+ },
+ "readykit": {
+  "kicker": "Part 3 game · Be ready",
+  "title": "Pack the family emergency kit",
+  "intro": "A hurricane is coming toward your town in three days. Pack your family's kit into the backpack. Tap an item, then tap a square in the backpack. Tap ⟳ to turn an item. Tap a packed item to take it out. Everything on the official list must fit, and nothing that doesn't belong.",
+  "job": [
+   "Pack every item from the official list.",
+   "Leave out what does not belong.",
+   "Then make your family plan."
+  ],
+  "cols": 6,
+  "rows": 4,
+  "items": [
+   {
+    "k": "water",
+    "icon": "💧",
+    "name": "Water jugs",
+    "w": 2,
+    "h": 2,
+    "need": true,
+    "why": "One gallon per person per day, for several days."
+   },
+   {
+    "k": "food",
+    "icon": "🥫",
+    "name": "Canned food",
+    "w": 2,
+    "h": 2,
+    "need": true,
+    "why": "Food that will not spoil, for several days."
+   },
+   {
+    "k": "aid",
+    "icon": "🩹",
+    "name": "First-aid kit",
+    "w": 2,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "radio",
+    "icon": "📻",
+    "name": "Hand-crank radio",
+    "w": 1,
+    "h": 2,
+    "need": true,
+    "why": "Hear warnings when the power is out."
+   },
+   {
+    "k": "map",
+    "icon": "🗺️",
+    "name": "Local map",
+    "w": 2,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "light",
+    "icon": "🔦",
+    "name": "Flashlight",
+    "w": 1,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "batt",
+    "icon": "🔋",
+    "name": "Spare batteries",
+    "w": 1,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "whistle",
+    "icon": "📯",
+    "name": "Whistle",
+    "w": 1,
+    "h": 1,
+    "need": true,
+    "why": "To signal for help."
+   },
+   {
+    "k": "opener",
+    "icon": "🥄",
+    "name": "Manual can opener",
+    "w": 1,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "meds",
+    "icon": "💊",
+    "name": "Medicines",
+    "w": 1,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "charger",
+    "icon": "🔌",
+    "name": "Phone charger + battery",
+    "w": 1,
+    "h": 1,
+    "need": true
+   },
+   {
+    "k": "toaster",
+    "icon": "🍞",
+    "name": "Toaster",
+    "w": 2,
+    "h": 2,
+    "why": "It needs electricity, and the power may be out."
+   },
+   {
+    "k": "game",
+    "icon": "🎮",
+    "name": "Video game console",
+    "w": 2,
+    "h": 1,
+    "why": "It needs power and takes space you need for water."
+   },
+   {
+    "k": "pillow",
+    "icon": "🛏️",
+    "name": "Big pillow",
+    "w": 2,
+    "h": 2,
+    "why": "Too big. Shelters may have bedding; water matters more."
+   }
+  ],
+  "plan": {
+   "title": "Make the family plan",
+   "intro": "A kit is half of being ready. The other half is deciding before the storm. Pick one answer for each part of the plan.",
+   "slots": [
+    {
+     "k": "home",
+     "q": "If a tornado warning comes, where do we go in our house?",
+     "opts": [
+      {
+       "t": "An inside room on the lowest floor, with no windows",
+       "ok": true
+      },
+      {
+       "t": "By the big front window, to watch",
+       "hint": "Windows can break in strong wind. Pick a room away from them."
+      },
+      {
+       "t": "Outside in the yard",
+       "hint": "Outside is the most dangerous place in a tornado."
+      }
+     ]
+    },
+    {
+     "k": "near",
+     "q": "If we get split up in our neighborhood, where do we meet?",
+     "opts": [
+      {
+       "t": "The big oak tree by our mailbox",
+       "ok": true
+      },
+      {
+       "t": "The beach",
+       "hint": "In a hurricane, the beach is where the storm surge hits. Pick a safe, familiar place close by."
+      },
+      {
+       "t": "Anywhere, we will find each other",
+       "hint": "A plan names ONE place everyone knows."
+      }
+     ]
+    },
+    {
+     "k": "far",
+     "q": "If we have to evacuate (leave town), where do we go?",
+     "opts": [
+      {
+       "t": "Our cousins' house in a town inland, away from the coast",
+       "ok": true
+      },
+      {
+       "t": "The pier, to see the waves",
+       "hint": "Evacuating means going AWAY from the danger, not toward it."
+      },
+      {
+       "t": "We will decide on the road",
+       "hint": "Once a warning is issued, there is little time to think. Decide now."
+      }
+     ]
+    },
+    {
+     "k": "contact",
+     "q": "Who does everyone text if we are separated?",
+     "opts": [
+      {
+       "t": "Aunt Rosa, who lives out of state",
+       "ok": true
+      },
+      {
+       "t": "Our next-door neighbor",
+       "hint": "Your neighbor may be in the same storm. Ready.gov says to pick someone out of town."
+      },
+      {
+       "t": "Nobody, phones will work fine",
+       "hint": "During disasters, phone lines get busy. Pick one out-of-town person everyone contacts."
+      }
+     ]
+    }
+   ]
+  },
+  "q": "A hurricane warning is issued for your town tomorrow. What should your family ALREADY have decided?",
+  "opts": [
+   {
+    "t": "Where to go, how to reach each other, and what goes in the kit",
+    "ok": true
+   },
+   {
+    "t": "What to buy at the store tomorrow",
+    "hint": "Stores get crowded and run out after a warning. What can you decide ahead of time?"
+   },
+   {
+    "t": "Nothing: wait to see if the storm is real",
+    "hint": "Families make plans BEFORE a storm comes. Once a warning is issued, there is little time to think."
+   }
+  ],
+  "win": "Right. Forecasts give you time, but only a plan made ahead of time turns that time into safety.",
+  "againLabel": "↺ Unpack and start over",
+  "doneNote": "Part 3 done: your kit is packed and your family plan is made.",
+  "line": "I packed all 11 items from the official list (water, food, first-aid kit, radio, map, flashlight, batteries, whistle, can opener, medicines, phone charger) and left out the toaster, game console and pillow. My plan: an inside room with no windows; meet at the oak tree by our mailbox; evacuate to our cousins' house inland; everyone texts Aunt Rosa out of state.",
+  "credit": "Kit list: Ready.gov, \"Build A Kit\" (Basic Disaster Supplies Kit), plus medicines from the lesson. Plan: Ready.gov Kids, \"Make a Plan.\" Checked December 2, 2026."
+ },
+ "rule": {
+  "icon": "📊",
+  "cardTitle": "A Week of Weather: Find the Rule",
+  "cardIntro": "Here is one week of weather station data from one town in early spring, plus a second week from the same town. A forecaster's job is to find a rule that works, then check it on new data.",
+  "kicker": "Part 4 game · Tune the rule",
+  "title": "Write a rain rule, then test it",
+  "intro": "Set your rule with the two controls. The table shows what your rule predicts for each day (☔ or ☀️) and whether it was right. Get 7 of 7 on week 1, then test it on week 2.",
+  "job": [
+   "Set the pressure clue and the humidity slider.",
+   "Get 7 of 7 right on week 1.",
+   "Test the same rule on week 2. Fix it until it works on both weeks.",
+   "Then use temperature to say WHAT KIND fell."
+  ],
+  "pres": [
+   {
+    "k": "any",
+    "t": "Don't use pressure"
+   },
+   {
+    "k": "today",
+    "t": "Pressure falling today"
+   },
+   {
+    "k": "two",
+    "t": "Pressure falling today or yesterday"
+   }
+  ],
+  "hmin": 40,
+  "hmax": 100,
+  "hstep": 2,
+  "hstart": 60,
+  "prevW2": "rising",
+  "weeks": [
+   {
+    "name": "Week 1 (early spring)",
+    "days": [
+     {
+      "d": "Mon",
+      "t": "58°F",
+      "p": 30.15,
+      "tr": "steady",
+      "hum": 45,
+      "wind": "W 5 mph",
+      "pr": "none",
+      "wet": false
+     },
+     {
+      "d": "Tue",
+      "t": "61°F",
+      "p": 29.92,
+      "tr": "falling",
+      "hum": 78,
+      "wind": "S 14 mph",
+      "pr": "none, cloudy",
+      "wet": false
+     },
+     {
+      "d": "Wed",
+      "t": "55°F",
+      "p": 29.7,
+      "tr": "falling",
+      "hum": 94,
+      "wind": "SE 18 mph",
+      "pr": "0.9 in of rain",
+      "wet": "rain"
+     },
+     {
+      "d": "Thu",
+      "t": "30°F",
+      "p": 29.8,
+      "tr": "rising",
+      "hum": 88,
+      "wind": "N 20 mph",
+      "pr": "2 in of snow",
+      "wet": "snow"
+     },
+     {
+      "d": "Fri",
+      "t": "40°F",
+      "p": 30.1,
+      "tr": "rising",
+      "hum": 50,
+      "wind": "NW 10 mph",
+      "pr": "none, sunny",
+      "wet": false
+     },
+     {
+      "d": "Sat",
+      "t": "30°F at ground, 38°F higher up",
+      "p": 29.85,
+      "tr": "falling",
+      "hum": 92,
+      "wind": "NE 12 mph",
+      "pr": "ice pellets",
+      "wet": "sleet"
+     },
+     {
+      "d": "Sun",
+      "t": "45°F",
+      "p": 30.2,
+      "tr": "rising",
+      "hum": 40,
+      "wind": "W 6 mph",
+      "pr": "none, sunny",
+      "wet": false
+     }
+    ]
+   },
+   {
+    "name": "Week 2 (new data)",
+    "days": [
+     {
+      "d": "Mon",
+      "t": "64°F",
+      "p": 30.18,
+      "tr": "rising",
+      "hum": 92,
+      "wind": "calm",
+      "pr": "none, morning fog",
+      "wet": false
+     },
+     {
+      "d": "Tue",
+      "t": "72°F",
+      "p": 30.05,
+      "tr": "falling",
+      "hum": 70,
+      "wind": "S 8 mph",
+      "pr": "none",
+      "wet": false
+     },
+     {
+      "d": "Wed",
+      "t": "70°F",
+      "p": 29.86,
+      "tr": "falling",
+      "hum": 90,
+      "wind": "SE 15 mph",
+      "pr": "0.8 in of rain",
+      "wet": "rain"
+     },
+     {
+      "d": "Thu",
+      "t": "74°F",
+      "p": 29.98,
+      "tr": "rising",
+      "hum": 76,
+      "wind": "W 10 mph",
+      "pr": "none, sunny",
+      "wet": false
+     },
+     {
+      "d": "Fri",
+      "t": "78°F",
+      "p": 29.92,
+      "tr": "falling",
+      "hum": 84,
+      "wind": "S 12 mph",
+      "pr": "none, cloudy",
+      "wet": false
+     },
+     {
+      "d": "Sat",
+      "t": "75°F",
+      "p": 29.7,
+      "tr": "falling",
+      "hum": 95,
+      "wind": "SE 22 mph",
+      "pr": "1.6 in of rain",
+      "wet": "rain"
+     },
+     {
+      "d": "Sun",
+      "t": "69°F",
+      "p": 30.08,
+      "tr": "rising",
+      "hum": 58,
+      "wind": "NW 9 mph",
+      "pr": "none, sunny",
+      "wet": false
+     }
+    ]
+   }
+  ],
+  "fogHint": "Your rule was fooled on Monday of week 2: humid, foggy air, but the pressure was rising. Add a pressure clue.",
+  "thuHint": "Thursday of week 1 snowed even though the pressure was rising that day. It fell the day BEFORE. Try \"today or yesterday.\"",
+  "kinds": {
+   "q": "Your rule says WHEN. Temperature says WHAT KIND. Tap what fell on each wet day of week 1.",
+   "days": [
+    {
+     "d": "Wed",
+     "ans": "rain",
+     "why": "55°F: the snow melted on the way down."
+    },
+    {
+     "d": "Thu",
+     "ans": "snow",
+     "why": "30°F: below freezing all the way down."
+    },
+    {
+     "d": "Sat",
+     "ans": "sleet",
+     "why": "38°F up high melted it; 30°F near the ground refroze it."
+    }
+   ]
+  },
+  "modelTag": "Sample data made for this lesson, based on typical spring patterns. Pressure in inches.",
+  "twist": {
+   "k": "The twist",
+   "head": "Your rule worked for this town. So why does the National Weather Service still launch weather balloons from 92 stations, twice a day?",
+   "opts": [
+    {
+     "t": "Storms come from far away, and one town's data can't see them coming.",
+     "ok": true
+    },
+    {
+     "t": "The balloons make the rain fall.",
+     "hint": "Balloons only measure the air. They do not change it."
+    },
+    {
+     "t": "So they never need barometers again.",
+     "hint": "Stations still use barometers. What can a balloon measure that a ground barometer cannot?"
+    }
+   ],
+   "win": "Right. One town's rule only sees one town. Balloons rise more than 35 km (about 115,000 feet) and report temperature, pressure, humidity and wind on the way up, so forecasters can see weather coming from far away. That's FitzRoy's telegraph idea, grown up."
+  },
+  "againLabel": "↺ Reset the rule",
+  "doneNote": "Part 4 done: your rule worked on both weeks.",
+  "credit": "Balloon facts: NWS Upper Air Observations fact sheet (92 stations; usually twice a day; above 35 km). Checked December 2, 2026."
+ },
+ "wonder": {
+  "footage": {
+   "after": ".nc-sd",
+   "title": "A weather balloon goes up",
+   "src": "assets/video/30-02-balloon-launch.mp4",
+   "poster": "images/nc/30-02-balloon-poster.jpg",
+   "intro": "Airmen launch a weather balloon from a Navy ship in the Pacific, December 11, 2022. Under the balloon hangs a radiosonde, a small box that radios back temperature, humidity and pressure as it rises.",
+   "look": [
+    "Find the small box hanging under the balloon: that is the radiosonde.",
+    "Watch how fast it rises.",
+    "Think: what will the temperature do as it climbs?"
+   ],
+   "credit": "Video: \"USAF releases weather balloons aboard USS Portland for Artemis Recovery,\" U.S. Navy (Petty Officer 2nd Class Devin Kates), public domain, via Wikimedia Commons. Trimmed to 16 seconds, no sound."
+  },
+  "data": {
+   "host": ".nc-sd-bars",
+   "after": ".nc-sd-bars",
+   "title": "How high does the balloon go?",
+   "intro": "A weather balloon keeps measuring as it climbs, far above the highest mountain.",
+   "job": [
+    "Drag across the bars, or tap one.",
+    "About how many Mount Everests tall is a balloon's climb?"
+   ],
+   "bars": [
+    {
+     "name": "Mount Everest",
+     "v": 29,
+     "color": "#8b6b4a",
+     "full": "The top of Mount Everest: 29,032 feet (8,848.86 m)"
+    },
+    {
+     "name": "Weather balloon",
+     "v": 115,
+     "color": "#3f86d9",
+     "full": "A weather balloon: more than 35 km, about 115,000 feet"
+    }
+   ],
+   "unit": "thousand feet up",
+   "step": 20,
+   "ylabel": "thousand ft",
+   "ask": "About how many times taller than Mount Everest does a weather balloon climb?",
+   "opts": [
+    {
+     "t": "About 4 times",
+     "ok": true
+    },
+    {
+     "t": "About 2 times",
+     "hint": "29 + 29 = 58. The balloon goes much higher than that."
+    },
+    {
+     "t": "About 10 times",
+     "hint": "29 × 10 = 290. Too high: the balloon bar ends near 115."
+    }
+   ],
+   "win": "Right: 4 × 29 = 116, close to 115. The balloon measures the air almost four Everests up.",
+   "alt": "A bar chart: Mount Everest 29 thousand feet; a weather balloon about 115 thousand feet.",
+   "credit": "Data: NWS Upper Air Observations fact sheet (radiosondes rise above 35 km, about 115,000 feet); Mount Everest 8,848.86 m, announced by China and Nepal in December 2020."
+  }
+ },
+ "assignment": {
+  "hidePartA": true,
+  "hideQ": [
+   "partb-1",
+   "partb-2",
+   "partb-3"
+  ],
+  "keep": [],
+  "hide": [
+   ".cer-block",
+   ".revise-block"
+  ]
+ },
+ "checklist": [
+  "Warm-Up: your clue ranking and one reason.",
+  "Parts 1 to 4: all four games finished.",
+  "My Year as a Scientist: six strong slides.",
+  "Download your slides (.pptx) or make your video, then upload it to Canvas."
+ ],
+ "chain": [
+  {
+   "page": 17,
+   "who": "1648 · Van Helmont",
+   "what": "Where does a tree come from?"
+  },
+  {
+   "page": 17,
+   "who": "1772 · Priestley",
+   "what": "Can a plant fix the air?"
+  },
+  {
+   "page": 18,
+   "who": "1779 · Ingenhousz",
+   "what": "Does a plant need light?"
+  },
+  {
+   "page": 18,
+   "who": "1927 · Elton",
+   "what": "How do we draw the path of energy?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey",
+   "what": "What does the heart do?"
+  },
+  {
+   "page": 19,
+   "who": "1628 · Harvey, Ch. 9",
+   "what": "Where does all that blood go?"
+  },
+  {
+   "page": 20,
+   "who": "1638 · Galileo",
+   "what": "Why does a giant need fat bones?"
+  },
+  {
+   "page": 20,
+   "who": "1845 · Darwin",
+   "what": "Why do finches have different beaks?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus",
+   "what": "Who survives when the storm comes?"
+  },
+  {
+   "page": 21,
+   "who": "1899 · Bumpus, p. 210",
+   "what": "What do the survival numbers say?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian",
+   "what": "How does a caterpillar become a butterfly?"
+  },
+  {
+   "page": 22,
+   "who": "1705 · Merian, plate 18",
+   "what": "How do adaptations compare, side by side?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin",
+   "what": "Where does dead matter go?"
+  },
+  {
+   "page": 23,
+   "who": "1881 · Darwin, pp. 59–60",
+   "what": "How does a sealed world stay alive?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo",
+   "what": "What is the Milky Way made of?"
+  },
+  {
+   "page": 24,
+   "who": "1610 · Galileo, Jupiter's moons",
+   "what": "Where do we live in the Milky Way?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens",
+   "what": "Why does the Sun look brighter than other stars?"
+  },
+  {
+   "page": 25,
+   "who": "1698 · Huygens, p. 147",
+   "what": "Why can we see such faraway stars?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus",
+   "what": "Who is really moving, the Sun or us?"
+  },
+  {
+   "page": 26,
+   "who": "1543 · Copernicus, Ch. 5",
+   "what": "How does Earth's spin move shadows and stars?"
+  },
+  {
+   "page": 27,
+   "who": "1781 · Herschel",
+   "what": "Comet or planet? What else shares our space?"
+  },
+  {
+   "page": 27,
+   "who": "1783 · Herschel, pp. 13–14",
+   "what": "How big is the new planet, and how do planets compare?"
+  },
+  {
+   "page": 28,
+   "who": "1777 · Cook",
+   "what": "Where is most of Earth's water?"
+  },
+  {
+   "page": 28,
+   "who": "1777 · Cook, p. 54",
+   "what": "How much of Earth's water can we use?"
+  },
+  {
+   "page": 29,
+   "who": "1687 · Halley",
+   "what": "How does water move through Earth's systems?"
+  },
+  {
+   "page": 29,
+   "who": "1691 · Halley, pp. 471–472",
+   "what": "How is every drop connected to the ocean?"
+  },
+  {
+   "page": 30,
+   "who": "1863 · FitzRoy",
+   "what": "What factors determine weather?"
+  },
+  {
+   "page": 30,
+   "who": "1863 · FitzRoy, p. 347",
+   "what": "How did FitzRoy warn sailors about storms?"
+  }
+ ],
+ "studio": {
+  "words": 35,
+  "minWords": 6,
+  "minutes": 3,
+  "lib": "assets/sparkle/vendor/pptxgen.bundle.js",
+  "deckKicker": "My Year as a Scientist",
+  "color": "#0E1C42",
+  "steps": [
+   "Pick your scientist",
+   "Build 6 slides",
+   "Practice",
+   "Download"
+  ],
+  "pickLead": "Step 1: Pick your favorite scientist from your Notebook Chain. Your slides will tell the story of your year through them.",
+  "notesLead": "📒 Field notes from page {page}",
+  "notesTip": "Pick a fact, then say it in your own words.",
+  "intro": {
+   "title": "Your final assignment: a slide show",
+   "points": [
+    "A <b>presentation<\/b> is a few slides you show while you talk.",
+    "Each slide has <b>one big idea<\/b>, <b>one picture<\/b>, and <b>a few words<\/b>.",
+    "You have <b>3 minutes<\/b>, so every word has to count.",
+    "You talk about the slide. The slide does not say everything."
+   ],
+   "good": {
+    "kicker": "🔬 Their evidence",
+    "text": "Galileo looked at the Milky Way with a telescope in 1610 and counted 36 stars in the Beehive, so the glow is stars.",
+    "why": "✅ Strong slide: one idea, a real picture, 24 words, and a number."
+   },
+   "bad": {
+    "kicker": "🔬 Their evidence",
+    "text": "Galileo was a really cool scientist and he did a lot of things and he looked at a lot of stuff in the sky and it was really interesting and he found out a lot of things about space and stars and planets and moons and I liked learning about him a lot this year because it was fun.",
+    "why": "❌ Weak slide: 60 words, no picture, and nothing specific."
+   },
+   "img": "images/nc/30-02-st-24-01.jpg",
+   "imgCap": "Real page: Galileo's Sidereus Nuncius, 1610",
+   "go": "Got it! Pick my scientist →"
+  },
+  "tips": {
+   "title": "🎤 Present like a scientist",
+   "items": [
+    "Look at your listener, not just the screen.",
+    "Point to your picture when you talk about it.",
+    "Say one more thing than the slide says.",
+    "Watch the timer: about 30 seconds for each slide."
+   ],
+   "who": "Practice out loud, by yourself or with someone at home.",
+   "go": "▶ Start presenting"
+  },
+  "criteria": [
+   {
+    "k": "title",
+    "icon": "📓",
+    "name": "My Year as a Scientist",
+    "short": "Title",
+    "ask": "What was your year as a scientist like?",
+    "hint": "Say one thing you did this year, with a detail.",
+    "starter": "This year I read real pages by "
+   },
+   {
+    "k": "sci",
+    "icon": "🧑‍🔬",
+    "name": "My favorite scientist",
+    "short": "Scientist",
+    "ask": "Who is your scientist, and what did they want to know?",
+    "hint": "Name your scientist, the year, and their question.",
+    "starter": "In {year}, {name} wanted to know "
+   },
+   {
+    "k": "ev",
+    "icon": "🔬",
+    "name": "Their evidence",
+    "short": "Evidence",
+    "ask": "What did {name} see, count, or measure?",
+    "hint": "Tell one thing they observed. Use a number if you can.",
+    "starter": "{name} observed that "
+   },
+   {
+    "k": "me",
+    "icon": "🧪",
+    "name": "What I found",
+    "short": "I found",
+    "ask": "What did YOU find out when you tried it?",
+    "hint": "Tell what you did in the lesson and what happened.",
+    "starter": "When I tried it, I found that "
+   },
+   {
+    "k": "change",
+    "icon": "🔄",
+    "name": "How my thinking changed",
+    "short": "Changed",
+    "ask": "What did you think before? What do you know now?",
+    "hint": "Use \"Before... Now I know... because...\"",
+    "starter": "Before this year I thought . Now I know  because "
+   },
+   {
+    "k": "next",
+    "icon": "❓",
+    "name": "My question for next year",
+    "short": "My question",
+    "ask": "What do you still wonder about?",
+    "hint": "Ask a real science question. End it with a question mark.",
+    "starter": "I still wonder "
+   }
+  ],
+  "sci": [
+   {
+    "k": "17-01",
+    "page": 17,
+    "lesson": "17.01",
+    "title": "What Materials Do Plants Need to Grow?",
+    "name": "Van Helmont",
+    "year": "1648",
+    "who": "1648 · Van Helmont",
+    "q": "Where does a tree come from?",
+    "work": "Van Helmont's own words",
+    "photos": [
+     {
+      "img": "images/nc/17-01-ortus-willow.jpg",
+      "thumb": "images/nc/30-02-st-17-01.jpg",
+      "cap": "Real page: Van Helmont, 1648 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [
+     "Yes. He never weighed the leaves that fell each autumn. The tree made those leaves too, so it really built even MORE than 164 pounds. Good scientists write down what they did not measure.",
+     "Yes. He decided the tree came from water alone. Hold on to that idea. You'll check it in Part 4."
+    ],
+    "names": [
+     "helmont"
+    ]
+   },
+   {
+    "k": "17-02",
+    "page": 17,
+    "lesson": "17.02",
+    "title": "Argument from Evidence: Plant Growth Materials",
+    "name": "Priestley",
+    "year": "1772",
+    "who": "1772 · Priestley",
+    "q": "Can a plant fix the air?",
+    "work": "Joseph Priestley's own words",
+    "photos": [
+     {
+      "img": "images/nc/17-02-priestley-p168.jpg",
+      "thumb": "images/nc/30-02-st-17-02.jpg",
+      "cap": "Real page: Priestley, 1772 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [],
+    "names": [
+     "priestley"
+    ]
+   },
+   {
+    "k": "18-01",
+    "page": 18,
+    "lesson": "18.01",
+    "title": "Where Does Food Energy Begin?",
+    "name": "Ingenhousz",
+    "year": "1779",
+    "who": "1779 · Ingenhousz",
+    "q": "Does a plant need light?",
+    "work": "Jan Ingenhousz's own words",
+    "photos": [
+     {
+      "img": "images/nc/18-01-ingenhousz.jpg",
+      "thumb": "images/nc/30-02-st-18-01.jpg",
+      "cap": "Real page: Ingenhousz, 1779 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [
+     "Yes. In the sunshine, or outdoors in the daytime.",
+     "Yes. Leaves made bubbles even in very cold water, so warmth is not the cause."
+    ],
+    "names": [
+     "ingenhousz"
+    ]
+   },
+   {
+    "k": "18-02",
+    "page": 18,
+    "lesson": "18.02",
+    "title": "Model: Energy from Sun to Plants and Animals",
+    "name": "Elton",
+    "year": "1927",
+    "who": "1927 · Elton",
+    "q": "How do we draw the path of energy?",
+    "work": "Charles Elton's own words",
+    "photos": [
+     {
+      "img": "images/nc/18-02-elton.jpg",
+      "thumb": "images/nc/30-02-st-18-02.jpg",
+      "cap": "Real page: Elton, 1927 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/18-02-zoom-arctic.jpg",
+      "thumb": "images/nc/30-02-st-18-02-0.jpg",
+      "cap": "The top of the world, seen from space: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-02-zoom-barents.jpg",
+      "thumb": "images/nc/30-02-st-18-02-1.jpg",
+      "cap": "The Barents Sea, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-02-zoom-island.jpg",
+      "thumb": "images/nc/30-02-st-18-02-2.jpg",
+      "cap": "Bear Island, seen from the sea: Vetle Nilsen Malmberg, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-02-zoom-cliff.jpg",
+      "thumb": "images/nc/30-02-st-18-02-3.jpg",
+      "cap": "Seabird cliffs on Bear Island: Gary Bembridge, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-02-zoom-puffins.jpg",
+      "thumb": "images/nc/30-02-st-18-02-4.jpg",
+      "cap": "Atlantic puffins on Bear Island: Gary Bembridge, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-02-zoom-fox.jpg",
+      "thumb": "images/nc/30-02-st-18-02-5.jpg",
+      "cap": "An arctic fox in Svalbard: Joxean Koret, CC BY-SA 2.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes. Elton is one of the scientists who made the words food chain famous.",
+     "Yes. From plants, which turn sunlight into food."
+    ],
+    "names": [
+     "elton"
+    ]
+   },
+   {
+    "k": "19-01",
+    "page": 19,
+    "lesson": "19.01",
+    "title": "What Organs Help the Human Body Function?",
+    "name": "Harvey",
+    "year": "1628",
+    "who": "1628 · Harvey",
+    "q": "What does the heart do?",
+    "work": "William Harvey's own words",
+    "photos": [
+     {
+      "img": "images/nc/19-01-harvey.jpg",
+      "thumb": "images/nc/30-02-st-19-01.jpg",
+      "cap": "Real page: Harvey, 1628 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/18-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-19-01-0.jpg",
+      "cap": "Earth, from a million miles away: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-01-zoom-florida.jpg",
+      "thumb": "images/nc/30-02-st-19-01-1.jpg",
+      "cap": "Florida, seen from space: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-01-zoom-runner.jpg",
+      "thumb": "images/nc/30-02-st-19-01-2.jpg",
+      "cap": "A runner on a track: Sgt. Jennifer Spradlin, U.S. Army, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-01-xray.jpg",
+      "thumb": "images/nc/30-02-st-19-01-3.jpg",
+      "cap": "Inside the chest, on an X-ray: Mikael Häggström, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-01-zoom-heart.jpg",
+      "thumb": "images/nc/30-02-st-19-01-4.jpg",
+      "cap": "The heart (a model): Patrick J. Lynch, medical illustrator, CC BY 2.5",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-01-zoom-cells.jpg",
+      "thumb": "images/nc/30-02-st-19-01-5.jpg",
+      "cap": "Heart muscle cells under a microscope: Berkshire Community College Bioscience Image Library, CC0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes. Harvey thought the heart was the boss. Keep that in mind for Part 2.",
+     "Yes. Figure 2. Now try it yourself, just below."
+    ],
+    "names": [
+     "harvey"
+    ]
+   },
+   {
+    "k": "19-02",
+    "page": 19,
+    "lesson": "19.02",
+    "title": "Model: Human Body Systems Working Together",
+    "name": "Harvey",
+    "year": "1628",
+    "who": "1628 · Harvey, Ch. 9",
+    "q": "Where does all that blood go?",
+    "work": "Harvey does the math",
+    "photos": [
+     {
+      "img": "images/nc/19-02-harvey.jpg",
+      "thumb": "images/nc/30-02-st-19-02.jpg",
+      "cap": "Real page: Harvey, 1628 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/19-02-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-19-02-0.jpg",
+      "cap": "Earth's air, seen from the space station: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-02-zoom-breath.jpg",
+      "thumb": "images/nc/30-02-st-19-02-1.jpg",
+      "cap": "Breathing out on a cold day: Alain Wong (Unsplash), CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-02-zoom-lungs.jpg",
+      "thumb": "images/nc/30-02-st-19-02-2.jpg",
+      "cap": "A cast of real human lungs, in a museum: Tiia Monto, CC BY-SA 3.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-02-zoom-airsac.jpg",
+      "thumb": "images/nc/30-02-st-19-02-3.jpg",
+      "cap": "An air sac and a tiny blood vessel (a model): Ryan Kissinger, NIAID, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-02-zoom-capillary.jpg",
+      "thumb": "images/nc/30-02-st-19-02-4.jpg",
+      "cap": "A red blood cell inside a capillary: Louisa Howard, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/19-02-zoom-rbc.jpg",
+      "thumb": "images/nc/30-02-st-19-02-5.jpg",
+      "cap": "Red blood cells: Bruce Wetzel and Harry Schaefer, National Cancer Institute, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes. More than a thousand beats in half an hour. You will use that number in the clock below.",
+     "Yes. More blood than the whole body! Now run the clock and see it for yourself."
+    ],
+    "names": [
+     "harvey"
+    ]
+   },
+   {
+    "k": "20-01",
+    "page": 20,
+    "lesson": "20.01",
+    "title": "How Do Structures Help Organisms Survive?",
+    "name": "Galileo",
+    "year": "1638",
+    "who": "1638 · Galileo",
+    "q": "Why does a giant need fat bones?",
+    "work": "Galileo's giant bone",
+    "photos": [
+     {
+      "img": "images/nc/20-01-galileo.jpg",
+      "thumb": "images/nc/30-02-st-20-01.jpg",
+      "cap": "Real page: Galileo, 1638 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/20-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-20-01-0.jpg",
+      "cap": "Earth, seen from space: NASA, Reto Stöckli, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-01-zoom-florida.jpg",
+      "thumb": "images/nc/30-02-st-20-01-1.jpg",
+      "cap": "Florida, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-01-zoom-deer.jpg",
+      "thumb": "images/nc/30-02-st-20-01-2.jpg",
+      "cap": "A white-tailed deer near Gainesville, Florida: Alex Abair, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-01-zoom-skeleton.jpg",
+      "thumb": "images/nc/30-02-st-20-01-3.jpg",
+      "cap": "A deer skeleton in a museum: Marco Vinci, CC BY-SA 3.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-01-zoom-bone.jpg",
+      "thumb": "images/nc/30-02-st-20-01-4.jpg",
+      "cap": "A thigh bone, cut across: MAKY.OREL, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-01-zoom-spongy.jpg",
+      "thumb": "images/nc/30-02-st-20-01-5.jpg",
+      "cap": "Spongy bone under a microscope (stained purple): Nataliia Maryenko, CC BY-SA 4.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes! A small dog could carry two or three dogs, but a horse could not carry even one horse. Bigger bodies get heavy fast.",
+     "Yes! Bird bones and reeds are hollow, light, and hard to bend. A plant and an animal use the same trick."
+    ],
+    "names": [
+     "galileo"
+    ]
+   },
+   {
+    "k": "20-02",
+    "page": 20,
+    "lesson": "20.02",
+    "title": "Investigation: Structure and Function Comparison",
+    "name": "Darwin",
+    "year": "1845",
+    "who": "1845 · Darwin",
+    "q": "Why do finches have different beaks?",
+    "work": "Darwin's finches",
+    "photos": [
+     {
+      "img": "images/nc/20-02-darwin.jpg",
+      "thumb": "images/nc/30-02-st-20-02.jpg",
+      "cap": "Real page: Darwin, 1845 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/20-02-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-20-02-0.jpg",
+      "cap": "Earth, seen from a NASA camera far out in space: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-02-zoom-galapagos.jpg",
+      "thumb": "images/nc/30-02-st-20-02-1.jpg",
+      "cap": "The Galápagos Islands, seen by a NASA satellite: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-02-zoom-daphne.jpg",
+      "thumb": "images/nc/30-02-st-20-02-2.jpg",
+      "cap": "Daphne Major, a tiny Galápagos island: Mike Weston, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-02-zoom-finch.jpg",
+      "thumb": "images/nc/30-02-st-20-02-3.jpg",
+      "cap": "A medium ground finch hunting for seeds: Andrew Katsis, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-02-zoom-head.jpg",
+      "thumb": "images/nc/30-02-st-20-02-4.jpg",
+      "cap": "A large ground finch, up close: Peter Wilton, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/20-02-zoom-seed.jpg",
+      "thumb": "images/nc/30-02-st-20-02-5.jpg",
+      "cap": "Tribulus, a Galápagos plant, with its green fruits: Jjargoud, CC BY-SA 4.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes! From big to small, in tiny steps. That is why you will measure them next.",
+     "Yes! Darwin wondered if one kind of finch arrived long ago and its beaks changed to fit different foods. That idea grew into his famous theory."
+    ],
+    "names": [
+     "darwin"
+    ]
+   },
+   {
+    "k": "21-01",
+    "page": 21,
+    "lesson": "21.01",
+    "title": "How Do Organisms Respond When Environments Change?",
+    "name": "Bumpus",
+    "year": "1899",
+    "who": "1899 · Bumpus",
+    "q": "Who survives when the storm comes?",
+    "work": "The scientist who measured every bird",
+    "photos": [
+     {
+      "img": "images/nc/21-01-bumpus.jpg",
+      "thumb": "images/nc/30-02-st-21-01.jpg",
+      "cap": "Real page: Bumpus, 1899 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/21-01-zoom-storm.jpg",
+      "thumb": "images/nc/30-02-st-21-01-0.jpg",
+      "cap": "A winter storm, seen by a NOAA satellite: NOAA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-01-zoom-newengland.jpg",
+      "thumb": "images/nc/30-02-st-21-01-1.jpg",
+      "cap": "New England under snow, seen by a NASA satellite: MODIS Land Rapid Response Team, NASA GSFC, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-01-zoom-street.jpg",
+      "thumb": "images/nc/30-02-st-21-01-2.jpg",
+      "cap": "A street after the great blizzard of 1888: Keene Public Library and the Historical Society of Cheshire County, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-01-zoom-flock.jpg",
+      "thumb": "images/nc/30-02-st-21-01-3.jpg",
+      "cap": "House sparrows on a snowy ledge: Andrey, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-01-zoom-sparrow.jpg",
+      "thumb": "images/nc/30-02-st-21-01-4.jpg",
+      "cap": "House sparrows, feathers puffed to trap warm air: Michela Simoncini, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/21-01-zoom-feather.jpg",
+      "thumb": "images/nc/30-02-st-21-01-5.jpg",
+      "cap": "A bird's feather, up close: Franz van Duns, CC BY-SA 4.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes: 72 revived, 64 perished. Keep your Warm-Up guess in mind. Part 4 compares it.",
+     "Yes. That one sentence is the whole lecture: who lived and who died was decided by the birds' bodies, not by chance. Next you'll see what decided it in a pond."
+    ],
+    "names": [
+     "bumpus"
+    ]
+   },
+   {
+    "k": "21-02",
+    "page": 21,
+    "lesson": "21.02",
+    "title": "Data Task: Survival in a Changing Environment",
+    "name": "Bumpus",
+    "year": "1899",
+    "who": "1899 · Bumpus, p. 210",
+    "q": "What do the survival numbers say?",
+    "work": "Bumpus counted, then he used percents",
+    "photos": [
+     {
+      "img": "images/nc/21-02-bumpus.jpg",
+      "thumb": "images/nc/30-02-st-21-02.jpg",
+      "cap": "Real page: Bumpus, 1899 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [
+     "Yes: 28% of the survivors were females, but 43% of the dead birds were. A percent lets you compare two groups of different sizes (72 lived, 64 died). You will do the same with finches in Part 4.",
+     "Yes. The storm did not pick birds at random: a trait (body length) changed the odds. Next you will watch a drought do the same thing to finches."
+    ],
+    "names": [
+     "bumpus"
+    ]
+   },
+   {
+    "k": "22-01",
+    "page": 22,
+    "lesson": "22.01",
+    "title": "How Do Adaptations Help Plants and Animals Survive?",
+    "name": "Merian",
+    "year": "1705",
+    "who": "1705 · Merian",
+    "q": "How does a caterpillar become a butterfly?",
+    "work": "The painter who watched insects change",
+    "photos": [
+     {
+      "img": "images/nc/22-01-merian.jpg",
+      "thumb": "images/nc/30-02-st-22-01.jpg",
+      "cap": "Real page: Merian, 1705 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [
+     "Yes. The collectors had the insects, but not how they changed from caterpillar to pupa to adult. The missing piece was the life cycle.",
+     "Yes: across the ocean to Suriname, for two whole years. One of the plates she brought back is right below."
+    ],
+    "names": [
+     "merian"
+    ]
+   },
+   {
+    "k": "22-02",
+    "page": 22,
+    "lesson": "22.02",
+    "title": "Investigation: Adaptation Comparison",
+    "name": "Merian",
+    "year": "1705",
+    "who": "1705 · Merian, plate 18",
+    "q": "How do adaptations compare, side by side?",
+    "work": "The ants that build a bridge",
+    "photos": [
+     {
+      "img": "images/nc/22-02-merian.jpg",
+      "thumb": "images/nc/30-02-st-22-02.jpg",
+      "cap": "Real page: Merian, 1705 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/22-02-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-22-02-0.jpg",
+      "cap": "Earth, from a million miles away: NASA / DSCOVR EPIC, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/22-02-zoom-sahara.jpg",
+      "thumb": "images/nc/30-02-st-22-02-1.jpg",
+      "cap": "The Sahara, from space: NASA / MODIS (Aqua), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/22-02-zoom-dunes.jpg",
+      "thumb": "images/nc/30-02-st-22-02-2.jpg",
+      "cap": "A field of sand dunes: Vyacheslav Argenberg, CC BY 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/22-02-zoom-fennec.jpg",
+      "thumb": "images/nc/30-02-st-22-02-3.jpg",
+      "cap": "A fennec fox: Drew Avery, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/22-02-zoom-head.jpg",
+      "thumb": "images/nc/30-02-st-22-02-4.jpg",
+      "cap": "Its head: Grendelkhan, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/22-02-zoom-ear.jpg",
+      "thumb": "images/nc/30-02-st-22-02-5.jpg",
+      "cap": "One ear: Grendelkhan, CC BY-SA 4.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes. The spiders mostly eat ants — and sometimes even small birds. A spider built to hunt like this fits this forest.",
+     "Yes: a living bridge, each ant holding the next. That's a behavior, built into the ants."
+    ],
+    "names": [
+     "merian"
+    ]
+   },
+   {
+    "k": "23-01",
+    "page": 23,
+    "lesson": "23.01",
+    "title": "How Does Matter Move Through Ecosystems?",
+    "name": "Darwin",
+    "year": "1881",
+    "who": "1881 · Darwin",
+    "q": "Where does dead matter go?",
+    "work": "Darwin's own words",
+    "photos": [
+     {
+      "img": "images/nc/23-01-darwin.jpg",
+      "thumb": "images/nc/30-02-st-23-01.jpg",
+      "cap": "Real page: Darwin, 1881 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/23-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-23-01-0.jpg",
+      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-forest.jpg",
+      "thumb": "images/nc/30-02-st-23-01-1.jpg",
+      "cap": "A forest in autumn: USFWS (Alaska), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-floor.jpg",
+      "thumb": "images/nc/30-02-st-23-01-2.jpg",
+      "cap": "The forest floor: USDA Forest Service, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-mushroom.jpg",
+      "thumb": "images/nc/30-02-st-23-01-3.jpg",
+      "cap": "A rotting log: Krishna K. Sah, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-mycelium.jpg",
+      "thumb": "images/nc/30-02-st-23-01-4.jpg",
+      "cap": "Fungal threads: PerytonMango, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-bacteria.jpg",
+      "thumb": "images/nc/30-02-st-23-01-5.jpg",
+      "cap": "Soil bacteria: Guo, Ma, Su et al., Sci. Rep. 6:25949 (2016), CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-atom.jpg",
+      "thumb": "images/nc/30-02-st-23-01-6.jpg",
+      "cap": "A carbon atom: A drawing made for this lesson (a model, not a photo)",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Yes. Earthworms made it. Darwin showed that worms pull dead leaves underground and pass the earth through their bodies, building the dark soil over many years. Worms are decomposers too.",
+     "Yes. Tiny, even particles. Worms grind soil and dead leaves into fine crumbs — that is what makes the dark mould that new plants grow in."
+    ],
+    "names": [
+     "darwin"
+    ]
+   },
+   {
+    "k": "23-02",
+    "page": 23,
+    "lesson": "23.02",
+    "title": "Model: Ecosystem Matter Cycle",
+    "name": "Darwin",
+    "year": "1881",
+    "who": "1881 · Darwin, pp. 59–60",
+    "q": "How does a sealed world stay alive?",
+    "work": "Darwin's worms at work",
+    "photos": [
+     {
+      "img": "images/nc/23-02-darwin.jpg",
+      "thumb": "images/nc/30-02-st-23-02.jpg",
+      "cap": "Real page: Darwin, 1881 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/23-02-zoom-cells.jpg",
+      "thumb": "images/nc/30-02-st-23-02-0.jpg",
+      "cap": "Inside a moss leaf: Des_Callaghan, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-moss.jpg",
+      "thumb": "images/nc/30-02-st-23-02-1.jpg",
+      "cap": "A clump of moss: jacilluch, CC BY-SA 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-jar.jpg",
+      "thumb": "images/nc/30-02-st-23-02-2.jpg",
+      "cap": "A sealed bottle garden: Anne-Lise Heinrichs, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-window.jpg",
+      "thumb": "images/nc/30-02-st-23-02-3.jpg",
+      "cap": "A sealed bottle by a window: Beeblebrox, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-florida.jpg",
+      "thumb": "images/nc/30-02-st-23-02-4.jpg",
+      "cap": "Florida, seen from space: NASA GSFC, MODIS Land Rapid Response Team, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-23-02-5.jpg",
+      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [],
+    "names": [
+     "darwin"
+    ]
+   },
+   {
+    "k": "24-01",
+    "page": 24,
+    "lesson": "24.01",
+    "title": "What Is a Galaxy?",
+    "name": "Galileo",
+    "year": "1610",
+    "who": "1610 · Galileo",
+    "q": "What is the Milky Way made of?",
+    "work": "Galileo looks at the Milky Way",
+    "photos": [
+     {
+      "img": "images/nc/24-01-galileo.jpg",
+      "thumb": "images/nc/30-02-st-24-01.jpg",
+      "cap": "Real page: Galileo, 1610 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/24-01-sky.jpg",
+      "thumb": "images/nc/30-02-st-24-01-0.jpg",
+      "cap": "A backyard at dusk: Uroš Novina, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-01-dunes.jpg",
+      "thumb": "images/nc/30-02-st-24-01-1.jpg",
+      "cap": "A dark sky, far from cities: NPS/Patrick Myers, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-24-01-2.jpg",
+      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-01-zoom-solsys.jpg",
+      "thumb": "images/nc/30-02-st-24-01-3.jpg",
+      "cap": "Our solar system (a montage, not to scale): NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-01-mw-map.jpg",
+      "thumb": "images/nc/30-02-st-24-01-4.jpg",
+      "cap": "Model: an artist's map of the Milky Way: R. Hurt (NASA/JPL-Caltech); edit by Roberto Segnali all'Indiano, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-01-zoom-hudf.jpg",
+      "thumb": "images/nc/30-02-st-24-01-5.jpg",
+      "cap": "A tiny patch of sky, seen by Hubble: NASA and ESA, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. “The Galaxy is nothing else but a crowd of countless stars.” The milky glow is stars.",
+     "Yes. A fuzzy patch became a group of stars: 21 in Orion's Head and 36 in the Beehive. He drew them both on this page."
+    ],
+    "names": [
+     "galileo"
+    ]
+   },
+   {
+    "k": "24-02",
+    "page": 24,
+    "lesson": "24.02",
+    "title": "Model: Our Place in the Milky Way",
+    "name": "Galileo",
+    "year": "1610",
+    "who": "1610 · Galileo, Jupiter's moons",
+    "q": "Where do we live in the Milky Way?",
+    "work": "Galileo watches Jupiter",
+    "photos": [
+     {
+      "img": "images/nc/24-02-galileo.jpg",
+      "thumb": "images/nc/30-02-st-24-02.jpg",
+      "cap": "Real page: Galileo, 1610 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/24-01-m31.jpg",
+      "thumb": "images/nc/30-02-st-24-02-0.jpg",
+      "cap": "Our neighbor, the Andromeda Galaxy: Denis Paryshev, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-02-map.jpg",
+      "thumb": "images/nc/30-02-st-24-02-1.jpg",
+      "cap": "Model: an artist's map of our own galaxy: NASA/JPL-Caltech/R. Hurt (SSC/Caltech), Courtesy NASA/JPL-Caltech",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/24-02-zoom-orion.jpg",
+      "thumb": "images/nc/30-02-st-24-02-2.jpg",
+      "cap": "The Orion Nebula, a cloud where stars are born: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/18-01-zoom-sun.jpg",
+      "thumb": "images/nc/30-02-st-24-02-3.jpg",
+      "cap": "Our star, the Sun: NASA/SDO (AIA), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-24-02-4.jpg",
+      "cap": "Planet Earth: NASA (DSCOVR EPIC), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-florida.jpg",
+      "thumb": "images/nc/30-02-st-24-02-5.jpg",
+      "cap": "Florida, seen from space: NASA GSFC, MODIS Land Rapid Response Team, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. The little stars are moving around Jupiter, the way Venus and Mercury move around the Sun. They are moons.",
+     "Yes. Not three, but four. Today we call them Io, Europa, Ganymede, and Callisto."
+    ],
+    "names": [
+     "galileo"
+    ]
+   },
+   {
+    "k": "25-01",
+    "page": 25,
+    "lesson": "25.01",
+    "title": "Why Does the Sun Look Bigger Than Other Stars?",
+    "name": "Huygens",
+    "year": "1698",
+    "who": "1698 · Huygens",
+    "q": "Why does the Sun look brighter than other stars?",
+    "work": "Huygens dims the Sun",
+    "photos": [
+     {
+      "img": "images/nc/25-01-huygens.jpg",
+      "thumb": "images/nc/30-02-st-25-01.jpg",
+      "cap": "Real page: Huygens, 1698 (public domain scan)",
+      "tag": "sci"
+     }
+    ],
+    "notes": [
+     "Found it. With the tiny hole and the little glass, the piece of Sun looked about as bright as Sirius.",
+     "Yes. Everything he figured out depends on this guess. Keep it in mind for Part 4."
+    ],
+    "names": [
+     "huygens"
+    ]
+   },
+   {
+    "k": "25-02",
+    "page": 25,
+    "lesson": "25.02",
+    "title": "Data Task: Comparing Star Brightness and Distance",
+    "name": "Huygens",
+    "year": "1698",
+    "who": "1698 · Huygens, p. 147",
+    "q": "Why can we see such faraway stars?",
+    "work": "Huygens and the street lamps",
+    "photos": [
+     {
+      "img": "images/nc/25-02-huygens.jpg",
+      "thumb": "images/nc/30-02-st-25-02.jpg",
+      "cap": "Real page: Huygens, 1698 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/25-02-zoom-lamp.jpg",
+      "thumb": "images/nc/30-02-st-25-02-0.jpg",
+      "cap": "One street lamp: Oleslawlama, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/25-02-zoom-road.jpg",
+      "thumb": "images/nc/30-02-st-25-02-1.jpg",
+      "cap": "A row of street lamps: W.carter, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/25-02-zoom-street.jpg",
+      "thumb": "images/nc/30-02-st-25-02-2.jpg",
+      "cap": "A street in a town at night: Pudelek, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/25-02-zoom-city.jpg",
+      "thumb": "images/nc/30-02-st-25-02-3.jpg",
+      "cap": "A city at night from the Space Station: Alexander Gerst (ESA), CC BY-SA 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/25-02-zoom-europe.jpg",
+      "thumb": "images/nc/30-02-st-25-02-4.jpg",
+      "cap": "Europe at night: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/25-02-zoom-limb.jpg",
+      "thumb": "images/nc/30-02-st-25-02-5.jpg",
+      "cap": "Earth's night side, with stars above: NASA Johnson Space Center, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. Kepler forgot that a light can be seen from very far away, even when it looks tiny.",
+     "Yes. Street lamps. Now try his idea yourself, just below."
+    ],
+    "names": [
+     "huygens"
+    ]
+   },
+   {
+    "k": "26-01",
+    "page": 26,
+    "lesson": "26.01",
+    "title": "What Causes Day and Night?",
+    "name": "Copernicus",
+    "year": "1543",
+    "who": "1543 · Copernicus",
+    "q": "Who is really moving, the Sun or us?",
+    "work": "Copernicus and the ship",
+    "photos": [
+     {
+      "img": "images/nc/26-01-copernicus.jpg",
+      "thumb": "images/nc/30-02-st-26-01.jpg",
+      "cap": "Real page: Copernicus, 1543 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/26-01-zoom-sunrise.jpg",
+      "thumb": "images/nc/30-02-st-26-01-0.jpg",
+      "cap": "Sunrise in Florida: CZmarlin (Christopher Ziemnowicz), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-01-zoom-iss.jpg",
+      "thumb": "images/nc/30-02-st-26-01-1.jpg",
+      "cap": "Sunrise seen from the Space Station: NASA Johnson Space Center, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-01-zoom-terminator.jpg",
+      "thumb": "images/nc/30-02-st-26-01-2.jpg",
+      "cap": "Earth's day side and night side: GOES imagery: CSU/CIRA and NOAA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-26-01-3.jpg",
+      "cap": "The whole sunlit side of Earth: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-01-zoom-earthmoon.jpg",
+      "thumb": "images/nc/30-02-st-26-01-4.jpg",
+      "cap": "Earth and the Moon: NASA/JPL, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. The sky only seems to turn. Next he says what really turns.",
+     "Yes. As a ship sails away, the land seems to slip away. Now sort some pictures like that, just below."
+    ],
+    "names": [
+     "copernicus"
+    ]
+   },
+   {
+    "k": "26-02",
+    "page": 26,
+    "lesson": "26.02",
+    "title": "Model: Earth's Rotation and the Sky",
+    "name": "Copernicus",
+    "year": "1543",
+    "who": "1543 · Copernicus, Ch. 5",
+    "q": "How does Earth's spin move shadows and stars?",
+    "work": "Copernicus: who is moving?",
+    "photos": [
+     {
+      "img": "images/nc/26-02-copernicus.jpg",
+      "thumb": "images/nc/30-02-st-26-02.jpg",
+      "cap": "Real page: Copernicus, 1543 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/26-02-zoom-trails.jpg",
+      "thumb": "images/nc/30-02-st-26-02-0.jpg",
+      "cap": "Stars streak past the Space Station: NASA/Don Pettit, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-02-zoom-flnight.jpg",
+      "thumb": "images/nc/30-02-st-26-02-1.jpg",
+      "cap": "Florida at night: NASA Johnson Space Center, Earth Science and Remote Sensing Unit, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/23-02-zoom-florida.jpg",
+      "thumb": "images/nc/30-02-st-26-02-2.jpg",
+      "cap": "Florida by day: NASA GSFC, MODIS Land Rapid Response Team, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-02-zoom-park.jpg",
+      "thumb": "images/nc/30-02-st-26-02-3.jpg",
+      "cap": "A sunny park in Florida: Mjrmtg, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-02-zoom-dial.jpg",
+      "thumb": "images/nc/30-02-st-26-02-4.jpg",
+      "cap": "A sundial you stand on: Daderot, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-02-zoom-shadow.jpg",
+      "thumb": "images/nc/30-02-st-26-02-5.jpg",
+      "cap": "One long morning shadow: Friedrich Haag, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/26-02-zoom-sundial.jpg",
+      "thumb": "images/nc/30-02-st-26-02-6.jpg",
+      "cap": "A sundial in Florida: MrBill3, CC0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. A change of place can come from the thing you watch, from you, or from both. Now test the rule just below.",
+     "Yes. Thinkers long ago said the stars set when Earth turns in front of them. Earth turns; the stars only seem to."
+    ],
+    "names": [
+     "copernicus"
+    ]
+   },
+   {
+    "k": "27-01",
+    "page": 27,
+    "lesson": "27.01",
+    "title": "What Objects Are in Our Solar System?",
+    "name": "Herschel",
+    "year": "1781",
+    "who": "1781 · Herschel",
+    "q": "Comet or planet? What else shares our space?",
+    "work": "Herschel: what is that new light?",
+    "photos": [
+     {
+      "img": "images/nc/27-01-herschel.jpg",
+      "thumb": "images/nc/30-02-st-27-01.jpg",
+      "cap": "Real page: Herschel, 1781 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/27-01-zoom-moon.jpg",
+      "thumb": "images/nc/30-02-st-27-01-0.jpg",
+      "cap": "Our Moon: NASA/GSFC/Arizona State University, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-earthmoon.jpg",
+      "thumb": "images/nc/30-02-st-27-01-1.jpg",
+      "cap": "Earth and the Moon: NASA/JPL, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-mars.jpg",
+      "thumb": "images/nc/30-02-st-27-01-2.jpg",
+      "cap": "Mars: NASA/USGS, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-vesta.jpg",
+      "thumb": "images/nc/30-02-st-27-01-3.jpg",
+      "cap": "Vesta, an asteroid: NASA/JPL/MPS/DLR/IDA/Björn Jónsson, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-jupiter.jpg",
+      "thumb": "images/nc/30-02-st-27-01-4.jpg",
+      "cap": "Jupiter and its moon Ganymede: NASA/SwRI/MSSS/Andrea Luck, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-saturn.jpg",
+      "thumb": "images/nc/30-02-st-27-01-5.jpg",
+      "cap": "Saturn: NASA/JPL/Space Science Institute, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-halley.jpg",
+      "thumb": "images/nc/30-02-st-27-01-6.jpg",
+      "cap": "Halley's Comet: NASA/W. Liller, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-01-zoom-dot.jpg",
+      "thumb": "images/nc/30-02-st-27-01-7.jpg",
+      "cap": "Earth, one tiny dot: NASA/JPL-Caltech, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. He suspected it was a comet. Keep reading to see how he tested it.",
+     "Yes. Stars stay tiny points, but planets look bigger. Now use his clues below."
+    ],
+    "names": [
+     "herschel"
+    ]
+   },
+   {
+    "k": "27-02",
+    "page": 27,
+    "lesson": "27.02",
+    "title": "Data Task: Comparing Planet Properties",
+    "name": "Herschel",
+    "year": "1783",
+    "who": "1783 · Herschel, pp. 13–14",
+    "q": "How big is the new planet, and how do planets compare?",
+    "work": "Herschel: how big is the new planet?",
+    "photos": [
+     {
+      "img": "images/nc/27-02-herschel.jpg",
+      "thumb": "images/nc/30-02-st-27-02.jpg",
+      "cap": "Real page: Herschel, 1783 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/27-02-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-27-02-0.jpg",
+      "cap": "Earth: the Florida Everglades: National Park Service, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-mars.jpg",
+      "thumb": "images/nc/30-02-st-27-02-1.jpg",
+      "cap": "Mars: rocks and hills: NASA/JPL-Caltech/MSSS, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-venus.jpg",
+      "thumb": "images/nc/30-02-st-27-02-2.jpg",
+      "cap": "Venus: lava plains and a volcano: NASA/JPL, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-mercury.jpg",
+      "thumb": "images/nc/30-02-st-27-02-3.jpg",
+      "cap": "Mercury: inside a crater: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-jupiter.jpg",
+      "thumb": "images/nc/30-02-st-27-02-4.jpg",
+      "cap": "Jupiter: the Great Red Spot: NASA/JPL-Caltech/SwRI/MSSS/Gerald Eichstädt/Seán Doran, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-saturn.jpg",
+      "thumb": "images/nc/30-02-st-27-02-5.jpg",
+      "cap": "Saturn: its north pole: NASA/JPL-Caltech/Space Science Institute/Cornell, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-uranus.jpg",
+      "thumb": "images/nc/30-02-st-27-02-6.jpg",
+      "cap": "Uranus: NASA/JPL-Caltech, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/27-02-zoom-neptune.jpg",
+      "thumb": "images/nc/30-02-st-27-02-7.jpg",
+      "cap": "Neptune and its Great Dark Spot: NASA/JPL, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. 18.913 times as far as Earth. NASA today says about 19.2. Very close!",
+     "Yes. He said 4.454 times wider than Earth. Now measure it yourself below."
+    ],
+    "names": [
+     "herschel"
+    ]
+   },
+   {
+    "k": "28-01",
+    "page": 28,
+    "lesson": "28.01",
+    "title": "Where Is Most of Earth's Water?",
+    "name": "Cook",
+    "year": "1777",
+    "who": "1777 · Cook",
+    "q": "Where is most of Earth's water?",
+    "work": "Captain Cook: fresh water from the ice",
+    "photos": [
+     {
+      "img": "images/nc/28-01-cook.jpg",
+      "thumb": "images/nc/30-02-st-28-01.jpg",
+      "cap": "Real page: Cook, 1777 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/28-01-zoom-earth.jpg",
+      "thumb": "images/nc/30-02-st-28-01-0.jpg",
+      "cap": "Earth: NASA/Apollo 17 crew, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-coast.jpg",
+      "thumb": "images/nc/30-02-st-28-01-1.jpg",
+      "cap": "Florida's Atlantic coast: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-ocean.jpg",
+      "thumb": "images/nc/30-02-st-28-01-2.jpg",
+      "cap": "Ocean waves, Palm Coast, Florida: Lance Asper, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-iceberg.jpg",
+      "thumb": "images/nc/30-02-st-28-01-3.jpg",
+      "cap": "An iceberg near Antarctica: NASA ICE/Jeremy Harbeck, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-glacier.jpg",
+      "thumb": "images/nc/30-02-st-28-01-4.jpg",
+      "cap": "Gates and Kennicott Glaciers, Alaska: National Park Service, Alaska Region (Neal Herbert), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-spring.jpg",
+      "thumb": "images/nc/30-02-st-28-01-5.jpg",
+      "cap": "Ichetucknee Springs, Florida: Florida Guidebook, CC BY 2.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-01-zoom-glass.jpg",
+      "thumb": "images/nc/30-02-st-28-01-6.jpg",
+      "cap": "A glass of tap water: Shixart1985, CC BY 2.0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. Fifteen tons of fresh water, from ice floating in a salty sea.",
+     "Yes. \"Perfectly sweet\" meant fresh, with no salt taste. Now test real water below."
+    ],
+    "names": [
+     "cook"
+    ]
+   },
+   {
+    "k": "28-02",
+    "page": 28,
+    "lesson": "28.02",
+    "title": "Data Task: Earth's Water Distribution",
+    "name": "Cook",
+    "year": "1777",
+    "who": "1777 · Cook, p. 54",
+    "q": "How much of Earth's water can we use?",
+    "work": "Captain Cook: an island of ice",
+    "photos": [
+     {
+      "img": "images/nc/28-02-cook.jpg",
+      "thumb": "images/nc/30-02-st-28-02.jpg",
+      "cap": "Real page: Cook, 1777 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/28-02-zoom-ocean.jpg",
+      "thumb": "images/nc/30-02-st-28-02-0.jpg",
+      "cap": "The Philippine Sea: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-02-zoom-ice.jpg",
+      "thumb": "images/nc/30-02-st-28-02-1.jpg",
+      "cap": "Antarctica's ice sheet: NASA/Christy Hansen, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-02-zoom-spring.jpg",
+      "thumb": "images/nc/30-02-st-28-02-2.jpg",
+      "cap": "Alexander Springs, Florida: Federal Highway Administration, America's Byways (National Archives 7718408), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/28-02-zoom-tap.jpg",
+      "thumb": "images/nc/30-02-st-28-02-3.jpg",
+      "cap": "A kitchen tap: Fourteenzerozero, CC0",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. Half a mile around and 200 feet high: taller than a 15-story building, and all of it frozen fresh water.",
+     "Yes. Nine or ten tons of ice: a lot for one ship, but a tiny crumb of all the ice on Earth."
+    ],
+    "names": [
+     "cook"
+    ]
+   },
+   {
+    "k": "29-01",
+    "page": 29,
+    "lesson": "29.01",
+    "title": "How Does Water Move Through Earth's Systems?",
+    "name": "Halley",
+    "year": "1687",
+    "who": "1687 · Halley",
+    "q": "How does water move through Earth's systems?",
+    "work": "Halley: how much water rises from the sea?",
+    "photos": [
+     {
+      "img": "images/nc/29-01-halley.jpg",
+      "thumb": "images/nc/30-02-st-29-01.jpg",
+      "cap": "Real page: Halley, 1687 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/29-01-zoom-ocean.jpg",
+      "thumb": "images/nc/30-02-st-29-01-0.jpg",
+      "cap": "The Pacific Ocean: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-01-zoom-clouds.jpg",
+      "thumb": "images/nc/30-02-st-29-01-1.jpg",
+      "cap": "Clouds over the Atlantic: NASA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-01-zoom-rain.jpg",
+      "thumb": "images/nc/30-02-st-29-01-2.jpg",
+      "cap": "A rain shower in Alaska: National Park Service (NPGallery), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-01-zoom-delta.jpg",
+      "thumb": "images/nc/30-02-st-29-01-3.jpg",
+      "cap": "The Zambezi River meets the sea: NASA, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. About 4 inches deep and almost 8 inches across: about the size of a big cooking pot.",
+     "Yes. 233 grains is about half an ounce, a little more than a tablespoon of water, gone into the air without boiling."
+    ],
+    "names": [
+     "halley"
+    ]
+   },
+   {
+    "k": "29-02",
+    "page": 29,
+    "lesson": "29.02",
+    "title": "Model: Water Cycle and Ocean Connections",
+    "name": "Halley",
+    "year": "1691",
+    "who": "1691 · Halley, pp. 471–472",
+    "q": "How is every drop connected to the ocean?",
+    "work": "Halley's model: from the sea to the mountains and back",
+    "photos": [
+     {
+      "img": "images/nc/29-02-halley.jpg",
+      "thumb": "images/nc/30-02-st-29-02.jpg",
+      "cap": "Real page: Halley, 1691 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/29-02-zoom-glacier.jpg",
+      "thumb": "images/nc/30-02-st-29-02-0.jpg",
+      "cap": "The Rhône Glacier, Switzerland: Roy Egloff, CC BY-SA 4.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-02-zoom-lake.jpg",
+      "thumb": "images/nc/30-02-st-29-02-1.jpg",
+      "cap": "The Rhône enters Lake Geneva: NASA Johnson Space Center, Earth Science and Remote Sensing Unit, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-02-zoom-river.jpg",
+      "thumb": "images/nc/30-02-st-29-02-2.jpg",
+      "cap": "The Rhône in Geneva: Soman, CC BY-SA 3.0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/29-02-zoom-delta.jpg",
+      "thumb": "images/nc/30-02-st-29-02-3.jpg",
+      "cap": "The Rhône meets the Mediterranean: NASA Johnson Space Center, Earth Science and Remote Sensing Unit, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. In Halley's model, water trickles into caves, fills stone basins, and spills out as springs.",
+     "Yes. \"Each Particle of the Water is at length returned to the Sea from whence it came.\" Every path leads back to the ocean."
+    ],
+    "names": [
+     "halley"
+    ]
+   },
+   {
+    "k": "30-01",
+    "page": 30,
+    "lesson": "30.01",
+    "title": "What Factors Determine Weather?",
+    "name": "FitzRoy",
+    "year": "1863",
+    "who": "1863 · FitzRoy",
+    "q": "What factors determine weather?",
+    "work": "FitzRoy: reading the barometer",
+    "photos": [
+     {
+      "img": "images/nc/30-01-fitzroy.jpg",
+      "thumb": "images/nc/30-02-st-30-01.jpg",
+      "cap": "Real page: FitzRoy, 1863 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/30-01-zoom-goes.jpg",
+      "thumb": "images/nc/30-02-st-30-01-0.jpg",
+      "cap": "A storm from space: NOAA, Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/30-01-zoom-storm.jpg",
+      "thumb": "images/nc/30-02-st-30-01-1.jpg",
+      "cap": "A thunderstorm over Kansas: NOAA National Severe Storms Laboratory (Mike Coniglio), Public domain",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/30-01-zoom-hail.jpg",
+      "thumb": "images/nc/30-02-st-30-01-2.jpg",
+      "cap": "Hail on the ground: Karel Štípek, CC0",
+      "tag": "me"
+     },
+     {
+      "img": "images/nc/30-01-zoom-clear.jpg",
+      "thumb": "images/nc/30-02-st-30-01-3.jpg",
+      "cap": "The next day: Yinan Chen, Public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "Found it. \"A rapid and considerable fall is a sign of stormy weather.\" Watch the barometer fall fast in the game below.",
+     "Yes. In winter, a big fall with the thermometer at 30° to 40° means snow. Two tools together make a better forecast than one."
+    ],
+    "names": [
+     "fitzroy"
+    ]
+   },
+   {
+    "k": "30-02",
+    "page": 30,
+    "lesson": "30.02",
+    "title": "Data Task: Weather and Precipitation Evidence",
+    "name": "FitzRoy",
+    "year": "1863",
+    "who": "1863 · FitzRoy, p. 347",
+    "q": "How did FitzRoy warn sailors about storms?",
+    "work": "FitzRoy's storm signals",
+    "photos": [
+     {
+      "img": "images/nc/30-02-fitzroy.jpg",
+      "thumb": "images/nc/30-02-st-30-02.jpg",
+      "cap": "Real page: FitzRoy, 1863 (public domain scan)",
+      "tag": "sci"
+     },
+     {
+      "img": "images/nc/30-02-balloon.jpg",
+      "thumb": "images/nc/30-02-st-30-02-b.jpg",
+      "cap": "Weather balloon launch, Topeka: Stephen Corfidi, NOAA, public domain",
+      "tag": "me"
+     }
+    ],
+    "notes": [
+     "A cone with its point up warns of a gale, at first from the north. Point down: from the south.",
+     "A cone and a drum together mean dangerous winds.",
+     "Today: falling pressure plus high humidity came before every wet day in the data."
+    ],
+    "names": [
+     "fitzroy"
+    ]
+   }
+  ],
+  "gold": {
+   "title": "🏅 Your Notebook Chain is complete",
+   "intro": "Page 30 was the last page. Here is every page in your chain this year.",
+   "mine": "pages saved on this computer"
+  }
+ }
+}
+</script>
+<script src="assets/sparkle/lessons/30-02.js?v=a3bb2e97"></script>
+<script src="assets/sparkle/nc-sparkle.js?v=3b2e6a03"></script>
 </body>
 </html>
