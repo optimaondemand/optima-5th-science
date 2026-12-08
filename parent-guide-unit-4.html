@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 Family Guide · Adaptations, Ecosystems, and Space · 5th Grade Science · Optima Academy Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1C42; --navy2:#1A2D5A; --green:#34B76F; --green-d:#1F7A4A; --mint:#7fe0a8;
+  --ink:#2B1D12; --soft:#5A4D3E; --brown:#7a5a2c; --edge:#E8DDD2; --rule:#dfe9f3; --margin:#f2a7a7;
+  --paper:#FFFDF8; --page:#F4F0EB; --gold:#C9A54A; --gold-bg:#FFF6DF; --red:#C8553D; --blue:#2F6FB5; --sky-bg:#EEF4FB;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--page);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:900px;margin:0 auto;padding:0 0 40px;}
+img{max-width:100%;display:block;}
+h1,h2,h3{margin:0;color:var(--navy);}
+p{margin:0 0 10px;color:var(--soft);}
+p:last-child{margin-bottom:0;}
+b,strong{color:var(--navy);}
+ul{margin:0;padding-left:22px;}
+li{margin:4px 0;color:var(--soft);}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0E1C42 0%,#1A2D5A 60%,#243868 100%);border-bottom:6px solid var(--green);display:grid;grid-template-columns:1.3fr 1fr;color:#fff;}
+.hero-text{padding:24px 26px 24px;}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:14px;}
+.brand span.logo{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.brand span.logo img{width:38px;height:30px;}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:40px;line-height:1.05;color:#fff;margin-bottom:8px;}
+.hero .sub{font-size:17px;color:#DCE6F7;margin-bottom:14px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:rgba(52,183,111,.15);border:1.5px solid rgba(52,183,111,.4);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:800;color:#fff;}
+.print-btn{margin-top:14px;background:var(--mint);color:var(--navy);border:0;border-radius:999px;padding:8px 18px;font:900 15px "Nunito",sans-serif;cursor:pointer;}
+.hero-art{position:relative;min-height:250px;background:#22331f;}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-art .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;font-size:12.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));}
+
+main{padding:4px 20px 0;}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;margin:20px 0 0;box-shadow:0 6px 18px rgba(14,28,66,.18);}
+.note .ico{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(127,224,168,.18);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 0 3px rgba(127,224,168,.35);}
+.note p{color:#E6EEFA;margin:0;}
+.note b{color:#fff;}
+
+.card{background:var(--paper);border:2px solid var(--edge);border-radius:18px;box-shadow:0 2px 12px rgba(43,29,18,.06);margin-top:20px;padding:20px 22px;}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.card-head .ico{font-size:24px;line-height:1;}
+.card-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:29px;line-height:1.1;}
+.card-head .tag{margin-left:auto;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);}
+.kicker{display:block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);}
+.small{font-size:15px;color:#7a6d5e;}
+
+/* How the pages work */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px;}
+.steps div{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;color:var(--soft);}
+.steps b{display:block;font-size:16px;margin-bottom:2px;}
+.howto{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;}
+.howto li{display:flex;gap:10px;margin:0;font-size:16px;line-height:1.5;}
+.howto li>span{flex:none;font-size:20px;line-height:1.3;}
+
+/* Notebook paper */
+.paper{background-color:#fffef9;background-image:repeating-linear-gradient(transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px);border:1px solid var(--edge);border-radius:10px;padding:14px 18px 14px 52px;position:relative;line-height:28px;}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:36px;width:1.5px;background:var(--margin);}
+.paper p{line-height:28px;}
+
+/* Chain strip */
+.chain{display:flex;align-items:stretch;gap:0;margin:14px 0 4px;overflow-x:auto;padding:4px 2px 8px;}
+.link{flex:1 0 150px;background:#fff;border:1.5px solid var(--edge);border-radius:12px;padding:10px 12px;position:relative;}
+.link+.link{margin-left:22px;}
+.link+.link::before{content:"";position:absolute;left:-22px;top:50%;width:22px;height:0;border-top:3px dotted var(--gold);}
+.link .pg{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);}
+.link .who{font-weight:900;color:var(--navy);font-size:15px;line-height:1.3;margin-top:2px;}
+.link .what{font-size:14px;color:var(--soft);line-height:1.35;}
+.link.you{border-color:var(--green);background:#F1FBF5;}
+.link.you .pg{color:var(--green-d);}
+.link.next{border-style:dashed;}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.tools div{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45;color:var(--soft);}
+.tools b{display:block;font-size:16px;}
+
+/* CER */
+.cer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px;}
+.cer div{border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.45;color:var(--soft);border:1px solid var(--edge);background:#fff;}
+.cer .L{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--navy);font-size:17px;margin-bottom:4px;}
+.cer .L i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none;}
+.cer .c i{background:var(--blue);} .cer .e i{background:var(--green);} .cer .r i{background:var(--gold);}
+.example{margin:4px 0 14px;}
+.example p{margin:0;}
+.example .t{font-weight:900;color:var(--navy);}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.box{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;}
+.box h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);margin:0 0 6px;font-family:"Nunito",sans-serif;font-weight:900;}
+.box p,.box li{font-size:15.5px;line-height:1.5;}
+.b-gold{background:var(--gold-bg);border-color:#EED9A5;}
+.b-sky{background:var(--sky-bg);border-color:#CFE0F3;}
+.b-green{background:#EEF8F0;border-color:#CDE9D6;}
+
+/* Lesson cards */
+.lesson{background:var(--paper);border:2px solid var(--edge);border-radius:18px;overflow:hidden;margin-top:20px;box-shadow:0 2px 12px rgba(43,29,18,.06);}
+.lesson .head{background:var(--navy);color:#fff;padding:14px 20px;}
+.lesson .head .k{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:900;}
+.lesson .head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;line-height:1.1;color:#fff;margin-top:4px;}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--navy);padding:0 4px 4px;}
+.strip figure{margin:0;}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1A2D5A;}
+.strip figcaption{font-size:12.5px;line-height:1.3;color:#DCE6F7;padding:5px 6px 3px;}
+.lesson .body{padding:16px 20px 20px;}
+.bq{background:#fff;border:1px solid var(--edge);border-left:5px solid var(--green);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.3;color:var(--navy);font-weight:600;}
+.bq b{display:block;font-family:"Nunito",sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d);font-weight:900;margin-bottom:2px;}
+.lesson h3{font-family:"Nunito",sans-serif;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);font-weight:900;margin:16px 0 6px;}
+.games{list-style:none;padding:0;}
+.games li{margin:6px 0;padding-left:0;}
+.games b{color:var(--navy);}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;}
+.words li{background:#fff;border:1px solid var(--edge);border-radius:999px;padding:3px 12px;font-size:15px;margin:0;font-weight:800;color:var(--green-d);}
+.turnin{list-style:none;padding:0;}
+.turnin li{display:flex;gap:8px;margin:5px 0;font-size:16px;}
+.turnin li::before{content:"☐";color:var(--green-d);font-weight:900;flex:none;}
+.optional{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.optional span{background:var(--sky-bg);border:1px solid #CFE0F3;border-radius:10px;padding:5px 10px;font-size:14.5px;color:var(--navy);font-weight:700;}
+
+/* VR */
+.vr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.vr-opt{border-radius:14px;padding:14px 16px;border:2px solid var(--edge);background:#fff;}
+.vr-opt.field{border-color:var(--gold);background:#FFFBEF;}
+.vr-opt h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;margin-bottom:2px;}
+.vr-opt .time{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin-bottom:8px;display:block;}
+.vr-opt li{font-size:15.5px;line-height:1.5;}
+.vr-opt .pts{margin-top:10px;font-size:14.5px;background:var(--gold-bg);border-radius:10px;padding:8px 10px;color:var(--soft);}
+.plate{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;}
+.plate img{width:100%;border:1px solid var(--edge);border-radius:6px;background:#fff;}
+.plate .cap{font-size:12px;color:#7a6d5e;margin-top:4px;line-height:1.3;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.legend span{font-size:14px;font-weight:800;border-radius:999px;padding:3px 10px;}
+.legend .in{background:#FBE9E5;color:#9A3A26;} .legend .out{background:#E5EEFA;color:#1F4F8A;}
+
+/* Words */
+.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.word{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.45;color:var(--soft);}
+.word b{display:block;font-size:17px;color:var(--navy);}
+.word b small{font-size:12px;font-weight:800;color:var(--brown);letter-spacing:.06em;margin-left:6px;}
+
+.foot{text-align:center;margin:26px 20px 0;font-size:15px;color:#7a6d5e;}
+.foot b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--navy);}
+.credits{margin:18px 20px 0;font-size:13px;color:#7a6d5e;}
+.credits summary{cursor:pointer;font-weight:800;}
+.credits li{font-size:13px;margin:2px 0;color:#7a6d5e;}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;}
+  .hero-art{min-height:190px;order:-1;}
+  .hero h1{font-size:33px;}
+  main{padding:4px 12px 0;}
+  .card{padding:16px 16px;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .howto,.tools,.cer,.twocol,.vr-two,.wordgrid{grid-template-columns:1fr;}
+  .plate{grid-template-columns:96px 1fr;gap:12px;}
+  .lesson .body{padding:14px 16px 18px;}
+  .lesson .head h2{font-size:26px;}
+  .strip figcaption{font-size:11px;}
+  .card-head .tag{margin-left:0;width:100%;}
+  .credits,.foot{margin-left:12px;margin-right:12px;}
+}
+@media print{
+  body{background:#fff;font-size:14.5px;}
+  .print-btn{display:none;}
+  .card,.lesson,.box,.vr-opt{break-inside:avoid;}
+  .hero,.lesson .head,.strip,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .credits[open] summary{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="brand"><span class="logo"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online logo"></span>Family Guide · 5th Grade Science</div>
+    <h1>Unit 4 Family Guide: Adaptations, Ecosystems, and Space</h1>
+    <div class="sub">The Notebook Chain · Pages 20 to 24 · Lessons 20.01 to 24.02 · Weeks 20 to 24</div>
+    <div class="chips"><span class="chip">10 lessons</span><span class="chip">5 VR plates</span><span class="chip">5 weeks</span></div>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  </div>
+  <div class="hero-art">
+    <img src="images/nc/22-01-zoom-milkweed.jpg" alt="An orange and black monarch butterfly on pink milkweed flowers.">
+    <div class="cap">A monarch on milkweed. Unit 4 runs from bones and beaks out to the whole Milky Way.</div>
+  </div>
+</header>
+
+<main>
+
+<div class="note"><div class="ico">📓</div><p><b>Hello, families!</b> Over these five weeks your child asks how living things fit the places they live, and what happens when those places change. They test Galileo’s giant bones and Darwin’s finch beaks, live through an ice storm with 136 sparrows, watch Merian’s caterpillars become butterflies, and follow one carbon atom around a forest. Then the unit turns to the sky, with Galileo’s first look at the Milky Way. Every week your child reads a real scientist’s page, runs the evidence on screen, and writes the next page.</p></div>
+
+<!-- HOW THE PAGES WORK -->
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <p>Each lesson page has four steps, in order. A button at the bottom of each one moves to the next.</p>
+  <div class="steps">
+    <div><b>🌅 Warm-Up</b>A prediction game and the day’s six words</div>
+    <div><b>📖 The Lesson</b>Short parts, each with a game</div>
+    <div><b>🧠 Self-Check</b>Three quick questions, not graded</div>
+    <div><b>✍️ Assignment</b>Written answers, then turn in on Canvas</div>
+  </div>
+  <ul class="howto">
+    <li><span>🎬</span><div><b>An opening film.</b> Each lesson starts with a short film that zooms through real photos and ends on the lesson’s question.</div></li>
+    <li><span>🔊</span><div><b>Listen buttons.</b> A narrator reads short “Listen” cards that explain each step. There is also a Listen button at the top that reads the page aloud, with a speed control.</div></li>
+    <li><span>🎮</span><div><b>A game in every part.</b> Your child taps, drags, sorts, measures and predicts, using real photos and real data.</div></li>
+    <li><span>🔎</span><div><b>Optional extras.</b> Fold-out boxes marked Optional hold real footage, real data and 3D museum objects. They’re for curiosity, not for a grade.</div></li>
+    <li><span>📋</span><div><b>Everything is gathered at the end.</b> The Assignment collects your child’s typed answers in one box, ready for Canvas.</div></li>
+    <li><span>📓</span><div><b>A notebook page to keep.</b> The “Download my notebook page” button makes a printable page with your child’s answers, photos and sketch.</div></li>
+  </ul>
+  <p class="small" style="margin-top:12px">Handy to have nearby: a pencil and colored pencils. A few lessons have optional hands-on tests with kitchen things; they’re listed under “Try at home” below.</p>
+</section>
+
+<!-- NOTEBOOK CHAIN -->
+<section class="card">
+  <div class="card-head"><span class="ico">🔗</span><h2>The Notebook Chain</h2><span class="tag">How 5th Grade Science works this year</span></div>
+  <div class="paper">
+    <p>Every page in the Notebook Chain was written by a scientist who tested an idea. Scientists build on each other’s notebooks: one writes a page, and the next one picks up where it left off. Each week your child reads a real page, checks the evidence, and then <b>adds a page of their own</b>. Over the year the chain grows to 30 pages. Day 1 and Day 2 of each week share one page number.</p>
+  </div>
+  <div class="chain" aria-label="The Notebook Chain in this unit">
+    <div class="link"><div class="pg">Page 19</div><div class="who">Last unit</div><div class="what">Body systems</div></div>
+    <div class="link you"><div class="pg">Page 20</div><div class="who">1638 · Galileo</div><div class="what">Why does a giant need fat bones?</div></div>
+    <div class="link you"><div class="pg">Page 21</div><div class="who">1899 · Bumpus</div><div class="what">Who survives when the storm comes?</div></div>
+    <div class="link you"><div class="pg">Page 22</div><div class="who">1705 · Merian</div><div class="what">How does a caterpillar become a butterfly?</div></div>
+    <div class="link you"><div class="pg">Page 23</div><div class="who">1881 · Darwin</div><div class="what">Where does dead matter go?</div></div>
+    <div class="link you"><div class="pg">Page 24</div><div class="who">1610 · Galileo</div><div class="what">What is the Milky Way made of?</div></div>
+    <div class="link next"><div class="pg">Page 25 · Next</div><div class="who">1698 · Huygens</div><div class="what">Why does the Sun look brighter than other stars?</div></div>
+  </div>
+  <p>In Part C of each Assignment, your child writes the next page: what the scientist did well, what they missed, or what your child found out. The chain at the bottom of the lesson shows where your child’s page fits.</p>
+  <div class="tools">
+    <div><b>🖍 Highlight</b>Select words on the page and they turn yellow.</div>
+    <div><b>✏️ Sketch</b>Draw a quick sketch. It prints on the notebook page.</div>
+    <div><b>📷 Snap</b>Drag a box around part of the page to “photograph” it. Each lesson has a photo hunt of four things to snap.</div>
+  </div>
+</section>
+
+<!-- WEEK 20 -->
+<section class="lesson" id="week-20">
+  <div class="head"><span class="k">Page 20 · Week 20 · Lessons 20.01 and 20.02 · VR Plate 20</span><h2>Galileo’s Giant and Darwin’s Finches</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/20-01-galileo.jpg" alt="Two printed pages in Italian from 1638, with a drawing of a small bone and a much fatter one" style="object-position:50% 30%" loading="lazy"><figcaption>Galileo’s real pages, printed in 1638</figcaption></figure>
+    <figure><img src="images/nc/20-02-darwin.jpg" alt="Printed pages from 1845 with drawings of four finch heads" style="object-position:50% 70%" loading="lazy"><figcaption>Darwin’s finch drawings, printed in 1845</figcaption></figure>
+    <figure><img src="images/nc/20-02-zoom-finch.jpg" alt="A small dark finch standing on the ground" style="object-position:50% 40%" loading="lazy"><figcaption>A medium ground finch hunting for seeds</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 20.01 · How Do Structures Help Organisms Survive?</b>How can a plant and an animal solve the very same survival problem with completely different body parts?</p>
+      <p class="bq"><b>Day 2 · 20.02 · Investigation: Structure and Function Comparison</b>Why do birds have so many different beak shapes? Can a beak’s shape decide what a bird is able to eat?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Galileo Galilei</b> is famous for the stars, but in his last book (1638) he asked what happens to bones when an animal gets much bigger. He drew a bone three times longer that also had to be much fatter, and noticed that hollow shapes, like bird bones and straw, are strong but light. On Day 2 your child meets <b>Charles Darwin</b>, who visited the Galápagos Islands at 26, in 1835. Ten years later he printed drawings of finches whose beaks change in steps, from deep seed-crackers to thin insect-pickers.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Bones and stems.</b> Stack weights on a solid rod and a hollow tube made of the same amount of material (the tube held 3 to 4 times as many). Grow the giant: a leg bone 3 times longer had to be about 5 times thicker. Match plant and animal parts that do the same job, like a rose’s prickles and a porcupine’s quills, and read how an animal lived from its skull, clue by clue.</li>
+      <li><b>Day 2 · Beaks are tools.</b> Measure Darwin’s finch drawings with a caliper, match six real beaks to kitchen tools, and spot the unfair test plans. Then the beak test: a spoon, tweezers and a clothespin are the beaks, beans and rice are the food, six 30-second trials. (There is an on-screen version too.)</li>
+      <li><b>VR · Plate 20, Galileo’s Giant.</b> Your child builds Galileo’s test with a rat, a dog and an elephant, and leg bones from thin to very thick.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Every structure has a function: a stem or a skeleton holds a body up, and bark or a shell protects it.</li>
+      <li>Plants and animals can solve the same problem with very different parts.</li>
+      <li>A bigger animal needs much thicker bones, not just longer ones.</li>
+      <li>A beak’s shape decides what a bird can eat, and a fair test changes only one thing at a time.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 Ducklings on the move</span><span>📈 How much of an animal is bone?</span><span>🗄️ A dinosaur’s thigh bone (3D)</span><span>🎬 A heron goes fishing</span><span>📈 Finch beaks before and after a drought</span><span>🗄️ Archaeopteryx, an early bird with teeth (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>structure</li><li>function</li><li>stem</li><li>skeleton</li><li>protection</li><li>survive</li><li>beak</li><li>fair test</li><li>data</li><li>environment</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Why does an elephant need much thicker legs than a dog?” (Listen for: a bigger animal is much heavier, so its bones must get much thicker, not just longer. In the lesson, a bone 3 times longer had to be about 5 times thicker.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Run the beak test together: a spoon, tweezers and a clothespin, a pile of dry beans and a pile of rice, 30 seconds each, one hand. Which “beak” wins with beans? Is it the same one that wins with rice? (Don’t eat the test food, and keep beans away from little ones.)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 21 -->
+<section class="lesson" id="week-21">
+  <div class="head"><span class="k">Page 21 · Week 21 · Lessons 21.01 and 21.02 · VR Plate 21</span><h2>The Storm, the Sparrows and the Drought</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/21-01-bumpus.jpg" alt="Two printed pages from an 1899 science lecture" style="object-position:50% 25%" loading="lazy"><figcaption>Bumpus’s real lecture, printed in 1899</figcaption></figure>
+    <figure><img src="images/nc/21-01-zoom-flock.jpg" alt="A row of house sparrows on a snowy ledge" style="object-position:50% 50%" loading="lazy"><figcaption>House sparrows on a snowy ledge</figcaption></figure>
+    <figure><img src="images/nc/21-01-mead-pair.jpg" alt="Two satellite photos of the same lake, the second one much smaller" style="object-position:50% 50%" loading="lazy"><figcaption>The same lake, 22 years apart (NASA)</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 21.01 · How Do Organisms Respond When Environments Change?</b>When an environment changes, why do some organisms survive while others don’t?</p>
+      <p class="bq"><b>Day 2 · 21.02 · Data Task: Survival in a Changing Environment</b>When a drought hit a tiny island, which birds survived? And did the survivors’ beaks really change?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Hermon Bumpus</b> worked at Brown University. On February 1, 1898, after an ice storm, 136 stunned house sparrows were carried into his lab. Seventy-two revived and 64 died. Bumpus measured every bird, living and dead, and found the difference was in their bodies, not luck. On Day 2 the scene moves to Daphne Major, a tiny Galápagos island, where only about 24 mm of rain (less than an inch) fell in the 1977 rainy season.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Who makes it?</b> Guess which sparrows survived the storm. Run a northern pond through deep winter: the goose leaves, the bear sleeps off its fat, the wood frog freezes nearly solid. Be the storm for a model flock of 10 sparrows. Then drain a pond and tag each living thing: move away, stay and cope, or can’t cope.</li>
+      <li><b>Day 2 · The drought in numbers.</b> Turn the year month by month and watch rain, seeds and finches change together. Follow one banded finch and measure its beak four times (it never changes). Then paint the percents on a 100-square grid: large beaks went from 10% of the flock to 50%, small beaks from 60% to 15%.</li>
+      <li><b>VR · Plate 21, Move, Cope or Can’t Cope.</b> Your child builds a winter pond where each living thing moves, copes or can’t cope.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>When an environment changes, living things move away, stay and cope, or don’t survive.</li>
+      <li>Small differences between individuals (variation) can decide who survives.</li>
+      <li>No bird changed its own body. The flock changed because the survivors had the chicks.</li>
+      <li>Percents let you compare groups of different sizes.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 A lake disappears in 40 years</span><span>📈 The Arctic’s summer ice, measured for 46 years</span><span>🗄️ A giant that didn’t make it (3D)</span><span>🎬 Warm water arrives around the Galápagos</span><span>📈 Bumpus’s real sparrows: who lived, by weight</span><span>🗄️ A cactus built for drought (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>environment</li><li>change</li><li>survive</li><li>variation</li><li>migrate</li><li>adaptation</li><li>population</li><li>trait</li><li>drought</li><li>percent</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“During the drought, did the finches’ beaks grow bigger?” (Listen for: no. Each bird kept the same beak. More of the large-beaked birds survived, so their share of the flock went up, from 10% to 50%.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Collect ten leaves from the same tree or bush and line them up from shortest to longest. Same kind of plant, and still no two match. That’s variation, the “backup plan” from Part 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 22 -->
+<section class="lesson" id="week-22">
+  <div class="head"><span class="k">Page 22 · Week 22 · Lessons 22.01 and 22.02 · VR Plate 22</span><h2>Merian’s Butterflies and the Two Foxes</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/22-01-merian.jpg" alt="An old printed page in Dutch from 1705" style="object-position:50% 20%" loading="lazy"><figcaption>Merian’s real book, printed in 1705</figcaption></figure>
+    <figure><img src="images/nc/22-02-merian.jpg" alt="An old color plate of ants, spiders and hummingbirds on a guava branch" style="object-position:50% 75%" loading="lazy"><figcaption>Merian’s plate 18: ants, spiders and hummingbirds</figcaption></figure>
+    <figure><img src="images/nc/22-01-zoom-cluster.jpg" alt="Thousands of orange monarch butterflies covering fir tree trunks" style="object-position:50% 50%" loading="lazy"><figcaption>Monarchs spending the winter in Mexico</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 22.01 · How Do Adaptations Help Plants and Animals Survive?</b>What makes a living thing so well suited to the place where it lives?</p>
+      <p class="bq"><b>Day 2 · 22.02 · Investigation: Adaptation Comparison</b>Would an adaptation that helps in one place help in the other?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p>Three hundred years ago, many people believed insects just appeared out of mud. <b>Maria Sibylla Merian</b> didn’t. She raised caterpillars herself and painted every stage on the plant it eats. She sailed to Suriname, in South America, in 1699 and stayed until 1701. In 1705 she printed a book of 60 copper plates. On Day 2 your child turns to her plate 18, with spiders, ants and hummingbirds on one guava branch.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Three kinds of adaptations.</b> Find a butterfly hiding on a forest floor. Slide a snowshoe hare through the year and watch its coat turn white, then brown. Run a beach of sea turtle hatchlings at night with the lights off, then on. Then look at monarchs through three lenses: body, action and timing.</li>
+      <li><b>Day 2 · Desert or Arctic?</b> Swap a fennec fox and an arctic fox into each other’s homes and predict what happens. Build a fox from parts, then move it. Run the blubber glove test: a real lab with shortening, zip bags and ice water (or a model, with no materials). Then fill a desert versus Arctic grid.</li>
+      <li><b>VR · Plate 22, Three Lenses on One Beach.</b> Your child builds three adaptation zones on a beach (body, action and timing) with a camel, sea turtles, a tortoise and monarchs.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Adaptations can be a body part (physical), something an animal does (behavioral), or the timing of its life cycle.</li>
+      <li>Many behaviors are inborn. Sea turtle hatchlings crawl toward the brightest horizon, and nobody teaches them.</li>
+      <li>An adaptation that helps in one place can hurt in another: a fennec fox’s huge ears let heat escape, an arctic fox’s small ears hold it in.</li>
+      <li>Fur and blubber are insulation. And a desert is not always hot: Death Valley’s December nights drop to about 41 °F.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 A monarch leaves its chrysalis</span><span>📈 How many monarchs make it to Mexico?</span><span>🗄️ Young for years, grown-up for days (3D)</span><span>🎬 An arctic fox in its winter coat</span><span>📈 Is the desert always hot?</span><span>🗄️ Camel feet, found in North America (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>adaptation</li><li>physical</li><li>behavioral</li><li>life cycle</li><li>environment</li><li>survive</li><li>blubber</li><li>insulation</li><li>desert</li><li>Arctic</li><li>camouflage</li><li>trial</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Would an arctic fox do well in the desert?” (Listen for: no. Its small ears and thick coat hold heat in, so it would overheat. The fennec fox’s huge ears let heat escape.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Try the blubber glove test together. Scoop about a cup of shortening into a zip bag, push a second bag inside and zip them together. Time how long a hand lasts in ice water with a plain two-bag glove, then with the blubber glove. (An adult helps with the ice water. Take your hand out the moment it hurts, and never keep it in longer than 60 seconds.)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 23 -->
+<section class="lesson" id="week-23">
+  <div class="head"><span class="k">Page 23 · Week 23 · Lessons 23.01 and 23.02 · VR Plate 23</span><h2>Darwin’s Worms and the Sealed Jar</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/23-01-darwin.jpg" alt="The title page and first page of Darwin’s 1881 book about worms" style="object-position:50% 35%" loading="lazy"><figcaption>Darwin’s last book, about worms (1881)</figcaption></figure>
+    <figure><img src="images/nc/23-01-figure.jpg" alt="Orange mushrooms growing on a rotting log" style="object-position:50% 50%" loading="lazy"><figcaption>Mushrooms at work on a rotting log</figcaption></figure>
+    <figure><img src="images/nc/23-02-bottle.jpg" alt="A green plant growing inside a sealed glass bottle" style="object-position:50% 50%" loading="lazy"><figcaption>A sealed bottle garden</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 23.01 · How Does Matter Move Through Ecosystems?</b>An oak tree drops 100,000 leaves every fall. Where does all that matter go?</p>
+      <p class="bq"><b>Day 2 · 23.02 · Model: Ecosystem Matter Cycle</b>A jar of plants can stay sealed for years and stay alive. How can its matter keep going around?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Charles Darwin</b> is back, with the last book he ever wrote (1881). He spent more than forty years watching earthworms. He saw them drag leaves into their tunnels, eat them, and leave fine, dark soil behind. He once counted seventeen leaf stalks sticking out of a single worm hole.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Where does dead matter go?</b> Predict where a rotting log’s matter goes. Run one pulse through two tracks and see that matter cycles but energy doesn’t. Build the matter cycle ring. Then follow one carbon atom from a fallen leaf, to a mushroom, to the soil, to a new plant.</li>
+      <li><b>Day 2 · A sealed world.</b> Choose what to seal in a jar so it stays alive. Turn Darwin’s words into arrows in a model. Split a rotting leaf into 10 blocks and send each one where it really went. Grow an oak for four years and find out what it’s made of. Then build a sealed jar world and run it for 50 years.</li>
+      <li><b>VR · Plate 23, The Matter Loop.</b> Your child builds a loop that moves matter from a fern to a deer to the decomposers and back.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Matter cycles around an ecosystem: from plants, to animals, to decomposers, and back to the soil. None of it vanishes.</li>
+      <li>Decomposers (fungi and bacteria) break dead matter down and return nutrients to the soil. A teaspoon of forest soil holds billions of bacteria.</li>
+      <li>Energy is different: it flows one way from the Sun, so new sunlight is needed every day.</li>
+      <li>Every model leaves something out. A good scientist says what.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 Watch a strawberry get recycled</span><span>📈 Watch a leaf disappear</span><span>🗄️ A beetle that eats dead wood (3D)</span><span>🎬 Watch an earthworm move</span><span>📈 A giant sealed world that ran short of air</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>ecosystem</li><li>producer</li><li>consumer</li><li>decomposer</li><li>matter cycle</li><li>nutrient</li><li>model</li><li>arrow</li><li>limit</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“When a log rots away, where does it go?” (Listen for: it doesn’t vanish. Fungi and bacteria break it down, and its matter goes into the soil, the air and new living things.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Lift a fallen log or a pile of old leaves together and look underneath. Count the recyclers: worms, pill bugs, mushrooms, white fungal threads. (Look, don’t touch the mushrooms, and wash hands afterward.)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 24 -->
+<section class="lesson" id="week-24">
+  <div class="head"><span class="k">Page 24 · Week 24 · Lessons 24.01 and 24.02 · VR Plate 24</span><h2>Galileo’s Telescope and Our Place in the Milky Way</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/24-01-galileo.jpg" alt="Two printed pages in Latin from 1610 with star drawings" style="object-position:50% 40%" loading="lazy"><figcaption>Galileo’s real pages, printed in 1610</figcaption></figure>
+    <figure><img src="images/nc/24-01-dunes.jpg" alt="The Milky Way over sand dunes at night" style="object-position:50% 40%" loading="lazy"><figcaption>The Milky Way over Great Sand Dunes (NPS)</figcaption></figure>
+    <figure><img src="images/nc/24-02-galileo.jpg" alt="Two printed pages from 1610 with small drawings of Jupiter and its moons" style="object-position:50% 40%" loading="lazy"><figcaption>Galileo’s drawings of Jupiter’s moons</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 24.01 · What Is a Galaxy?</b>On a dark night, a pale band of light stretches across the sky. What is it, and why do we see it from inside?</p>
+      <p class="bq"><b>Day 2 · 24.02 · Model: Our Place in the Milky Way</b>No camera has ever left the Milky Way. How can we make a model that shows where we live inside it?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p>In 1610, <b>Galileo</b> pointed one of the first telescopes at the night sky. The milky glow, he wrote, is nothing but a crowd of countless stars. In one cloudy patch he counted twenty-one. On Day 2 he watches Jupiter night after night. Its moons always look like dots in a line, and he works out that they circle Jupiter and we see their circles from the side.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · What is the glow?</b> Dim the city lights over a real night sky. Drag a telescope lens over the band and watch the glow break into stars. Find the one dot in an evening sky that isn’t a star. Tilt a galaxy model to see why it looks like a band. Then nest the boxes from Earth out to the galaxy.</li>
+      <li><b>Day 2 · Where are we?</b> Pin “You are here” on a map of the Milky Way. Turn Jupiter’s moons from a top view to a side view. Count the stars in small squares of real Hubble photos: crowded toward the center, nearly empty looking out. Sort real photos from models, then build a Milky Way model.</li>
+      <li><b>VR · Plate 24, Our Cosmic Address.</b> Your child builds our cosmic address, from Earth out to the Milky Way, each part inside a bigger one.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>A galaxy is a huge group of stars, gas and dust held together by gravity. The Sun is one of hundreds of billions of stars in the Milky Way.</li>
+      <li>We live inside the Milky Way’s flat disk, so we see it edge-on, as a band across the sky.</li>
+      <li>Our Sun is about 26,000 light-years from the center, about halfway out. One lap around the center takes about 230 million years.</li>
+      <li>No camera has ever left our galaxy, so every top view of it is a model built from measurements.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 Fly from our sky to Andromeda</span><span>📈 How many stars can you see?</span><span>🎬 Watch stars race around the center</span><span>📈 How far is the Sun from the center?</span><span>🗄️ The telescope that mapped our galaxy’s arms (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>galaxy</li><li>Milky Way</li><li>star</li><li>solar system</li><li>planet</li><li>orbit</li><li>model</li><li>spiral arm</li><li>galactic center</li><li>location</li><li>limit</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“If the Milky Way is a spiral, why does it look like a stripe across the sky?” (Listen for: we live inside its flat disk, so we see it from the edge, like a dinner plate seen from the side.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Write your family’s cosmic address together, smallest to biggest: your street, your town, your state, your country, Earth, the solar system, the Milky Way. On a clear, dark night, look for the pale band.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TURN IN -->
+<section class="card">
+  <div class="card-head"><span class="ico">✍️</span><h2>What Your Child Turns In</h2><span class="tag">Each lesson</span></div>
+  <ul class="turnin">
+    <li>Warm-Up: the prediction and at least one reason.</li>
+    <li>Part B: two questions, in complete sentences.</li>
+    <li>Part C: the notebook page (two short boxes).</li>
+    <li>C-E-R: a claim, at least two pieces of evidence, and reasoning.</li>
+  </ul>
+  <p class="small" style="margin-top:10px">Some lessons add one more piece, like a filled data table or a finished game. The checklist at the bottom of each Assignment lists exactly what that lesson needs.</p>
+  <div class="box b-sky" style="margin-top:12px"><h3>📝 Each unit ends with a short quiz</h3><p>Quick questions on the unit’s big ideas. The dinner questions and the “What your child learns” lists in this guide are good practice.</p></div>
+</section>
+
+<!-- CER -->
+<section class="card">
+  <div class="card-head"><span class="ico">⚖️</span><h2>Claim, Evidence, Reasoning in Plain Words</h2><span class="tag">The writing task in most lessons</span></div>
+  <p>Most lessons end the same way: your child writes a short scientific argument, 4 to 6 sentences. In science, an argument isn’t a fight. It’s a claim backed by evidence that anyone can check. It has three parts:</p>
+  <div class="cer">
+    <div class="c"><span class="L"><i>C</i>Claim</span>What you think is true. One clear sentence that answers the question.</div>
+    <div class="e"><span class="L"><i>E</i>Evidence</span>The facts that support it: data or observations anyone could check. At least two pieces.</div>
+    <div class="r"><span class="L"><i>R</i>Reasoning</span>Why the evidence proves the claim. It connects the dots.</div>
+  </div>
+  <p style="margin-top:12px">A <b>“Plan before you write”</b> box helps: your child taps evidence cards from the lesson to add them to the Evidence box, then writes the claim and reasoning in their own words. There are no sentence starters.</p>
+  <p class="small">A helpful question at home: “What’s your evidence?” Numbers from the games make the strongest evidence.</p>
+</section>
+
+<!-- VR -->
+<section class="card">
+  <div class="card-head"><span class="ico">🥽</span><h2>VR Days: a Field Plate Every Week</h2><span class="tag">One plate per week</span></div>
+  <p>Old science books had <b>plates</b>: full pages of pictures that showed an experiment. Each VR day opens on a real page from the week’s scientist. Then your child makes a plate of their own that shows what they learned, and it is bound into their Notebook Chain.</p>
+  <div class="vr-two">
+    <div class="vr-opt field">
+      <h3>🥽 Field Plate (VR)</h3><span class="time">With a headset · about 15 minutes</span>
+      <ul>
+        <li>In the headset, your child builds the plate with 3D models, like a weather station or a loop of living things.</li>
+        <li>They take one photo of the finished plate, or one video of 30 seconds or less where they say 2 sentences about it.</li>
+        <li>The VR page lists exactly what the photo must show.</li>
+      </ul>
+    </div>
+    <div class="vr-opt">
+      <h3>🖥️ Desk Plate</h3><span class="time">No headset · about 20 minutes</span>
+      <ul>
+        <li>On the computer, a quick game first: find the odd one out, put changes in order, or match pairs.</li>
+        <li>Then your child builds the plate in words, model by model: where each piece goes and what it stands for.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wordgrid" style="margin-top:12px"><div class="word"><b>Plate 20<small>Week 20</small></b>Galileo’s Giant</div><div class="word"><b>Plate 21<small>Week 21</small></b>Move, Cope or Can’t Cope</div><div class="word"><b>Plate 22<small>Week 22</small></b>Three Lenses on One Beach</div><div class="word"><b>Plate 23<small>Week 23</small></b>The Matter Loop</div><div class="word"><b>Plate 24<small>Week 24</small></b>Our Cosmic Address</div></div>
+  <div class="box b-gold" style="margin-top:12px"><h3>Ask after VR day</h3><p>“Walk me through your plate. What does each piece stand for?”</p></div>
+</section>
+
+<!-- WORDS -->
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>The Unit’s Words</h2></div>
+  <div class="wordgrid">
+    <div class="word"><b>Structure<small>20.01 · 20.02</small></b>A body part of a plant or animal, like a stem, a root, a bone, or fur.</div>
+    <div class="word"><b>Function<small>20.01 · 20.02</small></b>The job a structure does. A stem’s function is to hold the plant up.</div>
+    <div class="word"><b>Stem<small>20.01</small></b>The part of a plant that holds it up and carries water and food between the roots and leaves.</div>
+    <div class="word"><b>Skeleton<small>20.01</small></b>An animal’s frame of bones. It holds the body up, protects soft parts, and helps it move.</div>
+    <div class="word"><b>Protection<small>20.01</small></b>Keeping safe from harm. Bark protects a tree. A shell protects a turtle.</div>
+    <div class="word"><b>Survive<small>20.01 · 21.01 · 21.02 · 22.01</small></b>To stay alive long enough to grow and have young.</div>
+    <div class="word"><b>Beak<small>20.02</small></b>The hard mouth part of a bird. Its shape decides what foods the bird can eat.</div>
+    <div class="word"><b>Fair test<small>20.02</small></b>A test where you change only one thing and keep everything else the same.</div>
+    <div class="word"><b>Data<small>20.02</small></b>Numbers and facts you collect during a test. Data helps you compare results.</div>
+    <div class="word"><b>Environment<small>20.02 · 21.01 · 22.01</small></b>The place where an organism lives, including its food, water, and weather.</div>
+    <div class="word"><b>Change<small>21.01</small></b>When something becomes different. Environments can change fast, like a storm, or slowly, like a warming climate.</div>
+    <div class="word"><b>Variation<small>21.01 · 21.02</small></b>Small differences between individuals of the same species. One sparrow may be a little lighter than another.</div>
+    <div class="word"><b>Migrate<small>21.01</small></b>To move to a new place. Many birds migrate south in winter to find food.</div>
+    <div class="word"><b>Adaptation<small>21.01 · 22.01</small></b>A trait that helps an organism survive in its environment. It can be a body part or a behavior.</div>
+    <div class="word"><b>Population<small>21.02</small></b>All the members of one species living in one place.</div>
+    <div class="word"><b>Trait<small>21.02</small></b>A feature an organism is born with, like beak size or fur color.</div>
+    <div class="word"><b>Drought<small>21.02</small></b>A long time with much less rain than usual. Plants and food become scarce.</div>
+    <div class="word"><b>Percent<small>21.02</small></b>A part out of 100. 50 percent means half.</div>
+    <div class="word"><b>Physical<small>22.01</small></b>Part of the body. Thick fur, sharp claws, big ears and deep roots are physical adaptations.</div>
+    <div class="word"><b>Behavioral<small>22.01</small></b>Something a living thing does. Migrating, hibernating and building a nest are behavioral adaptations.</div>
+    <div class="word"><b>Life cycle<small>22.01</small></b>The stages a living thing goes through, from start to finish. Egg, caterpillar, chrysalis, butterfly is one life cycle.</div>
+    <div class="word"><b>Blubber<small>22.02</small></b>A thick layer of fat under the skin of whales, seals, and polar bears. It holds in body heat.</div>
+    <div class="word"><b>Insulation<small>22.02</small></b>Material that slows heat from moving, like a coat or a blanket. Fur and blubber are kinds of insulation.</div>
+    <div class="word"><b>Desert<small>22.02</small></b>A very dry place with little rain. Many deserts are hot during the day and cold at night.</div>
+    <div class="word"><b>Arctic<small>22.02</small></b>The icy, very cold region around the North Pole.</div>
+    <div class="word"><b>Camouflage<small>22.02</small></b>Colors or patterns that help an animal blend in with its surroundings.</div>
+    <div class="word"><b>Trial<small>22.02</small></b>One run of a test. Scientists do several trials and compare them.</div>
+    <div class="word"><b>Ecosystem<small>23.01</small></b>All the living things in an area plus their surroundings. A forest, a pond, or a desert is an ecosystem.</div>
+    <div class="word"><b>Producer<small>23.01 · 23.02</small></b>A living thing that makes its own food from sunlight, air, and water. Plants are producers.</div>
+    <div class="word"><b>Consumer<small>23.01 · 23.02</small></b>A living thing that eats other living things to get matter and energy. Animals are consumers.</div>
+    <div class="word"><b>Decomposer<small>23.01 · 23.02</small></b>A living thing that breaks down dead matter. Fungi (mushrooms) and bacteria are decomposers.</div>
+    <div class="word"><b>Matter cycle<small>23.01</small></b>The path matter takes: soil, to plants, to animals, to decomposers, and back to soil, over and over.</div>
+    <div class="word"><b>Nutrient<small>23.01</small></b>A substance living things need to grow. Decomposers release nutrients back into the soil.</div>
+    <div class="word"><b>Model<small>23.02 · 24.02</small></b>A diagram that shows how something works. Today: how matter cycles through an ecosystem.</div>
+    <div class="word"><b>Arrow<small>23.02</small></b>In a model, shows the direction matter flows from one part to the next.</div>
+    <div class="word"><b>Limit<small>23.02 · 24.02</small></b>Something a model leaves out. Every model is a simplification of real life.</div>
+    <div class="word"><b>Galaxy<small>24.01 · 24.02</small></b>A huge group of stars, gas, dust, and orbiting objects, held together by gravity. Galaxies hold billions of stars.</div>
+    <div class="word"><b>Milky Way<small>24.01</small></b>Our home galaxy. Has a spiral shape and contains hundreds of billions of stars, including our Sun.</div>
+    <div class="word"><b>Star<small>24.01</small></b>A giant ball of hot, glowing gas. The Sun is a star. So is every twinkling light you see at night.</div>
+    <div class="word"><b>Solar system<small>24.01</small></b>A star plus everything that orbits it: planets, moons, asteroids, comets. Our solar system has the Sun in the middle.</div>
+    <div class="word"><b>Planet<small>24.01</small></b>A large object that orbits a star. Earth is a planet. So are Mars, Jupiter, and Saturn.</div>
+    <div class="word"><b>Orbit<small>24.01</small></b>A curved path one object travels around another. Planets orbit the Sun. The Sun orbits the center of the Milky Way.</div>
+    <div class="word"><b>Spiral arm<small>24.02</small></b>One of the curved arms of stars that wrap around a spiral galaxy’s center.</div>
+    <div class="word"><b>Galactic center<small>24.02</small></b>The bright middle of a galaxy, where stars are most crowded.</div>
+    <div class="word"><b>Location<small>24.02</small></b>Where something is. Our Sun is about 26,000 light-years from the galactic center, about halfway out.</div>
+  </div>
+</section>
+
+<!-- HOW TO HELP -->
+<section class="card">
+  <div class="card-head"><span class="ico">🤝</span><h2>How to Help (Without Doing It for Them)</h2></div>
+  <div class="twocol">
+    <div class="box b-green"><h3>Try this</h3><ul>
+      <li>Ask “What’s your evidence?” or “What in the lesson shows that?”</li>
+      <li>Have your child explain a game out loud before writing about it.</li>
+      <li>Use the dinner questions above. Talking first makes the writing easier.</li>
+      <li>Let them make the Warm-Up prediction on their own. A wrong guess is fine. They check it against the evidence later.</li>
+    </ul></div>
+    <div class="box"><h3>Try to avoid</h3><ul>
+      <li>Wording answers for them. Teachers need to see your child’s own thinking.</li>
+      <li>Looking up answers online. The questions ask for evidence from the lesson.</li>
+    </ul></div>
+  </div>
+</section>
+
+<p class="foot"><b>Next unit: Page 25</b>1698 · Christiaan Huygens: Why does the Sun look brighter than other stars?<br>Optima Academy Online · 5th Grade Science · Unit 4 Family Guide · Questions? Reach out to your child’s teacher anytime.</p>
+
+<details class="credits"><summary>Photo credits</summary><ul>
+  <li>Monarch on showy milkweed: U.S. Fish and Wildlife Service, public domain.</li>
+  <li>Galileo Galilei, Discorsi e dimostrazioni matematiche intorno à due nuove scienze (Leiden, 1638), pages 129 and 147, scan from Google Books via Wikimedia Commons (public domain).</li>
+  <li>Charles Darwin, Journal of Researches into the Natural History and Geology of the Countries Visited during the Voyage of H.M.S. Beagle, 2nd edition (London: John Murray, 1845), pages 379 and 380, scan from the Wellcome Collection via the Internet Archive (public domain).</li>
+  <li>Medium ground finch: Andrew Katsis, Wikimedia Commons, CC BY 4.0.</li>
+  <li>Hermon C. Bumpus, 'The Elimination of the Unfit as Illustrated by the Introduced Sparrow', Biological Lectures from the Marine Biological Laboratory, Wood's Hole, 1898 session (Boston: Ginn &amp; Company, 1899), pages 209 and 217. Scan from the Internet Archive (public domain).</li>
+  <li>House sparrows on a snowy ledge: Andrey, Wikimedia Commons, CC BY 2.0.</li>
+  <li>The same lake, 22 years apart: NASA Earth Observatory / Landsat, public domain.</li>
+  <li>Maria Sibylla Merian, Metamorphosis insectorum Surinamensium, the edition printed in Amsterdam in 1705: the first page of her letter 'Aan den Leezer' (To the Reader) and plate 9. Scan: Smithsonian Libraries, via the Internet Archive (public domain).</li>
+  <li>Maria Sibylla Merian, Metamorphosis insectorum Surinamensium (Amsterdam, 1705): the description page and plate 18. Scan: Smithsonian Libraries, via the Internet Archive (public domain).</li>
+  <li>Monarchs at Sierra Chincua, Mexico: Alejandro Linares Garcia, Wikimedia Commons, CC BY-SA 4.0.</li>
+  <li>Charles Darwin, The Formation of Vegetable Mould, through the Action of Worms (London: John Murray, 1881), p. 1. Internet Archive. Public domain.</li>
+  <li>Mushrooms on a rotting log: Krishna K. Sah, Wikimedia Commons, CC0.</li>
+  <li>Sealed bottle garden: Beeblebrox, Wikimedia Commons, CC BY-SA 4.0.</li>
+  <li>Galileo Galilei, Sidereus Nuncius (Venice, 1610), unnumbered leaves [16a] verso and [16b] recto. Smithsonian Libraries copy, via the Internet Archive; not in copyright.</li>
+  <li>Milky Way over Great Sand Dunes: NPS/Patrick Myers, public domain.</li>
+  <li>Galileo Galilei, Sidereus Nuncius (Venice, 1610), leaves 17 verso and 18 recto. Smithsonian Libraries copy, via the Internet Archive; not in copyright.</li>
+</ul></details>
+
+</main>
+</div>
+</body>
+</html>

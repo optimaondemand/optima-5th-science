@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 Family Guide · Earth, Space, and Our Resources · 5th Grade Science · Optima Academy Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1C42; --navy2:#1A2D5A; --green:#34B76F; --green-d:#1F7A4A; --mint:#7fe0a8;
+  --ink:#2B1D12; --soft:#5A4D3E; --brown:#7a5a2c; --edge:#E8DDD2; --rule:#dfe9f3; --margin:#f2a7a7;
+  --paper:#FFFDF8; --page:#F4F0EB; --gold:#C9A54A; --gold-bg:#FFF6DF; --red:#C8553D; --blue:#2F6FB5; --sky-bg:#EEF4FB;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--page);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:900px;margin:0 auto;padding:0 0 40px;}
+img{max-width:100%;display:block;}
+h1,h2,h3{margin:0;color:var(--navy);}
+p{margin:0 0 10px;color:var(--soft);}
+p:last-child{margin-bottom:0;}
+b,strong{color:var(--navy);}
+ul{margin:0;padding-left:22px;}
+li{margin:4px 0;color:var(--soft);}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0E1C42 0%,#1A2D5A 60%,#243868 100%);border-bottom:6px solid var(--green);display:grid;grid-template-columns:1.3fr 1fr;color:#fff;}
+.hero-text{padding:24px 26px 24px;}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:14px;}
+.brand span.logo{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.brand span.logo img{width:38px;height:30px;}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:40px;line-height:1.05;color:#fff;margin-bottom:8px;}
+.hero .sub{font-size:17px;color:#DCE6F7;margin-bottom:14px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:rgba(52,183,111,.15);border:1.5px solid rgba(52,183,111,.4);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:800;color:#fff;}
+.print-btn{margin-top:14px;background:var(--mint);color:var(--navy);border:0;border-radius:999px;padding:8px 18px;font:900 15px "Nunito",sans-serif;cursor:pointer;}
+.hero-art{position:relative;min-height:250px;background:#22331f;}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-art .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;font-size:12.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));}
+
+main{padding:4px 20px 0;}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;margin:20px 0 0;box-shadow:0 6px 18px rgba(14,28,66,.18);}
+.note .ico{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(127,224,168,.18);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 0 3px rgba(127,224,168,.35);}
+.note p{color:#E6EEFA;margin:0;}
+.note b{color:#fff;}
+
+.card{background:var(--paper);border:2px solid var(--edge);border-radius:18px;box-shadow:0 2px 12px rgba(43,29,18,.06);margin-top:20px;padding:20px 22px;}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.card-head .ico{font-size:24px;line-height:1;}
+.card-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:29px;line-height:1.1;}
+.card-head .tag{margin-left:auto;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);}
+.kicker{display:block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);}
+.small{font-size:15px;color:#7a6d5e;}
+
+/* How the pages work */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px;}
+.steps div{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4;color:var(--soft);}
+.steps b{display:block;font-size:16px;margin-bottom:2px;}
+.howto{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;}
+.howto li{display:flex;gap:10px;margin:0;font-size:16px;line-height:1.5;}
+.howto li>span{flex:none;font-size:20px;line-height:1.3;}
+
+/* Notebook paper */
+.paper{background-color:#fffef9;background-image:repeating-linear-gradient(transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px);border:1px solid var(--edge);border-radius:10px;padding:14px 18px 14px 52px;position:relative;line-height:28px;}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:36px;width:1.5px;background:var(--margin);}
+.paper p{line-height:28px;}
+
+/* Chain strip */
+.chain{display:flex;align-items:stretch;gap:0;margin:14px 0 4px;overflow-x:auto;padding:4px 2px 8px;}
+.link{flex:1 0 150px;background:#fff;border:1.5px solid var(--edge);border-radius:12px;padding:10px 12px;position:relative;}
+.link+.link{margin-left:22px;}
+.link+.link::before{content:"";position:absolute;left:-22px;top:50%;width:22px;height:0;border-top:3px dotted var(--gold);}
+.link .pg{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);}
+.link .who{font-weight:900;color:var(--navy);font-size:15px;line-height:1.3;margin-top:2px;}
+.link .what{font-size:14px;color:var(--soft);line-height:1.35;}
+.link.you{border-color:var(--green);background:#F1FBF5;}
+.link.you .pg{color:var(--green-d);}
+.link.next{border-style:dashed;}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.tools div{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45;color:var(--soft);}
+.tools b{display:block;font-size:16px;}
+
+/* CER */
+.cer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px;}
+.cer div{border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.45;color:var(--soft);border:1px solid var(--edge);background:#fff;}
+.cer .L{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--navy);font-size:17px;margin-bottom:4px;}
+.cer .L i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none;}
+.cer .c i{background:var(--blue);} .cer .e i{background:var(--green);} .cer .r i{background:var(--gold);}
+.example{margin:4px 0 14px;}
+.example p{margin:0;}
+.example .t{font-weight:900;color:var(--navy);}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.box{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;}
+.box h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);margin:0 0 6px;font-family:"Nunito",sans-serif;font-weight:900;}
+.box p,.box li{font-size:15.5px;line-height:1.5;}
+.b-gold{background:var(--gold-bg);border-color:#EED9A5;}
+.b-sky{background:var(--sky-bg);border-color:#CFE0F3;}
+.b-green{background:#EEF8F0;border-color:#CDE9D6;}
+
+/* Lesson cards */
+.lesson{background:var(--paper);border:2px solid var(--edge);border-radius:18px;overflow:hidden;margin-top:20px;box-shadow:0 2px 12px rgba(43,29,18,.06);}
+.lesson .head{background:var(--navy);color:#fff;padding:14px 20px;}
+.lesson .head .k{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:900;}
+.lesson .head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;line-height:1.1;color:#fff;margin-top:4px;}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--navy);padding:0 4px 4px;}
+.strip figure{margin:0;}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1A2D5A;}
+.strip figcaption{font-size:12.5px;line-height:1.3;color:#DCE6F7;padding:5px 6px 3px;}
+.lesson .body{padding:16px 20px 20px;}
+.bq{background:#fff;border:1px solid var(--edge);border-left:5px solid var(--green);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.3;color:var(--navy);font-weight:600;}
+.bq b{display:block;font-family:"Nunito",sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d);font-weight:900;margin-bottom:2px;}
+.lesson h3{font-family:"Nunito",sans-serif;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);font-weight:900;margin:16px 0 6px;}
+.games{list-style:none;padding:0;}
+.games li{margin:6px 0;padding-left:0;}
+.games b{color:var(--navy);}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;}
+.words li{background:#fff;border:1px solid var(--edge);border-radius:999px;padding:3px 12px;font-size:15px;margin:0;font-weight:800;color:var(--green-d);}
+.turnin{list-style:none;padding:0;}
+.turnin li{display:flex;gap:8px;margin:5px 0;font-size:16px;}
+.turnin li::before{content:"☐";color:var(--green-d);font-weight:900;flex:none;}
+.optional{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.optional span{background:var(--sky-bg);border:1px solid #CFE0F3;border-radius:10px;padding:5px 10px;font-size:14.5px;color:var(--navy);font-weight:700;}
+
+/* VR */
+.vr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.vr-opt{border-radius:14px;padding:14px 16px;border:2px solid var(--edge);background:#fff;}
+.vr-opt.field{border-color:var(--gold);background:#FFFBEF;}
+.vr-opt h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;margin-bottom:2px;}
+.vr-opt .time{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin-bottom:8px;display:block;}
+.vr-opt li{font-size:15.5px;line-height:1.5;}
+.vr-opt .pts{margin-top:10px;font-size:14.5px;background:var(--gold-bg);border-radius:10px;padding:8px 10px;color:var(--soft);}
+.plate{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;}
+.plate img{width:100%;border:1px solid var(--edge);border-radius:6px;background:#fff;}
+.plate .cap{font-size:12px;color:#7a6d5e;margin-top:4px;line-height:1.3;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.legend span{font-size:14px;font-weight:800;border-radius:999px;padding:3px 10px;}
+.legend .in{background:#FBE9E5;color:#9A3A26;} .legend .out{background:#E5EEFA;color:#1F4F8A;}
+
+/* Words */
+.wordgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.word{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.45;color:var(--soft);}
+.word b{display:block;font-size:17px;color:var(--navy);}
+.word b small{font-size:12px;font-weight:800;color:var(--brown);letter-spacing:.06em;margin-left:6px;}
+
+.foot{text-align:center;margin:26px 20px 0;font-size:15px;color:#7a6d5e;}
+.foot b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:var(--navy);}
+.credits{margin:18px 20px 0;font-size:13px;color:#7a6d5e;}
+.credits summary{cursor:pointer;font-weight:800;}
+.credits li{font-size:13px;margin:2px 0;color:#7a6d5e;}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;}
+  .hero-art{min-height:190px;order:-1;}
+  .hero h1{font-size:33px;}
+  main{padding:4px 12px 0;}
+  .card{padding:16px 16px;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .howto,.tools,.cer,.twocol,.vr-two,.wordgrid{grid-template-columns:1fr;}
+  .plate{grid-template-columns:96px 1fr;gap:12px;}
+  .lesson .body{padding:14px 16px 18px;}
+  .lesson .head h2{font-size:26px;}
+  .strip figcaption{font-size:11px;}
+  .card-head .tag{margin-left:0;width:100%;}
+  .credits,.foot{margin-left:12px;margin-right:12px;}
+}
+@media print{
+  body{background:#fff;font-size:14.5px;}
+  .print-btn{display:none;}
+  .card,.lesson,.box,.vr-opt{break-inside:avoid;}
+  .hero,.lesson .head,.strip,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .credits[open] summary{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{25A0}-\u{25FF}\u{2702}-\u{27B0}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+["”’')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="brand"><span class="logo"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy Online logo"></span>Family Guide · 5th Grade Science</div>
+    <h1>Unit 5 Family Guide: Earth, Space, and Our Resources</h1>
+    <div class="sub">The Notebook Chain · Pages 25 to 30 · Lessons 25.01 to 30.02 · Weeks 25 to 30</div>
+    <div class="chips"><span class="chip">12 lessons</span><span class="chip">6 VR plates</span><span class="chip">1 final slide show</span></div>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  </div>
+  <div class="hero-art">
+    <img src="images/nc/28-01-earth.jpg" alt="The whole round Earth seen from space, blue oceans and white clouds.">
+    <div class="cap">Earth from Apollo 17, 1972. Unit 5 runs from the stars down to the weather outside your window.</div>
+  </div>
+</header>
+
+<main>
+
+<div class="note"><div class="ico">📓</div><p><b>Hello, families!</b> In the last six weeks of the Notebook Chain your child works from the stars down to the weather outside the window. They dim the Sun with Huygens, spin the Earth with Copernicus, find a new planet with Herschel, melt icebergs for drinking water with Captain Cook, weigh rising water vapor with Halley, and forecast storms with FitzRoy. The year ends with a short slide show about one scientist from your child’s chain.</p></div>
+
+<!-- COMING UP: PREVIEW VIDEO (the card stays hidden until videos/5-q4-coming-up.mp4 loads) -->
+<section class="card" id="q4-preview" hidden>
+  <div class="card-head"><span class="ico">🎬</span><h2>Coming Up in Quarter 4</h2><span class="tag">2-minute preview · Weeks 25 to 30</span></div>
+  <p style="margin:0 0 12px;">A quiet look at what your child will do from Week 25 to Week 30: the real scientists’ pages, the hands-on games on each lesson page, the weekly VR day, and the final slide show.</p>
+  <video controls preload="metadata" playsinline style="display:block;width:100%;border-radius:12px;background:#0E1C42;" aria-label="Preview video: what is coming up in 5th grade science in Quarter 4" onloadedmetadata="document.getElementById('q4-preview').hidden=false">
+    <source src="videos/5-q4-coming-up.mp4" type="video/mp4">
+  </video>
+</section>
+
+<!-- HOW THE PAGES WORK -->
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <p>Each lesson page has four steps, in order. A button at the bottom of each one moves to the next.</p>
+  <div class="steps">
+    <div><b>🌅 Warm-Up</b>A prediction game and the day’s six words</div>
+    <div><b>📖 The Lesson</b>Short parts, each with a game</div>
+    <div><b>🧠 Self-Check</b>Three quick questions, not graded</div>
+    <div><b>✍️ Assignment</b>Written answers, then turn in on Canvas</div>
+  </div>
+  <ul class="howto">
+    <li><span>🎬</span><div><b>An opening film.</b> Each lesson starts with a short film that zooms through real photos and ends on the lesson’s question.</div></li>
+    <li><span>🔊</span><div><b>Listen buttons.</b> A narrator reads short “Listen” cards that explain each step. There is also a Listen button at the top that reads the page aloud, with a speed control.</div></li>
+    <li><span>🎮</span><div><b>A game in every part.</b> Your child taps, drags, sorts, measures and predicts, using real photos and real data.</div></li>
+    <li><span>🔎</span><div><b>Optional extras.</b> Fold-out boxes marked Optional hold real footage, real data and 3D museum objects. They’re for curiosity, not for a grade.</div></li>
+    <li><span>📋</span><div><b>Everything is gathered at the end.</b> The Assignment collects your child’s typed answers in one box, ready for Canvas.</div></li>
+    <li><span>📓</span><div><b>A notebook page to keep.</b> The “Download my notebook page” button makes a printable page with your child’s answers, photos and sketch.</div></li>
+  </ul>
+  <p class="small" style="margin-top:12px">Handy to have nearby: a pencil and colored pencils. A few lessons have optional hands-on tests with kitchen things; they’re listed under “Try at home” below.</p>
+</section>
+
+<!-- NOTEBOOK CHAIN -->
+<section class="card">
+  <div class="card-head"><span class="ico">🔗</span><h2>The Notebook Chain</h2><span class="tag">How 5th Grade Science works this year</span></div>
+  <div class="paper">
+    <p>Every page in the Notebook Chain was written by a scientist who tested an idea. Scientists build on each other’s notebooks: one writes a page, and the next one picks up where it left off. Each week your child reads a real page, checks the evidence, and then <b>adds a page of their own</b>. Over the year the chain grows to 30 pages. Day 1 and Day 2 of each week share one page number.</p>
+  </div>
+  <div class="chain" aria-label="The Notebook Chain in this unit">
+    <div class="link"><div class="pg">Page 24</div><div class="who">Last unit</div><div class="what">Our place in the Milky Way</div></div>
+    <div class="link you"><div class="pg">Page 25</div><div class="who">1698 · Huygens</div><div class="what">Why does the Sun look brighter than other stars?</div></div>
+    <div class="link you"><div class="pg">Page 26</div><div class="who">1543 · Copernicus</div><div class="what">Who is really moving, the Sun or us?</div></div>
+    <div class="link you"><div class="pg">Page 27</div><div class="who">1781 · Herschel</div><div class="what">Comet or planet?</div></div>
+    <div class="link you"><div class="pg">Page 28</div><div class="who">1777 · Cook</div><div class="what">Where is most of Earth’s water?</div></div>
+    <div class="link you"><div class="pg">Page 29</div><div class="who">1687 · Halley</div><div class="what">How does water move through Earth’s systems?</div></div>
+    <div class="link you"><div class="pg">Page 30</div><div class="who">1863 · FitzRoy</div><div class="what">What factors determine weather?</div></div>
+    <div class="link next"><div class="pg">After Page 30</div><div class="who">My Year as a Scientist</div><div class="what">A slide show about one scientist from the chain</div></div>
+  </div>
+  <p>In Part C of each Assignment, your child writes the next page: what the scientist did well, what they missed, or what your child found out. The chain at the bottom of the lesson shows where your child’s page fits.</p>
+  <div class="tools">
+    <div><b>🖍 Highlight</b>Select words on the page and they turn yellow.</div>
+    <div><b>✏️ Sketch</b>Draw a quick sketch. It prints on the notebook page.</div>
+    <div><b>📷 Snap</b>Drag a box around part of the page to “photograph” it. Each lesson has a photo hunt of four things to snap.</div>
+  </div>
+</section>
+
+<!-- WEEK 25 -->
+<section class="lesson" id="week-25">
+  <div class="head"><span class="k">Page 25 · Week 25 · Lessons 25.01 and 25.02 · VR Plate 25</span><h2>Huygens Shrinks the Sun</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/25-01-huygens.jpg" alt="Two printed pages in English from 1698" style="object-position:50% 30%" loading="lazy"><figcaption>Huygens’s real book, printed in 1698</figcaption></figure>
+    <figure><img src="images/nc/25-01-zoom-spot.jpg" alt="The orange face of the Sun with dark sunspots" style="object-position:50% 50%" loading="lazy"><figcaption>Sunspots on our Sun (NASA)</figcaption></figure>
+    <figure><img src="images/nc/25-02-huygens.jpg" alt="Two more printed pages from Huygens’s 1698 book" style="object-position:50% 30%" loading="lazy"><figcaption>His street-lamp pages</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 25.01 · Why Does the Sun Look Bigger Than Other Stars?</b>If many stars are bigger than the Sun, why does the Sun look like the biggest, brightest thing in the sky?</p>
+      <p class="bq"><b>Day 2 · 25.02 · Data Task: Comparing Star Brightness and Distance</b>Is the brightest-looking star always the closest one? What else could make a star look bright or dim?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Christiaan Huygens</b>, a scientist from the Netherlands, wanted to know how far away the stars are. He looked at the Sun through tinier and tinier holes until it looked as bright as Sirius, and worked out that Sirius must be 27,664 times farther away than the Sun. The real answer is about 544,000 times. His mistake: he supposed Sirius is just like our Sun, but it gives off about 25 times as much light. On Day 2 he explains why we can see such faraway stars: we can count 20 street lamps in a row, even though the 20th looks tiny.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Near looks big.</b> Guess how wide Sirius really is, compared with the Sun. Shrink the hole the way Huygens did. Stand on other planets and look up (from Neptune, the Sun looks about 30 times narrower). Push our Sun out to the stars. Then spread a flashlight’s light on a card: twice as far, the same light covers 4 squares; three times as far, 9.</li>
+      <li><b>Day 2 · Bright or close?</b> Plot six real stars by distance and brightness. Walk down a row of street lamps with a light meter. Turn two dials, light and distance, to copy a star. Flip power cards, then sort a real star table to find the rule-breakers.</li>
+      <li><b>VR · Plate 25, Near Looks Big.</b> Your child sets two Suns and a giant star at different distances from Earth.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>The Sun looks biggest because it is by far the closest star. Many stars are much wider: the North Star is about 46 times as wide.</li>
+      <li>How bright a star looks depends on two things: how much light it gives off, and how far away it is.</li>
+      <li>Proxima Centauri is the closest star after the Sun but too dim to see without a telescope. Betelgeuse is very far away, but it gives off more than 10,000 times as much light as the Sun.</li>
+      <li>A light-year is the distance light travels in a year, about 6 trillion miles.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 Stars around the Sun, in the daytime</span><span>📈 How strong is sunlight at each planet?</span><span>🗄️ The spacecraft that flew closest to a star (3D)</span><span>🎬 The year Betelgeuse grew dim</span><span>📈 How far away are the ten brightest stars?</span><span>🗄️ The telescope that photographed today’s stars (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>Sun</li><li>distance</li><li>star</li><li>brightness</li><li>apparent size</li><li>light-year</li><li>data table</li><li>trillion</li><li>giant star</li><li>red dwarf</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Is the brightest star in the sky always the closest one?” (Listen for: no. It depends on how far away the star is and how much light it gives off. Proxima Centauri is very close but dim; Betelgeuse is very far but bright.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>In a dark room, shine a flashlight at a wall from one step away, then from two steps. The spot of light gets bigger and dimmer: the same light is spread over more space. That’s why faraway stars look faint.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 26 -->
+<section class="lesson" id="week-26">
+  <div class="head"><span class="k">Page 26 · Week 26 · Lessons 26.01 and 26.02 · VR Plate 26</span><h2>Copernicus and the Spinning Earth</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/26-01-copernicus.jpg" alt="Two printed pages in Latin from 1543" style="object-position:50% 30%" loading="lazy"><figcaption>Copernicus’s real book, printed in 1543</figcaption></figure>
+    <figure><img src="images/nc/26-01-zoom-iss.jpg" alt="A thin band of orange light along the curved edge of Earth" style="object-position:50% 50%" loading="lazy"><figcaption>Sunrise seen from the Space Station (NASA)</figcaption></figure>
+    <figure><img src="images/nc/26-01-zoom-terminator.jpg" alt="Earth from space, half in sunlight and half in darkness" style="object-position:50% 50%" loading="lazy"><figcaption>Earth’s day side and night side</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 26.01 · What Causes Day and Night?</b>Why does the Sun seem to rise, cross the sky, and set every single day?</p>
+      <p class="bq"><b>Day 2 · 26.02 · Model: Earth’s Rotation and the Sky</b>Your shadow changes all day long. How does Earth’s spin control where your shadow points and how long it is?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Nicolaus Copernicus</b>, an astronomer from Poland, asked a bold question in his 1543 book: what if the sky is not turning around us each day, and Earth is spinning instead? He quoted the poet Virgil: “We sail out of the harbor, and the lands and cities slip away.” On Day 2 your child reads his rule for any motion we see: a change of place comes from the thing watched, from the watcher, or from both.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Who is really moving?</b> Shade the night side of Earth. Sort real pictures into really moving or only seems to move. Turn a globe made from NASA maps: when it’s noon in Florida, it’s about 2 a.m. in Tokyo. Try spin versus orbit and count the sunrises. Then race the sunrise across four U.S. cities on September 22.</li>
+      <li><b>Day 2 · Shadows and stars.</b> Plant three shadow tips for 9 a.m., noon and 3 p.m. Drag the Sun along its real path over Orlando and watch a 1-meter stick’s shadow change. Measure real star trails with a protractor, then map the shadow tips for December 1.</li>
+      <li><b>VR · Plate 26, Spin Makes the Day.</b> Your child builds Earth spinning beside the Sun with four watchers: at sunrise, noon, sunset and midnight.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Earth spins on its axis about once every 24 hours. That spin makes day and night.</li>
+      <li>The Sun only seems to cross the sky. One trip around the Sun (an orbit) takes a year, not a day.</li>
+      <li>Shadows are shortest when the Sun is highest. In Orlando on December 1, a 1-meter stick’s shadow was about 2.6 m at 9 a.m. and 1.2 m at noon.</li>
+      <li>The stars seem to turn about 15° every hour, for the same reason: Earth is spinning.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 One real day of Earth turning</span><span>📈 How long is a day on other planets?</span><span>🗄️ The spacecraft that watches Earth spin (3D)</span><span>🎬 One real night of the sky turning</span><span>📈 How high is the noon Sun in Orlando?</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>rotation</li><li>axis</li><li>day</li><li>night</li><li>horizon</li><li>orbit</li><li>model</li><li>shadow</li><li>sunrise</li><li>apparent motion</li><li>limit</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Does the Sun really move across the sky?” (Listen for: no, Earth spins. It’s like Copernicus’s ship: the land seems to slip away, but it’s the ship that’s moving.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>On a sunny day, stand a pencil or stick upright and mark the tip of its shadow with a pebble or chalk at three times: morning, noon and afternoon. When is the shadow shortest? Which way does it point?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 27 -->
+<section class="lesson" id="week-27">
+  <div class="head"><span class="k">Page 27 · Week 27 · Lessons 27.01 and 27.02 · VR Plate 27</span><h2>Herschel’s New Planet</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/27-01-herschel.jpg" alt="A printed page from 1781 titled Account of a Comet" style="object-position:50% 15%" loading="lazy"><figcaption>Herschel’s real report, printed in 1781</figcaption></figure>
+    <figure><img src="images/nc/27-01-zoom-saturn.jpg" alt="Saturn and its rings" style="object-position:50% 50%" loading="lazy"><figcaption>Saturn (NASA Cassini)</figcaption></figure>
+    <figure><img src="images/nc/27-02-herschel.jpg" alt="A printed page from 1783 with Herschel’s measurements" style="object-position:50% 20%" loading="lazy"><figcaption>Herschel measures his planet (1783)</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 27.01 · What Objects Are in Our Solar System?</b>What else shares our corner of space besides the Sun and Earth?</p>
+      <p class="bq"><b>Day 2 · 27.02 · Data Task: Comparing Planet Properties</b>What do all planets have in common, and why are the inner and outer planets so different?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p>On March 13, 1781, <b>William Herschel</b> was looking through a telescope he built himself when one small “star” looked bigger than the rest. He wrote “comet” at the top of his report. But it had sharp edges, no tail, and a nearly round path around the Sun. It was a new planet, the seventh from the Sun, later named Uranus. On Day 2, two years later, he measures how big it is: about 4½ Earths wide.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Comet or planet?</b> Build a tree of what orbits what from eight real photos. Read Herschel’s clues one at a time and decide: comet or planet? Walk out from the Sun on a real-scale line. Point a comet’s tail at four stops on its path. Then build and fix a sorting key.</li>
+      <li><b>Day 2 · Two families of planets.</b> Sketch a guess about planet years. Lay Earths across each planet (Jupiter is about 11 Earths wide). Slide a dividing line through real NASA data to split the planets into two families. Run the orbit race, then plot every planet’s distance and year.</li>
+      <li><b>VR · Plate 27, Who Orbits Whom.</b> Your child builds a map of who orbits whom, from the Sun out to Uranus.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Our solar system has the Sun, planets, moons, asteroids and comets.</li>
+      <li>What an object orbits decides what it is. Ganymede is bigger than Mercury, but it orbits Jupiter, so it’s a moon.</li>
+      <li>The inner planets are small and rocky. The outer planets are giants of gas and ice, and all four have rings.</li>
+      <li>Farther planets take longer to go around the Sun: Mercury takes 88 days, Neptune about 165 years. A comet’s tail always points away from the Sun.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 A real asteroid, turning</span><span>📈 How many moons does each planet have?</span><span>🗄️ A real asteroid you can spin (3D)</span><span>🎬 Jupiter’s clouds on the move</span><span>📈 How tightly packed is each planet?</span><span>🗄️ A spacecraft that visited all four giants (3D)</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>Sun</li><li>planet</li><li>moon</li><li>asteroid</li><li>comet</li><li>orbit</li><li>inner planets</li><li>outer planets</li><li>rocky</li><li>gas giant</li><li>diameter</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Ganymede is bigger than the planet Mercury. So why is it called a moon?” (Listen for: because it orbits Jupiter, not the Sun.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Walk the solar system. If the Sun to Earth is one big step, Neptune is about 30 steps away. Pace it out down a hallway or the sidewalk together, then turn around and look back at the “Sun.”</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 28 -->
+<section class="lesson" id="week-28">
+  <div class="head"><span class="k">Page 28 · Week 28 · Lessons 28.01 and 28.02 · VR Plate 28</span><h2>Captain Cook’s Ice Islands</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/28-01-cook.jpg" alt="A printed page from 1777 from Captain Cook’s voyage book" style="object-position:50% 30%" loading="lazy"><figcaption>Cook’s real book, printed in 1777</figcaption></figure>
+    <figure><img src="images/nc/28-01-zoom-iceberg.jpg" alt="A huge flat-topped iceberg in a frozen sea" style="object-position:50% 50%" loading="lazy"><figcaption>An iceberg near Antarctica</figcaption></figure>
+    <figure><img src="images/nc/28-01-zoom-spring.jpg" alt="Clear blue spring water over green water plants" style="object-position:50% 50%" loading="lazy"><figcaption>Ichetucknee Springs, Florida</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 28.01 · Where Is Most of Earth’s Water?</b>Earth looks blue from space. So why do people ever run short of water to drink?</p>
+      <p class="bq"><b>Day 2 · 28.02 · Data Task: Earth’s Water Distribution</b>If you could hold all of Earth’s water in one cup, how much of it could you actually drink?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p>In January 1773, <b>Captain James Cook</b>’s two ships were sailing through the icy Southern Ocean near Antarctica, running low on drinking water with salty sea all around. He called icebergs “ice islands.” His crews broke ice off with pick-axes, and in five or six hours they picked up enough to make fifteen tons of good fresh water. On Day 2, six weeks later, his ship needs water again.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Where is the water?</b> Share out 100 drops where you think Earth’s water is. Dip a salt meter into real photos (ocean water has about 35 grams of salt in every liter). Drill a north Florida well down to the aquifer. Fill a tank with one person’s day of water at home. Then sort 100 beans into ocean, ice and everything else, and zoom into the last bean.</li>
+      <li><b>Day 2 · How much can we use?</b> Guess how many of 1,000 drops are lakes and rivers. Scale percents up with the ×10 machine. Pour 1,000 drops through a filter funnel. Count a faucet’s drips and scale up to a year. Then graph it, zooming the axis to see the tiniest bar.</li>
+      <li><b>VR · Plate 28, One Hundred Drops in 3D.</b> Your child builds Earth’s water stores in a row, from biggest to tiniest.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>About 97% of Earth’s water is salty ocean. About 2% is frozen in glaciers and ice. Most of the rest is groundwater.</li>
+      <li>All the lakes and rivers hold less than 1% of Earth’s water. Out of 1,000 drops, only about 25 are fresh, and about 17 of those are frozen.</li>
+      <li>Most Floridians drink groundwater. The Floridan aquifer supplies almost 10 million people.</li>
+      <li>Small leaks add up: a faucet that drips once a second wastes about 2,000 gallons a year.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 A giant iceberg on the move</span><span>📈 Where does Florida’s public water come from?</span><span>🗄️ A satellite that weighs water (3D)</span><span>🎬 Inside a Florida spring</span><span>📈 Where is Earth’s fresh water?</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>salt water</li><li>fresh water</li><li>glacier</li><li>groundwater</li><li>percent</li><li>distribution</li><li>data</li><li>scale</li><li>bar graph</li><li>aquifer</li><li>conserve</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“Earth is mostly covered in water. So why can people run short?” (Listen for: about 97% of it is salty ocean, and most of the fresh water is frozen. Only a tiny part is in lakes, rivers and underground.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Find out together where your home’s water comes from: a well, a spring, a river, or a city utility that pumps groundwater. Then check for a dripping faucet. Count the drips in 10 seconds and multiply by 6 for a minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 29 -->
+<section class="lesson" id="week-29">
+  <div class="head"><span class="k">Page 29 · Week 29 · Lessons 29.01 and 29.02 · VR Plate 29</span><h2>Halley’s Pan and the Water Cycle</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/29-01-halley.jpg" alt="Two printed pages from 1687 about water vapor rising from the sea" style="object-position:50% 8%" loading="lazy"><figcaption>Halley’s real report, printed in 1687</figcaption></figure>
+    <figure><img src="images/nc/29-01-zoom-clouds.jpg" alt="Clouds over the ocean seen from the Space Station" style="object-position:50% 50%" loading="lazy"><figcaption>Clouds over the Atlantic (NASA)</figcaption></figure>
+    <figure><img src="images/nc/29-02-zoom-glacier.jpg" alt="A glacier between rocky mountains with a river below" style="object-position:50% 50%" loading="lazy"><figcaption>The Rhône Glacier, where a river begins</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 29.01 · How Does Water Move Through Earth’s Systems?</b>Where does rain come from, and where does it go after it lands?</p>
+      <p class="bq"><b>Day 2 · 29.02 · Model: Water Cycle and Ocean Connections</b>How is every drop of water on Earth connected to the ocean?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Edmond Halley</b> is the scientist the famous comet is named after. He wanted to know if the Sun lifts enough water out of the sea to make all the rain. In 1687 he warmed a pan of water with hot coals to the heat of the hottest summer days. After two hours, 233 grains of water, about half an ounce, had gone into the air as vapor, and it never boiled. On Day 2 he builds his whole model in words. On a hilltop on Saint Helena, dew fogged his telescope every 7 or 8 minutes.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · Follow the water.</b> Predict where a puddle’s water goes. Tend Halley’s pan for two hours at summer heat. Dim the Sun and watch the arrows (evaporation stops first). Balance the ocean’s books: of 100 drops that evaporate, 86 come from the ocean, but only 78 of 100 raindrops fall back on it. Then roll the dice for a drop’s journey.</li>
+      <li><b>Day 2 · Build a better model.</b> Pick every place a water cycle model needs. Wipe the dew off Halley’s lens. Stamp solid, liquid or gas on a real glacier photo. Route a drop from the glacier to the sea, slow paths and fast. Then build and test a water cycle model.</li>
+      <li><b>VR · Plate 29, Halley’s Water Cycle.</b> Your child builds the water cycle from the sea to the sky and back.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>The Sun drives the water cycle: evaporation, condensation, precipitation and runoff.</li>
+      <li>The ocean is the biggest reservoir, with about 97% of Earth’s water. About 86% of evaporation comes from it.</li>
+      <li>Water stays in the air about 9 days, but it can stay in the ocean, a glacier or underground for hundreds or thousands of years.</li>
+      <li>Every path a drop takes leads back to the ocean in the end.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 Clouds growing and drifting</span><span>📈 The ocean in the water cycle</span><span>🎬 A cloud made by a mountain</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>water cycle</li><li>evaporation</li><li>condensation</li><li>precipitation</li><li>runoff</li><li>reservoir</li><li>model</li><li>groundwater</li><li>water vapor</li><li>glacier</li><li>limitation</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“After a puddle dries up, where is the water?” (Listen for: it evaporated into the air as water vapor. It can come down as rain somewhere else, and in time it makes its way back to the ocean.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Set a glass of ice water out on a warm day and watch the outside of the glass. Where do the drops come from? (Water vapor in the air condenses on the cold glass, like the dew on Halley’s telescope.)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 30 -->
+<section class="lesson" id="week-30">
+  <div class="head"><span class="k">Page 30 · Week 30 · Lessons 30.01 and 30.02 · VR Plate 30</span><h2>FitzRoy’s Forecasts</h2></div>
+  <div class="strip">
+    <figure><img src="images/nc/30-01-fitzroy.jpg" alt="Printed pages from 1863 from FitzRoy’s Weather Book" style="object-position:50% 5%" loading="lazy"><figcaption>FitzRoy’s Weather Book, printed in 1863</figcaption></figure>
+    <figure><img src="images/nc/30-01-zoom-storm.jpg" alt="A huge thunderstorm cloud over flat farmland" style="object-position:50% 50%" loading="lazy"><figcaption>A thunderstorm over Kansas (NOAA)</figcaption></figure>
+    <figure><img src="images/nc/30-02-fitzroy.jpg" alt="A printed plate of black storm-signal shapes" style="object-position:50% 92%" loading="lazy"><figcaption>FitzRoy’s storm signals</figcaption></figure>
+  </div>
+  <div class="body">
+    <div class="twocol">
+      <p class="bq"><b>Day 1 · 30.01 · What Factors Determine Weather?</b>What makes today’s weather different from yesterday’s?</p>
+      <p class="bq"><b>Day 2 · 30.02 · Data Task: Weather and Precipitation Evidence</b>Can a week of weather data tell you when precipitation is coming, and what kind?</p>
+    </div>
+
+    <h3>The scientists on these pages</h3>
+    <p><b>Robert FitzRoy</b> was a sea captain who wanted to save sailors from storms. In 1861 he started sending out the first public weather forecasts. His Weather Book (1863) says a rapid and big fall of the barometer is a sign of stormy weather and rain. On Day 2: there was no radio in 1861, so FitzRoy telegraphed his warnings to the ports, and each port hung big black shapes on a pole that sailors could see from far away.</p>
+
+    <h3>What your child does</h3>
+    <ul class="games">
+      <li><b>Day 1 · The five weather factors.</b> Set five weather tools for a stormy Monday and a clear Tuesday. Tap and read FitzRoy’s barometer every 6 hours for 3 days. Build a weather station. Layer the sky to make snow, sleet, freezing rain and rain. Then decide each day: hoist the storm cone?</li>
+      <li><b>Day 2 · Be the forecaster.</b> Rank the clues that change most before rain. Hoist the right storm signals from FitzRoy’s telegrams. Read a weather balloon’s temperature line to predict what will land. Pack a family emergency kit for a hurricane three days away. Then tune a rain rule and test it on a new week of data.</li>
+      <li><b>VR · Plate 30, A Weather Station for a Stormy Monday.</b> Your child builds a weather station with one tool for each weather factor.</li>
+    </ul>
+
+    <h3>What your child learns</h3>
+    <ul>
+      <li>Weather is what the air is like at one place and time. Forecasters watch air temperature, air pressure, humidity and wind to predict the fifth factor, precipitation.</li>
+      <li>Falling pressure and high humidity often come before rain. On the lesson’s stormy Monday, pressure fell fast, humidity was 90%, and 1.2 inches of rain fell.</li>
+      <li>What lands depends on the air it falls through: sleet forms when falling snow partly melts, then refreezes before it lands.</li>
+      <li>Forecasts come from patterns in data.</li>
+    </ul>
+
+    <h3>Optional extras</h3>
+    <div class="optional"><span>🎬 A thunderstorm building</span><span>📈 Three climates, one country</span><span>🎬 A weather balloon goes up</span><span>📈 How high does the balloon go?</span></div>
+
+    <h3>Words</h3>
+    <ul class="words"><li>weather</li><li>air temperature</li><li>air pressure</li><li>humidity</li><li>wind</li><li>sleet</li><li>data</li><li>pattern</li><li>forecast</li></ul>
+
+    <div class="twocol" style="margin-top:14px">
+      <div class="box b-gold"><h3>Ask at dinner</h3><p>“If the air pressure is falling fast and the air feels sticky, what weather might be coming?” (Listen for: rain or a storm. Falling pressure and high humidity often come before precipitation.)</p></div>
+      <div class="box b-green"><h3>Try at home</h3><p>Look through your family’s emergency kit together, or make a list for one, like the game in Part 3. Then check tomorrow’s forecast and see if it comes true.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL ASSIGNMENT -->
+<section class="card">
+  <div class="card-head"><span class="ico">🎤</span><h2>The Last Page: My Year as a Scientist</h2><span class="tag">Lesson 30.02</span></div>
+  <p>The year ends with a short slide show. Your child picks <b>one scientist</b> from their Notebook Chain (van Helmont’s willow, Galileo’s telescope, Cook’s ice islands, or any other page) and builds six slides about what that scientist did and what your child learned from them.</p>
+  <ul>
+    <li>Each slide has one big idea, one picture and a few words.</li>
+    <li>The talk is about 3 minutes, so every word has to count.</li>
+    <li>The lesson page builds the slides and offers notes from your child’s own notebook pages to work from, in their own words.</li>
+  </ul>
+  <div class="box b-gold" style="margin-top:12px"><h3>Be the audience</h3><p>Ask your child to practice the talk for you. Then ask one question a scientist would ask: “How did they know?”</p></div>
+</section>
+
+<!-- TURN IN -->
+<section class="card">
+  <div class="card-head"><span class="ico">✍️</span><h2>What Your Child Turns In</h2><span class="tag">Each lesson</span></div>
+  <ul class="turnin">
+    <li>Warm-Up: the prediction and at least one reason.</li>
+    <li>Part B: two questions, in complete sentences.</li>
+    <li>Part C: the notebook page (two short boxes).</li>
+    <li>C-E-R: a claim, at least two pieces of evidence, and reasoning.</li>
+  </ul>
+  <p class="small" style="margin-top:10px">Some lessons add one more piece, like a filled data table or a finished game. The checklist at the bottom of each Assignment lists exactly what that lesson needs.</p>
+  <div class="box b-sky" style="margin-top:12px"><h3>📝 Each unit ends with a short quiz</h3><p>Quick questions on the unit’s big ideas. The dinner questions and the “What your child learns” lists in this guide are good practice.</p></div>
+</section>
+
+<!-- CER -->
+<section class="card">
+  <div class="card-head"><span class="ico">⚖️</span><h2>Claim, Evidence, Reasoning in Plain Words</h2><span class="tag">The writing task in most lessons</span></div>
+  <p>Most lessons end the same way: your child writes a short scientific argument, 4 to 6 sentences. In science, an argument isn’t a fight. It’s a claim backed by evidence that anyone can check. It has three parts:</p>
+  <div class="cer">
+    <div class="c"><span class="L"><i>C</i>Claim</span>What you think is true. One clear sentence that answers the question.</div>
+    <div class="e"><span class="L"><i>E</i>Evidence</span>The facts that support it: data or observations anyone could check. At least two pieces.</div>
+    <div class="r"><span class="L"><i>R</i>Reasoning</span>Why the evidence proves the claim. It connects the dots.</div>
+  </div>
+  <p style="margin-top:12px">A <b>“Plan before you write”</b> box helps: your child taps evidence cards from the lesson to add them to the Evidence box, then writes the claim and reasoning in their own words. There are no sentence starters.</p>
+  <p class="small">A helpful question at home: “What’s your evidence?” Numbers from the games make the strongest evidence.</p>
+</section>
+
+<!-- VR -->
+<section class="card">
+  <div class="card-head"><span class="ico">🥽</span><h2>VR Days: a Field Plate Every Week</h2><span class="tag">One plate per week</span></div>
+  <p>Old science books had <b>plates</b>: full pages of pictures that showed an experiment. Each VR day opens on a real page from the week’s scientist. Then your child makes a plate of their own that shows what they learned, and it is bound into their Notebook Chain.</p>
+  <div class="vr-two">
+    <div class="vr-opt field">
+      <h3>🥽 Field Plate (VR)</h3><span class="time">With a headset · about 15 minutes</span>
+      <ul>
+        <li>In the headset, your child builds the plate with 3D models, like a weather station or a loop of living things.</li>
+        <li>They take one photo of the finished plate, or one video of 30 seconds or less where they say 2 sentences about it.</li>
+        <li>The VR page lists exactly what the photo must show.</li>
+      </ul>
+    </div>
+    <div class="vr-opt">
+      <h3>🖥️ Desk Plate</h3><span class="time">No headset · about 20 minutes</span>
+      <ul>
+        <li>On the computer, a quick game first: find the odd one out, put changes in order, or match pairs.</li>
+        <li>Then your child builds the plate in words, model by model: where each piece goes and what it stands for.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wordgrid" style="margin-top:12px"><div class="word"><b>Plate 25<small>Week 25</small></b>Near Looks Big</div><div class="word"><b>Plate 26<small>Week 26</small></b>Spin Makes the Day</div><div class="word"><b>Plate 27<small>Week 27</small></b>Who Orbits Whom</div><div class="word"><b>Plate 28<small>Week 28</small></b>One Hundred Drops in 3D</div><div class="word"><b>Plate 29<small>Week 29</small></b>Halley’s Water Cycle</div><div class="word"><b>Plate 30<small>Week 30</small></b>A Weather Station for a Stormy Monday</div></div>
+  <div class="box b-gold" style="margin-top:12px"><h3>Ask after VR day</h3><p>“Walk me through your plate. What does each piece stand for?”</p></div>
+</section>
+
+<!-- WORDS -->
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>The Unit’s Words</h2></div>
+  <div class="wordgrid">
+    <div class="word"><b>Sun<small>25.01 · 27.01</small></b>The star at the center of our solar system. It is the closest star to Earth.</div>
+    <div class="word"><b>Distance<small>25.01 · 25.02</small></b>How far apart two things are. Distance changes how big and bright something looks.</div>
+    <div class="word"><b>Star<small>25.01</small></b>A giant ball of hot, glowing gas. The Sun is a star. So is every twinkling light you see at night.</div>
+    <div class="word"><b>Brightness<small>25.01 · 25.02</small></b>How much light something seems to give off when you look at it.</div>
+    <div class="word"><b>Apparent size<small>25.01</small></b>How big something looks from where you are, not how big it really is.</div>
+    <div class="word"><b>Light-year<small>25.01</small></b>The distance light travels in one year: about 6 trillion miles. Used to measure distances to stars.</div>
+    <div class="word"><b>Data table<small>25.02</small></b>Rows and columns of numbers. Each row is one thing; each column is one measurement.</div>
+    <div class="word"><b>Trillion<small>25.02</small></b>A million millions: 1,000,000,000,000. Most stars are trillions of miles away.</div>
+    <div class="word"><b>Giant star<small>25.02</small></b>A star many times wider than the Sun, like Betelgeuse or Polaris.</div>
+    <div class="word"><b>Red dwarf<small>25.02</small></b>A small, cool star that gives off very little light, like Proxima Centauri.</div>
+    <div class="word"><b>Rotation<small>26.01 · 26.02</small></b>One full spin of an object. Earth makes one rotation about every 24 hours.</div>
+    <div class="word"><b>Axis<small>26.01</small></b>An imaginary line through the North and South Poles that Earth spins around.</div>
+    <div class="word"><b>Day<small>26.01</small></b>The time when your side of Earth faces the Sun.</div>
+    <div class="word"><b>Night<small>26.01</small></b>The time when your side of Earth faces away from the Sun.</div>
+    <div class="word"><b>Horizon<small>26.01</small></b>The line where the land or sea seems to meet the sky. The Sun rises and sets at the horizon.</div>
+    <div class="word"><b>Orbit<small>26.01 · 27.01 · 27.02</small></b>The path Earth travels around the Sun. One orbit takes a year, not a day.</div>
+    <div class="word"><b>Model<small>26.02 · 29.02</small></b>A small, simple version of something real. Today: a ball and flashlight stand for Earth and the Sun.</div>
+    <div class="word"><b>Shadow<small>26.02</small></b>A dark area made when an object blocks light. It points away from the light.</div>
+    <div class="word"><b>Sunrise<small>26.02</small></b>The moment your part of Earth turns into sunlight. The Sun appears in the east.</div>
+    <div class="word"><b>Apparent motion<small>26.02</small></b>Motion that only seems to happen. The Sun seems to cross the sky because Earth spins.</div>
+    <div class="word"><b>Limit<small>26.02</small></b>Something a model leaves out. Every model is a simplification of real life.</div>
+    <div class="word"><b>Planet<small>27.01</small></b>A large, round object that orbits the Sun and has cleared its path of other big objects.</div>
+    <div class="word"><b>Moon<small>27.01</small></b>A natural object that orbits a planet. Earth has one moon.</div>
+    <div class="word"><b>Asteroid<small>27.01</small></b>A rocky or metal object, smaller than a planet, that orbits the Sun. Most are between Mars and Jupiter.</div>
+    <div class="word"><b>Comet<small>27.01</small></b>A ball of ice, dust, and rock. Near the Sun, it grows a glowing tail.</div>
+    <div class="word"><b>Inner planets<small>27.02</small></b>Mercury, Venus, Earth, and Mars: small, rocky, and close to the Sun.</div>
+    <div class="word"><b>Outer planets<small>27.02</small></b>Jupiter, Saturn, Uranus, and Neptune: giant planets made mostly of gas and ice.</div>
+    <div class="word"><b>Rocky<small>27.02</small></b>Made mostly of rock and metal, with a solid surface you could stand on.</div>
+    <div class="word"><b>Gas giant<small>27.02</small></b>A huge planet made mostly of gas, with no solid surface to stand on.</div>
+    <div class="word"><b>Diameter<small>27.02</small></b>The distance straight across a circle or sphere, through its center.</div>
+    <div class="word"><b>Salt water<small>28.01</small></b>Water with a lot of salt in it, like ocean water. People can’t drink it safely.</div>
+    <div class="word"><b>Fresh water<small>28.01</small></b>Water with very little salt. People, plants, and most animals need it to live.</div>
+    <div class="word"><b>Glacier<small>28.01 · 29.02</small></b>A huge, slow-moving body of ice on land. Glaciers hold most of Earth’s fresh water.</div>
+    <div class="word"><b>Groundwater<small>28.01 · 29.02</small></b>Fresh water stored underground in the spaces between soil and rock.</div>
+    <div class="word"><b>Percent<small>28.01 · 28.02</small></b>A part out of 100. 97 percent means 97 out of every 100.</div>
+    <div class="word"><b>Distribution<small>28.01</small></b>How something is spread out or divided up, like where Earth’s water is found.</div>
+    <div class="word"><b>Data<small>28.02 · 30.02</small></b>Facts and numbers that scientists collect and use as evidence.</div>
+    <div class="word"><b>Scale<small>28.02</small></b>To change all the numbers by the same amount so they are easier to picture, like turning &quot;out of 100&quot; into &quot;out of 1,000.&quot;</div>
+    <div class="word"><b>Bar graph<small>28.02</small></b>A graph that uses bars of different heights to compare amounts.</div>
+    <div class="word"><b>Aquifer<small>28.02</small></b>A layer of rock or sand underground that holds water and lets it flow to wells and springs.</div>
+    <div class="word"><b>Conserve<small>28.02</small></b>To use something carefully so it lasts longer.</div>
+    <div class="word"><b>Water cycle<small>29.01</small></b>The never-ending path water takes between the ocean, the air, the land, and living things.</div>
+    <div class="word"><b>Evaporation<small>29.01</small></b>When liquid water warms up and turns into an invisible gas called water vapor.</div>
+    <div class="word"><b>Condensation<small>29.01</small></b>When water vapor cools down and turns back into tiny liquid drops, like a cloud.</div>
+    <div class="word"><b>Precipitation<small>29.01</small></b>Water that falls from clouds to the ground as rain, snow, sleet, or hail.</div>
+    <div class="word"><b>Runoff<small>29.01</small></b>Water that flows over the land into streams and rivers, and on toward the ocean.</div>
+    <div class="word"><b>Reservoir<small>29.01 · 29.02</small></b>A place where water is stored for a while, like the ocean, a lake, a glacier, or underground.</div>
+    <div class="word"><b>Water vapor<small>29.02</small></b>Water as a gas. It is invisible and mixed into the air all around you.</div>
+    <div class="word"><b>Limitation<small>29.02</small></b>Something a model leaves out or gets wrong. Every model has some.</div>
+    <div class="word"><b>Weather<small>30.01</small></b>What the air is like at one place and time: hot or cold, wet or dry, calm or windy.</div>
+    <div class="word"><b>Air temperature<small>30.01</small></b>How hot or cold the air is. It is measured with a thermometer.</div>
+    <div class="word"><b>Air pressure<small>30.01 · 30.02</small></b>The weight of the air pushing down on Earth. Falling pressure often means a storm is coming.</div>
+    <div class="word"><b>Humidity<small>30.01 · 30.02</small></b>How much water vapor is in the air. High humidity makes air feel sticky.</div>
+    <div class="word"><b>Wind<small>30.01</small></b>Air moving from one place to another. We measure its speed and the direction it comes from.</div>
+    <div class="word"><b>Sleet<small>30.01 · 30.02</small></b>Little ice pellets. They form when falling snow partly melts, then refreezes before it lands.</div>
+    <div class="word"><b>Pattern<small>30.02</small></b>Something that happens again and again in the same way. Patterns help us predict.</div>
+    <div class="word"><b>Forecast<small>30.02</small></b>A prediction of future weather, based on patterns in weather data.</div>
+  </div>
+</section>
+
+<!-- HOW TO HELP -->
+<section class="card">
+  <div class="card-head"><span class="ico">🤝</span><h2>How to Help (Without Doing It for Them)</h2></div>
+  <div class="twocol">
+    <div class="box b-green"><h3>Try this</h3><ul>
+      <li>Ask “What’s your evidence?” or “What in the lesson shows that?”</li>
+      <li>Have your child explain a game out loud before writing about it.</li>
+      <li>Use the dinner questions above. Talking first makes the writing easier.</li>
+      <li>Let them make the Warm-Up prediction on their own. A wrong guess is fine. They check it against the evidence later.</li>
+    </ul></div>
+    <div class="box"><h3>Try to avoid</h3><ul>
+      <li>Wording answers for them. Teachers need to see your child’s own thinking.</li>
+      <li>Looking up answers online. The questions ask for evidence from the lesson.</li>
+    </ul></div>
+  </div>
+</section>
+
+<p class="foot"><b>Page 30 closes the Notebook Chain</b>Then comes the last page: My Year as a Scientist.<br>Optima Academy Online · 5th Grade Science · Unit 5 Family Guide · Questions? Reach out to your child’s teacher anytime.</p>
+
+<details class="credits"><summary>Photo credits</summary><ul>
+  <li>The Blue Marble: NASA, Apollo 17 crew, public domain.</li>
+  <li>Christiaan Huygens, The Celestial Worlds Discover'd (London, 1698), pages 153 and 154. Scan via the Internet Archive; not in copyright.</li>
+  <li>Sunspots on the Sun: NASA/SDO (HMI), public domain.</li>
+  <li>Christiaan Huygens, The Celestial Worlds Discover'd (London, 1698), pages 146 and 147. Scan via the Internet Archive; not in copyright.</li>
+  <li>Nicolaus Copernicus, De revolutionibus orbium coelestium (Nuremberg, 1543), Book 1, Chapter 8, the back of leaf 5 and the front of leaf 6. Scan via the Internet Archive; not in copyright.</li>
+  <li>Sunrise from the Space Station: NASA Johnson Space Center, public domain.</li>
+  <li>Earth’s day and night sides: GOES imagery, CSU/CIRA and NOAA, public domain.</li>
+  <li>William Herschel, "Account of a Comet," Philosophical Transactions of the Royal Society, volume 71 (1781), page 492, read April 26, 1781. Scan via the Internet Archive (philtrans06874267); not in copyright.</li>
+  <li>Saturn: NASA/JPL/Space Science Institute, public domain.</li>
+  <li>William Herschel, "On the Diameter and Magnitude of the Georgium Sidus," Philosophical Transactions of the Royal Society, volume 73 (1783), pages 13 and 14. Scan via the Internet Archive (philtrans08657431), public domain.</li>
+  <li>James Cook, A Voyage Towards the South Pole, and Round the World, volume 1 (London: Strahan and Cadell, 1777, second edition), pages 37 and 38, January 8 and 9, 1773. Scan via the Internet Archive (b30413953_0001, Wellcome Library), public domain.</li>
+  <li>Tabular iceberg: NASA ICE/Jeremy Harbeck, CC BY 2.0.</li>
+  <li>Ichetucknee Springs: Florida Guidebook, CC BY 2.0.</li>
+  <li>Edmond Halley, "An Estimate of the Quantity of Vapour Raised out of the Sea by the Warmth of the Sun," Philosophical Transactions of the Royal Society, volume 16 (1687), pages 366 and 367. Scan via the Internet Archive (philtrans00383865), public domain.</li>
+  <li>Clouds over the Atlantic: NASA, public domain.</li>
+  <li>The Rhône Glacier: Roy Egloff, Wikimedia Commons, CC BY-SA 4.0.</li>
+  <li>Robert FitzRoy, The Weather Book: A Manual of Practical Meteorology (London: Longman, Green, Longman, Roberts, &amp; Green, 1863), pages 16 and 17. Scan via the Internet Archive (weatherbookmanua00fitz), public domain.</li>
+  <li>Thunderstorm in Kansas: NOAA National Severe Storms Laboratory (Mike Coniglio), public domain.</li>
+  <li>Robert FitzRoy, The Weather Book: A Manual of Practical Meteorology (London, 1863), page 347 and the Cautionary Signals plate. Internet Archive (weatherbookmanua00fitz), public domain.</li>
+</ul></details>
+
+</main>
+</div>
+</body>
+</html>
