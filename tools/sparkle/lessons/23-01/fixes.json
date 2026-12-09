@@ -48,5 +48,15 @@
   "find": "proves the claim is wrong. No starter.",
   "replace": "proves the claim is wrong.",
   "why": "'No starter.' is a builder's note (CER reasoning)."
+ },
+ {
+  "find": "Producers (plants) build their bodies from soil, air, and sunlight.",
+  "replace": "Producers (plants) build their bodies from air and water, using energy from sunlight.",
+  "why": "Teacher-notes review (Dec 9, 2026): producers do not build their bodies from soil (matches 17.01/17.02)"
+ },
+ {
+  "find": ">builds itself from soil + air</text>",
+  "replace": ">builds itself from air + water</text>",
+  "why": "Teacher-notes review (Dec 9, 2026): producers do not build their bodies from soil (matches 17.01/17.02)"
  }
 ]

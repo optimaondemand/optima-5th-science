@@ -1012,63 +1012,34 @@ em { color: #5A4D3E; }
         </div>
         <p style="font-size:15px;color:#5A4D3E;margin-bottom:10px;line-height:1.65;">A complete Milky Way model has three key features. Tap each labeled part to find out what to include in yours.</p>
         <div class="diagram-interactive">
-          <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" style="font-family:Nunito,Arial,sans-serif;max-width:100%;height:auto;" role="img" aria-label="A labeled diagram showing the lesson parts">
+          <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" style="font-family:Nunito,Arial,sans-serif;max-width:100%;height:auto;" role="img" aria-label="A top-down model of the Milky Way: a bright galactic center, curved spiral arms, and a YOU ARE HERE marker about halfway out">
             <defs>
-              <linearGradient id="leafG2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#7ad8a8"/>
-                <stop offset="100%" stop-color="#2a8a55"/>
-              </linearGradient>
+              <radialGradient id="mwCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6D8"/><stop offset="60%" stop-color="#F6C86A"/><stop offset="100%" stop-color="#F6C86A" stop-opacity="0"/></radialGradient>
             </defs>
-            <rect width="720" height="360" fill="#fdf9ec" rx="12" stroke="#c8b896" stroke-width="2"/>
+            <rect width="720" height="360" fill="#0E1C42" rx="12" stroke="#c8b896" stroke-width="2"/>
+            <path d="M 360 180 C 420 120 520 130 540 200 C 555 260 470 320 380 315" fill="none" stroke="#9FB8E8" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+            <path d="M 360 180 C 300 240 200 230 180 160 C 165 100 250 40 340 45" fill="none" stroke="#9FB8E8" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+            <path d="M 360 180 C 400 210 420 260 360 280" fill="none" stroke="#9FB8E8" stroke-width="9" stroke-linecap="round" opacity="0.4"/>
+            <path d="M 360 180 C 320 150 300 100 360 80" fill="none" stroke="#9FB8E8" stroke-width="9" stroke-linecap="round" opacity="0.4"/>
+            <ellipse cx="360" cy="180" rx="62" ry="44" fill="url(#mwCore)"/>
+            <circle cx="478" cy="262" r="7" fill="#E8636B" stroke="#fff" stroke-width="2"/>
+            <line x1="360" y1="180" x2="478" y2="262" stroke="#fff" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.6"/>
 
-            <!-- Stem -->
-            <path d="M 100 250 Q 180 240 240 220" fill="none" stroke="#5a3a1a" stroke-width="6"/>
-            <!-- Leaf -->
-            <path d="M 240 220 Q 340 100 520 130 Q 580 200 540 290 Q 380 320 280 280 Q 240 260 240 220 Z" fill="url(#leafG2)" stroke="#1f7d4a" stroke-width="2.5"/>
-            <!-- Midrib -->
-            <path d="M 240 220 Q 380 215 560 210" fill="none" stroke="#1f7d4a" stroke-width="3"/>
-            <!-- Veins -->
-            <line x1="290" y1="220" x2="330" y2="155" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="340" y1="218" x2="380" y2="135" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="400" y1="216" x2="445" y2="140" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="460" y1="214" x2="500" y2="150" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="290" y1="220" x2="320" y2="285" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="340" y1="220" x2="380" y2="300" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="400" y1="218" x2="440" y2="305" stroke="#1f7d4a" stroke-width="2"/>
-            <line x1="460" y1="216" x2="500" y2="295" stroke="#1f7d4a" stroke-width="2"/>
-
-            <!-- Labels and connector lines -->
-            <line x1="120" y1="262" x2="120" y2="320" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="60" y="320" width="100" height="28" rx="6" fill="#E8636B"/>
-            <text x="110" y="338" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">stem</text>
-
-            <line x1="380" y1="115" x2="380" y2="60" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="330" y="30" width="100" height="28" rx="6" fill="#D4772C"/>
-            <text x="380" y="48" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">edge</text>
-
-            <line x1="420" y1="220" x2="500" y2="60" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="455" y="30" width="100" height="28" rx="6" fill="#34B76F"/>
-            <text x="505" y="48" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">veins</text>
-
-            <line x1="560" y1="200" x2="640" y2="170" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="600" y="155" width="100" height="28" rx="6" fill="#55C8E8"/>
-            <text x="650" y="173" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">tip</text>
-
-            <line x1="380" y1="305" x2="380" y2="338" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="330" y="320" width="100" height="28" rx="6" fill="#8B6FC0"/>
-            <text x="380" y="338" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">color</text>
-
-            <line x1="540" y1="270" x2="650" y2="295" stroke="#0E1C42" stroke-width="1.5" stroke-dasharray="3,3"/>
-            <rect x="600" y="320" width="100" height="28" rx="6" fill="#C7922C"/>
-            <text x="650" y="338" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">texture</text>
+            <!-- Labels -->
+            <line x1="360" y1="160" x2="360" y2="58" stroke="#fff" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="185" y1="160" x2="110" y2="160" stroke="#fff" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="485" y1="268" x2="560" y2="320" stroke="#fff" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <rect x="290" y="30" width="140" height="28" rx="6" fill="#D4772C"/>
+            <text x="360" y="48" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">galactic center</text>
+            <rect x="10" y="146" width="110" height="28" rx="6" fill="#34B76F"/>
+            <text x="65" y="164" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">spiral arms</text>
+            <rect x="540" y="316" width="140" height="28" rx="6" fill="#E8636B"/>
+            <text x="610" y="334" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">YOU ARE HERE</text>
 
             <!-- Hotspots over each label -->
-            <rect class="hotspot" data-part="center" data-info="Galactic Center | The bright bulge in the middle of the Milky Way. Crowded with stars. Has a huge black hole at its very center. About 26,000 light-years from Earth." x="60" y="320" width="100" height="28" rx="6" fill="#E8636B"/>
-            <rect class="hotspot" data-part="edge" data-info="Edge | The edge can be smooth, wavy, or toothed (with little points like a saw). Run your finger gently along it. How would you describe what you feel? Are the teeth even, or different sizes?" x="330" y="30" width="100" height="28" rx="6" fill="#D4772C"/>
-            <rect class="hotspot" data-part="arms" data-info="Spiral Arms | Curved arms of stars that wrap around the galactic center. Our Sun lives near a small one called the Orion Spur. The arms have new stars being born, gas clouds, and dust." x="455" y="30" width="100" height="28" rx="6" fill="#34B76F"/>
-            <rect class="hotspot" data-part="tip" data-info="Tip | The tip is the very end of the leaf, opposite the stem. Is it pointy, rounded, or notched? Is it a different color than the rest? Sometimes the tip is dried out or torn." x="600" y="155" width="100" height="28" rx="6" fill="#55C8E8"/>
-            <rect class="hotspot" data-part="you" data-info="YOU ARE HERE | Earth's spot in the Milky Way. About 26,000 light-years from the galactic center, about halfway out. Our solar system orbits the center about once every 230 million years." x="330" y="320" width="100" height="28" rx="6" fill="#8B6FC0"/>
-            <rect class="hotspot" data-part="texture" data-info="Texture | Gently touch the leaf with one finger. Does it feel waxy, fuzzy, smooth, sticky, or bumpy? Does the top feel different from the bottom? Texture is something only you can feel — that's why it matters." x="600" y="320" width="100" height="28" rx="6" fill="#C7922C"/>
+            <rect class="hotspot" data-part="center" data-info="Galactic Center | The bright bulge in the middle of the Milky Way. Crowded with stars. Has a huge black hole at its very center. About 26,000 light-years from Earth." x="290" y="30" width="140" height="28" rx="6" fill="#D4772C"/>
+            <rect class="hotspot" data-part="arms" data-info="Spiral Arms | Curved arms of stars that wrap around the galactic center. Our Sun lives near a small one called the Orion Spur. The arms have new stars being born, gas clouds, and dust." x="10" y="146" width="110" height="28" rx="6" fill="#34B76F"/>
+            <rect class="hotspot" data-part="you" data-info="YOU ARE HERE | Earth's spot in the Milky Way. About 26,000 light-years from the galactic center, about halfway out. Our solar system orbits the center about once every 230 million years." x="540" y="316" width="140" height="28" rx="6" fill="#E8636B"/>
           </svg>
           <div style="background:linear-gradient(135deg,#EEF8F0,#D6F5DE);border:2px solid #B8E8CF;border-radius:14px;padding:12px 18px;margin-top:10px;display:flex;align-items:center;gap:12px;">
             <span style="font-size:28px;flex-shrink:0;animation:mind-blow-bounce 2s ease-in-out infinite;">👆</span>
@@ -1079,7 +1050,7 @@ em { color: #5A4D3E; }
             <span id="diagramInfo"></span>
           </div>
         </div>
-        <div class="diagram-caption">Six things a scientist always notices on a leaf: stem, edge, veins, tip, color, and texture.</div>
+        <div class="diagram-caption">Three things every Milky Way model needs: a bright galactic center, curved spiral arms, and a YOU ARE HERE marker about halfway out.</div>
       </div>
 
       <!-- Mind-blow -->
