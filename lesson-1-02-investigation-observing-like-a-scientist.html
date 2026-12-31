@@ -638,99 +638,96 @@ em { color: #5A4D3E; }
 <!-- ═══ HERO — Leaf observation lab scene ═══ -->
 <div class="hero-visual">
 <svg viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes b2aBob{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-5px)}}
+    @keyframes b2aGlint{0%,60%{transform:translateX(-60px);opacity:0}70%{opacity:.8}100%{transform:translateX(60px);opacity:0}}
+    @keyframes b2aSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+    @keyframes b2aWrite{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-2px)}50%{transform:translate(20px,0)}75%{transform:translate(10px,2px)}}
+    .b2a-lens{animation:b2aBob 4s ease-in-out infinite}
+    .b2a-glint{animation:b2aGlint 5s ease-in-out infinite}
+    .b2a-spark{animation:b2aSpark 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .b2a-spark2{animation:b2aSpark 2.4s ease-in-out 1.2s infinite;transform-box:fill-box;transform-origin:center}
+    .b2a-pencil{animation:b2aWrite 3s ease-in-out infinite}
+  </style>
   <defs>
-    <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0a1428"/>
-      <stop offset="60%" stop-color="#102347"/>
-      <stop offset="100%" stop-color="#1a3155"/>
-    </linearGradient>
-    <radialGradient id="zoomGlow" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-      <stop offset="55%" stop-color="rgba(180,230,255,0.18)"/>
-      <stop offset="100%" stop-color="rgba(180,230,255,0)"/>
-    </radialGradient>
-    <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#5fd098"/>
-      <stop offset="100%" stop-color="#1f7d4a"/>
-    </linearGradient>
+    <linearGradient id="b2aWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1c42"/><stop offset="1" stop-color="#1d3866"/></linearGradient>
+    <linearGradient id="b2aTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a46"/><stop offset="1" stop-color="#7d5130"/></linearGradient>
+    <clipPath id="b2aLensClip"><circle cx="0" cy="0" r="52"/></clipPath>
   </defs>
-
-  <rect width="920" height="260" fill="url(#bgG)"/>
-
-  <!-- Twinkles -->
-  <circle class="hero-twinkle" cx="80" cy="35" r="1.6" fill="#FFD700"/>
-  <circle class="hero-twinkle-2" cx="180" cy="22" r="1.2" fill="#fff"/>
-  <circle class="hero-twinkle-3" cx="260" cy="50" r="1.4" fill="#9CE3F5"/>
-  <circle class="hero-twinkle" cx="810" cy="28" r="1.4" fill="#fff"/>
-  <circle class="hero-twinkle-2" cx="870" cy="55" r="1.7" fill="#FFD700"/>
-  <circle class="hero-twinkle-3" cx="720" cy="22" r="1.2" fill="#9CE3F5"/>
-
-  <!-- Lab table surface line -->
-  <line x1="0" y1="230" x2="920" y2="230" stroke="#34B76F" stroke-width="1.5" opacity="0.35"/>
-
-  <!-- Ruler with cm marks -->
-  <g class="hero-ruler-glow" transform="translate(120,165)">
-    <rect x="0" y="0" width="280" height="22" rx="3" fill="#f3e1a0" stroke="#a08838" stroke-width="1.5"/>
-    <!-- tick marks -->
-    <g stroke="#3a2a1a" stroke-width="1">
-      <line x1="20" y1="0" x2="20" y2="10"/>
-      <line x1="40" y1="0" x2="40" y2="7"/>
-      <line x1="60" y1="0" x2="60" y2="7"/>
-      <line x1="80" y1="0" x2="80" y2="7"/>
-      <line x1="100" y1="0" x2="100" y2="10"/>
-      <line x1="120" y1="0" x2="120" y2="7"/>
-      <line x1="140" y1="0" x2="140" y2="7"/>
-      <line x1="160" y1="0" x2="160" y2="7"/>
-      <line x1="180" y1="0" x2="180" y2="10"/>
-      <line x1="200" y1="0" x2="200" y2="7"/>
-      <line x1="220" y1="0" x2="220" y2="7"/>
-      <line x1="240" y1="0" x2="240" y2="7"/>
-      <line x1="260" y1="0" x2="260" y2="10"/>
+  <rect width="920" height="260" fill="url(#b2aWall)"/>
+  <!-- table -->
+  <rect x="0" y="150" width="920" height="110" fill="url(#b2aTable)"/>
+  <rect x="0" y="146" width="920" height="6" fill="#c48c55"/>
+  <!-- notebook with sketch and two columns (eye = observe, bulb = infer) -->
+  <g transform="translate(40,160)">
+    <path d="M 0 6 L 110 0 L 110 76 L 4 82 Z" fill="#fdf9ec" stroke="#c8b896" stroke-width="2"/>
+    <path d="M 110 0 L 220 6 L 216 82 L 110 76 Z" fill="#f6efd9" stroke="#c8b896" stroke-width="2"/>
+    <line x1="110" y1="0" x2="110" y2="76" stroke="#b9a77f" stroke-width="2"/>
+    <!-- shell sketch -->
+    <path d="M 30 60 L 55 18 L 80 60 Z" fill="none" stroke="#D4772C" stroke-width="2"/>
+    <line x1="55" y1="18" x2="42" y2="60" stroke="#D4772C" stroke-width="1.2"/><line x1="55" y1="18" x2="55" y2="60" stroke="#D4772C" stroke-width="1.2"/><line x1="55" y1="18" x2="68" y2="60" stroke="#D4772C" stroke-width="1.2"/>
+    <!-- column icons -->
+    <line x1="164" y1="8" x2="164" y2="74" stroke="#a89878" stroke-width="1.5"/>
+    <ellipse cx="138" cy="20" rx="12" ry="7" fill="#fff" stroke="#0E1C42" stroke-width="1.5"/><circle cx="138" cy="20" r="3.5" fill="#0E1C42"/>
+    <circle cx="190" cy="19" r="8" fill="#FFE27A" stroke="#c9a227" stroke-width="1.5"/><rect x="186" y="26" width="8" height="5" fill="#9aa3b5"/>
+    <line x1="124" y1="42" x2="156" y2="42" stroke="#a89878"/><line x1="124" y1="54" x2="152" y2="54" stroke="#a89878"/>
+    <line x1="172" y1="42" x2="206" y2="42" stroke="#a89878"/><line x1="172" y1="54" x2="200" y2="54" stroke="#a89878"/>
+  </g>
+  <g class="b2a-pencil"><g transform="translate(232,222) rotate(-25)">
+    <rect x="0" y="0" width="60" height="8" rx="2" fill="#F5C842" stroke="#a08838" stroke-width="1"/>
+    <rect x="-10" y="0" width="10" height="8" rx="1" fill="#E8636B"/>
+  </g></g>
+  <!-- specimen tray -->
+  <rect x="320" y="164" width="420" height="74" rx="10" fill="#e8d3ad" stroke="#a8875a" stroke-width="3"/>
+  <rect x="330" y="172" width="400" height="58" rx="6" fill="#f3e4c4"/>
+  <!-- leaf -->
+  <path d="M 340 206 Q 372 180 420 192 Q 410 222 372 224 Q 346 222 340 206 Z" fill="#3fa968" stroke="#2a7a49" stroke-width="2"/>
+  <path d="M 342 207 Q 380 198 418 193" stroke="#bfe8cf" stroke-width="2" fill="none"/>
+  <!-- rock -->
+  <path d="M 446 222 Q 440 196 466 188 Q 496 184 506 204 Q 510 224 482 226 Z" fill="#8d95a3" stroke="#5f6774" stroke-width="2"/>
+  <circle cx="470" cy="204" r="3" fill="#b8c0cc"/><circle cx="488" cy="212" r="2" fill="#b8c0cc"/>
+  <path class="b2a-spark" d="M 492 194 l 3 6 l 6 3 l -6 3 l -3 6 l -3 -6 l -6 -3 l 6 -3 Z" fill="#fff"/>
+  <!-- shell (under the lens) -->
+  <g transform="translate(560,184)">
+    <path d="M 0 40 L 26 0 L 52 40 Q 26 50 0 40 Z" fill="#f2b38a" stroke="#c0703f" stroke-width="2"/>
+    <line x1="26" y1="0" x2="10" y2="42" stroke="#c0703f" stroke-width="1.5"/><line x1="26" y1="0" x2="26" y2="46" stroke="#c0703f" stroke-width="1.5"/><line x1="26" y1="0" x2="42" y2="42" stroke="#c0703f" stroke-width="1.5"/>
+  </g>
+  <!-- pinecone -->
+  <g transform="translate(650,186)">
+    <ellipse cx="26" cy="20" rx="26" ry="18" fill="#8a5a2c" stroke="#5b3a1a" stroke-width="2"/>
+    <path d="M 8 12 l 8 6 l 8 -6 l 8 6 l 8 -6 l 8 6 M 6 24 l 8 6 l 8 -6 l 8 6 l 8 -6 l 8 6" stroke="#c8925a" stroke-width="2" fill="none"/>
+  </g>
+  <!-- ruler along the front of the tray -->
+  <g transform="translate(332,240)">
+    <rect x="0" y="0" width="300" height="16" rx="2" fill="#F5C842" stroke="#a08838" stroke-width="1.5"/>
+    <g stroke="#6b5a1e" stroke-width="1.5">
+      <line x1="15" y1="0" x2="15" y2="8"/><line x1="30" y1="0" x2="30" y2="5"/><line x1="45" y1="0" x2="45" y2="8"/><line x1="60" y1="0" x2="60" y2="5"/><line x1="75" y1="0" x2="75" y2="8"/><line x1="90" y1="0" x2="90" y2="5"/><line x1="105" y1="0" x2="105" y2="8"/><line x1="120" y1="0" x2="120" y2="5"/><line x1="135" y1="0" x2="135" y2="8"/><line x1="150" y1="0" x2="150" y2="5"/><line x1="165" y1="0" x2="165" y2="8"/><line x1="180" y1="0" x2="180" y2="5"/><line x1="195" y1="0" x2="195" y2="8"/><line x1="210" y1="0" x2="210" y2="5"/><line x1="225" y1="0" x2="225" y2="8"/><line x1="240" y1="0" x2="240" y2="5"/><line x1="255" y1="0" x2="255" y2="8"/><line x1="270" y1="0" x2="270" y2="5"/><line x1="285" y1="0" x2="285" y2="8"/>
     </g>
   </g>
-
-  <!-- Leaf specimen on table -->
-  <g class="hero-leaf-sway" transform="translate(310,75)">
-    <!-- Stem -->
-    <path d="M 0 100 Q 30 100 60 90" fill="none" stroke="#5a3a1a" stroke-width="3.5"/>
-    <!-- Leaf body -->
-    <path d="M 60 90 Q 110 40 175 55 Q 205 90 175 130 Q 110 145 70 115 Q 50 105 60 90 Z" fill="url(#leafG)" stroke="#1f7d4a" stroke-width="2"/>
-    <!-- Mid vein -->
-    <path d="M 60 90 Q 110 95 195 92" fill="none" stroke="#3a8a5a" stroke-width="2"/>
-    <!-- Side veins -->
-    <line x1="80" y1="100" x2="100" y2="62" stroke="#3a8a5a" stroke-width="1.5"/>
-    <line x1="100" y1="98" x2="135" y2="55" stroke="#3a8a5a" stroke-width="1.5"/>
-    <line x1="125" y1="96" x2="160" y2="65" stroke="#3a8a5a" stroke-width="1.5"/>
-    <line x1="80" y1="100" x2="100" y2="130" stroke="#3a8a5a" stroke-width="1.5"/>
-    <line x1="105" y1="100" x2="130" y2="135" stroke="#3a8a5a" stroke-width="1.5"/>
-    <line x1="135" y1="98" x2="160" y2="130" stroke="#3a8a5a" stroke-width="1.5"/>
-  </g>
-
-  <!-- Magnifier zoomed on leaf detail -->
-  <g transform="translate(605,135)">
-    <circle class="hero-zoom" cx="0" cy="0" r="76" fill="url(#zoomGlow)"/>
-    <circle cx="0" cy="0" r="58" fill="rgba(255,255,255,0.12)" stroke="#34B76F" stroke-width="5"/>
-    <circle cx="0" cy="0" r="58" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-    <!-- Zoomed leaf veins inside lens -->
-    <g clip-path="circle(56px at 0 0)">
-      <path d="M -55 -10 Q 0 -5 55 0" fill="none" stroke="#34B76F" stroke-width="2.5"/>
-      <line x1="-40" y1="-15" x2="-25" y2="-40" stroke="#34B76F" stroke-width="1.5"/>
-      <line x1="-15" y1="-10" x2="0" y2="-40" stroke="#34B76F" stroke-width="1.5"/>
-      <line x1="15" y1="-5" x2="30" y2="-35" stroke="#34B76F" stroke-width="1.5"/>
-      <line x1="-30" y1="-5" x2="-15" y2="30" stroke="#34B76F" stroke-width="1.5"/>
-      <line x1="5" y1="0" x2="20" y2="35" stroke="#34B76F" stroke-width="1.5"/>
-      <line x1="30" y1="5" x2="45" y2="35" stroke="#34B76F" stroke-width="1.5"/>
+  <!-- hand lens over the shell, showing its ridges up close -->
+  <g class="b2a-lens"><g transform="translate(586,98)">
+    <g clip-path="url(#b2aLensClip)">
+      <rect x="-52" y="-52" width="104" height="104" fill="#f2b38a"/>
+      <g stroke="#c0703f" stroke-width="4" fill="none">
+        <line x1="0" y1="-90" x2="-70" y2="60"/><line x1="0" y1="-90" x2="-35" y2="60"/><line x1="0" y1="-90" x2="0" y2="60"/><line x1="0" y1="-90" x2="35" y2="60"/><line x1="0" y1="-90" x2="70" y2="60"/>
+      </g>
+      <g stroke="#e9a06f" stroke-width="2.5" fill="none">
+        <path d="M -60 -6 Q 0 8 60 -6"/><path d="M -60 18 Q 0 34 60 18"/><path d="M -60 42 Q 0 58 60 42"/>
+      </g>
+      <rect class="b2a-glint" x="-10" y="-60" width="14" height="120" fill="#fff" opacity=".5" transform="rotate(20)"/>
     </g>
-    <!-- Handle -->
-    <rect x="42" y="42" width="14" height="60" rx="4" transform="rotate(40 49 72)" fill="#34B76F" stroke="#1f7d4a" stroke-width="2"/>
-    <rect x="65" y="80" width="22" height="14" rx="3" transform="rotate(40 76 87)" fill="#8a5a2a" stroke="#5a3a1a" stroke-width="2"/>
-  </g>
-
-  <!-- Pen/pencil -->
-  <g class="hero-pen" transform="translate(740,180)">
-    <rect x="0" y="0" width="65" height="8" rx="2" fill="#E8636B" stroke="#8a3a3a" stroke-width="1"/>
-    <polygon points="65,0 78,4 65,8" fill="#3a2a1a"/>
-    <rect x="-10" y="0" width="10" height="8" rx="1" fill="#c0c0c0"/>
+    <circle r="52" fill="none" stroke="#2c3e63" stroke-width="9"/>
+    <circle r="52" fill="none" stroke="#7fd3ea" stroke-width="3"/>
+    <rect x="-7" y="-108" width="14" height="52" rx="6" fill="#5b3c22" transform="rotate(45)"/>
+  </g></g>
+  <!-- small sparkles near the lens -->
+  <path class="b2a-spark2" d="M 666 52 l 3 6 l 6 3 l -6 3 l -3 6 l -3 -6 l -6 -3 l 6 -3 Z" fill="#9CE3F5"/>
+  <!-- collection jar on the table -->
+  <g transform="translate(790,104)">
+    <rect x="0" y="14" width="80" height="94" rx="12" fill="rgba(200,235,255,.22)" stroke="#cfe9f5" stroke-width="3"/>
+    <rect x="-4" y="4" width="88" height="14" rx="4" fill="#c48c55" stroke="#8f5a2e" stroke-width="2"/>
+    <path d="M 20 94 Q 30 70 46 86 Q 54 64 64 92 Z" fill="#3fa968"/>
+    <circle cx="28" cy="66" r="6" fill="#8d95a3"/><circle cx="54" cy="56" r="5" fill="#f2b38a"/>
   </g>
 </svg>
 </div>
